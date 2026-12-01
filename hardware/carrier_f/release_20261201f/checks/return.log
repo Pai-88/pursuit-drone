@@ -1,0 +1,5 @@
+  ok   C1    GND -> WP4.1   through copper   14.2 mm (straight  10.5, limit  19.0)
+  ok   C2    GND -> WP4.1   through copper   14.9 mm (straight  11.7, limit  20.8)
+  ok   C3    GND -> WP4.1   through copper   23.4 mm (straight  16.6, limit  28.1)
+  ok   C4    GND -> WP4.1   through copper   24.1 mm (straight  17.4, limit  29.3)
+VERDICT: PASS 4/4 within max(10.0 mm, 1.5 x straight + 2 x 1.6 mm), longest 24.1 mm

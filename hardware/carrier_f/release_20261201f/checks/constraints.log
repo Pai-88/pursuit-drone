@@ -1,0 +1,3 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+keep-out: 455 copper shapes, highest Y 10.300 (limit 10.3), lowest Y 55.800 (limit 55.8)
+RESULT: 0 problems, 4 stated fuse-pad waivers

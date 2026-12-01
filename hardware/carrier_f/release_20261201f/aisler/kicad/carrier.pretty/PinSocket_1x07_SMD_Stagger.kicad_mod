@@ -1,0 +1,138 @@
+(footprint "PinSocket_1x07_SMD_Stagger"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "1x7 2.54 mm SMD socket, staggered tails 3.30 mm apart, 2.5 x 0.9 mm pads")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "154caf18-41e5-4b34-a3ce-e77f2a971d0d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PinSocket_1x07_SMD_Stagger"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "bb4c8ea8-5299-47bd-81f7-93dea0bd5293")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "42e94a68-e95f-4c03-94be-18cd33fa568b")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb0301cb-a6f4-4efc-ac4c-b964f36799b1")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -1.37 -9.14) (xy 1.37 -9.14) (xy 1.37 -5.63) (xy 2.95 -5.63) (xy 2.95 5.63) (xy 1.37 5.63) (xy 1.37 9.14)
+			(xy -1.37 9.14) (xy -1.37 8.17) (xy -2.95 8.17) (xy -2.95 -8.17) (xy -1.37 -8.17)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "03724c44-b728-4c6c-a55a-37a1e7214bd3")
+	)
+	(fp_rect
+		(start -1.27 -9.14)
+		(end 1.27 9.14)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a23437aa-32bd-466a-b763-425eb2ce01f7")
+	)
+	(pad "1" smd roundrect
+		(at -1.65 7.62)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "f6680641-4ff7-4fcb-9493-807d2b969ab4")
+	)
+	(pad "2" smd roundrect
+		(at 1.65 5.08)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "87f3537c-59eb-42e5-82a8-281a239ab398")
+	)
+	(pad "3" smd roundrect
+		(at -1.65 2.54)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "43d2d603-4499-4abd-ae3d-c81af4cc69f4")
+	)
+	(pad "4" smd roundrect
+		(at 1.65 0)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "ede2f569-77f6-47ee-9296-89c2f61bce22")
+	)
+	(pad "5" smd roundrect
+		(at -1.65 -2.54)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "e6d06835-88aa-43b5-8c13-5fb933f03bbd")
+	)
+	(pad "6" smd roundrect
+		(at 1.65 -5.08)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "7b15c06f-b3bd-4934-93de-1ae473d66177")
+	)
+	(pad "7" smd roundrect
+		(at -1.65 -7.62)
+		(size 2.5 0.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "765a0624-3920-436c-8e83-29cc5e6ad475")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x07_P2.54mm_Vertical_SMD_Pin1Left.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

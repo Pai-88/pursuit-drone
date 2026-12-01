@@ -1,5 +1,7 @@
 # PURSUIT-1 carrier board, rev A
 
+**Superseded on 1 December 2026 by release f, [`hardware/carrier_f`](../carrier_f/RELEASE.md). Release e does not fit the Matrix: do not order it.**
+
 **Design release, not manufactured.** Nothing here has been ordered, uploaded, built, powered or measured. Values are
 tagged (spec) published, (calc) arithmetic, (sim) simulation or (est) estimate.
 

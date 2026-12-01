@@ -1,0 +1,73 @@
+(footprint "WirePad_H0.7_D1.4"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Plated wire pad, 0.7 mm hole, 1.4 mm pad")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "042d4704-7d00-4283-8e82-7d4fe71b6d71")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WirePad_H0.7_D1.4"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "64fd6637-69dd-4ed0-b564-366b12991cb7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ec1afc33-7489-4973-a516-75cd3fefcf8d")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "50055461-fc47-42f1-a6c3-ea5060b880bc")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 0.75 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4c3aa701-d158-4a1e-af12-7e14542cd95f")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.4 1.4)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "fcedf7e2-bfd6-47a7-adbc-2e3fee9f6d40")
+	)
+	(embedded_fonts no)
+)

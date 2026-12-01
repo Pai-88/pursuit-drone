@@ -31,17 +31,17 @@
 
 > **Designed and simulated. This aircraft is not built, flown or measured.** Every number carries its tag: (spec) published
 > or set, (calc) arithmetic, (sim) simulation, (est) estimate, (test) run on a desktop computer. The images are CAD, KiCad
-> and solver output, not photographs. An earlier airframe (rev A, August 2026) was built and brought up on the bench.
+> and solver output, not photographs. The aircraft pictures show body r5 with carrier e, before the mounts changed (section 3). An earlier airframe (rev A, August 2026) was built and brought up on the bench.
 
 | | |
 |---|---|
-| Mass | 128.42 g all up (est) |
+| Mass | 128.19 g all up (calc, body r6, carrier f) |
 | Size | 161 x 139 x 24 mm (CAD) |
 | Propulsion | 4 x 1003 18000KV motors, 2-inch props in lip ducts |
 | Power | 2 x 1050 mAh 1S LiHV, a 20 A fuse per pack, 1320 uF bank; 6 A per motor, 24 A total (spec) |
 | Hover | 36,940 rpm (calc), 12 to 16 min (sim) |
-| Tests | 414 firmware and 644 vision host tests pass (test, 1 December 2026) |
-| Open | Throttle margin, follow performance, drop strength: [section 11](#11-what-does-not-meet-its-requirement) |
+| Tests | 415 firmware and 644 vision host tests pass (test, 1 December 2026) |
+| Open | Throttle margin, follow performance, drop strength, motor lead length: [section 11](#11-what-does-not-meet-its-requirement) |
 
 ---
 
@@ -81,12 +81,17 @@ No laptop, Wi-Fi or video link is in the loop while the aircraft is armed. Detai
 
 <p align="center"><img src="docs/media/hero/05_carrier_board.jpg" width="92%" alt="Carrier board release e, KiCad render"></p>
 <p align="center"><img src="docs/media/hero/06_carrier_both_sides.jpg" width="80%" alt="Carrier board, top and bottom, KiCad render"></p>
-<p align="center"><sub>Carrier rev A, release e, 30.0 x 71.8 mm, two layers, 0.8 mm. KiCad 10 renders, not manufactured.</sub></p>
+<p align="center"><sub>Carrier rev F, 30.0 x 46.8 mm, two layers, 0.8 mm. KiCad 10 renders, not manufactured.</sub></p>
 
 - A fuse per pack, a 4 x 330 uF bank, an ideal diode to the vision computer, the XIAO sockets and three JST-SH plugs.
-- 21 release checks pass, with 32 planted faults caught. Nets are compared with the wiring sheet pin by pin.
-- Circuits in ngspice and LTspice. Worst case over 104 combined draws: the vision computer pin falls under its 4.40 V (est) limit in 4 (sim).
-- Not proven: fit to the real flight board, and everything that needs power. [Release](hardware/carrier/RELEASE.md), [bring-up](hardware/carrier/bringup.md), [worst case](sim/electrical/carrier/worst_case/RESULTS_worst_case.md).
+- Release e was stopped before it was ordered: BetaFPV's photos show the flight board's mounting holes turned 45 deg from the
+  carrier's slots. Release f removes the fork, stands the flight board on its own body posts beside the carrier, and moves
+  the 24 A pads onto a tongue 5 to 7 mm from its battery holes (calc on photos, +/-0.3 mm est).
+- 21 release checks pass and every planted fault is caught, release e's own board among them. Battery copper 1.74 mOhm (calc).
+- Circuits in ngspice and LTspice. With a 10 mm battery lead the vision computer pin is 46 mV over its limit (sim); a longer
+  lead fails. [Circuits](sim/electrical/carrier_f/RESULTS_rev_f.md).
+- Not proven: fit to a real flight board, and everything that needs power. [Release](hardware/carrier_f/RELEASE.md),
+  [bring-up](hardware/carrier_f/bringup.md), [body r6](cad/concepts2/quatrefoil_r6/README.md).
 
 ---
 
@@ -96,7 +101,7 @@ No laptop, Wi-Fi or video link is in the loop while the aircraft is armed. Detai
 <p align="center"><sub>Flight states and transitions. The later range shield and keep-out act on every state and are not drawn.</sub></p>
 
 - PlatformIO firmware for the XIAO ESP32-S3: take-off and landing ramps, height and flow hold, link-loss policy, battery rules, and a shield that will not approach faster than it can stop.
-- 414 host tests (test). Each fix has a test that fails without it; a million-state property check covers the keep-out braking rule (sim).
+- 415 host tests (test). Each fix has a test that fails without it; a million-state property check covers the keep-out braking rule (sim).
 - One wire protocol, generated from [protocol.py](vision/pursuit/protocol.py), with byte vectors shared between C++ and Python.
 
 [Companion source](firmware/src/companion), [host tests](firmware/test).
@@ -191,6 +196,7 @@ wait on. [Stand](cad/stand_r1), [procedure](docs/deploy/MOTOR_TEST.md).
 | Endurance 20 min | 12 to 16 min (sim) |
 | Survive a 1 m drop | Breaks (sim) |
 | Contact with a rigid guard | 2.5 to 2.9 times the face limit (calc on sim) |
+| Motor leads, 50 mm (spec) | One of four does not reach its socket, two are tight (calc, body r6) |
 | 62 requirements | 6 met, 22 partial, 29 open, 5 predicted to fail |
 
 <details>
@@ -225,6 +231,9 @@ wait on. [Stand](cad/stand_r1), [procedure](docs/deploy/MOTOR_TEST.md).
   camera now prefers a short, noisy exposure.
 - On the rev A board: the IMU mounted 180 deg in yaw (the host tests passed because they use synthetic data), and a
   50 kOhm battery divider that let motor PWM corrupt the ADC.
+- The carrier's flight board slots were drawn for a square seen straight on; the real hole pattern stands on its corner. A
+  final check against the maker's photos found it before the board was ordered. The gates now read the photo outline.
+- The socket numbers were first read from the underside photo without mirroring it, which exchanged left and right in the motor map.
 - Battery backstop of 2,450 mAh on packs that hold 2,100 mAh: it could never trigger.
 - The motor sweep first compared winding current with a pack-current rule, and overstated the problem.
 - The first grid study had its refinement ratios swapped and reported a convergence index that did not hold.
@@ -251,7 +260,7 @@ Some vision tests skip until the model weights (about 295 MB) are fetched with `
 |---|---|
 | [docs/BUILD.md](docs/BUILD.md) | From printing to the first tethered hover |
 | [docs/deploy](docs/deploy) | Design, wiring, Betaflight settings, gates |
-| [hardware/carrier](hardware/carrier) | Board, checks, releases |
+| [hardware/carrier_f](hardware/carrier_f) | Board rev F, checks, release. [hardware/carrier](hardware/carrier) is release e and earlier, kept as the record |
 | [firmware](firmware), [vision](vision) | Code and tests |
 | [cad](cad) | Body, stand, drawings |
 | [sim](sim) | Scripts and results of every study. Solver fields stay out of git |

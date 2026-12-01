@@ -1,0 +1,5 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+items 383
+tied group: ['/5V_F3', '/5V_F4', '/5V_FLOW', '/5V_IN']
+components 43 nets with pads 26 shorts 0 opens {} padless copper islands 0
+RESULT: PASS

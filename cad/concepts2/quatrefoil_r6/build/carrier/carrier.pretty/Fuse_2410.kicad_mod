@@ -1,0 +1,101 @@
+(footprint "Fuse_2410"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "2410 (6125 metric) fuse, 2.5 x 3.0 mm pads")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "7a343c79-21bd-4fe0-8737-f9b3ad007f78")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fuse_2410"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "3ca74856-c86c-4ae2-86f5-6066ad4a09cf")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "23e45e84-91c7-469b-bda7-2c158720f5cc")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e150bd3e-8a9a-45e7-baf6-0b3485a03bef")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -4.25 -1.6)
+		(end 4.25 1.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e92bd4c6-1a64-4954-9380-c9e2b09f4d49")
+	)
+	(fp_rect
+		(start -3.05 -1.25)
+		(end 3.05 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9d6f1db3-d475-4731-a1c8-247148935ccc")
+	)
+	(pad "1" smd roundrect
+		(at -2.75 0)
+		(size 2.5 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.08)
+		(uuid "0b7aabe2-9818-46fa-8808-f8d11cbb2dab")
+	)
+	(pad "2" smd roundrect
+		(at 2.75 0)
+		(size 2.5 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.08)
+		(uuid "fecdc115-77ba-473b-b29e-f241271ac68e")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 0.96 0.8 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

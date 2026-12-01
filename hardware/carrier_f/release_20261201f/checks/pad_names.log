@@ -1,0 +1,2 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+RESULT: 28 of 28 printed names, 0 problems

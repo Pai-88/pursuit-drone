@@ -1,0 +1,6 @@
+carrier.kicad_pcb  net /VBAT
+  reference plane: F.Cu 230.0 mm2
+  objects: 1 pour polygons, 8 pads, 1 tracks, 1 vias
+  pour fragments off the plane: 0
+  pads off the plane: 0
+  RESULT: PASS

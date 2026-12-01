@@ -1,0 +1,2 @@
+  ok   C5    GND -> X1.6   through copper   14.2 mm (straight  13.1, limit  22.9)
+VERDICT: PASS 1/1 within max(10.0 mm, 1.5 x straight + 2 x 1.6 mm), longest 14.2 mm

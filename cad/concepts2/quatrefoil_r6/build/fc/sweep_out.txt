@@ -1,0 +1,32 @@
+carrier flat slide, hook lips and tray: d (common mm3)
+  y -3 [(1.6, 0.0), (1.6, 0.0), (0.0, 0.0)]
+  y -2 [(0.6, 0.0), (0.6, 0.0), (0.0, 0.0)]
+  y -1.5 [(0.1, 0.0), (0.1, 0.0), (0.0, 0.0)]
+  y -1 [(0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+  y -0.5 [(0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+  y -0.2 [(0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+  y 0 [(0.0, 0.0), (0.0, 0.0), (0.0, 0.0)]
+  joints and parts y -3 [3.301, 3.301, 0.5, 7.344, 7.344, 0.795]
+  joints and parts y -1.5 [1.953, 1.953, 0.5, 6.284, 6.284, 0.795]
+  joints and parts y 0 [0.75, 0.7, 0.5, 4.862, 4.862, 0.964]
+carrier pads to lips at rest (joints vs blocks) 0.75 0.7
+block from -y under a seated Matrix, tray+matrix
+   [(-12, 0.0, 7.67), (-8, 0.0, 3.72), (-4, 0.0, 0.8), (-2, 0.0, 0.8), (-1, 0.0, 0.8), (-0.4, 0.0, 0.8), (0, 0.0, 0.8)]
+   [(-12, 0.0, 7.79), (-8, 0.0, 3.84), (-4, 0.0, 0.8), (-2, 0.0, 0.8), (-1, 0.0, 0.8), (-0.4, 0.0, 0.8), (0, 0.0, 0.8)]
+carrier lift: pcb +z 0.1 / 0.2 common with blocks [0.0, 0.0, 0.0, 0.0001]
+sockets and plug rooms to posts, blocks, tray (photo +/-0.3 not taken off)
+   socket_ESC1 tray 1.82 blocks 1.92 carrier pcb 0.97 carrier joints 3.44
+   plugroom_ESC1 tray 0.92 blocks 1.92 carrier pcb 0.96 carrier joints 3.44
+   socket_ESC2 tray 2.54 blocks 1.29 carrier pcb 6.83 carrier joints 8.27
+   plugroom_ESC2 tray 0.45 blocks 1.29 carrier pcb 6.82 carrier joints 8.27
+   socket_ESC3 tray 1.29 blocks 13.69 carrier pcb 16.93 carrier joints 18.1
+   plugroom_ESC3 tray 0.42 blocks 13.69 carrier pcb 16.93 carrier joints 18.1
+   socket_ESC4 tray 1.29 blocks 19.67 carrier pcb 20.74 carrier joints 21.79
+   plugroom_ESC4 tray 0.69 blocks 19.67 carrier pcb 20.74 carrier joints 21.79
+   socket_USB tray 1.64 blocks 0.84 carrier pcb 3.06 carrier joints 4.11
+   plugroom_USB tray 0.03 blocks 0.84 carrier pcb 3.06 carrier joints 4.11
+   matrix_pcb tray 0.8 blocks 0.8 carrier parts 6.14
+   matrix_top_env tray 0.5 blocks 1.87 carrier parts 6.14
+top envelope to ledge and shield 0.5 screw heads 0.894
+ELRS element to Matrix PCB 13.39 top env 11.56 | mirrored element, top env 11.55
+coax run to mirrored feed 14.3

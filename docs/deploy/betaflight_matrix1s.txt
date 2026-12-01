@@ -101,10 +101,19 @@ set motor_idle = 550
 # to slider 1000 + 10 x limit (1700 for 70 %, DShot 1447, the ceiling the limit gives in flight), search down in 50 us
 # steps and write what passes (6 A or less per motor, 24 A total) into motor_output_limit below; keep the 8 A stop.
 
-# ---- board alignment and motor order, Quatrefoil r3: no align_board line. The carrier and Matrix sit 2.0 mm toward +y
-# (the aircraft's left) of the motor centre: a shift, not a turn, so the alignment and the mixer do not change. To confirm
-# on the real board: the Matrix arrow points at the nose (the Setup tab model follows a hand tilt), and the Motors tab
-# spins motor 1 rear right, 2 front right, 3 rear left, 4 front left.
+# ---- board alignment and motor order, carrier release f and body r6. The Matrix stands with its arrow toward the REAR LEFT,
+# 225 deg clockwise from the nose seen from above, because its mounting holes lie on the arrow axis and across it. In
+# 2026.6.2 positive yaw is clockwise: boardalignment.c with the transposed product of vector.c equals CW90_DEG at 90.
+set align_board_roll = 0
+set align_board_pitch = 0
+set align_board_yaw = 225
+# Motor n drives output reordering[n] (pwm_output_hw.c, dshot_bitbang.c). Plugs, on the turned board: motor 1 rear right in
+# ESC4, motor 2 front right in ESC3, motor 3 rear left in ESC2, motor 4 front left in ESC1. The ESC numbers are BetaFPV's
+# on the bottom photo; that ESCn is output n is assumed until the Motors tab shows it.
+set motor_output_reordering = 3,2,1,0,4,5,6,7
+# CHECK PROPS OFF, before any prop is fitted: (1) Setup tab, nose of the AIRCRAFT down: the model's nose goes down; right
+# side down: the model rolls right; turn it clockwise: the model turns clockwise. (2) Motors tab, one at a time: 1 rear right,
+# 2 front right, 3 rear left, 4 front left, and each turns the way the mixer needs. Any miss: stop, do not fly.
 
 # ---- accelerometer filter (review EC-01): written explicitly, the height filter is tuned against it
 set acc_lpf_hz = 25
@@ -333,6 +342,8 @@ set thr_expo = 0
 #   get tpa_mode / tpa_rate / tpa_breakpoint -> D / 65 / 1800
 #   get angle_p_gain                    -> 50
 #   get acc_lpf_hz                      -> 25
+#   get align_board_yaw                 -> 225   (roll and pitch 0)
+#   get motor_output_reordering         -> 3,2,1,0,4,5,6,7
 #   get blackbox_sample_rate            -> 1/8
 #   get rssi_channel                    -> 0
 #   feature                             -> AIRMODE listed as disabled

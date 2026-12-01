@@ -1,0 +1,45 @@
+* PURSUIT-1 carrier release e, c13, LTspice: c13f_15_w25_braking_lw25
+.param ltrser=1m voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 kpn=0.5 rgw=1e9 rmd=1e9 tedge=30n
+.param stg=0 fk1=1 fk2=1 fk3=1 ib=-24 tstep=0.1m tramp=0.1m tlen=20m
+.param fc5=10k dsel=1 t33=0 aq3=2.2 vos=3.9m ra=680 rb=3.3k rca=3.70m rcb=133.98m lw5=25n lmx=80n
+.include ../../net/models.inc
+.include ../net/rev_e_models.inc
+.include ../net/rev_e_path_split_e.inc
+.include ../net/rev_e_esc_pwm_te.inc
+.include ../net/rev_e_rail_bounce.inc
+.include ../net/rev_e_feed_bounce.inc
+Vpadr  padr  mgnd  3.30
+Vi33   i33n  0     PULSE(0.305 0.545 0.6m 10u 10u 5m 100)
+Vpm    pmn   0     PULSE(1.2 2.5 0.6m 10u 10u 5m 100)
+Bmx    mx    0     I = V(pmn)/max(V(mx), 2.5)*min(1, V(mx)/2.5)
+Bdf    df    0     V = V(fa) - V(fk)
+Rdf    df    0     1e6
+Bmg    mg    0     V = V(mgnd)
+Rmg    mg    0     1e6
+* 1 us averages of the MaixCAM and flow pins, buffered so that the filters load nothing
+Emf    mfb   0     mx    0  1
+Rmf    mfb   mxf   1k
+Cmf    mxf   0     1n
+Eff    ffb   0     fl    0  1
+Rff    ffb   flf   1k
+Cff    flf   0     1n
+Bbk    bk    0     V = (V(fa) - V(vi5))/{rca}
+Rbkm   bk    0     1e6
+.options numdgt=7 reltol=0.001 abstol=1e-9 vntol=1e-5 plotwinsize=0 threads=1 cshunt=1e-14 gmin=1e-11
+.temp 0
+.save V(mx) V(mxf) V(vi5) V(fl) V(flf) V(xvin) V(mg) V(bk)
+.step param vref list 4.90 4.95 5.00 5.05 5.10
+.tran 0 1.2m 0.3m 2n
+.meas tran mxpre MIN V(mx) FROM=0.10m TO=0.30m
+.meas tran mxmin MIN V(mx) FROM=0.30m TO=0.90m
+.meas tran mxavg AVG V(mx) FROM=0.80m TO=0.90m
+.meas tran mxfmin MIN V(mxf) FROM=0.30m TO=0.90m
+.meas tran vimin MIN V(vi5) FROM=0.30m TO=0.90m
+.meas tran flmin MIN V(fl) FROM=0.30m TO=0.90m
+.meas tran flfmin MIN V(flf) FROM=0.30m TO=0.90m
+.meas tran xvmin MIN V(xvin) FROM=0.30m TO=0.90m
+.meas tran mgmin MIN V(mg) FROM=0.10m TO=0.90m
+.meas tran mgmax MAX V(mg) FROM=0.10m TO=0.90m
+.meas tran bkmax MAX V(bk) FROM=0.30m TO=0.90m
+.meas tran bkavg AVG V(bk) FROM=0.70m TO=0.90m
+.end

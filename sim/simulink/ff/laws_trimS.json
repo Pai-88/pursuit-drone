@@ -1,0 +1,50 @@
+{
+"cur_S": {
+"law": "cur",
+"clamp": 12,
+"nocap": 0,
+"rear": 0,
+"rmode": 0
+},
+"cur_O": {
+"law": "cur",
+"clamp": 12,
+"nocap": 0,
+"rear": 0,
+"rmode": 0,
+"noblind": 0
+},
+"vffT_S": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 0,
+"rmode": 0
+},
+"vffT_O": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 0,
+"rmode": 0,
+"noblind": 0
+}
+}

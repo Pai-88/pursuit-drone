@@ -1,0 +1,20 @@
+arrow 225
+   front-left +x+y straight from motor edge / via slot: {'ESC1': (58.9, 60.8), 'ESC2': (59.2, 62.7), 'ESC3': (34.6, 37.6), 'ESC4': (35.2, 41.6)} -> ESC3 (34.6, 37.6)
+   rear-left -x+y straight from motor edge / via slot: {'ESC1': (50.8, 55.4), 'ESC2': (44.0, 49.4), 'ESC3': (52.3, 52.3), 'ESC4': (45.7, 45.7)} -> ESC4 (45.7, 45.7)
+   rear-right -x-y straight from motor edge / via slot: {'ESC1': (41.6, 44.1), 'ESC2': (42.1, 42.8), 'ESC3': (65.9, 67.7), 'ESC4': (66.3, 67.1)} -> ESC2 (42.1, 42.8)
+   front-right +x-y straight from motor edge / via slot: {'ESC1': (51.0, 51.5), 'ESC2': (57.8, 58.4), 'ESC3': (52.5, 59.3), 'ESC4': (59.1, 65.0)} -> ESC1 (51.0, 51.5)
+arrow 45
+   front-left +x+y straight from motor edge / via slot: {'ESC1': (35.2, 41.6), 'ESC2': (34.6, 37.6), 'ESC3': (59.2, 62.7), 'ESC4': (58.9, 60.8)} -> ESC2 (34.6, 37.6)
+   rear-left -x+y straight from motor edge / via slot: {'ESC1': (45.7, 45.7), 'ESC2': (52.3, 52.3), 'ESC3': (44.0, 49.4), 'ESC4': (50.8, 55.4)} -> ESC1 (45.7, 45.7)
+   rear-right -x-y straight from motor edge / via slot: {'ESC1': (66.3, 67.1), 'ESC2': (65.9, 67.7), 'ESC3': (42.1, 42.8), 'ESC4': (41.6, 44.1)} -> ESC3 (42.1, 42.8)
+   front-right +x-y straight from motor edge / via slot: {'ESC1': (59.1, 65.0), 'ESC2': (52.5, 59.3), 'ESC3': (57.8, 58.4), 'ESC4': (51.0, 51.5)} -> ESC4 (51.0, 51.5)
+arrow 135
+   front-left +x+y straight from motor edge / via slot: {'ESC1': (44.0, 44.4), 'ESC2': (50.8, 51.3), 'ESC3': (45.7, 53.9), 'ESC4': (52.3, 59.2)} -> ESC1 (44.0, 44.4)
+   rear-left -x+y straight from motor edge / via slot: {'ESC1': (59.2, 60.0), 'ESC2': (58.9, 60.8), 'ESC3': (35.2, 35.8), 'ESC4': (34.6, 37.5)} -> ESC3 (35.2, 35.8)
+   rear-right -x-y straight from motor edge / via slot: {'ESC1': (57.8, 61.8), 'ESC2': (51.0, 55.5), 'ESC3': (59.1, 59.2), 'ESC4': (52.5, 52.5)} -> ESC4 (52.5, 52.5)
+   front-right +x-y straight from motor edge / via slot: {'ESC1': (42.1, 47.2), 'ESC2': (41.6, 44.1), 'ESC3': (66.3, 69.4), 'ESC4': (65.9, 67.8)} -> ESC2 (41.6, 44.1)
+arrow 315
+   front-left +x+y straight from motor edge / via slot: {'ESC1': (52.3, 59.2), 'ESC2': (45.7, 53.9), 'ESC3': (50.8, 51.3), 'ESC4': (44.0, 44.4)} -> ESC4 (44.0, 44.4)
+   rear-left -x+y straight from motor edge / via slot: {'ESC1': (34.6, 37.5), 'ESC2': (35.2, 35.8), 'ESC3': (58.9, 60.8), 'ESC4': (59.2, 60.0)} -> ESC2 (35.2, 35.8)
+   rear-right -x-y straight from motor edge / via slot: {'ESC1': (52.5, 52.5), 'ESC2': (59.1, 59.2), 'ESC3': (51.0, 55.5), 'ESC4': (57.8, 61.8)} -> ESC1 (52.5, 52.5)
+   front-right +x-y straight from motor edge / via slot: {'ESC1': (65.9, 67.8), 'ESC2': (66.3, 69.4), 'ESC3': (41.6, 44.1), 'ESC4': (42.1, 47.2)} -> ESC3 (41.6, 44.1)

@@ -1,0 +1,8 @@
+{'frame': {'tris': 130854, 'watertight': True, 'g': 23.06}, 'cap': {'tris': 42552, 'watertight': True, 'g': 5.745}, 'tray': {'tris': 11314, 'watertight': True, 'g': 5.803}, 'adapter': {'tris': 552, 'watertight': True, 'g': 0.315}, 'pin': {'tris': 380, 'watertight': True, 'g': 0.059}, 'retainer': {'tris': 708, 'watertight': True, 'g': 0.148}, 'block_px': {'tris': 556, 'watertight': True, 'g': 0.122}, 'block_nx': {'tris': 552, 'watertight': True, 'g': 0.122}}
+{'camera_tilt_0': {'rays': 27675, 'blocked': 0, 'pct': 0.0}, 'camera_tilt_5': {'rays': 27675, 'blocked': 0, 'pct': 0.0}, 'camera_tilt_10': {'rays': 27675, 'blocked': 0, 'pct': 0.0}, 'camera_tilt_15': {'rays': 27675, 'blocked': 0, 'pct': 0.0}, 'camera_tilt_20': {'rays': 27675, 'blocked': 0, 'pct': 0.0}, 'range_45x45': {'rays': 22869, 'blocked': 0, 'pct': 0.0}, 'flow_down_42deg_cone': {'rays': 485, 'blocked': 0, 'pct': 0.0}}
+tray samples 53309 under 0.75 mm: 1.8 mm2 of 13327 min 0.5 regions 1
+    {'area_mm2': 1.8, 'min_t': 0.5, 'median_t': 0.5, 'x': [66.7, 67.2], 'y': [-17.2, -15.8], 'z': [5.6, 6.3]}
+block_px samples 675 under 0.75 mm: 0.0 mm2 of 169 min None regions 0
+block_nx samples 675 under 0.75 mm: 0.0 mm2 of 169 min None regions 0
+mass 128.19 g  CG (calc) [0.71, 0.61, 11.5] | wire {'to_packs': 15.13, 'to_maixcam': 15.03, 'range_lead_mm': 66.9}
+pack shift to null pitch moment -1.91 mm

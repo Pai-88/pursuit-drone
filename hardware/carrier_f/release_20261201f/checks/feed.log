@@ -1,0 +1,3 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+nets: {'F': 32, 'B': 16} vias: 72 pads: 107
+RESULT: PASS, 7.45 mOhm of 5 V copper against 10, 0.5 mm or wider

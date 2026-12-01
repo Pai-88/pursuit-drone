@@ -1,0 +1,593 @@
+PURSUIT-1 carrier release e, gate 2b: XIAO receive level with C5's return inductance (design calculation)
+* ngspice -b rev_e_c11_c5loop.cir. Read 0.6 to 1.0 ms, 2 ns step at edges of 25 ns and more, 1 ns at 10 ns.
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7
+.param ib=24 tstep=0.1m tramp=0.1m tlen=20m ksp=1e-6 ksn=1e-6 kpn=0.5 rgw=1e9 rmd=1e9 lc5=1e-12 tedge=30n
+.include net/rev_e_path_split_e.inc
+.include net/rev_e_esc_pwm_te.inc
+.param rws=21.3m lwa=12n lwb=68n cwh=2.5p
+.model DCLMP D(Is=1e-14 N=1 Rs=10)
+V33x v33x 0 3.3
+.param msp={ksp*sqrt(lwa*lself)} msn={ksn*sqrt(lwa*lself)}
+Fdlp 0 dlp Vilpp 1
+Ldlp dlp 0 1u
+Fdln 0 dln Vilp 1
+Ldln dln 0 1u
+Vla la0 mgnd 0
+Rdla la0 la1 40
+Cw1la la1 mgnd {cwh}
+Bela la2 la2m V = (msp/1u)*V(dlp) - (msn/1u)*V(dln)
+Lwala la2m la1 {lwa}
+Lwbla la3 la2 {lwb}
+Rwla la3 laj {rws-2*ltrser}
+Cw2la laj 0 {cwh}
+R1la laj xla 1k
+Cpla xla 0 7p
+Dhla xla v33x DCLMP
+Dlla 0 xla DCLMP
+Vha ha0 mgnd 3.3
+Rdha ha0 ha1 40
+Cw1ha ha1 mgnd {cwh}
+Beha ha2 ha2m V = (msp/1u)*V(dlp) - (msn/1u)*V(dln)
+Lwaha ha2m ha1 {lwa}
+Lwbha ha3 ha2 {lwb}
+Rwha ha3 haj {rws-2*ltrser}
+Cw2ha haj 0 {cwh}
+R1ha haj xha 1k
+Cpha xha 0 7p
+Dhha xha v33x DCLMP
+Dlha 0 xha DCLMP
+Vlb lb0 mgnd 0
+Rdlb lb0 lb1 40
+Cw1lb lb1 mgnd {cwh}
+Belb lb2 lb2m V = (msp/1u)*V(dlp) - (msn/1u)*V(dln)
+Lwalb lb2m lb1 {lwa}
+Lwblb lb3 lb2 {lwb}
+Rwlb lb3 lbj {rws-2*ltrser}
+Cw2lb lbj 0 {cwh}
+R1lb lbj xlb 1k
+Cplb xlb 0 7p
+Dhlb xlb v33x DCLMP
+Dllb 0 xlb DCLMP
+C5lb xlb lbc 220p
+Rc5lb lbc lbr {10m+0*ltrser}
+Lc5lb lbr 0 {lc5}
+Vhb hb0 mgnd 3.3
+Rdhb hb0 hb1 40
+Cw1hb hb1 mgnd {cwh}
+Behb hb2 hb2m V = (msp/1u)*V(dlp) - (msn/1u)*V(dln)
+Lwahb hb2m hb1 {lwa}
+Lwbhb hb3 hb2 {lwb}
+Rwhb hb3 hbj {rws-2*ltrser}
+Cw2hb hbj 0 {cwh}
+R1hb hbj xhb 1k
+Cphb xhb 0 7p
+Dhhb xhb v33x DCLMP
+Dlhb 0 xhb DCLMP
+C5hb xhb hbc 220p
+Rc5hb hbc hbr {10m+0*ltrser}
+Lc5hb hbr 0 {lc5}
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 1e-08
+alterparam lc5 = 1e-12
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 10 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 1e-08
+alterparam lc5 = 5e-08
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 10 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 2.5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 25 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 2.5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 25 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 30 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 3e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 30 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 50 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 1 edge 50 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 1e-08
+alterparam lc5 = 1e-12
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 10 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 1e-08
+alterparam lc5 = 5e-08
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 10 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 2.5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 25 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 2.5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 25 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 30 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 3e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 30 ns lc5 30 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 30 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-07
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 30 ns lc5 100 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 3e-07
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 30 ns lc5 300 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-06
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 30 ns lc5 1000 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 50 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 3 edge 50 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 1e-08
+alterparam lc5 = 1e-12
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 10 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 1e-08
+alterparam lc5 = 5e-08
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 10 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 2.5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 25 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 2.5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 25 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 30 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 3e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 30 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 50 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam tedge = 5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 5 edge 50 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 1e-08
+alterparam lc5 = 1e-12
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 10 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 1e-08
+alterparam lc5 = 5e-08
+reset
+tran 1n 0.8m 0.5m 1n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 10 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 2.5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 25 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 2.5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 25 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 30 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 3e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 30 ns lc5 30 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 30 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-07
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 30 ns lc5 100 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 3e-07
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 30 ns lc5 300 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 3e-08
+alterparam lc5 = 1e-06
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 30 ns lc5 1000 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 5e-08
+alterparam lc5 = 1e-12
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 50 ns lc5 0 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam tedge = 5e-08
+alterparam lc5 = 5e-08
+reset
+tran 2n 0.8m 0.5m 2n
+meas tran la max v(xla) from=0.5m to=0.8m
+meas tran ha min v(xha) from=0.5m to=0.8m
+meas tran lb max v(xlb) from=0.5m to=0.8m
+meas tran hb min v(xhb) from=0.5m to=0.8m
+echo "result: case 9 edge 50 ns lc5 50 nH: a low $&la high $&ha ; b low $&lb high $&hb"
+destroy all
+.endc
+.end

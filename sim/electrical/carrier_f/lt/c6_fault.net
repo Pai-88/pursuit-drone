@@ -1,0 +1,14 @@
+* PURSUIT-1 carrier c6_fault: steady current in fuse 1 for resistive faults at the Matrix pads. k: two packs then one, 4.35 then 3.40 V
+.param ltrser=1m rfuse=1.88m rsh=1e9 tsh=1m
+.param voc1={if(mod(k-1,20)<10,4.35,3.40)} voc2={voc1}
+.param rfx={table(mod(k-1,10),0,0.02,1,0.04,2,0.045,3,0.05,4,0.055,5,0.06,6,0.08,7,0.10,8,0.15,9,0.25)}
+.param r2c={if(k<=20,1u,1e9)}
+.include ../net/carrier_path.inc
+Rfx    pad   0     {rfx}
+.options numdgt=7 plotwinsize=0
+.save I(Vif1)
+.step param k 1 40 1
+.tran 0 2u 0 1u
+.meas tran if1 FIND I(Vif1) AT=1u
+.options threads=1
+.end

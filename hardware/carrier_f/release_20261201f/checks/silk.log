@@ -1,0 +1,3 @@
+carrier.kicad_pcb: 0 visible front labels, 49 hidden, margin needed 0.30 mm
+  hidden labels (no silk ref printed): C1, C2, C3, C4, C5, D1, F1, F2, F3, F4, F5, FID1, FID2, FID3, H5, H6, J3, J5, J6, JP2, Q10, Q11, Q12, R1, R10, R11, R2, R5, R6, R7, R8, R9, T1, T2, T3, T4, WP1, WP11, WP12, WP13, WP14, WP2, WP3, WP4, WP5, WP6, WP7, X1, X2
+  RESULT: PASS

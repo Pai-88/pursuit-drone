@@ -1,0 +1,55 @@
+PURSUIT-1 carrier release e, c13: c13f_7_a05_locked_lw35
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 kpn=0.5 rgw=1e9 rmd=1e9 tedge=30n
+.param stg=0 fk1=1 fk2=1 fk3=1 ib=24 tstep=0.1m tramp=0.1m tlen=20m
+.param vref=4.90 fc5=10k dsel=1 t33=0 aq3=2.2 vos=3.9m ra=680 rb=3.3k rca=3.70m rcb=133.98m lw5=35n lmx=80n
+.include ../net/models.inc
+.include net/rev_e_models.inc
+.include net/rev_e_path_split_e_7.5n.inc
+.include net/rev_e_esc_pwm_te.inc
+.include net/rev_e_rail_bounce.inc
+.include net/rev_e_feed_bounce.inc
+Vpadr  padr  mgnd  3.30
+Vi33   i33n  0     PULSE(0.305 0.545 0.6m 10u 10u 5m 100)
+Vpm    pmn   0     PULSE(0.25 0.5 0.6m 10u 10u 5m 100)
+Bmx    mx    0     I = V(pmn)*min(1, V(mx)/2.5)
+Bdf    df    0     V = V(fa) - V(fk)
+Rdf    df    0     1e6
+Bmg    mg    0     V = V(mgnd)
+Rmg    mg    0     1e6
+* 1 us averages of the MaixCAM and flow pins, buffered so that the filters load nothing
+Emf    mfb   0     mx    0  1
+Rmf    mfb   mxf   1k
+Cmf    mxf   0     1n
+Eff    ffb   0     fl    0  1
+Rff    ffb   flf   1k
+Cff    flf   0     1n
+Bbk    bk    0     V = (V(fa) - V(vi5))/{rca}
+Rbkm   bk    0     1e6
+.options method=gear numdgt=7 reltol=0.001 abstol=1e-9 vntol=1e-5 itl1=1000 itl6=200 gminsteps=50
+.temp 0
+.control
+set noaskquit
+alterparam ib = 24
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam vref = 4.90
+reset
+tran 2n 1.2m 0.3m 2n
+meas tran mxpre min v(mx) from=0.40m to=0.60m
+meas tran mxmin min v(mx) from=0.60m to=1.20m
+meas tran mxavg avg v(mx) from=1.10m to=1.20m
+meas tran mxfmin min v(mxf) from=0.60m to=1.20m
+meas tran vimin min v(vi5) from=0.60m to=1.20m
+meas tran flmin min v(fl) from=0.60m to=1.20m
+meas tran flfmin min v(flf) from=0.60m to=1.20m
+meas tran xvmin min v(xvin) from=0.60m to=1.20m
+meas tran mgmin min v(mg) from=0.40m to=1.20m
+meas tran mgmax max v(mg) from=0.40m to=1.20m
+meas tran bkmax max v(bk) from=0.60m to=1.20m
+meas tran bkavg avg v(bk) from=1.00m to=1.20m
+echo "result: fit; locked; 4.90; mxpre=$&mxpre mxmin=$&mxmin mxavg=$&mxavg mxfmin=$&mxfmin vimin=$&vimin flmin=$&flmin flfmin=$&flfmin xvmin=$&xvmin mgmin=$&mgmin mgmax=$&mgmax bkmax=$&bkmax bkavg=$&bkavg"
+destroy all
+.endc
+.end

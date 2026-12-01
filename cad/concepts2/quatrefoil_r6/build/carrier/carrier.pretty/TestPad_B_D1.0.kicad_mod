@@ -1,0 +1,71 @@
+(footprint "TestPad_B_D1.0"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "1.0 mm round test pad")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "62a24117-c4d1-4da8-9cf0-a910d7c55862")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TestPad_B_D1.0"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "f39acf6e-c8f8-4557-b313-2df77be4f30f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "84dbc7e1-037f-43ae-b81f-a3929905f6bc")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "741fc7b7-d6ad-4e06-aca3-23358ccb808d")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 0.65 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ed03655f-a248-4201-bfb3-7cebb5befdbc")
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask")
+		(uuid "6345c8e0-a51c-42ee-85f0-894a0d256509")
+	)
+	(embedded_fonts no)
+)

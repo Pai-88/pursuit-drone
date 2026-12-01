@@ -1,0 +1,61 @@
+(footprint "NPTH_1.15"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Non-plated hole, 1.15 mm")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "148eaace-a8bd-4ca7-8909-0328afdb8590")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "NPTH_1.15"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "556be228-dcab-420a-a592-3647adfc8cbc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "890ad39b-e87c-41c5-b170-bba7aa017b1a")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "635cd170-0210-4d11-b55c-00f1eff68ed4")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 1.15 1.15)
+		(drill 1.15)
+		(layers "*.Cu" "*.Mask")
+		(uuid "92d50901-5c17-4eaa-8e19-74515f771aa5")
+	)
+	(embedded_fonts no)
+)

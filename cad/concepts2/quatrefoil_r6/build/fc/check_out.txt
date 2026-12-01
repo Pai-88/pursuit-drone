@@ -1,0 +1,70 @@
+{'shell': [-85.4, -73.3, -0.2], 'tray': [-78.1, -58.0, 0.0], 'matrix': [-14.8, -14.8, 3.3], 'pack_front': [-9.6, -9.2, 12.3], 'pack_rear': [-76.2, -9.2, 12.3], 'xiao': [-8.9, -49.9, 10.7], 'maixcam': [-11.5, 22.0, 0.2], 'camera': [58.5, -1.0, 2.2], 'flow': [17.0, -6.5, 0.8], 'motor_1': [33.6, 33.6, 1.6], 'motor_2': [-47.1, 33.6, 1.6], 'motor_3': [-47.1, -47.1, 1.6], 'motor_4': [33.6, -47.1, 1.6], 'plug_J6': [-11.5, -55.4, 3.6], 'plug_J5': [-3.5, -55.4, 3.6], 'plug_J3': [4.5, -55.4, 3.6], 'elrs_coax': [7.4, 17.1, 9.1], 'elrs_wire': [-8.0, 24.6, 20.9], 'cap': [-78.8, -60.3, 10.0], 'adapter': [57.1, -2.4, 1.9], 'tail_pin': [-85.0, -2.3, 9.7], 'xiao_retainer': [-12.2, -48.3, 3.3], 'module_pcb': [71.2, -19.0, 3.3], 'module_sensor': [72.3, -11.7, 5.2], 'module_parts': [72.3, -18.1, 3.3], 'm2_screw': [67.3, -18.4, 4.0], 'wire_GND': [63.0, -9.4, 7.1], 'wire_VIN': [63.0, -9.3, 7.7], 'wire_SDA': [63.0, -10.4, 7.7], 'wire_SCL': [63.0, -13.0, 7.1], 'range_lead_trunk': [13.2, -21.0, 3.8]}
+CLASH
+   elrs_coax_r6 | matrix_top_env {'d': 0.0, 'common': 0.8166}
+   range_lead_trunk | carrier_joints_1p5up_1p2down {'d': 0.0, 'common': 1.3854}
+   elrs_wire | elrs_coax_r6 {'d': 0.0, 'common': 0.3061}
+UNDER 0.5 mm
+   tray_r6 | maixcam {'d': 0.0, 'common': 0.0}
+   tray_r6 | module_pcb {'d': 0.0, 'common': 0.0}
+   tray_r6 | carrier_pcb {'d': 0.0, 'common': 0.0}
+   tray_r6 | block_px {'d': 0.0, 'common': 0.0}
+   tray_r6 | block_nx {'d': 0.0, 'common': 0.0}
+   tray_r6 | damper_1 {'d': 0.0, 'common': 0.0}
+   tray_r6 | damper_3 {'d': 0.0, 'common': 0.0}
+   tray_r5 | maixcam {'d': 0.0, 'common': 0.0}
+   tray_r5 | module_pcb {'d': 0.0, 'common': 0.0}
+   block_px | damper_0 {'d': 0.0, 'common': 0.0}
+   block_nx | damper_2 {'d': 0.0, 'common': 0.0}
+   block_px | carrier_pcb {'d': 0.0, 'common': 0.0}
+   block_nx | carrier_pcb {'d': 0.0, 'common': 0.0}
+   tray_r6 | m2_screw {'d': 0.01, 'common': 0.0}
+   tray_r5 | m2_screw {'d': 0.01, 'common': 0.0}
+   tray_r6 | wire_VIN {'d': 0.016, 'common': 0.0}
+   tray_r6 | wire_SDA {'d': 0.016, 'common': 0.0}
+   tray_r5 | wire_VIN {'d': 0.016, 'common': 0.0}
+   tray_r5 | wire_SDA {'d': 0.016, 'common': 0.0}
+   BASE r5 xiao | r5 carrier {'d': 0.025, 'common': 0.0}
+   xiao | carrier_parts {'d': 0.025, 'common': 0.0}
+   tray_r6 | plugroom_USB {'d': 0.032, 'common': 0.0}
+   plug_J6 | carrier_parts {'d': 0.035, 'common': 0.0}
+   plug_J5 | carrier_parts {'d': 0.035, 'common': 0.0}
+   plug_J3 | carrier_parts {'d': 0.035, 'common': 0.0}
+   tray_r6 | flow {'d': 0.05, 'common': 0.0}
+   tray_r6 | elrs_wire {'d': 0.05, 'common': 0.0}
+   tray_r6 | cap {'d': 0.05, 'common': 0.0}
+   tray_r5 | flow {'d': 0.05, 'common': 0.0}
+   tray_r5 | elrs_wire {'d': 0.05, 'common': 0.0}
+   tray_r5 | cap {'d': 0.05, 'common': 0.0}
+   tray_r5_whole | frame {'d': 0.05, 'common': 0.0}
+   tray_r6_whole | frame {'d': 0.05, 'common': 0.0}
+   BASE xiao_retainer | r5 xiao {'d': 0.05, 'common': 0.0}
+   xiao_retainer | xiao {'d': 0.05, 'common': 0.0}
+   BASE xiao_retainer | r5 carrier {'d': 0.09, 'common': 0.0}
+   xiao_retainer | carrier_pcb {'d': 0.09, 'common': 0.0}
+   tray_r6 | tail_pin {'d': 0.1, 'common': 0.0}
+   tray_r5 | tail_pin {'d': 0.1, 'common': 0.0}
+   xiao_retainer | carrier_parts {'d': 0.105, 'common': 0.0}
+   tray_r6 | pack_rear {'d': 0.15, 'common': 0.0}
+   tray_r5 | pack_rear {'d': 0.15, 'common': 0.0}
+   tray_r6 | wire_SCL {'d': 0.193, 'common': 0.0}
+   tray_r5 | wire_SCL {'d': 0.193, 'common': 0.0}
+   tray_r6 | pack_front {'d': 0.2, 'common': 0.0}
+   tray_r6 | camera {'d': 0.2, 'common': 0.0}
+   tray_r6 | adapter {'d': 0.2, 'common': 0.0}
+   tray_r6 | range_lead_trunk {'d': 0.2, 'common': 0.0}
+   tray_r5 | pack_front {'d': 0.2, 'common': 0.0}
+   tray_r5 | camera {'d': 0.2, 'common': 0.0}
+   tray_r5 | adapter {'d': 0.2, 'common': 0.0}
+   tray_r5 | range_lead_trunk {'d': 0.2, 'common': 0.0}
+   cap | elrs_coax_r6 {'d': 0.232, 'common': 0.0}
+   tray_r6 | module_parts {'d': 0.319, 'common': 0.0}
+   tray_r5 | module_parts {'d': 0.319, 'common': 0.0}
+   tray_r6 | wire_GND {'d': 0.365, 'common': 0.0}
+   tray_r5 | wire_GND {'d': 0.365, 'common': 0.0}
+   plug_J6 | carrier_pcb {'d': 0.39, 'common': 0.0}
+   plug_J5 | carrier_pcb {'d': 0.39, 'common': 0.0}
+   plug_J3 | carrier_pcb {'d': 0.39, 'common': 0.0}
+   tray_r6 | plugroom_ESC3 {'d': 0.425, 'common': 0.0}
+   tray_r6 | plugroom_ESC2 {'d': 0.446, 'common': 0.0}
+ELRS element to {'matrix': 11.56, 'matrix r5 block': 15.8, 'maixcam': 15.03, 'pack': 15.37, 'carrier': 37.77, 'carrier r5': 19.41}
+coax mm 23.4 r5 14.4

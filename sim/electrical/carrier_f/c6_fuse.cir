@@ -1,0 +1,96 @@
+PURSUIT-1 carrier c6: battery path through the per-pack fuses, loads, shorts and unmatched packs (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c6_fuse.cir
+.param ltrser=0 voc1=3.7 voc2=3.7 r2c=1u rfuse=1.88m rsh=1e9 tsh=1m iload=0 rfx=1e9
+.include net/carrier_path.inc
+Iload  pad   0     {iload}
+Vshc   shc   0     PULSE(0 1 {tsh} 1u 1u 10 20)
+Ssh    pad   sh    shc   0   SWSHORT
+Rsh    sh    0     {rsh}
+.model SWSHORT SW(Ron=1u Roff=1e12 Vt=0.5 Vh=0.1)
+Rfx    pad   0     {rfx}
+.include net/fuse_ng.inc
+.options method=gear numdgt=7
+.control
+set noaskquit
+* ---- loads: pads and fuse current at hover and burst ----
+foreach pk 2 1
+  if $pk = 2
+    alterparam r2c = 1u
+  else
+    alterparam r2c = 1e9
+  end
+  foreach v 4.35 3.70 3.40
+    alterparam voc1 = $v
+    alterparam voc2 = $v
+    alterparam rsh = 1e9
+    reset
+    dc Iload 0 30 0.1
+    let pf = i(Vif1)*i(Vif1)*1.88e-3
+    meas dc vp87 find v(pad) at=8.7
+    meas dc vp24 find v(pad) at=24
+    meas dc if87 find i(Vif1) at=8.7
+    meas dc if24 find i(Vif1) at=24
+    meas dc pf24 find pf at=24
+    echo "result: load packs $pk voc $v: pads $&vp87 V at 8.7 A, $&vp24 V at 24 A; fuse 1 carries $&if87 A and $&if24 A, $&pf24 W at 24 A"
+  end
+end
+* ---- shorts at the Matrix pads: the fuse opens when the time-current integral V(d) reaches 1 ----
+foreach pk 2 1
+  if $pk = 2
+    alterparam r2c = 1u
+  else
+    alterparam r2c = 1e9
+  end
+  foreach v 4.35 3.40
+    foreach r 1m 20m
+      alterparam voc1 = $v
+      alterparam voc2 = $v
+      alterparam rsh = $r
+      reset
+      tran 20u 1.5 0 20u
+      meas tran i01 find i(Vif1) at=1.1m
+      meas tran ipk max i(Vif1)
+      meas tran t20 when v(d20)=1
+      meas tran t25 when v(d25)=1
+      let m20 = (t20 - 1m)*1000
+      let m25 = (t25 - 1m)*1000
+      echo "result: short $r packs $pk voc $v: fuse 1 at $&i01 A after 0.1 ms, peak $&ipk A; opens in $&m20 ms (20 A curve), $&m25 ms (25 A curve)"
+    end
+  end
+end
+* ---- resistive faults: steady current in each fuse, read against the curve in summarise.py ----
+alterparam rsh = 1e9
+foreach pk 2 1
+  if $pk = 2
+    alterparam r2c = 1u
+  else
+    alterparam r2c = 1e9
+  end
+  foreach v 4.35 3.40
+    foreach rf 0.02 0.04 0.045 0.05 0.055 0.06 0.08 0.10 0.15 0.25
+      alterparam voc1 = $v
+      alterparam voc2 = $v
+      alterparam rfx = $rf
+      reset
+      op
+      let if1 = abs(i(Vif1))
+      let pfx = v(pad)*v(pad)/$rf
+      echo "result: fault $rf ohm packs $pk voc $v: fuse current $&if1 A, fault power $&pfx W"
+    end
+  end
+end
+alterparam rfx = 1e9
+* ---- unmatched packs, no load: steady cross current ----
+alterparam r2c = 1u
+alterparam rsh = 1e9
+foreach dv 0.05 0.30 0.75
+  alterparam voc1 = 4.35
+  let vb = 4.35 - $dv
+  alterparam voc2 = $&vb
+  reset
+  op
+  let ix = abs(i(Vif1))
+  echo "result: unmatched by $dv V: $&ix A between the packs"
+end
+.endc
+.end

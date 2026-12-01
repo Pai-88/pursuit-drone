@@ -1,0 +1,38 @@
+{
+ "tray": {
+  "samples": 53309,
+  "thin_mm2": 1.8,
+  "min": 0.5,
+  "regions": [
+   {
+    "area_mm2": 1.8,
+    "min_t": 0.5,
+    "median_t": 0.5,
+    "x": [
+     66.7,
+     67.2
+    ],
+    "y": [
+     -17.2,
+     -15.8
+    ],
+    "z": [
+     5.6,
+     6.3
+    ]
+   }
+  ]
+ },
+ "block_px": {
+  "samples": 675,
+  "thin_mm2": 0.0,
+  "min": null,
+  "regions": []
+ },
+ "block_nx": {
+  "samples": 675,
+  "thin_mm2": 0.0,
+  "min": null,
+  "regions": []
+ }
+}

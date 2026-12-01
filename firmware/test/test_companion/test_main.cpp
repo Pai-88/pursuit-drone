@@ -1494,6 +1494,45 @@ void test_betaflight_cli_makes_the_stick_map_linear()
     TEST_ASSERT_TRUE(cli_value("serial_update_rate_hz") >= 200);   /* two commands per 20 ms tick, with margin */
 }
 
+/* Carrier release f: the Matrix arrow lies rear left, and the motors plug into the sockets nearest to them. The rotation is
+ * Betaflight 2026.6.2's own (vector.c buildRotationMatrix, transposed product), x forward, y left. */
+void test_betaflight_cli_turns_the_board_and_the_motor_order()
+{
+    const float a = cli_value("align_board_yaw") * 3.14159265f / 180.0f;
+    auto bx = [&](float x, float y) { return cosf(a) * x + sinf(a) * y; };
+    auto by = [&](float x, float y) { return -sinf(a) * x + cosf(a) * y; };
+    TEST_ASSERT_FLOAT_WITHIN(1e-3f, -0.7071f, bx(1.0f, 0.0f));      /* the board's arrow points to the rear ... */
+    TEST_ASSERT_FLOAT_WITHIN(1e-3f, 0.7071f, by(1.0f, 0.0f));       /* ... and to the left */
+    TEST_ASSERT_EQUAL_INT(0, cli_value("align_board_roll"));
+    TEST_ASSERT_EQUAL_INT(0, cli_value("align_board_pitch"));
+    int r[4] = {-1, -1, -1, -1};
+    FILE *fp = open_cli();
+    TEST_ASSERT_NOT_NULL(fp);
+    char line[256];
+    while (fgets(line, sizeof(line), fp)) sscanf(line, "set motor_output_reordering = %d,%d,%d,%d", &r[0], &r[1], &r[2], &r[3]);
+    fclose(fp);
+    /* sockets on the Matrix, arrow ahead, seen from above: ESC1 rear right, ESC2 front right, ESC3 rear left, ESC4 front left */
+    const float sx[4] = {-3.45f, 3.45f, -3.45f, 3.45f}, sy[4] = {-12.15f, -12.15f, 12.15f, 12.15f};
+    const float mx[4] = {-40.3f, 40.3f, -40.3f, 40.3f}, my[4] = {-40.3f, -40.3f, 40.3f, 40.3f};   /* motors 1 to 4 */
+    float best = 1e9f;
+    int arg[4] = {0, 0, 0, 0}, p[4];
+    for (p[0] = 0; p[0] < 4; ++p[0]) for (p[1] = 0; p[1] < 4; ++p[1]) for (p[2] = 0; p[2] < 4; ++p[2]) for (p[3] = 0; p[3] < 4; ++p[3]) {
+        if (p[0] == p[1] || p[0] == p[2] || p[0] == p[3] || p[1] == p[2] || p[1] == p[3] || p[2] == p[3]) continue;
+        float longest = 0.0f;
+        for (int m = 0; m < 4; ++m)
+            longest = fmaxf(longest, hypotf(bx(sx[p[m]], sy[p[m]]) - mx[m], by(sx[p[m]], sy[p[m]]) + 5.0f - my[m]));
+        if (longest < best - 1e-4f) { best = longest; for (int m = 0; m < 4; ++m) arg[m] = p[m]; }
+    }
+    float mine = 0.0f;
+    for (int m = 0; m < 4; ++m) {
+        TEST_ASSERT_TRUE(r[m] >= 0 && r[m] < 4);
+        mine = fmaxf(mine, hypotf(bx(sx[r[m]], sy[r[m]]) - mx[m], by(sx[r[m]], sy[r[m]]) + 5.0f - my[m]));
+    }
+    TEST_ASSERT_TRUE(mine <= best + 1.0f);                           /* no assignment makes the longest lead clearly shorter */
+    TEST_ASSERT_EQUAL_INT(3, r[0]); TEST_ASSERT_EQUAL_INT(2, r[1]); TEST_ASSERT_EQUAL_INT(1, r[2]); TEST_ASSERT_EQUAL_INT(0, r[3]);
+    (void)arg;
+}
+
 /* ================= fixes of 2026-11-19 (each written to fail without its fix) ================= */
 
 /* Flow that stops arriving: the 3901-L0X going quiet must not leave HOLD leaning on the last velocity, and the
@@ -2861,6 +2900,7 @@ int main()
     RUN_TEST(test_telemetry_tells_handback_from_hold);
     RUN_TEST(test_betaflight_default_rates_would_shrink_the_angle);
     RUN_TEST(test_betaflight_cli_makes_the_stick_map_linear);
+    RUN_TEST(test_betaflight_cli_turns_the_board_and_the_motor_order);
     RUN_TEST(test_hold_stops_leaning_when_flow_stops_arriving);
     RUN_TEST(test_link_loss_during_an_operator_landing_never_climbs);
     RUN_TEST(test_refused_boxids_gives_up_and_status_is_still_polled);

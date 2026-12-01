@@ -407,10 +407,9 @@ section 9):
 The fuses do not open on these. Keep the packs as a numbered pair, charge them together, meter each at its plug, and
 connect the second only within 0.05 V.
 
-Antenna. The Matrix mounts with its arrow at the nose and needs no `align_board` line in the Quatrefoil r3
-(betaflight_matrix1s.txt, board alignment block). Give the ELRS wire a clear path from the fork end, with packs, A30
-leads and tall parts 15 mm or more from it (PCB_SPEC section 15). Its placement in the Quatrefoil is
-[SIM-10 pending].
+Antenna. On carrier release f the Matrix stands with its arrow rear left, `align_board_yaw` 225 (betaflight_matrix1s.txt,
+board alignment block). Keep packs, A30 leads and tall parts 15 mm or more from the ELRS wire (PCB_SPEC section 15). In
+body r6 the element is 13.4 mm from the Matrix PCB (CAD), under that rule: owner decision open. [SIM-10 pending].
 
 Hand joints (PCB_SPEC section 11): 25 with the motors plugged into the Matrix sockets (route A of decision D2), 37 if
 the motor-contact check fails.
@@ -481,7 +480,7 @@ The rest of the file:
 | `blackbox_sample_rate` | 1/8 every flight; 1/2 only for gate 3 and filter work | Half rate fills the 16 MB flash and loses the end of a flight (SW-04) |
 | `failsafe_procedure`, `failsafe_delay` | DROP, 5 (0.5 s) | A drop from the 1.0 m ceiling meets the floor at about 4.4 m/s (calc). AUTO-LAND only after gate 3 and a gate 5b, radio off at 0.5 m over the mat, 5 of 5 (DECISIONS section 2, item 6) |
 | `aux` | ARM on AUX1 high, ANGLE always on, MSP OVERRIDE on AUX2 high; both on latching two-position switches | A momentary ARM disarms the moment a finger lifts (REVIEW item 8) |
-| Board alignment | No `align_board` line. Matrix arrow to the nose; motor 1 rear right, 2 front right, 3 rear left, 4 front left | Carrier and Matrix sit 2.0 mm toward +y of the motor centre: a shift with no turn, so the alignment and the mixer do not change |
+| Board alignment | `align_board_yaw` 225, `motor_output_reordering` 3,2,1,0. Motor 1 rear right in ESC4, 2 front right in ESC3, 3 rear left in ESC2, 4 front left in ESC1 | Matrix arrow rear left on carrier release f, body r6. Sign and order read from the 2026.6.2 source; props-off check in the CLI file before any prop |
 | `rssi_channel` | 0 | Setting it stops the CRSF link-statistics updates (REVIEW B15) |
 
 Current limit. One limit: 6 A per motor, 24 A total (RELEASE; BRINGUP section 10). `motor_output_limit = 70` is

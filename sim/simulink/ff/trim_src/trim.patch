@@ -1,0 +1,48 @@
+--- /Users/paing/Documents/pursuit_drone/sim/simulink/ff/../../../firmware/src/companion/shield.h	2026-12-01 00:33:10
++++ /private/tmp/claude-501/-Users-paing/aa130548-2dfc-4ebe-a032-40f0cb93a6e9/scratchpad/trimb/fw/src/companion/shield.h	2026-12-01 13:17:16
+@@ -125,6 +125,7 @@
+     ShieldView view;
+     VelBounds  v;
+     float roll_deg = 0.0f, pitch_deg = 0.0f;   /* the command, already inside the follow clamp */
++    float trim_deg = 0.0f;                     /* study: nose-up allowance against a tail draft, rear absent */
+ };
+ 
+ struct ShieldOut {
+--- /Users/paing/Documents/pursuit_drone/sim/simulink/ff/../../../firmware/src/companion/shield.cpp	2026-12-01 00:32:49
++++ /private/tmp/claude-501/-Users-paing/aa130548-2dfc-4ebe-a032-40f0cb93a6e9/scratchpad/trimb/fw/src/companion/shield.cpp	2026-12-01 13:17:16
+@@ -134,6 +134,7 @@
+ 
+     float fwd_cap = lean_max(c, v_f, s_fwd, curve_decel(c, f, v_f, s_fwd));
+     float back_cap = lean_max(c, v_b, s_back, curve_decel(c, r, v_b, s_back));
++    if (flow && r.state == SECTOR_ABSENT && s_back < 0.05f) back_cap += in.trim_deg;      /* study */
+     float right_cap = lean_max(c, c.side_speed_ms, s_right);
+     float left_cap = lean_max(c, c.side_speed_ms, s_left);
+     if (!flow) {                       /* a bound, not a measurement: only remove tilt, never brake on it */
+--- /Users/paing/Documents/pursuit_drone/sim/simulink/ff/../../../firmware/src/companion/companion.h	2026-11-29 14:18:39
++++ /private/tmp/claude-501/-Users-paing/aa130548-2dfc-4ebe-a032-40f0cb93a6e9/scratchpad/trimb/fw/src/companion/companion.h	2026-12-01 13:17:16
+@@ -366,6 +366,7 @@
+     float takeoff_max_ = 0.6f;
+     HeightKF kf_;
+     FlowVelocity flow_;
++    float trim_ = 0.0f;      /* study */
+     VelocityBound vb_;
+     float range_gap_s_ = 1e9f;     /* time since the last valid range */
+     float since_range_s_ = 0.0f;   /* time since the last new range sample */
+--- /Users/paing/Documents/pursuit_drone/sim/simulink/ff/../../../firmware/src/companion/companion.cpp	2026-11-29 14:18:55
++++ /private/tmp/claude-501/-Users-paing/aa130548-2dfc-4ebe-a032-40f0cb93a6e9/scratchpad/trimb/fw/src/companion/companion.cpp	2026-12-01 13:17:16
+@@ -672,6 +672,15 @@
+         si.v = vb_.bounds();
+         si.roll_deg = roll;
+         si.pitch_deg = pitch;
++        {                                                   /* study: TRIM_DESIGN.md */
++            const bool on = mode_ == COMP_FOLLOW && si.v.measured && si.view.rear.state == SECTOR_ABSENT;
++            const float vf = si.v.vx_hi;
++            if (!on) trim_ = 0.0f;
++            else if (pitch <= -0.1f) trim_ += 3.0f * (vf < 0.0f ? 2.0f * vf : vf) * dt_s;
++            else trim_ -= trim_ * fminf(dt_s, 1.0f);
++            trim_ = fmaxf(0.0f, fminf(2.5f, trim_));
++            si.trim_deg = trim_;
++        }
+         const ShieldOut so = shield_apply(c_.shield, si);
+         roll = so.roll_deg;
+         pitch = so.pitch_deg;

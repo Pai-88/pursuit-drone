@@ -1,0 +1,3902 @@
+{
+ "tray_r6 | pack_front": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r6 | pack_rear": {
+  "d": 0.15,
+  "common": 0.0
+ },
+ "tray_r6 | maixcam": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | camera": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r6 | flow": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r6 | motor_1": {
+  "d": 20.511,
+  "common": 0.0
+ },
+ "tray_r6 | motor_2": {
+  "d": 20.506,
+  "common": 0.0
+ },
+ "tray_r6 | motor_3": {
+  "d": 20.506,
+  "common": 0.0
+ },
+ "tray_r6 | motor_4": {
+  "d": 20.506,
+  "common": 0.0
+ },
+ "tray_r6 | elrs_wire": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r6 | cap": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r6 | adapter": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r6 | tail_pin": {
+  "d": 0.1,
+  "common": 0.0
+ },
+ "tray_r6 | xiao_retainer": {
+  "d": 0.8,
+  "common": 0.0
+ },
+ "tray_r6 | module_pcb": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | module_sensor": {
+  "d": 2.903,
+  "common": 0.0
+ },
+ "tray_r6 | module_parts": {
+  "d": 0.319,
+  "common": 0.0
+ },
+ "tray_r6 | m2_screw": {
+  "d": 0.01,
+  "common": 0.0
+ },
+ "tray_r6 | wire_GND": {
+  "d": 0.365,
+  "common": 0.0
+ },
+ "tray_r6 | wire_VIN": {
+  "d": 0.016,
+  "common": 0.0
+ },
+ "tray_r6 | wire_SDA": {
+  "d": 0.016,
+  "common": 0.0
+ },
+ "tray_r6 | wire_SCL": {
+  "d": 0.193,
+  "common": 0.0
+ },
+ "tray_r6 | range_lead_trunk": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r6 | carrier_pcb": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | carrier_parts": {
+  "d": 0.964,
+  "common": 0.0
+ },
+ "tray_r6 | carrier_joints_1p5up_1p2down": {
+  "d": 0.5,
+  "common": 0.0
+ },
+ "tray_r6 | xiao": {
+  "d": 8.226,
+  "common": 0.0
+ },
+ "tray_r6 | plug_J6": {
+  "d": 2.8,
+  "common": 0.0
+ },
+ "tray_r6 | plug_J5": {
+  "d": 2.8,
+  "common": 0.0
+ },
+ "tray_r6 | plug_J3": {
+  "d": 2.8,
+  "common": 0.0
+ },
+ "tray_r6 | elrs_coax_r6": {
+  "d": 2.799,
+  "common": 0.0
+ },
+ "tray_r6 | block_px": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | block_nx": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | matrix_pcb": {
+  "d": 0.8,
+  "common": 0.0
+ },
+ "tray_r6 | matrix_top_env": {
+  "d": 0.5,
+  "common": 0.0
+ },
+ "tray_r6 | socket_ESC1": {
+  "d": 1.817,
+  "common": 0.0
+ },
+ "tray_r6 | plugroom_ESC1": {
+  "d": 0.925,
+  "common": 0.0
+ },
+ "tray_r6 | socket_ESC2": {
+  "d": 2.539,
+  "common": 0.0
+ },
+ "tray_r6 | plugroom_ESC2": {
+  "d": 0.446,
+  "common": 0.0
+ },
+ "tray_r6 | socket_ESC3": {
+  "d": 1.289,
+  "common": 0.0
+ },
+ "tray_r6 | plugroom_ESC3": {
+  "d": 0.425,
+  "common": 0.0
+ },
+ "tray_r6 | socket_ESC4": {
+  "d": 1.289,
+  "common": 0.0
+ },
+ "tray_r6 | plugroom_ESC4": {
+  "d": 0.689,
+  "common": 0.0
+ },
+ "tray_r6 | socket_USB": {
+  "d": 1.642,
+  "common": 0.0
+ },
+ "tray_r6 | plugroom_USB": {
+  "d": 0.032,
+  "common": 0.0
+ },
+ "tray_r6 | damper_0": {
+  "d": 1.167,
+  "common": 0.0
+ },
+ "tray_r6 | screw_0": {
+  "d": 0.894,
+  "common": 0.0
+ },
+ "tray_r6 | damper_1": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | screw_1": {
+  "d": 2.6,
+  "common": 0.0
+ },
+ "tray_r6 | damper_2": {
+  "d": 1.7,
+  "common": 0.0
+ },
+ "tray_r6 | screw_2": {
+  "d": 0.894,
+  "common": 0.0
+ },
+ "tray_r6 | damper_3": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r6 | screw_3": {
+  "d": 2.6,
+  "common": 0.0
+ },
+ "tray_r5 | pack_front": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r5 | pack_rear": {
+  "d": 0.15,
+  "common": 0.0
+ },
+ "tray_r5 | maixcam": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r5 | camera": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r5 | flow": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r5 | motor_1": {
+  "d": 20.511,
+  "common": 0.0
+ },
+ "tray_r5 | motor_2": {
+  "d": 20.506,
+  "common": 0.0
+ },
+ "tray_r5 | motor_3": {
+  "d": 20.506,
+  "common": 0.0
+ },
+ "tray_r5 | motor_4": {
+  "d": 20.506,
+  "common": 0.0
+ },
+ "tray_r5 | elrs_wire": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r5 | cap": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r5 | adapter": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r5 | tail_pin": {
+  "d": 0.1,
+  "common": 0.0
+ },
+ "tray_r5 | xiao_retainer": {
+  "d": 0.8,
+  "common": 0.0
+ },
+ "tray_r5 | module_pcb": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "tray_r5 | module_sensor": {
+  "d": 2.903,
+  "common": 0.0
+ },
+ "tray_r5 | module_parts": {
+  "d": 0.319,
+  "common": 0.0
+ },
+ "tray_r5 | m2_screw": {
+  "d": 0.01,
+  "common": 0.0
+ },
+ "tray_r5 | wire_GND": {
+  "d": 0.365,
+  "common": 0.0
+ },
+ "tray_r5 | wire_VIN": {
+  "d": 0.016,
+  "common": 0.0
+ },
+ "tray_r5 | wire_SDA": {
+  "d": 0.016,
+  "common": 0.0
+ },
+ "tray_r5 | wire_SCL": {
+  "d": 0.193,
+  "common": 0.0
+ },
+ "tray_r5 | range_lead_trunk": {
+  "d": 0.2,
+  "common": 0.0
+ },
+ "tray_r5_whole | frame": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "tray_r6_whole | frame": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "frame | matrix_pcb": {
+  "d": 3.931,
+  "common": 0.0
+ },
+ "pack_front | matrix_pcb": {
+  "d": 3.8,
+  "common": 0.0
+ },
+ "pack_rear | matrix_pcb": {
+  "d": 3.8,
+  "common": 0.0
+ },
+ "maixcam | matrix_pcb": {
+  "d": 2.611,
+  "common": 0.0
+ },
+ "camera | matrix_pcb": {
+  "d": 44.617,
+  "common": 0.0
+ },
+ "flow | matrix_pcb": {
+  "d": 2.744,
+  "common": 0.0
+ },
+ "motor_1 | matrix_pcb": {
+  "d": 26.771,
+  "common": 0.0
+ },
+ "motor_2 | matrix_pcb": {
+  "d": 26.654,
+  "common": 0.0
+ },
+ "motor_3 | matrix_pcb": {
+  "d": 33.73,
+  "common": 0.0
+ },
+ "motor_4 | matrix_pcb": {
+  "d": 33.709,
+  "common": 0.0
+ },
+ "elrs_wire | matrix_pcb": {
+  "d": 13.394,
+  "common": 0.0
+ },
+ "cap | matrix_pcb": {
+  "d": 9.371,
+  "common": 0.0
+ },
+ "adapter | matrix_pcb": {
+  "d": 43.117,
+  "common": 0.0
+ },
+ "tail_pin | matrix_pcb": {
+  "d": 61.878,
+  "common": 0.0
+ },
+ "xiao_retainer | matrix_pcb": {
+  "d": 33.557,
+  "common": 0.0
+ },
+ "module_pcb | matrix_pcb": {
+  "d": 56.442,
+  "common": 0.0
+ },
+ "module_sensor | matrix_pcb": {
+  "d": 57.465,
+  "common": 0.0
+ },
+ "module_parts | matrix_pcb": {
+  "d": 57.458,
+  "common": 0.0
+ },
+ "m2_screw | matrix_pcb": {
+  "d": 53.028,
+  "common": 0.0
+ },
+ "wire_GND | matrix_pcb": {
+  "d": 48.181,
+  "common": 0.0
+ },
+ "wire_VIN | matrix_pcb": {
+  "d": 48.176,
+  "common": 0.0
+ },
+ "wire_SDA | matrix_pcb": {
+  "d": 48.215,
+  "common": 0.0
+ },
+ "wire_SCL | matrix_pcb": {
+  "d": 48.201,
+  "common": 0.0
+ },
+ "range_lead_trunk | matrix_pcb": {
+  "d": 2.146,
+  "common": 0.0
+ },
+ "carrier_pcb | matrix_pcb": {
+  "d": 4.369,
+  "common": 0.0
+ },
+ "carrier_parts | matrix_pcb": {
+  "d": 6.136,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | matrix_pcb": {
+  "d": 3.292,
+  "common": 0.0
+ },
+ "xiao | matrix_pcb": {
+  "d": 18.786,
+  "common": 0.0
+ },
+ "plug_J6 | matrix_pcb": {
+  "d": 42.992,
+  "common": 0.0
+ },
+ "plug_J5 | matrix_pcb": {
+  "d": 43.297,
+  "common": 0.0
+ },
+ "plug_J3 | matrix_pcb": {
+  "d": 42.897,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | matrix_pcb": {
+  "d": 1.2,
+  "common": 0.0
+ },
+ "block_px | matrix_pcb": {
+  "d": 0.8,
+  "common": 0.0
+ },
+ "block_nx | matrix_pcb": {
+  "d": 0.8,
+  "common": 0.0
+ },
+ "frame | matrix_top_env": {
+  "d": 5.23,
+  "common": 0.0
+ },
+ "pack_front | matrix_top_env": {
+  "d": 1.8,
+  "common": 0.0
+ },
+ "pack_rear | matrix_top_env": {
+  "d": 1.8,
+  "common": 0.0
+ },
+ "maixcam | matrix_top_env": {
+  "d": 3.319,
+  "common": 0.0
+ },
+ "camera | matrix_top_env": {
+  "d": 44.271,
+  "common": 0.0
+ },
+ "flow | matrix_top_env": {
+  "d": 3.439,
+  "common": 0.0
+ },
+ "motor_1 | matrix_top_env": {
+  "d": 28.289,
+  "common": 0.0
+ },
+ "motor_2 | matrix_top_env": {
+  "d": 28.231,
+  "common": 0.0
+ },
+ "motor_3 | matrix_top_env": {
+  "d": 35.236,
+  "common": 0.0
+ },
+ "motor_4 | matrix_top_env": {
+  "d": 35.041,
+  "common": 0.0
+ },
+ "elrs_wire | matrix_top_env": {
+  "d": 11.559,
+  "common": 0.0
+ },
+ "cap | matrix_top_env": {
+  "d": 8.104,
+  "common": 0.0
+ },
+ "adapter | matrix_top_env": {
+  "d": 42.785,
+  "common": 0.0
+ },
+ "tail_pin | matrix_top_env": {
+  "d": 61.817,
+  "common": 0.0
+ },
+ "xiao_retainer | matrix_top_env": {
+  "d": 33.557,
+  "common": 0.0
+ },
+ "module_pcb | matrix_top_env": {
+  "d": 56.442,
+  "common": 0.0
+ },
+ "module_sensor | matrix_top_env": {
+  "d": 57.53,
+  "common": 0.0
+ },
+ "module_parts | matrix_top_env": {
+  "d": 57.458,
+  "common": 0.0
+ },
+ "m2_screw | matrix_top_env": {
+  "d": 53.402,
+  "common": 0.0
+ },
+ "wire_GND | matrix_top_env": {
+  "d": 48.278,
+  "common": 0.0
+ },
+ "wire_VIN | matrix_top_env": {
+  "d": 48.261,
+  "common": 0.0
+ },
+ "wire_SDA | matrix_top_env": {
+  "d": 48.326,
+  "common": 0.0
+ },
+ "wire_SCL | matrix_top_env": {
+  "d": 48.324,
+  "common": 0.0
+ },
+ "range_lead_trunk | matrix_top_env": {
+  "d": 3.703,
+  "common": 0.0
+ },
+ "carrier_pcb | matrix_top_env": {
+  "d": 5.355,
+  "common": 0.0
+ },
+ "carrier_parts | matrix_top_env": {
+  "d": 6.144,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | matrix_top_env": {
+  "d": 4.151,
+  "common": 0.0
+ },
+ "xiao | matrix_top_env": {
+  "d": 18.268,
+  "common": 0.0
+ },
+ "plug_J6 | matrix_top_env": {
+  "d": 43.04,
+  "common": 0.0
+ },
+ "plug_J5 | matrix_top_env": {
+  "d": 43.346,
+  "common": 0.0
+ },
+ "plug_J3 | matrix_top_env": {
+  "d": 42.946,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | matrix_top_env": {
+  "d": 0.0,
+  "common": 0.8166
+ },
+ "block_px | matrix_top_env": {
+  "d": 1.868,
+  "common": 0.0
+ },
+ "block_nx | matrix_top_env": {
+  "d": 1.868,
+  "common": 0.0
+ },
+ "frame | socket_ESC1": {
+  "d": 13.754,
+  "common": 0.0
+ },
+ "pack_front | socket_ESC1": {
+  "d": 4.8,
+  "common": 0.0
+ },
+ "pack_rear | socket_ESC1": {
+  "d": 5.1,
+  "common": 0.0
+ },
+ "maixcam | socket_ESC1": {
+  "d": 24.707,
+  "common": 0.0
+ },
+ "camera | socket_ESC1": {
+  "d": 62.394,
+  "common": 0.0
+ },
+ "flow | socket_ESC1": {
+  "d": 19.828,
+  "common": 0.0
+ },
+ "motor_1 | socket_ESC1": {
+  "d": 55.914,
+  "common": 0.0
+ },
+ "motor_2 | socket_ESC1": {
+  "d": 48.705,
+  "common": 0.0
+ },
+ "motor_3 | socket_ESC1": {
+  "d": 38.686,
+  "common": 0.0
+ },
+ "motor_4 | socket_ESC1": {
+  "d": 48.875,
+  "common": 0.0
+ },
+ "elrs_wire | socket_ESC1": {
+  "d": 34.269,
+  "common": 0.0
+ },
+ "cap | socket_ESC1": {
+  "d": 13.672,
+  "common": 0.0
+ },
+ "adapter | socket_ESC1": {
+  "d": 60.978,
+  "common": 0.0
+ },
+ "tail_pin | socket_ESC1": {
+  "d": 67.596,
+  "common": 0.0
+ },
+ "xiao_retainer | socket_ESC1": {
+  "d": 34.32,
+  "common": 0.0
+ },
+ "module_pcb | socket_ESC1": {
+  "d": 74.078,
+  "common": 0.0
+ },
+ "module_sensor | socket_ESC1": {
+  "d": 75.177,
+  "common": 0.0
+ },
+ "module_parts | socket_ESC1": {
+  "d": 75.094,
+  "common": 0.0
+ },
+ "m2_screw | socket_ESC1": {
+  "d": 70.884,
+  "common": 0.0
+ },
+ "wire_GND | socket_ESC1": {
+  "d": 65.913,
+  "common": 0.0
+ },
+ "wire_VIN | socket_ESC1": {
+  "d": 65.909,
+  "common": 0.0
+ },
+ "wire_SDA | socket_ESC1": {
+  "d": 65.972,
+  "common": 0.0
+ },
+ "wire_SCL | socket_ESC1": {
+  "d": 65.957,
+  "common": 0.0
+ },
+ "range_lead_trunk | socket_ESC1": {
+  "d": 19.942,
+  "common": 0.0
+ },
+ "carrier_pcb | socket_ESC1": {
+  "d": 0.966,
+  "common": 0.0
+ },
+ "carrier_parts | socket_ESC1": {
+  "d": 5.796,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | socket_ESC1": {
+  "d": 3.436,
+  "common": 0.0
+ },
+ "xiao | socket_ESC1": {
+  "d": 19.753,
+  "common": 0.0
+ },
+ "plug_J6 | socket_ESC1": {
+  "d": 43.556,
+  "common": 0.0
+ },
+ "plug_J5 | socket_ESC1": {
+  "d": 43.696,
+  "common": 0.0
+ },
+ "plug_J3 | socket_ESC1": {
+  "d": 45.048,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | socket_ESC1": {
+  "d": 20.243,
+  "common": 0.0
+ },
+ "block_px | socket_ESC1": {
+  "d": 14.261,
+  "common": 0.0
+ },
+ "block_nx | socket_ESC1": {
+  "d": 1.925,
+  "common": 0.0
+ },
+ "frame | plugroom_ESC1": {
+  "d": 13.754,
+  "common": 0.0
+ },
+ "pack_front | plugroom_ESC1": {
+  "d": 9.0,
+  "common": 0.0
+ },
+ "pack_rear | plugroom_ESC1": {
+  "d": 9.164,
+  "common": 0.0
+ },
+ "maixcam | plugroom_ESC1": {
+  "d": 24.707,
+  "common": 0.0
+ },
+ "camera | plugroom_ESC1": {
+  "d": 63.12,
+  "common": 0.0
+ },
+ "flow | plugroom_ESC1": {
+  "d": 19.828,
+  "common": 0.0
+ },
+ "motor_1 | plugroom_ESC1": {
+  "d": 55.914,
+  "common": 0.0
+ },
+ "motor_2 | plugroom_ESC1": {
+  "d": 48.705,
+  "common": 0.0
+ },
+ "motor_3 | plugroom_ESC1": {
+  "d": 38.686,
+  "common": 0.0
+ },
+ "motor_4 | plugroom_ESC1": {
+  "d": 48.875,
+  "common": 0.0
+ },
+ "elrs_wire | plugroom_ESC1": {
+  "d": 36.157,
+  "common": 0.0
+ },
+ "cap | plugroom_ESC1": {
+  "d": 17.768,
+  "common": 0.0
+ },
+ "adapter | plugroom_ESC1": {
+  "d": 61.567,
+  "common": 0.0
+ },
+ "tail_pin | plugroom_ESC1": {
+  "d": 67.956,
+  "common": 0.0
+ },
+ "xiao_retainer | plugroom_ESC1": {
+  "d": 34.321,
+  "common": 0.0
+ },
+ "module_pcb | plugroom_ESC1": {
+  "d": 74.078,
+  "common": 0.0
+ },
+ "module_sensor | plugroom_ESC1": {
+  "d": 75.201,
+  "common": 0.0
+ },
+ "module_parts | plugroom_ESC1": {
+  "d": 75.094,
+  "common": 0.0
+ },
+ "m2_screw | plugroom_ESC1": {
+  "d": 70.928,
+  "common": 0.0
+ },
+ "wire_GND | plugroom_ESC1": {
+  "d": 66.044,
+  "common": 0.0
+ },
+ "wire_VIN | plugroom_ESC1": {
+  "d": 66.08,
+  "common": 0.0
+ },
+ "wire_SDA | plugroom_ESC1": {
+  "d": 66.146,
+  "common": 0.0
+ },
+ "wire_SCL | plugroom_ESC1": {
+  "d": 66.088,
+  "common": 0.0
+ },
+ "range_lead_trunk | plugroom_ESC1": {
+  "d": 20.382,
+  "common": 0.0
+ },
+ "carrier_pcb | plugroom_ESC1": {
+  "d": 0.961,
+  "common": 0.0
+ },
+ "carrier_parts | plugroom_ESC1": {
+  "d": 5.798,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | plugroom_ESC1": {
+  "d": 3.436,
+  "common": 0.0
+ },
+ "xiao | plugroom_ESC1": {
+  "d": 21.469,
+  "common": 0.0
+ },
+ "plug_J6 | plugroom_ESC1": {
+  "d": 43.557,
+  "common": 0.0
+ },
+ "plug_J5 | plugroom_ESC1": {
+  "d": 43.697,
+  "common": 0.0
+ },
+ "plug_J3 | plugroom_ESC1": {
+  "d": 45.049,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | plugroom_ESC1": {
+  "d": 21.116,
+  "common": 0.0
+ },
+ "block_px | plugroom_ESC1": {
+  "d": 14.261,
+  "common": 0.0
+ },
+ "block_nx | plugroom_ESC1": {
+  "d": 1.925,
+  "common": 0.0
+ },
+ "frame | socket_ESC2": {
+  "d": 14.581,
+  "common": 0.0
+ },
+ "pack_front | socket_ESC2": {
+  "d": 4.8,
+  "common": 0.0
+ },
+ "pack_rear | socket_ESC2": {
+  "d": 4.8,
+  "common": 0.0
+ },
+ "maixcam | socket_ESC2": {
+  "d": 19.828,
+  "common": 0.0
+ },
+ "camera | socket_ESC2": {
+  "d": 67.069,
+  "common": 0.0
+ },
+ "flow | socket_ESC2": {
+  "d": 24.707,
+  "common": 0.0
+ },
+ "motor_1 | socket_ESC2": {
+  "d": 56.133,
+  "common": 0.0
+ },
+ "motor_2 | socket_ESC2": {
+  "d": 41.846,
+  "common": 0.0
+ },
+ "motor_3 | socket_ESC2": {
+  "d": 38.986,
+  "common": 0.0
+ },
+ "motor_4 | socket_ESC2": {
+  "d": 55.743,
+  "common": 0.0
+ },
+ "elrs_wire | socket_ESC2": {
+  "d": 33.244,
+  "common": 0.0
+ },
+ "cap | socket_ESC2": {
+  "d": 15.239,
+  "common": 0.0
+ },
+ "adapter | socket_ESC2": {
+  "d": 65.6,
+  "common": 0.0
+ },
+ "tail_pin | socket_ESC2": {
+  "d": 62.46,
+  "common": 0.0
+ },
+ "xiao_retainer | socket_ESC2": {
+  "d": 39.146,
+  "common": 0.0
+ },
+ "module_pcb | socket_ESC2": {
+  "d": 78.963,
+  "common": 0.0
+ },
+ "module_sensor | socket_ESC2": {
+  "d": 80.413,
+  "common": 0.0
+ },
+ "module_parts | socket_ESC2": {
+  "d": 79.995,
+  "common": 0.0
+ },
+ "m2_screw | socket_ESC2": {
+  "d": 76.544,
+  "common": 0.0
+ },
+ "wire_GND | socket_ESC2": {
+  "d": 71.215,
+  "common": 0.0
+ },
+ "wire_VIN | socket_ESC2": {
+  "d": 71.207,
+  "common": 0.0
+ },
+ "wire_SDA | socket_ESC2": {
+  "d": 71.318,
+  "common": 0.0
+ },
+ "wire_SCL | socket_ESC2": {
+  "d": 71.307,
+  "common": 0.0
+ },
+ "range_lead_trunk | socket_ESC2": {
+  "d": 26.045,
+  "common": 0.0
+ },
+ "carrier_pcb | socket_ESC2": {
+  "d": 6.825,
+  "common": 0.0
+ },
+ "carrier_parts | socket_ESC2": {
+  "d": 11.466,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | socket_ESC2": {
+  "d": 8.266,
+  "common": 0.0
+ },
+ "xiao | socket_ESC2": {
+  "d": 24.573,
+  "common": 0.0
+ },
+ "plug_J6 | socket_ESC2": {
+  "d": 48.436,
+  "common": 0.0
+ },
+ "plug_J5 | socket_ESC2": {
+  "d": 49.154,
+  "common": 0.0
+ },
+ "plug_J3 | socket_ESC2": {
+  "d": 51.129,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | socket_ESC2": {
+  "d": 15.513,
+  "common": 0.0
+ },
+ "block_px | socket_ESC2": {
+  "d": 19.979,
+  "common": 0.0
+ },
+ "block_nx | socket_ESC2": {
+  "d": 1.289,
+  "common": 0.0
+ },
+ "frame | plugroom_ESC2": {
+  "d": 14.581,
+  "common": 0.0
+ },
+ "pack_front | plugroom_ESC2": {
+  "d": 9.0,
+  "common": 0.0
+ },
+ "pack_rear | plugroom_ESC2": {
+  "d": 9.0,
+  "common": 0.0
+ },
+ "maixcam | plugroom_ESC2": {
+  "d": 19.828,
+  "common": 0.0
+ },
+ "camera | plugroom_ESC2": {
+  "d": 67.786,
+  "common": 0.0
+ },
+ "flow | plugroom_ESC2": {
+  "d": 24.707,
+  "common": 0.0
+ },
+ "motor_1 | plugroom_ESC2": {
+  "d": 56.133,
+  "common": 0.0
+ },
+ "motor_2 | plugroom_ESC2": {
+  "d": 41.846,
+  "common": 0.0
+ },
+ "motor_3 | plugroom_ESC2": {
+  "d": 38.986,
+  "common": 0.0
+ },
+ "motor_4 | plugroom_ESC2": {
+  "d": 55.743,
+  "common": 0.0
+ },
+ "elrs_wire | plugroom_ESC2": {
+  "d": 35.187,
+  "common": 0.0
+ },
+ "cap | plugroom_ESC2": {
+  "d": 19.439,
+  "common": 0.0
+ },
+ "adapter | plugroom_ESC2": {
+  "d": 66.286,
+  "common": 0.0
+ },
+ "tail_pin | plugroom_ESC2": {
+  "d": 62.829,
+  "common": 0.0
+ },
+ "xiao_retainer | plugroom_ESC2": {
+  "d": 39.147,
+  "common": 0.0
+ },
+ "module_pcb | plugroom_ESC2": {
+  "d": 78.963,
+  "common": 0.0
+ },
+ "module_sensor | plugroom_ESC2": {
+  "d": 80.435,
+  "common": 0.0
+ },
+ "module_parts | plugroom_ESC2": {
+  "d": 79.995,
+  "common": 0.0
+ },
+ "m2_screw | plugroom_ESC2": {
+  "d": 76.585,
+  "common": 0.0
+ },
+ "wire_GND | plugroom_ESC2": {
+  "d": 71.335,
+  "common": 0.0
+ },
+ "wire_VIN | plugroom_ESC2": {
+  "d": 71.364,
+  "common": 0.0
+ },
+ "wire_SDA | plugroom_ESC2": {
+  "d": 71.479,
+  "common": 0.0
+ },
+ "wire_SCL | plugroom_ESC2": {
+  "d": 71.429,
+  "common": 0.0
+ },
+ "range_lead_trunk | plugroom_ESC2": {
+  "d": 26.386,
+  "common": 0.0
+ },
+ "carrier_pcb | plugroom_ESC2": {
+  "d": 6.825,
+  "common": 0.0
+ },
+ "carrier_parts | plugroom_ESC2": {
+  "d": 11.467,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | plugroom_ESC2": {
+  "d": 8.266,
+  "common": 0.0
+ },
+ "xiao | plugroom_ESC2": {
+  "d": 26.05,
+  "common": 0.0
+ },
+ "plug_J6 | plugroom_ESC2": {
+  "d": 48.437,
+  "common": 0.0
+ },
+ "plug_J5 | plugroom_ESC2": {
+  "d": 49.155,
+  "common": 0.0
+ },
+ "plug_J3 | plugroom_ESC2": {
+  "d": 51.13,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | plugroom_ESC2": {
+  "d": 16.636,
+  "common": 0.0
+ },
+ "block_px | plugroom_ESC2": {
+  "d": 19.979,
+  "common": 0.0
+ },
+ "block_nx | plugroom_ESC2": {
+  "d": 1.289,
+  "common": 0.0
+ },
+ "frame | socket_ESC3": {
+  "d": 6.683,
+  "common": 0.0
+ },
+ "pack_front | socket_ESC3": {
+  "d": 4.8,
+  "common": 0.0
+ },
+ "pack_rear | socket_ESC3": {
+  "d": 19.536,
+  "common": 0.0
+ },
+ "maixcam | socket_ESC3": {
+  "d": 7.545,
+  "common": 0.0
+ },
+ "camera | socket_ESC3": {
+  "d": 45.331,
+  "common": 0.0
+ },
+ "flow | socket_ESC3": {
+  "d": 5.76,
+  "common": 0.0
+ },
+ "motor_1 | socket_ESC3": {
+  "d": 31.614,
+  "common": 0.0
+ },
+ "motor_2 | socket_ESC3": {
+  "d": 49.865,
+  "common": 0.0
+ },
+ "motor_3 | socket_ESC3": {
+  "d": 62.986,
+  "common": 0.0
+ },
+ "motor_4 | socket_ESC3": {
+  "d": 50.032,
+  "common": 0.0
+ },
+ "elrs_wire | socket_ESC3": {
+  "d": 17.059,
+  "common": 0.0
+ },
+ "cap | socket_ESC3": {
+  "d": 12.516,
+  "common": 0.0
+ },
+ "adapter | socket_ESC3": {
+  "d": 43.831,
+  "common": 0.0
+ },
+ "tail_pin | socket_ESC3": {
+  "d": 85.009,
+  "common": 0.0
+ },
+ "xiao_retainer | socket_ESC3": {
+  "d": 51.428,
+  "common": 0.0
+ },
+ "module_pcb | socket_ESC3": {
+  "d": 58.42,
+  "common": 0.0
+ },
+ "module_sensor | socket_ESC3": {
+  "d": 61.5,
+  "common": 0.0
+ },
+ "module_parts | socket_ESC3": {
+  "d": 59.618,
+  "common": 0.0
+ },
+ "m2_screw | socket_ESC3": {
+  "d": 59.732,
+  "common": 0.0
+ },
+ "wire_GND | socket_ESC3": {
+  "d": 52.945,
+  "common": 0.0
+ },
+ "wire_VIN | socket_ESC3": {
+  "d": 52.929,
+  "common": 0.0
+ },
+ "wire_SDA | socket_ESC3": {
+  "d": 53.237,
+  "common": 0.0
+ },
+ "wire_SCL | socket_ESC3": {
+  "d": 53.245,
+  "common": 0.0
+ },
+ "range_lead_trunk | socket_ESC3": {
+  "d": 17.98,
+  "common": 0.0
+ },
+ "carrier_pcb | socket_ESC3": {
+  "d": 16.932,
+  "common": 0.0
+ },
+ "carrier_parts | socket_ESC3": {
+  "d": 23.118,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | socket_ESC3": {
+  "d": 18.097,
+  "common": 0.0
+ },
+ "xiao | socket_ESC3": {
+  "d": 36.392,
+  "common": 0.0
+ },
+ "plug_J6 | socket_ESC3": {
+  "d": 62.488,
+  "common": 0.0
+ },
+ "plug_J5 | socket_ESC3": {
+  "d": 61.105,
+  "common": 0.0
+ },
+ "plug_J3 | socket_ESC3": {
+  "d": 60.738,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | socket_ESC3": {
+  "d": 14.504,
+  "common": 0.0
+ },
+ "block_px | socket_ESC3": {
+  "d": 13.689,
+  "common": 0.0
+ },
+ "block_nx | socket_ESC3": {
+  "d": 25.21,
+  "common": 0.0
+ },
+ "frame | plugroom_ESC3": {
+  "d": 6.683,
+  "common": 0.0
+ },
+ "pack_front | plugroom_ESC3": {
+  "d": 9.0,
+  "common": 0.0
+ },
+ "pack_rear | plugroom_ESC3": {
+  "d": 20.967,
+  "common": 0.0
+ },
+ "maixcam | plugroom_ESC3": {
+  "d": 7.534,
+  "common": 0.0
+ },
+ "camera | plugroom_ESC3": {
+  "d": 46.06,
+  "common": 0.0
+ },
+ "flow | plugroom_ESC3": {
+  "d": 5.76,
+  "common": 0.0
+ },
+ "motor_1 | plugroom_ESC3": {
+  "d": 31.614,
+  "common": 0.0
+ },
+ "motor_2 | plugroom_ESC3": {
+  "d": 49.865,
+  "common": 0.0
+ },
+ "motor_3 | plugroom_ESC3": {
+  "d": 62.986,
+  "common": 0.0
+ },
+ "motor_4 | plugroom_ESC3": {
+  "d": 50.032,
+  "common": 0.0
+ },
+ "elrs_wire | plugroom_ESC3": {
+  "d": 20.535,
+  "common": 0.0
+ },
+ "cap | plugroom_ESC3": {
+  "d": 15.97,
+  "common": 0.0
+ },
+ "adapter | plugroom_ESC3": {
+  "d": 44.563,
+  "common": 0.0
+ },
+ "tail_pin | plugroom_ESC3": {
+  "d": 85.304,
+  "common": 0.0
+ },
+ "xiao_retainer | plugroom_ESC3": {
+  "d": 51.429,
+  "common": 0.0
+ },
+ "module_pcb | plugroom_ESC3": {
+  "d": 58.42,
+  "common": 0.0
+ },
+ "module_sensor | plugroom_ESC3": {
+  "d": 61.53,
+  "common": 0.0
+ },
+ "module_parts | plugroom_ESC3": {
+  "d": 59.618,
+  "common": 0.0
+ },
+ "m2_screw | plugroom_ESC3": {
+  "d": 59.786,
+  "common": 0.0
+ },
+ "wire_GND | plugroom_ESC3": {
+  "d": 53.104,
+  "common": 0.0
+ },
+ "wire_VIN | plugroom_ESC3": {
+  "d": 53.136,
+  "common": 0.0
+ },
+ "wire_SDA | plugroom_ESC3": {
+  "d": 53.451,
+  "common": 0.0
+ },
+ "wire_SCL | plugroom_ESC3": {
+  "d": 53.409,
+  "common": 0.0
+ },
+ "range_lead_trunk | plugroom_ESC3": {
+  "d": 18.463,
+  "common": 0.0
+ },
+ "carrier_pcb | plugroom_ESC3": {
+  "d": 16.932,
+  "common": 0.0
+ },
+ "carrier_parts | plugroom_ESC3": {
+  "d": 23.119,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | plugroom_ESC3": {
+  "d": 18.097,
+  "common": 0.0
+ },
+ "xiao | plugroom_ESC3": {
+  "d": 37.405,
+  "common": 0.0
+ },
+ "plug_J6 | plugroom_ESC3": {
+  "d": 62.489,
+  "common": 0.0
+ },
+ "plug_J5 | plugroom_ESC3": {
+  "d": 61.106,
+  "common": 0.0
+ },
+ "plug_J3 | plugroom_ESC3": {
+  "d": 60.739,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | plugroom_ESC3": {
+  "d": 17.014,
+  "common": 0.0
+ },
+ "block_px | plugroom_ESC3": {
+  "d": 13.689,
+  "common": 0.0
+ },
+ "block_nx | plugroom_ESC3": {
+  "d": 25.21,
+  "common": 0.0
+ },
+ "frame | socket_ESC4": {
+  "d": 8.084,
+  "common": 0.0
+ },
+ "pack_front | socket_ESC4": {
+  "d": 5.916,
+  "common": 0.0
+ },
+ "pack_rear | socket_ESC4": {
+  "d": 15.97,
+  "common": 0.0
+ },
+ "maixcam | socket_ESC4": {
+  "d": 2.646,
+  "common": 0.0
+ },
+ "camera | socket_ESC4": {
+  "d": 50.171,
+  "common": 0.0
+ },
+ "flow | socket_ESC4": {
+  "d": 12.66,
+  "common": 0.0
+ },
+ "motor_1 | socket_ESC4": {
+  "d": 31.97,
+  "common": 0.0
+ },
+ "motor_2 | socket_ESC4": {
+  "d": 43.166,
+  "common": 0.0
+ },
+ "motor_3 | socket_ESC4": {
+  "d": 63.182,
+  "common": 0.0
+ },
+ "motor_4 | socket_ESC4": {
+  "d": 56.775,
+  "common": 0.0
+ },
+ "elrs_wire | socket_ESC4": {
+  "d": 14.916,
+  "common": 0.0
+ },
+ "cap | socket_ESC4": {
+  "d": 13.061,
+  "common": 0.0
+ },
+ "adapter | socket_ESC4": {
+  "d": 48.681,
+  "common": 0.0
+ },
+ "tail_pin | socket_ESC4": {
+  "d": 80.873,
+  "common": 0.0
+ },
+ "xiao_retainer | socket_ESC4": {
+  "d": 56.446,
+  "common": 0.0
+ },
+ "module_pcb | socket_ESC4": {
+  "d": 64.383,
+  "common": 0.0
+ },
+ "module_sensor | socket_ESC4": {
+  "d": 67.801,
+  "common": 0.0
+ },
+ "module_parts | socket_ESC4": {
+  "d": 65.614,
+  "common": 0.0
+ },
+ "m2_screw | socket_ESC4": {
+  "d": 66.349,
+  "common": 0.0
+ },
+ "wire_GND | socket_ESC4": {
+  "d": 59.408,
+  "common": 0.0
+ },
+ "wire_VIN | socket_ESC4": {
+  "d": 59.392,
+  "common": 0.0
+ },
+ "wire_SDA | socket_ESC4": {
+  "d": 59.726,
+  "common": 0.0
+ },
+ "wire_SCL | socket_ESC4": {
+  "d": 59.737,
+  "common": 0.0
+ },
+ "range_lead_trunk | socket_ESC4": {
+  "d": 24.558,
+  "common": 0.0
+ },
+ "carrier_pcb | socket_ESC4": {
+  "d": 20.743,
+  "common": 0.0
+ },
+ "carrier_parts | socket_ESC4": {
+  "d": 27.857,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | socket_ESC4": {
+  "d": 21.795,
+  "common": 0.0
+ },
+ "xiao | socket_ESC4": {
+  "d": 41.173,
+  "common": 0.0
+ },
+ "plug_J6 | socket_ESC4": {
+  "d": 66.346,
+  "common": 0.0
+ },
+ "plug_J5 | socket_ESC4": {
+  "d": 65.642,
+  "common": 0.0
+ },
+ "plug_J3 | socket_ESC4": {
+  "d": 65.617,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | socket_ESC4": {
+  "d": 9.026,
+  "common": 0.0
+ },
+ "block_px | socket_ESC4": {
+  "d": 19.671,
+  "common": 0.0
+ },
+ "block_nx | socket_ESC4": {
+  "d": 25.185,
+  "common": 0.0
+ },
+ "frame | plugroom_ESC4": {
+  "d": 8.084,
+  "common": 0.0
+ },
+ "pack_front | plugroom_ESC4": {
+  "d": 9.641,
+  "common": 0.0
+ },
+ "pack_rear | plugroom_ESC4": {
+  "d": 17.692,
+  "common": 0.0
+ },
+ "maixcam | plugroom_ESC4": {
+  "d": 2.646,
+  "common": 0.0
+ },
+ "camera | plugroom_ESC4": {
+  "d": 50.899,
+  "common": 0.0
+ },
+ "flow | plugroom_ESC4": {
+  "d": 12.66,
+  "common": 0.0
+ },
+ "motor_1 | plugroom_ESC4": {
+  "d": 31.97,
+  "common": 0.0
+ },
+ "motor_2 | plugroom_ESC4": {
+  "d": 43.166,
+  "common": 0.0
+ },
+ "motor_3 | plugroom_ESC4": {
+  "d": 63.182,
+  "common": 0.0
+ },
+ "motor_4 | plugroom_ESC4": {
+  "d": 56.775,
+  "common": 0.0
+ },
+ "elrs_wire | plugroom_ESC4": {
+  "d": 18.795,
+  "common": 0.0
+ },
+ "cap | plugroom_ESC4": {
+  "d": 16.553,
+  "common": 0.0
+ },
+ "adapter | plugroom_ESC4": {
+  "d": 49.367,
+  "common": 0.0
+ },
+ "tail_pin | plugroom_ESC4": {
+  "d": 81.191,
+  "common": 0.0
+ },
+ "xiao_retainer | plugroom_ESC4": {
+  "d": 56.446,
+  "common": 0.0
+ },
+ "module_pcb | plugroom_ESC4": {
+  "d": 64.383,
+  "common": 0.0
+ },
+ "module_sensor | plugroom_ESC4": {
+  "d": 67.828,
+  "common": 0.0
+ },
+ "module_parts | plugroom_ESC4": {
+  "d": 65.614,
+  "common": 0.0
+ },
+ "m2_screw | plugroom_ESC4": {
+  "d": 66.399,
+  "common": 0.0
+ },
+ "wire_GND | plugroom_ESC4": {
+  "d": 59.55,
+  "common": 0.0
+ },
+ "wire_VIN | plugroom_ESC4": {
+  "d": 59.576,
+  "common": 0.0
+ },
+ "wire_SDA | plugroom_ESC4": {
+  "d": 59.916,
+  "common": 0.0
+ },
+ "wire_SCL | plugroom_ESC4": {
+  "d": 59.883,
+  "common": 0.0
+ },
+ "range_lead_trunk | plugroom_ESC4": {
+  "d": 24.917,
+  "common": 0.0
+ },
+ "carrier_pcb | plugroom_ESC4": {
+  "d": 20.743,
+  "common": 0.0
+ },
+ "carrier_parts | plugroom_ESC4": {
+  "d": 27.858,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | plugroom_ESC4": {
+  "d": 21.795,
+  "common": 0.0
+ },
+ "xiao | plugroom_ESC4": {
+  "d": 42.071,
+  "common": 0.0
+ },
+ "plug_J6 | plugroom_ESC4": {
+  "d": 66.346,
+  "common": 0.0
+ },
+ "plug_J5 | plugroom_ESC4": {
+  "d": 65.643,
+  "common": 0.0
+ },
+ "plug_J3 | plugroom_ESC4": {
+  "d": 65.618,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | plugroom_ESC4": {
+  "d": 11.955,
+  "common": 0.0
+ },
+ "block_px | plugroom_ESC4": {
+  "d": 19.671,
+  "common": 0.0
+ },
+ "block_nx | plugroom_ESC4": {
+  "d": 25.185,
+  "common": 0.0
+ },
+ "frame | socket_USB": {
+  "d": 13.76,
+  "common": 0.0
+ },
+ "pack_front | socket_USB": {
+  "d": 4.8,
+  "common": 0.0
+ },
+ "pack_rear | socket_USB": {
+  "d": 18.072,
+  "common": 0.0
+ },
+ "maixcam | socket_USB": {
+  "d": 23.223,
+  "common": 0.0
+ },
+ "camera | socket_USB": {
+  "d": 46.859,
+  "common": 0.0
+ },
+ "flow | socket_USB": {
+  "d": 4.131,
+  "common": 0.0
+ },
+ "motor_1 | socket_USB": {
+  "d": 44.304,
+  "common": 0.0
+ },
+ "motor_2 | socket_USB": {
+  "d": 58.616,
+  "common": 0.0
+ },
+ "motor_3 | socket_USB": {
+  "d": 51.291,
+  "common": 0.0
+ },
+ "motor_4 | socket_USB": {
+  "d": 38.688,
+  "common": 0.0
+ },
+ "elrs_wire | socket_USB": {
+  "d": 29.29,
+  "common": 0.0
+ },
+ "cap | socket_USB": {
+  "d": 14.236,
+  "common": 0.0
+ },
+ "adapter | socket_USB": {
+  "d": 45.356,
+  "common": 0.0
+ },
+ "tail_pin | socket_USB": {
+  "d": 83.142,
+  "common": 0.0
+ },
+ "xiao_retainer | socket_USB": {
+  "d": 35.739,
+  "common": 0.0
+ },
+ "module_pcb | socket_USB": {
+  "d": 58.381,
+  "common": 0.0
+ },
+ "module_sensor | socket_USB": {
+  "d": 59.625,
+  "common": 0.0
+ },
+ "module_parts | socket_USB": {
+  "d": 59.397,
+  "common": 0.0
+ },
+ "m2_screw | socket_USB": {
+  "d": 55.757,
+  "common": 0.0
+ },
+ "wire_GND | socket_USB": {
+  "d": 50.407,
+  "common": 0.0
+ },
+ "wire_VIN | socket_USB": {
+  "d": 50.401,
+  "common": 0.0
+ },
+ "wire_SDA | socket_USB": {
+  "d": 50.504,
+  "common": 0.0
+ },
+ "wire_SCL | socket_USB": {
+  "d": 50.492,
+  "common": 0.0
+ },
+ "range_lead_trunk | socket_USB": {
+  "d": 6.783,
+  "common": 0.0
+ },
+ "carrier_pcb | socket_USB": {
+  "d": 3.063,
+  "common": 0.0
+ },
+ "carrier_parts | socket_USB": {
+  "d": 7.329,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | socket_USB": {
+  "d": 4.115,
+  "common": 0.0
+ },
+ "xiao | socket_USB": {
+  "d": 21.153,
+  "common": 0.0
+ },
+ "plug_J6 | socket_USB": {
+  "d": 46.875,
+  "common": 0.0
+ },
+ "plug_J5 | socket_USB": {
+  "d": 45.316,
+  "common": 0.0
+ },
+ "plug_J3 | socket_USB": {
+  "d": 45.041,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | socket_USB": {
+  "d": 25.052,
+  "common": 0.0
+ },
+ "block_px | socket_USB": {
+  "d": 0.839,
+  "common": 0.0
+ },
+ "block_nx | socket_USB": {
+  "d": 17.631,
+  "common": 0.0
+ },
+ "frame | plugroom_USB": {
+  "d": 13.76,
+  "common": 0.0
+ },
+ "pack_front | plugroom_USB": {
+  "d": 9.0,
+  "common": 0.0
+ },
+ "pack_rear | plugroom_USB": {
+  "d": 19.61,
+  "common": 0.0
+ },
+ "maixcam | plugroom_USB": {
+  "d": 23.223,
+  "common": 0.0
+ },
+ "camera | plugroom_USB": {
+  "d": 47.587,
+  "common": 0.0
+ },
+ "flow | plugroom_USB": {
+  "d": 4.131,
+  "common": 0.0
+ },
+ "motor_1 | plugroom_USB": {
+  "d": 44.304,
+  "common": 0.0
+ },
+ "motor_2 | plugroom_USB": {
+  "d": 58.616,
+  "common": 0.0
+ },
+ "motor_3 | plugroom_USB": {
+  "d": 51.291,
+  "common": 0.0
+ },
+ "motor_4 | plugroom_USB": {
+  "d": 38.688,
+  "common": 0.0
+ },
+ "elrs_wire | plugroom_USB": {
+  "d": 31.459,
+  "common": 0.0
+ },
+ "cap | plugroom_USB": {
+  "d": 18.201,
+  "common": 0.0
+ },
+ "adapter | plugroom_USB": {
+  "d": 46.035,
+  "common": 0.0
+ },
+ "tail_pin | plugroom_USB": {
+  "d": 83.431,
+  "common": 0.0
+ },
+ "xiao_retainer | plugroom_USB": {
+  "d": 35.74,
+  "common": 0.0
+ },
+ "module_pcb | plugroom_USB": {
+  "d": 58.381,
+  "common": 0.0
+ },
+ "module_sensor | plugroom_USB": {
+  "d": 59.655,
+  "common": 0.0
+ },
+ "module_parts | plugroom_USB": {
+  "d": 59.397,
+  "common": 0.0
+ },
+ "m2_screw | plugroom_USB": {
+  "d": 55.813,
+  "common": 0.0
+ },
+ "wire_GND | plugroom_USB": {
+  "d": 50.578,
+  "common": 0.0
+ },
+ "wire_VIN | plugroom_USB": {
+  "d": 50.623,
+  "common": 0.0
+ },
+ "wire_SDA | plugroom_USB": {
+  "d": 50.732,
+  "common": 0.0
+ },
+ "wire_SCL | plugroom_USB": {
+  "d": 50.663,
+  "common": 0.0
+ },
+ "range_lead_trunk | plugroom_USB": {
+  "d": 7.897,
+  "common": 0.0
+ },
+ "carrier_pcb | plugroom_USB": {
+  "d": 3.061,
+  "common": 0.0
+ },
+ "carrier_parts | plugroom_USB": {
+  "d": 7.331,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | plugroom_USB": {
+  "d": 4.115,
+  "common": 0.0
+ },
+ "xiao | plugroom_USB": {
+  "d": 22.852,
+  "common": 0.0
+ },
+ "plug_J6 | plugroom_USB": {
+  "d": 46.876,
+  "common": 0.0
+ },
+ "plug_J5 | plugroom_USB": {
+  "d": 45.317,
+  "common": 0.0
+ },
+ "plug_J3 | plugroom_USB": {
+  "d": 45.042,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | plugroom_USB": {
+  "d": 26.415,
+  "common": 0.0
+ },
+ "block_px | plugroom_USB": {
+  "d": 0.839,
+  "common": 0.0
+ },
+ "block_nx | plugroom_USB": {
+  "d": 17.631,
+  "common": 0.0
+ },
+ "frame | damper_0": {
+  "d": 9.059,
+  "common": 0.0
+ },
+ "pack_front | damper_0": {
+  "d": 3.0,
+  "common": 0.0
+ },
+ "pack_rear | damper_0": {
+  "d": 21.659,
+  "common": 0.0
+ },
+ "maixcam | damper_0": {
+  "d": 27.339,
+  "common": 0.0
+ },
+ "camera | damper_0": {
+  "d": 44.621,
+  "common": 0.0
+ },
+ "flow | damper_0": {
+  "d": 2.109,
+  "common": 0.0
+ },
+ "motor_1 | damper_0": {
+  "d": 46.145,
+  "common": 0.0
+ },
+ "motor_2 | damper_0": {
+  "d": 62.333,
+  "common": 0.0
+ },
+ "motor_3 | damper_0": {
+  "d": 52.997,
+  "common": 0.0
+ },
+ "motor_4 | damper_0": {
+  "d": 33.401,
+  "common": 0.0
+ },
+ "elrs_wire | damper_0": {
+  "d": 32.297,
+  "common": 0.0
+ },
+ "cap | damper_0": {
+  "d": 12.668,
+  "common": 0.0
+ },
+ "adapter | damper_0": {
+  "d": 43.157,
+  "common": 0.0
+ },
+ "tail_pin | damper_0": {
+  "d": 87.229,
+  "common": 0.0
+ },
+ "xiao_retainer | damper_0": {
+  "d": 33.452,
+  "common": 0.0
+ },
+ "module_pcb | damper_0": {
+  "d": 56.0,
+  "common": 0.0
+ },
+ "module_sensor | damper_0": {
+  "d": 57.024,
+  "common": 0.0
+ },
+ "module_parts | damper_0": {
+  "d": 57.016,
+  "common": 0.0
+ },
+ "m2_screw | damper_0": {
+  "d": 52.604,
+  "common": 0.0
+ },
+ "wire_GND | damper_0": {
+  "d": 47.739,
+  "common": 0.0
+ },
+ "wire_VIN | damper_0": {
+  "d": 47.734,
+  "common": 0.0
+ },
+ "wire_SDA | damper_0": {
+  "d": 47.773,
+  "common": 0.0
+ },
+ "wire_SCL | damper_0": {
+  "d": 47.759,
+  "common": 0.0
+ },
+ "range_lead_trunk | damper_0": {
+  "d": 1.774,
+  "common": 0.0
+ },
+ "carrier_pcb | damper_0": {
+  "d": 3.645,
+  "common": 0.0
+ },
+ "carrier_parts | damper_0": {
+  "d": 6.819,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | damper_0": {
+  "d": 3.3,
+  "common": 0.0
+ },
+ "xiao | damper_0": {
+  "d": 18.696,
+  "common": 0.0
+ },
+ "plug_J6 | damper_0": {
+  "d": 45.849,
+  "common": 0.0
+ },
+ "plug_J5 | damper_0": {
+  "d": 43.605,
+  "common": 0.0
+ },
+ "plug_J3 | damper_0": {
+  "d": 42.685,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | damper_0": {
+  "d": 28.804,
+  "common": 0.0
+ },
+ "block_px | damper_0": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "block_nx | damper_0": {
+  "d": 21.65,
+  "common": 0.0
+ },
+ "frame | screw_0": {
+  "d": 11.081,
+  "common": 0.0
+ },
+ "pack_front | screw_0": {
+  "d": 2.1,
+  "common": 0.0
+ },
+ "pack_rear | screw_0": {
+  "d": 22.747,
+  "common": 0.0
+ },
+ "maixcam | screw_0": {
+  "d": 28.729,
+  "common": 0.0
+ },
+ "camera | screw_0": {
+  "d": 45.649,
+  "common": 0.0
+ },
+ "flow | screw_0": {
+  "d": 4.658,
+  "common": 0.0
+ },
+ "motor_1 | screw_0": {
+  "d": 47.345,
+  "common": 0.0
+ },
+ "motor_2 | screw_0": {
+  "d": 63.533,
+  "common": 0.0
+ },
+ "motor_3 | screw_0": {
+  "d": 54.197,
+  "common": 0.0
+ },
+ "motor_4 | screw_0": {
+  "d": 34.601,
+  "common": 0.0
+ },
+ "elrs_wire | screw_0": {
+  "d": 33.108,
+  "common": 0.0
+ },
+ "cap | screw_0": {
+  "d": 12.494,
+  "common": 0.0
+ },
+ "adapter | screw_0": {
+  "d": 44.248,
+  "common": 0.0
+ },
+ "tail_pin | screw_0": {
+  "d": 88.409,
+  "common": 0.0
+ },
+ "xiao_retainer | screw_0": {
+  "d": 34.652,
+  "common": 0.0
+ },
+ "module_pcb | screw_0": {
+  "d": 57.2,
+  "common": 0.0
+ },
+ "module_sensor | screw_0": {
+  "d": 58.224,
+  "common": 0.0
+ },
+ "module_parts | screw_0": {
+  "d": 58.216,
+  "common": 0.0
+ },
+ "m2_screw | screw_0": {
+  "d": 53.897,
+  "common": 0.0
+ },
+ "wire_GND | screw_0": {
+  "d": 48.974,
+  "common": 0.0
+ },
+ "wire_VIN | screw_0": {
+  "d": 48.949,
+  "common": 0.0
+ },
+ "wire_SDA | screw_0": {
+  "d": 48.987,
+  "common": 0.0
+ },
+ "wire_SCL | screw_0": {
+  "d": 48.994,
+  "common": 0.0
+ },
+ "range_lead_trunk | screw_0": {
+  "d": 3.335,
+  "common": 0.0
+ },
+ "carrier_pcb | screw_0": {
+  "d": 6.492,
+  "common": 0.0
+ },
+ "carrier_parts | screw_0": {
+  "d": 8.949,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | screw_0": {
+  "d": 5.954,
+  "common": 0.0
+ },
+ "xiao | screw_0": {
+  "d": 19.647,
+  "common": 0.0
+ },
+ "plug_J6 | screw_0": {
+  "d": 47.165,
+  "common": 0.0
+ },
+ "plug_J5 | screw_0": {
+  "d": 44.926,
+  "common": 0.0
+ },
+ "plug_J3 | screw_0": {
+  "d": 44.009,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | screw_0": {
+  "d": 29.839,
+  "common": 0.0
+ },
+ "block_px | screw_0": {
+  "d": 2.6,
+  "common": 0.0
+ },
+ "block_nx | screw_0": {
+  "d": 22.997,
+  "common": 0.0
+ },
+ "frame | damper_1": {
+  "d": 3.108,
+  "common": 0.0
+ },
+ "pack_front | damper_1": {
+  "d": 6.708,
+  "common": 0.0
+ },
+ "pack_rear | damper_1": {
+  "d": 23.109,
+  "common": 0.0
+ },
+ "maixcam | damper_1": {
+  "d": 2.4,
+  "common": 0.0
+ },
+ "camera | damper_1": {
+  "d": 44.217,
+  "common": 0.0
+ },
+ "flow | damper_1": {
+  "d": 9.564,
+  "common": 0.0
+ },
+ "motor_1 | damper_1": {
+  "d": 26.359,
+  "common": 0.0
+ },
+ "motor_2 | damper_1": {
+  "d": 48.4,
+  "common": 0.0
+ },
+ "motor_3 | damper_1": {
+  "d": 69.396,
+  "common": 0.0
+ },
+ "motor_4 | damper_1": {
+  "d": 55.013,
+  "common": 0.0
+ },
+ "elrs_wire | damper_1": {
+  "d": 12.672,
+  "common": 0.0
+ },
+ "cap | damper_1": {
+  "d": 8.491,
+  "common": 0.0
+ },
+ "adapter | damper_1": {
+  "d": 42.757,
+  "common": 0.0
+ },
+ "tail_pin | damper_1": {
+  "d": 88.516,
+  "common": 0.0
+ },
+ "xiao_retainer | damper_1": {
+  "d": 58.909,
+  "common": 0.0
+ },
+ "module_pcb | damper_1": {
+  "d": 59.011,
+  "common": 0.0
+ },
+ "module_sensor | damper_1": {
+  "d": 62.629,
+  "common": 0.0
+ },
+ "module_parts | damper_1": {
+  "d": 60.258,
+  "common": 0.0
+ },
+ "m2_screw | damper_1": {
+  "d": 61.474,
+  "common": 0.0
+ },
+ "wire_GND | damper_1": {
+  "d": 54.378,
+  "common": 0.0
+ },
+ "wire_VIN | damper_1": {
+  "d": 54.359,
+  "common": 0.0
+ },
+ "wire_SDA | damper_1": {
+  "d": 54.716,
+  "common": 0.0
+ },
+ "wire_SCL | damper_1": {
+  "d": 54.732,
+  "common": 0.0
+ },
+ "range_lead_trunk | damper_1": {
+  "d": 24.243,
+  "common": 0.0
+ },
+ "carrier_pcb | damper_1": {
+  "d": 24.891,
+  "common": 0.0
+ },
+ "carrier_parts | damper_1": {
+  "d": 30.875,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | damper_1": {
+  "d": 25.874,
+  "common": 0.0
+ },
+ "xiao | damper_1": {
+  "d": 43.6,
+  "common": 0.0
+ },
+ "plug_J6 | damper_1": {
+  "d": 70.24,
+  "common": 0.0
+ },
+ "plug_J5 | damper_1": {
+  "d": 68.768,
+  "common": 0.0
+ },
+ "plug_J3 | damper_1": {
+  "d": 68.176,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | damper_1": {
+  "d": 10.658,
+  "common": 0.0
+ },
+ "block_px | damper_1": {
+  "d": 20.9,
+  "common": 0.0
+ },
+ "block_nx | damper_1": {
+  "d": 31.471,
+  "common": 0.0
+ },
+ "frame | screw_1": {
+  "d": 5.88,
+  "common": 0.0
+ },
+ "pack_front | screw_1": {
+  "d": 7.5,
+  "common": 0.0
+ },
+ "pack_rear | screw_1": {
+  "d": 24.205,
+  "common": 0.0
+ },
+ "maixcam | screw_1": {
+  "d": 4.853,
+  "common": 0.0
+ },
+ "camera | screw_1": {
+  "d": 45.243,
+  "common": 0.0
+ },
+ "flow | screw_1": {
+  "d": 11.267,
+  "common": 0.0
+ },
+ "motor_1 | screw_1": {
+  "d": 27.559,
+  "common": 0.0
+ },
+ "motor_2 | screw_1": {
+  "d": 49.6,
+  "common": 0.0
+ },
+ "motor_3 | screw_1": {
+  "d": 70.596,
+  "common": 0.0
+ },
+ "motor_4 | screw_1": {
+  "d": 56.213,
+  "common": 0.0
+ },
+ "elrs_wire | screw_1": {
+  "d": 12.407,
+  "common": 0.0
+ },
+ "cap | screw_1": {
+  "d": 8.225,
+  "common": 0.0
+ },
+ "adapter | screw_1": {
+  "d": 43.844,
+  "common": 0.0
+ },
+ "tail_pin | screw_1": {
+  "d": 89.694,
+  "common": 0.0
+ },
+ "xiao_retainer | screw_1": {
+  "d": 60.109,
+  "common": 0.0
+ },
+ "module_pcb | screw_1": {
+  "d": 60.211,
+  "common": 0.0
+ },
+ "module_sensor | screw_1": {
+  "d": 63.829,
+  "common": 0.0
+ },
+ "module_parts | screw_1": {
+  "d": 61.458,
+  "common": 0.0
+ },
+ "m2_screw | screw_1": {
+  "d": 62.759,
+  "common": 0.0
+ },
+ "wire_GND | screw_1": {
+  "d": 55.61,
+  "common": 0.0
+ },
+ "wire_VIN | screw_1": {
+  "d": 55.574,
+  "common": 0.0
+ },
+ "wire_SDA | screw_1": {
+  "d": 55.929,
+  "common": 0.0
+ },
+ "wire_SCL | screw_1": {
+  "d": 55.962,
+  "common": 0.0
+ },
+ "range_lead_trunk | screw_1": {
+  "d": 25.498,
+  "common": 0.0
+ },
+ "carrier_pcb | screw_1": {
+  "d": 26.553,
+  "common": 0.0
+ },
+ "carrier_parts | screw_1": {
+  "d": 32.359,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | screw_1": {
+  "d": 27.377,
+  "common": 0.0
+ },
+ "xiao | screw_1": {
+  "d": 44.7,
+  "common": 0.0
+ },
+ "plug_J6 | screw_1": {
+  "d": 71.516,
+  "common": 0.0
+ },
+ "plug_J5 | screw_1": {
+  "d": 70.045,
+  "common": 0.0
+ },
+ "plug_J3 | screw_1": {
+  "d": 69.454,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | screw_1": {
+  "d": 10.787,
+  "common": 0.0
+ },
+ "block_px | screw_1": {
+  "d": 22.252,
+  "common": 0.0
+ },
+ "block_nx | screw_1": {
+  "d": 32.774,
+  "common": 0.0
+ },
+ "frame | damper_2": {
+  "d": 9.059,
+  "common": 0.0
+ },
+ "pack_front | damper_2": {
+  "d": 3.07,
+  "common": 0.0
+ },
+ "pack_rear | damper_2": {
+  "d": 3.0,
+  "common": 0.0
+ },
+ "maixcam | damper_2": {
+  "d": 27.339,
+  "common": 0.0
+ },
+ "camera | damper_2": {
+  "d": 69.651,
+  "common": 0.0
+ },
+ "flow | damper_2": {
+  "d": 27.289,
+  "common": 0.0
+ },
+ "motor_1 | damper_2": {
+  "d": 62.333,
+  "common": 0.0
+ },
+ "motor_2 | damper_2": {
+  "d": 46.145,
+  "common": 0.0
+ },
+ "motor_3 | damper_2": {
+  "d": 33.401,
+  "common": 0.0
+ },
+ "motor_4 | damper_2": {
+  "d": 52.997,
+  "common": 0.0
+ },
+ "elrs_wire | damper_2": {
+  "d": 39.011,
+  "common": 0.0
+ },
+ "cap | damper_2": {
+  "d": 12.685,
+  "common": 0.0
+ },
+ "adapter | damper_2": {
+  "d": 68.36,
+  "common": 0.0
+ },
+ "tail_pin | damper_2": {
+  "d": 61.84,
+  "common": 0.0
+ },
+ "xiao_retainer | damper_2": {
+  "d": 33.452,
+  "common": 0.0
+ },
+ "module_pcb | damper_2": {
+  "d": 81.5,
+  "common": 0.0
+ },
+ "module_sensor | damper_2": {
+  "d": 82.521,
+  "common": 0.0
+ },
+ "module_parts | damper_2": {
+  "d": 82.516,
+  "common": 0.0
+ },
+ "m2_screw | damper_2": {
+  "d": 77.919,
+  "common": 0.0
+ },
+ "wire_GND | damper_2": {
+  "d": 73.234,
+  "common": 0.0
+ },
+ "wire_VIN | damper_2": {
+  "d": 73.229,
+  "common": 0.0
+ },
+ "wire_SDA | damper_2": {
+  "d": 73.26,
+  "common": 0.0
+ },
+ "wire_SCL | damper_2": {
+  "d": 73.245,
+  "common": 0.0
+ },
+ "range_lead_trunk | damper_2": {
+  "d": 26.098,
+  "common": 0.0
+ },
+ "carrier_pcb | damper_2": {
+  "d": 3.645,
+  "common": 0.0
+ },
+ "carrier_parts | damper_2": {
+  "d": 6.819,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | damper_2": {
+  "d": 3.3,
+  "common": 0.0
+ },
+ "xiao | damper_2": {
+  "d": 18.696,
+  "common": 0.0
+ },
+ "plug_J6 | damper_2": {
+  "d": 42.685,
+  "common": 0.0
+ },
+ "plug_J5 | damper_2": {
+  "d": 43.605,
+  "common": 0.0
+ },
+ "plug_J3 | damper_2": {
+  "d": 45.849,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | damper_2": {
+  "d": 23.086,
+  "common": 0.0
+ },
+ "block_px | damper_2": {
+  "d": 21.65,
+  "common": 0.0
+ },
+ "block_nx | damper_2": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "frame | screw_2": {
+  "d": 11.081,
+  "common": 0.0
+ },
+ "pack_front | screw_2": {
+  "d": 2.799,
+  "common": 0.0
+ },
+ "pack_rear | screw_2": {
+  "d": 2.1,
+  "common": 0.0
+ },
+ "maixcam | screw_2": {
+  "d": 28.729,
+  "common": 0.0
+ },
+ "camera | screw_2": {
+  "d": 70.738,
+  "common": 0.0
+ },
+ "flow | screw_2": {
+  "d": 28.684,
+  "common": 0.0
+ },
+ "motor_1 | screw_2": {
+  "d": 63.533,
+  "common": 0.0
+ },
+ "motor_2 | screw_2": {
+  "d": 47.345,
+  "common": 0.0
+ },
+ "motor_3 | screw_2": {
+  "d": 34.601,
+  "common": 0.0
+ },
+ "motor_4 | screw_2": {
+  "d": 54.197,
+  "common": 0.0
+ },
+ "elrs_wire | screw_2": {
+  "d": 39.894,
+  "common": 0.0
+ },
+ "cap | screw_2": {
+  "d": 12.525,
+  "common": 0.0
+ },
+ "adapter | screw_2": {
+  "d": 69.488,
+  "common": 0.0
+ },
+ "tail_pin | screw_2": {
+  "d": 63.012,
+  "common": 0.0
+ },
+ "xiao_retainer | screw_2": {
+  "d": 34.652,
+  "common": 0.0
+ },
+ "module_pcb | screw_2": {
+  "d": 82.7,
+  "common": 0.0
+ },
+ "module_sensor | screw_2": {
+  "d": 83.721,
+  "common": 0.0
+ },
+ "module_parts | screw_2": {
+  "d": 83.716,
+  "common": 0.0
+ },
+ "m2_screw | screw_2": {
+  "d": 79.182,
+  "common": 0.0
+ },
+ "wire_GND | screw_2": {
+  "d": 74.456,
+  "common": 0.0
+ },
+ "wire_VIN | screw_2": {
+  "d": 74.439,
+  "common": 0.0
+ },
+ "wire_SDA | screw_2": {
+  "d": 74.469,
+  "common": 0.0
+ },
+ "wire_SCL | screw_2": {
+  "d": 74.468,
+  "common": 0.0
+ },
+ "range_lead_trunk | screw_2": {
+  "d": 27.428,
+  "common": 0.0
+ },
+ "carrier_pcb | screw_2": {
+  "d": 6.492,
+  "common": 0.0
+ },
+ "carrier_parts | screw_2": {
+  "d": 8.949,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | screw_2": {
+  "d": 5.954,
+  "common": 0.0
+ },
+ "xiao | screw_2": {
+  "d": 19.647,
+  "common": 0.0
+ },
+ "plug_J6 | screw_2": {
+  "d": 44.009,
+  "common": 0.0
+ },
+ "plug_J5 | screw_2": {
+  "d": 44.926,
+  "common": 0.0
+ },
+ "plug_J3 | screw_2": {
+  "d": 47.165,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | screw_2": {
+  "d": 24.283,
+  "common": 0.0
+ },
+ "block_px | screw_2": {
+  "d": 22.997,
+  "common": 0.0
+ },
+ "block_nx | screw_2": {
+  "d": 2.6,
+  "common": 0.0
+ },
+ "frame | damper_3": {
+  "d": 3.108,
+  "common": 0.0
+ },
+ "pack_front | damper_3": {
+  "d": 7.218,
+  "common": 0.0
+ },
+ "pack_rear | damper_3": {
+  "d": 6.708,
+  "common": 0.0
+ },
+ "maixcam | damper_3": {
+  "d": 2.4,
+  "common": 0.0
+ },
+ "camera | damper_3": {
+  "d": 69.388,
+  "common": 0.0
+ },
+ "flow | damper_3": {
+  "d": 29.318,
+  "common": 0.0
+ },
+ "motor_1 | damper_3": {
+  "d": 48.4,
+  "common": 0.0
+ },
+ "motor_2 | damper_3": {
+  "d": 26.359,
+  "common": 0.0
+ },
+ "motor_3 | damper_3": {
+  "d": 55.013,
+  "common": 0.0
+ },
+ "motor_4 | damper_3": {
+  "d": 69.396,
+  "common": 0.0
+ },
+ "elrs_wire | damper_3": {
+  "d": 23.394,
+  "common": 0.0
+ },
+ "cap | damper_3": {
+  "d": 8.513,
+  "common": 0.0
+ },
+ "adapter | damper_3": {
+  "d": 68.043,
+  "common": 0.0
+ },
+ "tail_pin | damper_3": {
+  "d": 63.623,
+  "common": 0.0
+ },
+ "xiao_retainer | damper_3": {
+  "d": 58.909,
+  "common": 0.0
+ },
+ "module_pcb | damper_3": {
+  "d": 83.624,
+  "common": 0.0
+ },
+ "module_sensor | damper_3": {
+  "d": 86.536,
+  "common": 0.0
+ },
+ "module_parts | damper_3": {
+  "d": 84.816,
+  "common": 0.0
+ },
+ "m2_screw | damper_3": {
+  "d": 84.237,
+  "common": 0.0
+ },
+ "wire_GND | damper_3": {
+  "d": 77.799,
+  "common": 0.0
+ },
+ "wire_VIN | damper_3": {
+  "d": 77.782,
+  "common": 0.0
+ },
+ "wire_SDA | damper_3": {
+  "d": 78.045,
+  "common": 0.0
+ },
+ "wire_SCL | damper_3": {
+  "d": 78.052,
+  "common": 0.0
+ },
+ "range_lead_trunk | damper_3": {
+  "d": 37.456,
+  "common": 0.0
+ },
+ "carrier_pcb | damper_3": {
+  "d": 24.891,
+  "common": 0.0
+ },
+ "carrier_parts | damper_3": {
+  "d": 30.875,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | damper_3": {
+  "d": 26.726,
+  "common": 0.0
+ },
+ "xiao | damper_3": {
+  "d": 43.6,
+  "common": 0.0
+ },
+ "plug_J6 | damper_3": {
+  "d": 68.176,
+  "common": 0.0
+ },
+ "plug_J5 | damper_3": {
+  "d": 68.768,
+  "common": 0.0
+ },
+ "plug_J3 | damper_3": {
+  "d": 70.24,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | damper_3": {
+  "d": 2.222,
+  "common": 0.0
+ },
+ "block_px | damper_3": {
+  "d": 31.471,
+  "common": 0.0
+ },
+ "block_nx | damper_3": {
+  "d": 20.9,
+  "common": 0.0
+ },
+ "frame | screw_3": {
+  "d": 5.88,
+  "common": 0.0
+ },
+ "pack_front | screw_3": {
+  "d": 8.044,
+  "common": 0.0
+ },
+ "pack_rear | screw_3": {
+  "d": 7.5,
+  "common": 0.0
+ },
+ "maixcam | screw_3": {
+  "d": 4.853,
+  "common": 0.0
+ },
+ "camera | screw_3": {
+  "d": 70.474,
+  "common": 0.0
+ },
+ "flow | screw_3": {
+  "d": 30.701,
+  "common": 0.0
+ },
+ "motor_1 | screw_3": {
+  "d": 49.6,
+  "common": 0.0
+ },
+ "motor_2 | screw_3": {
+  "d": 27.559,
+  "common": 0.0
+ },
+ "motor_3 | screw_3": {
+  "d": 56.213,
+  "common": 0.0
+ },
+ "motor_4 | screw_3": {
+  "d": 70.596,
+  "common": 0.0
+ },
+ "elrs_wire | screw_3": {
+  "d": 24.007,
+  "common": 0.0
+ },
+ "cap | screw_3": {
+  "d": 8.242,
+  "common": 0.0
+ },
+ "adapter | screw_3": {
+  "d": 69.142,
+  "common": 0.0
+ },
+ "tail_pin | screw_3": {
+  "d": 64.793,
+  "common": 0.0
+ },
+ "xiao_retainer | screw_3": {
+  "d": 60.109,
+  "common": 0.0
+ },
+ "module_pcb | screw_3": {
+  "d": 84.824,
+  "common": 0.0
+ },
+ "module_sensor | screw_3": {
+  "d": 87.736,
+  "common": 0.0
+ },
+ "module_parts | screw_3": {
+  "d": 86.016,
+  "common": 0.0
+ },
+ "m2_screw | screw_3": {
+  "d": 85.5,
+  "common": 0.0
+ },
+ "wire_GND | screw_3": {
+  "d": 79.022,
+  "common": 0.0
+ },
+ "wire_VIN | screw_3": {
+  "d": 78.992,
+  "common": 0.0
+ },
+ "wire_SDA | screw_3": {
+  "d": 79.254,
+  "common": 0.0
+ },
+ "wire_SCL | screw_3": {
+  "d": 79.273,
+  "common": 0.0
+ },
+ "range_lead_trunk | screw_3": {
+  "d": 38.693,
+  "common": 0.0
+ },
+ "carrier_pcb | screw_3": {
+  "d": 26.553,
+  "common": 0.0
+ },
+ "carrier_parts | screw_3": {
+  "d": 32.359,
+  "common": 0.0
+ },
+ "carrier_joints_1p5up_1p2down | screw_3": {
+  "d": 28.219,
+  "common": 0.0
+ },
+ "xiao | screw_3": {
+  "d": 44.7,
+  "common": 0.0
+ },
+ "plug_J6 | screw_3": {
+  "d": 69.454,
+  "common": 0.0
+ },
+ "plug_J5 | screw_3": {
+  "d": 70.045,
+  "common": 0.0
+ },
+ "plug_J3 | screw_3": {
+  "d": 71.516,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | screw_3": {
+  "d": 3.386,
+  "common": 0.0
+ },
+ "block_px | screw_3": {
+  "d": 32.774,
+  "common": 0.0
+ },
+ "block_nx | screw_3": {
+  "d": 22.252,
+  "common": 0.0
+ },
+ "frame | block_px": {
+  "d": 5.949,
+  "common": 0.0
+ },
+ "frame | block_nx": {
+  "d": 5.949,
+  "common": 0.0
+ },
+ "BASE xiao_retainer | r5 xiao": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "BASE xiao_retainer | r5 carrier": {
+  "d": 0.09,
+  "common": 0.0
+ },
+ "BASE cap | r5 coax": {
+  "d": 0.643,
+  "common": 0.0
+ },
+ "BASE r5 xiao | r5 carrier": {
+  "d": 0.025,
+  "common": 0.0
+ },
+ "pack_front | block_px": {
+  "d": 5.6,
+  "common": 0.0
+ },
+ "pack_rear | block_px": {
+  "d": 23.283,
+  "common": 0.0
+ },
+ "maixcam | block_px": {
+  "d": 27.676,
+  "common": 0.0
+ },
+ "camera | block_px": {
+  "d": 45.462,
+  "common": 0.0
+ },
+ "flow | block_px": {
+  "d": 2.159,
+  "common": 0.0
+ },
+ "motor_1 | block_px": {
+  "d": 46.545,
+  "common": 0.0
+ },
+ "motor_2 | block_px": {
+  "d": 62.753,
+  "common": 0.0
+ },
+ "motor_3 | block_px": {
+  "d": 52.609,
+  "common": 0.0
+ },
+ "motor_4 | block_px": {
+  "d": 30.766,
+  "common": 0.0
+ },
+ "elrs_wire | block_px": {
+  "d": 33.699,
+  "common": 0.0
+ },
+ "cap | block_px": {
+  "d": 14.2,
+  "common": 0.0
+ },
+ "adapter | block_px": {
+  "d": 43.837,
+  "common": 0.0
+ },
+ "tail_pin | block_px": {
+  "d": 88.375,
+  "common": 0.0
+ },
+ "xiao_retainer | block_px": {
+  "d": 30.984,
+  "common": 0.0
+ },
+ "module_pcb | block_px": {
+  "d": 56.35,
+  "common": 0.0
+ },
+ "module_sensor | block_px": {
+  "d": 57.366,
+  "common": 0.0
+ },
+ "module_parts | block_px": {
+  "d": 57.366,
+  "common": 0.0
+ },
+ "m2_screw | block_px": {
+  "d": 52.494,
+  "common": 0.0
+ },
+ "wire_GND | block_px": {
+  "d": 48.128,
+  "common": 0.0
+ },
+ "wire_VIN | block_px": {
+  "d": 48.154,
+  "common": 0.0
+ },
+ "wire_SDA | block_px": {
+  "d": 48.173,
+  "common": 0.0
+ },
+ "wire_SCL | block_px": {
+  "d": 48.12,
+  "common": 0.0
+ },
+ "range_lead_trunk | block_px": {
+  "d": 2.163,
+  "common": 0.0
+ },
+ "xiao | block_px": {
+  "d": 18.524,
+  "common": 0.0
+ },
+ "plug_J6 | block_px": {
+  "d": 43.709,
+  "common": 0.0
+ },
+ "plug_J5 | block_px": {
+  "d": 41.242,
+  "common": 0.0
+ },
+ "plug_J3 | block_px": {
+  "d": 40.24,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | block_px": {
+  "d": 29.739,
+  "common": 0.0
+ },
+ "block_nx | block_px": {
+  "d": 22.8,
+  "common": 0.0
+ },
+ "pack_front | block_nx": {
+  "d": 5.882,
+  "common": 0.0
+ },
+ "pack_rear | block_nx": {
+  "d": 5.6,
+  "common": 0.0
+ },
+ "maixcam | block_nx": {
+  "d": 27.676,
+  "common": 0.0
+ },
+ "camera | block_nx": {
+  "d": 71.027,
+  "common": 0.0
+ },
+ "flow | block_nx": {
+  "d": 28.4,
+  "common": 0.0
+ },
+ "motor_1 | block_nx": {
+  "d": 62.753,
+  "common": 0.0
+ },
+ "motor_2 | block_nx": {
+  "d": 46.545,
+  "common": 0.0
+ },
+ "motor_3 | block_nx": {
+  "d": 30.766,
+  "common": 0.0
+ },
+ "motor_4 | block_nx": {
+  "d": 52.609,
+  "common": 0.0
+ },
+ "elrs_wire | block_nx": {
+  "d": 40.26,
+  "common": 0.0
+ },
+ "cap | block_nx": {
+  "d": 14.222,
+  "common": 0.0
+ },
+ "adapter | block_nx": {
+  "d": 69.63,
+  "common": 0.0
+ },
+ "tail_pin | block_nx": {
+  "d": 62.384,
+  "common": 0.0
+ },
+ "xiao_retainer | block_nx": {
+  "d": 30.984,
+  "common": 0.0
+ },
+ "module_pcb | block_nx": {
+  "d": 82.65,
+  "common": 0.0
+ },
+ "module_sensor | block_nx": {
+  "d": 83.666,
+  "common": 0.0
+ },
+ "module_parts | block_nx": {
+  "d": 83.666,
+  "common": 0.0
+ },
+ "m2_screw | block_nx": {
+  "d": 78.821,
+  "common": 0.0
+ },
+ "wire_GND | block_nx": {
+  "d": 74.377,
+  "common": 0.0
+ },
+ "wire_VIN | block_nx": {
+  "d": 74.383,
+  "common": 0.0
+ },
+ "wire_SDA | block_nx": {
+  "d": 74.399,
+  "common": 0.0
+ },
+ "wire_SCL | block_nx": {
+  "d": 74.373,
+  "common": 0.0
+ },
+ "range_lead_trunk | block_nx": {
+  "d": 26.099,
+  "common": 0.0
+ },
+ "xiao | block_nx": {
+  "d": 18.524,
+  "common": 0.0
+ },
+ "plug_J6 | block_nx": {
+  "d": 40.24,
+  "common": 0.0
+ },
+ "plug_J5 | block_nx": {
+  "d": 41.242,
+  "common": 0.0
+ },
+ "plug_J3 | block_nx": {
+  "d": 43.709,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | block_nx": {
+  "d": 23.674,
+  "common": 0.0
+ },
+ "block_px | block_nx": {
+  "d": 22.8,
+  "common": 0.0
+ },
+ "frame | carrier_pcb": {
+  "d": 1.163,
+  "common": 0.0
+ },
+ "pack_front | carrier_pcb": {
+  "d": 9.09,
+  "common": 0.0
+ },
+ "pack_rear | carrier_pcb": {
+  "d": 9.318,
+  "common": 0.0
+ },
+ "maixcam | carrier_pcb": {
+  "d": 30.0,
+  "common": 0.0
+ },
+ "camera | carrier_pcb": {
+  "d": 46.692,
+  "common": 0.0
+ },
+ "flow | carrier_pcb": {
+  "d": 5.36,
+  "common": 0.0
+ },
+ "motor_1 | carrier_pcb": {
+  "d": 50.895,
+  "common": 0.0
+ },
+ "motor_2 | carrier_pcb": {
+  "d": 50.895,
+  "common": 0.0
+ },
+ "motor_3 | carrier_pcb": {
+  "d": 21.433,
+  "common": 0.0
+ },
+ "motor_4 | carrier_pcb": {
+  "d": 21.433,
+  "common": 0.0
+ },
+ "elrs_wire | carrier_pcb": {
+  "d": 37.77,
+  "common": 0.0
+ },
+ "cap | carrier_pcb": {
+  "d": 10.888,
+  "common": 0.0
+ },
+ "adapter | carrier_pcb": {
+  "d": 44.923,
+  "common": 0.0
+ },
+ "tail_pin | carrier_pcb": {
+  "d": 63.166,
+  "common": 0.0
+ },
+ "xiao_retainer | carrier_pcb": {
+  "d": 0.09,
+  "common": 0.0
+ },
+ "module_pcb | carrier_pcb": {
+  "d": 56.25,
+  "common": 0.0
+ },
+ "module_sensor | carrier_pcb": {
+  "d": 57.301,
+  "common": 0.0
+ },
+ "module_parts | carrier_pcb": {
+  "d": 57.266,
+  "common": 0.0
+ },
+ "m2_screw | carrier_pcb": {
+  "d": 52.304,
+  "common": 0.0
+ },
+ "wire_GND | carrier_pcb": {
+  "d": 48.239,
+  "common": 0.0
+ },
+ "wire_VIN | carrier_pcb": {
+  "d": 48.3,
+  "common": 0.0
+ },
+ "wire_SDA | carrier_pcb": {
+  "d": 48.279,
+  "common": 0.0
+ },
+ "wire_SCL | carrier_pcb": {
+  "d": 48.195,
+  "common": 0.0
+ },
+ "range_lead_trunk | carrier_pcb": {
+  "d": 0.637,
+  "common": 0.0
+ },
+ "xiao | carrier_pcb": {
+  "d": 7.51,
+  "common": 0.0
+ },
+ "plug_J6 | carrier_pcb": {
+  "d": 0.39,
+  "common": 0.0
+ },
+ "plug_J5 | carrier_pcb": {
+  "d": 0.39,
+  "common": 0.0
+ },
+ "plug_J3 | carrier_pcb": {
+  "d": 0.39,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | carrier_pcb": {
+  "d": 26.332,
+  "common": 0.0
+ },
+ "block_px | carrier_pcb": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "block_nx | carrier_pcb": {
+  "d": 0.0,
+  "common": 0.0
+ },
+ "frame | carrier_parts": {
+  "d": 3.404,
+  "common": 0.0
+ },
+ "pack_front | carrier_parts": {
+  "d": 6.996,
+  "common": 0.0
+ },
+ "pack_rear | carrier_parts": {
+  "d": 8.842,
+  "common": 0.0
+ },
+ "maixcam | carrier_parts": {
+  "d": 37.15,
+  "common": 0.0
+ },
+ "camera | carrier_parts": {
+  "d": 50.756,
+  "common": 0.0
+ },
+ "flow | carrier_parts": {
+  "d": 11.948,
+  "common": 0.0
+ },
+ "motor_1 | carrier_parts": {
+  "d": 57.469,
+  "common": 0.0
+ },
+ "motor_2 | carrier_parts": {
+  "d": 57.469,
+  "common": 0.0
+ },
+ "motor_3 | carrier_parts": {
+  "d": 23.674,
+  "common": 0.0
+ },
+ "motor_4 | carrier_parts": {
+  "d": 23.674,
+  "common": 0.0
+ },
+ "elrs_wire | carrier_parts": {
+  "d": 42.184,
+  "common": 0.0
+ },
+ "cap | carrier_parts": {
+  "d": 9.346,
+  "common": 0.0
+ },
+ "adapter | carrier_parts": {
+  "d": 48.89,
+  "common": 0.0
+ },
+ "tail_pin | carrier_parts": {
+  "d": 66.924,
+  "common": 0.0
+ },
+ "xiao_retainer | carrier_parts": {
+  "d": 0.105,
+  "common": 0.0
+ },
+ "module_pcb | carrier_parts": {
+  "d": 58.97,
+  "common": 0.0
+ },
+ "module_sensor | carrier_parts": {
+  "d": 60.279,
+  "common": 0.0
+ },
+ "module_parts | carrier_parts": {
+  "d": 59.986,
+  "common": 0.0
+ },
+ "m2_screw | carrier_parts": {
+  "d": 55.009,
+  "common": 0.0
+ },
+ "wire_GND | carrier_parts": {
+  "d": 51.514,
+  "common": 0.0
+ },
+ "wire_VIN | carrier_parts": {
+  "d": 51.57,
+  "common": 0.0
+ },
+ "wire_SDA | carrier_parts": {
+  "d": 51.464,
+  "common": 0.0
+ },
+ "wire_SCL | carrier_parts": {
+  "d": 51.387,
+  "common": 0.0
+ },
+ "range_lead_trunk | carrier_parts": {
+  "d": 0.874,
+  "common": 0.0
+ },
+ "xiao | carrier_parts": {
+  "d": 0.025,
+  "common": 0.0
+ },
+ "plug_J6 | carrier_parts": {
+  "d": 0.035,
+  "common": 0.0
+ },
+ "plug_J5 | carrier_parts": {
+  "d": 0.035,
+  "common": 0.0
+ },
+ "plug_J3 | carrier_parts": {
+  "d": 0.035,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | carrier_parts": {
+  "d": 32.721,
+  "common": 0.0
+ },
+ "block_px | carrier_parts": {
+  "d": 4.862,
+  "common": 0.0
+ },
+ "block_nx | carrier_parts": {
+  "d": 4.862,
+  "common": 0.0
+ },
+ "frame | carrier_joints_1p5up_1p2down": {
+  "d": 2.527,
+  "common": 0.0
+ },
+ "pack_front | carrier_joints_1p5up_1p2down": {
+  "d": 7.5,
+  "common": 0.0
+ },
+ "pack_rear | carrier_joints_1p5up_1p2down": {
+  "d": 8.257,
+  "common": 0.0
+ },
+ "maixcam | carrier_joints_1p5up_1p2down": {
+  "d": 31.0,
+  "common": 0.0
+ },
+ "camera | carrier_joints_1p5up_1p2down": {
+  "d": 47.295,
+  "common": 0.0
+ },
+ "flow | carrier_joints_1p5up_1p2down": {
+  "d": 7.517,
+  "common": 0.0
+ },
+ "motor_1 | carrier_joints_1p5up_1p2down": {
+  "d": 53.026,
+  "common": 0.0
+ },
+ "motor_2 | carrier_joints_1p5up_1p2down": {
+  "d": 53.092,
+  "common": 0.0
+ },
+ "motor_3 | carrier_joints_1p5up_1p2down": {
+  "d": 29.553,
+  "common": 0.0
+ },
+ "motor_4 | carrier_joints_1p5up_1p2down": {
+  "d": 25.689,
+  "common": 0.0
+ },
+ "elrs_wire | carrier_joints_1p5up_1p2down": {
+  "d": 38.043,
+  "common": 0.0
+ },
+ "cap | carrier_joints_1p5up_1p2down": {
+  "d": 12.846,
+  "common": 0.0
+ },
+ "adapter | carrier_joints_1p5up_1p2down": {
+  "d": 45.479,
+  "common": 0.0
+ },
+ "tail_pin | carrier_joints_1p5up_1p2down": {
+  "d": 63.834,
+  "common": 0.0
+ },
+ "xiao_retainer | carrier_joints_1p5up_1p2down": {
+  "d": 22.995,
+  "common": 0.0
+ },
+ "module_pcb | carrier_joints_1p5up_1p2down": {
+  "d": 56.55,
+  "common": 0.0
+ },
+ "module_sensor | carrier_joints_1p5up_1p2down": {
+  "d": 57.619,
+  "common": 0.0
+ },
+ "module_parts | carrier_joints_1p5up_1p2down": {
+  "d": 57.566,
+  "common": 0.0
+ },
+ "m2_screw | carrier_joints_1p5up_1p2down": {
+  "d": 52.571,
+  "common": 0.0
+ },
+ "wire_GND | carrier_joints_1p5up_1p2down": {
+  "d": 48.611,
+  "common": 0.0
+ },
+ "wire_VIN | carrier_joints_1p5up_1p2down": {
+  "d": 48.653,
+  "common": 0.0
+ },
+ "wire_SDA | carrier_joints_1p5up_1p2down": {
+  "d": 48.595,
+  "common": 0.0
+ },
+ "wire_SCL | carrier_joints_1p5up_1p2down": {
+  "d": 48.531,
+  "common": 0.0
+ },
+ "range_lead_trunk | carrier_joints_1p5up_1p2down": {
+  "d": 0.0,
+  "common": 1.3854
+ },
+ "xiao | carrier_joints_1p5up_1p2down": {
+  "d": 11.582,
+  "common": 0.0
+ },
+ "plug_J6 | carrier_joints_1p5up_1p2down": {
+  "d": 36.923,
+  "common": 0.0
+ },
+ "plug_J5 | carrier_joints_1p5up_1p2down": {
+  "d": 33.702,
+  "common": 0.0
+ },
+ "plug_J3 | carrier_joints_1p5up_1p2down": {
+  "d": 32.155,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | carrier_joints_1p5up_1p2down": {
+  "d": 27.504,
+  "common": 0.0
+ },
+ "block_px | carrier_joints_1p5up_1p2down": {
+  "d": 0.75,
+  "common": 0.0
+ },
+ "block_nx | carrier_joints_1p5up_1p2down": {
+  "d": 0.7,
+  "common": 0.0
+ },
+ "frame | xiao": {
+  "d": 1.342,
+  "common": 0.0
+ },
+ "pack_front | xiao": {
+  "d": 18.65,
+  "common": 0.0
+ },
+ "pack_rear | xiao": {
+  "d": 18.791,
+  "common": 0.0
+ },
+ "maixcam | xiao": {
+  "d": 50.602,
+  "common": 0.0
+ },
+ "camera | xiao": {
+  "d": 56.527,
+  "common": 0.0
+ },
+ "flow | xiao": {
+  "d": 24.392,
+  "common": 0.0
+ },
+ "motor_1 | xiao": {
+  "d": 68.428,
+  "common": 0.0
+ },
+ "motor_2 | xiao": {
+  "d": 68.428,
+  "common": 0.0
+ },
+ "motor_3 | xiao": {
+  "d": 24.665,
+  "common": 0.0
+ },
+ "motor_4 | xiao": {
+  "d": 24.665,
+  "common": 0.0
+ },
+ "elrs_wire | xiao": {
+  "d": 52.89,
+  "common": 0.0
+ },
+ "cap | xiao": {
+  "d": 3.418,
+  "common": 0.0
+ },
+ "adapter | xiao": {
+  "d": 55.369,
+  "common": 0.0
+ },
+ "tail_pin | xiao": {
+  "d": 72.921,
+  "common": 0.0
+ },
+ "xiao_retainer | xiao": {
+  "d": 0.05,
+  "common": 0.0
+ },
+ "module_pcb | xiao": {
+  "d": 62.976,
+  "common": 0.0
+ },
+ "module_sensor | xiao": {
+  "d": 65.46,
+  "common": 0.0
+ },
+ "module_parts | xiao": {
+  "d": 64.116,
+  "common": 0.0
+ },
+ "m2_screw | xiao": {
+  "d": 59.827,
+  "common": 0.0
+ },
+ "wire_GND | xiao": {
+  "d": 57.654,
+  "common": 0.0
+ },
+ "wire_VIN | xiao": {
+  "d": 57.598,
+  "common": 0.0
+ },
+ "wire_SDA | xiao": {
+  "d": 57.364,
+  "common": 0.0
+ },
+ "wire_SCL | xiao": {
+  "d": 57.417,
+  "common": 0.0
+ },
+ "range_lead_trunk | xiao": {
+  "d": 11.139,
+  "common": 0.0
+ },
+ "plug_J6 | xiao": {
+  "d": 7.396,
+  "common": 0.0
+ },
+ "plug_J5 | xiao": {
+  "d": 7.926,
+  "common": 0.0
+ },
+ "plug_J3 | xiao": {
+  "d": 7.396,
+  "common": 0.0
+ },
+ "elrs_coax_r6 | xiao": {
+  "d": 45.311,
+  "common": 0.0
+ },
+ "block_px | xiao": {
+  "d": 18.524,
+  "common": 0.0
+ },
+ "block_nx | xiao": {
+  "d": 18.524,
+  "common": 0.0
+ },
+ "frame | elrs_coax_r6": {
+  "d": 1.073,
+  "common": 0.0
+ },
+ "pack_front | elrs_coax_r6": {
+  "d": 8.132,
+  "common": 0.0
+ },
+ "pack_rear | elrs_coax_r6": {
+  "d": 8.888,
+  "common": 0.0
+ },
+ "maixcam | elrs_coax_r6": {
+  "d": 5.208,
+  "common": 0.0
+ },
+ "camera | elrs_coax_r6": {
+  "d": 48.793,
+  "common": 0.0
+ },
+ "flow | elrs_coax_r6": {
+  "d": 23.158,
+  "common": 0.0
+ },
+ "motor_1 | elrs_coax_r6": {
+  "d": 28.4,
+  "common": 0.0
+ },
+ "motor_2 | elrs_coax_r6": {
+  "d": 32.427,
+  "common": 0.0
+ },
+ "motor_3 | elrs_coax_r6": {
+  "d": 59.469,
+  "common": 0.0
+ },
+ "motor_4 | elrs_coax_r6": {
+  "d": 65.262,
+  "common": 0.0
+ },
+ "elrs_wire | elrs_coax_r6": {
+  "d": 0.0,
+  "common": 0.3061
+ },
+ "cap | elrs_coax_r6": {
+  "d": 0.232,
+  "common": 0.0
+ },
+ "adapter | elrs_coax_r6": {
+  "d": 48.012,
+  "common": 0.0
+ },
+ "tail_pin | elrs_coax_r6": {
+  "d": 70.631,
+  "common": 0.0
+ },
+ "xiao_retainer | elrs_coax_r6": {
+  "d": 60.924,
+  "common": 0.0
+ },
+ "module_pcb | elrs_coax_r6": {
+  "d": 65.925,
+  "common": 0.0
+ },
+ "module_sensor | elrs_coax_r6": {
+  "d": 70.536,
+  "common": 0.0
+ },
+ "module_parts | elrs_coax_r6": {
+  "d": 67.427,
+  "common": 0.0
+ },
+ "m2_screw | elrs_coax_r6": {
+  "d": 70.991,
+  "common": 0.0
+ },
+ "wire_GND | elrs_coax_r6": {
+  "d": 63.511,
+  "common": 0.0
+ },
+ "wire_VIN | elrs_coax_r6": {
+  "d": 63.361,
+  "common": 0.0
+ },
+ "wire_SDA | elrs_coax_r6": {
+  "d": 63.738,
+  "common": 0.0
+ },
+ "wire_SCL | elrs_coax_r6": {
+  "d": 63.89,
+  "common": 0.0
+ },
+ "range_lead_trunk | elrs_coax_r6": {
+  "d": 34.503,
+  "common": 0.0
+ },
+ "xiao | elrs_coax_r6": {
+  "d": 45.311,
+  "common": 0.0
+ },
+ "plug_J6 | elrs_coax_r6": {
+  "d": 70.312,
+  "common": 0.0
+ },
+ "plug_J5 | elrs_coax_r6": {
+  "d": 70.425,
+  "common": 0.0
+ },
+ "plug_J3 | elrs_coax_r6": {
+  "d": 71.32,
+  "common": 0.0
+ },
+ "block_px | elrs_coax_r6": {
+  "d": 29.739,
+  "common": 0.0
+ },
+ "block_nx | elrs_coax_r6": {
+  "d": 23.674,
+  "common": 0.0
+ }
+}

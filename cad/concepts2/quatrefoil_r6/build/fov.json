@@ -1,0 +1,37 @@
+{
+ "camera_tilt_0": {
+  "rays": 27675,
+  "blocked": 0,
+  "pct": 0.0
+ },
+ "camera_tilt_5": {
+  "rays": 27675,
+  "blocked": 0,
+  "pct": 0.0
+ },
+ "camera_tilt_10": {
+  "rays": 27675,
+  "blocked": 0,
+  "pct": 0.0
+ },
+ "camera_tilt_15": {
+  "rays": 27675,
+  "blocked": 0,
+  "pct": 0.0
+ },
+ "camera_tilt_20": {
+  "rays": 27675,
+  "blocked": 0,
+  "pct": 0.0
+ },
+ "range_45x45": {
+  "rays": 22869,
+  "blocked": 0,
+  "pct": 0.0
+ },
+ "flow_down_42deg_cone": {
+  "rays": 485,
+  "blocked": 0,
+  "pct": 0.0
+ }
+}

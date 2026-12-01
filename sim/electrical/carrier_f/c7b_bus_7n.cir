@@ -1,0 +1,55 @@
+PURSUIT-1 carrier c7b: peak bus at a full 4.35 V cell, running and braking at the 24 A limit (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7b_bus.cir
+* Braking is the ESC's pulse train with its sign reversed: 24 A returned to the bus at 0.70 duty, an upper case (est).
+* The packs stay connected. With no pack on the bus the bank cannot absorb the rotor energy at any size in this range.
+.param ltrser=0 voc1=4.35 voc2=4.35 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.include net/carrier_path_7n.inc
+.include ../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+foreach cb 880u 1320u
+alterparam cbk = $cb
+foreach md 24 -24
+alterparam ib = $md
+foreach k 1 2 3 4
+  if $k = 1
+    alterparam r2c = 1u
+    alterparam stg = 0
+    alterparam fk1 = 1
+    alterparam fk2 = 1
+    alterparam fk3 = 1
+  end
+  if $k = 2
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+  end
+  if $k = 3
+    alterparam r2c = 1e9
+    alterparam stg = 0
+    alterparam fk1 = 1
+    alterparam fk2 = 1
+    alterparam fk3 = 1
+  end
+  if $k = 4
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+  end
+  reset
+  tran 50n 8m 0 50n
+  meas tran vbk max v(vbat) from=1m to=8m
+  meas tran vav max v(pav) from=1m to=8m
+  meas tran vpk max v(pad) from=1m to=8m
+  echo "result: bank $cb mode $md case $k: bank peak $&vbk V, pads 1 us peak $&vav V, pads raw peak $&vpk V"
+end
+end
+end
+.endc
+.end

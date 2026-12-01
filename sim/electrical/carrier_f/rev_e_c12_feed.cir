@@ -1,0 +1,137 @@
+PURSUIT-1 carrier release e: fitted MaixCAM feed, c8 worst transient (design calculation)
+* Run from sim/electrical/carrier: ngspice -b rev_e_c12_feed.cir
+.param lw5=25n ltrser=0 vpad=3.30 vref=5.00 fc5=10k dsel=1 t33=0 aq3=2.2 vos=3.9m ppk=2.0
+.include ../net/models.inc
+.include net/rev_e_models.inc
+.include net/rev_e_rail_fit.inc
+.include net/rev_e_feed_fit.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     PULSE(0.305 0.545 1m 10u 10u 2m 100)
+Vpm    pmn   0     PULSE(1.2 {ppk} 6m 10u 10u 5m 100)
+Bdf    df    0     V = V(fa) - V(fk)
+Rdf    df    0     1e6
+Bsg    vsg   0     V = V(fk) - V(g1)
+Rsg    vsg   0     1e6
+.options numdgt=7 itl1=1000 itl6=200 gminsteps=50
+.temp 0
+.control
+set noaskquit
+alterparam aq3 = 2.2
+alterparam ppk = 2.0
+alterparam vref = 4.90
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 1 (largest drop, Q12 20 mV strong) set point 4.90 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 2.2
+alterparam ppk = 2.0
+alterparam vref = 5.00
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 1 (largest drop, Q12 20 mV strong) set point 5.00 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 2.2
+alterparam ppk = 2.0
+alterparam vref = 5.10
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 1 (largest drop, Q12 20 mV strong) set point 5.10 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 1.0
+alterparam ppk = 2.0
+alterparam vref = 4.90
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 2 (matched pair) set point 4.90 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 1.0
+alterparam ppk = 2.0
+alterparam vref = 5.00
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 2 (matched pair) set point 5.00 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 1.0
+alterparam ppk = 2.0
+alterparam vref = 5.10
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 2 (matched pair) set point 5.10 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 2.2
+alterparam ppk = 2.5
+alterparam vref = 4.90
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 3 (largest drop, 2.5 W peak) set point 4.90 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 2.2
+alterparam ppk = 2.5
+alterparam vref = 5.00
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 3 (largest drop, 2.5 W peak) set point 5.00 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+alterparam aq3 = 2.2
+alterparam ppk = 2.5
+alterparam vref = 5.10
+reset
+tran 1u 14m 0 1u
+meas tran v5min min v(v5) from=0.5m to=14m
+meas tran mxmin min v(mx) from=0.5m to=14m
+meas tran mxend find v(mx) at=10.9m
+meas tran dfpk find v(df) at=10.9m
+meas tran xvmin min v(xvin) from=0.5m to=14m
+meas tran flmin min v(fl) from=0.5m to=14m
+meas tran vgmax max v(vsg) from=0.5m to=14m
+echo "result: feed 3 (largest drop, 2.5 W peak) set point 5.10 V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V; feed drop at peak $&dfpk V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; source to gate highest $&vgmax V"
+.endc
+.end

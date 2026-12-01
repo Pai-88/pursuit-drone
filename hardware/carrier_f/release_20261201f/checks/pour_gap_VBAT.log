@@ -1,0 +1,15 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+carrier.kicad_pcb  pour /VBAT  intended gap 0.200 mm
+  pad/layer pairs with pour copper within 1 mm: 9
+  most common gaps (mm x count): 0.301 x3, 0.610 x2, 0.950 x2, 0.525 x1, 0.547 x1
+  below intended: 0 across 0 footprints
+     0.301 mm  C3.2    F.Cu   GND
+     0.301 mm  C4.2    F.Cu   GND
+     0.301 mm  WP4.1    F.Cu   GND
+     0.525 mm  F4.2    F.Cu   /5V_F4
+     0.547 mm  F4.1    F.Cu   /5V_IN
+     0.610 mm  Q11.2    F.Cu   /5V_IN
+     0.610 mm  Q12.2    F.Cu   /5V_CAM
+     0.950 mm  C1.2    F.Cu   GND
+     0.950 mm  C2.2    F.Cu   GND
+  RESULT: PASS

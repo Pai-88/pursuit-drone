@@ -1,0 +1,71 @@
+{
+ "P3_tray_r6": {
+  "parts": [
+   "tray_r6",
+   "camera_adapter",
+   "xiao_retainer",
+   "tail_pin",
+   "block_px",
+   "block_nx"
+  ],
+  "sources": {
+   "block_px": "cad/concepts2/quatrefoil_r6/quatrefoil_r6_block_px.stl",
+   "block_nx": "cad/concepts2/quatrefoil_r6/quatrefoil_r6_block_nx.stl",
+   "tray_r6": "cad/concepts2/quatrefoil_r6/quatrefoil_r6_tray.stl",
+   "camera_adapter": "cad/concepts2/quatrefoil_r3/quatrefoil_r3_camera_adapter.stl",
+   "xiao_retainer": "cad/concepts2/quatrefoil_r3/quatrefoil_r3_xiao_retainer.stl",
+   "tail_pin": "cad/concepts2/quatrefoil_r3/quatrefoil_r3_tail_pin.stl"
+  },
+  "time": "59m 34s",
+  "grams": 10.21,
+  "filament_mm": 3424.0,
+  "support_g": 3.94,
+  "grams_by_feature": {
+   "Bottom surface": 0.25,
+   "Bridge": 0.05,
+   "Gap infill": 0.0,
+   "Inner wall": 1.26,
+   "Internal solid infill": 0.79,
+   "Outer wall": 3.16,
+   "Overhang wall": 0.21,
+   "Support": 3.66,
+   "Support interface": 0.28,
+   "Top surface": 0.46
+  },
+  "slicer_used_g": [
+   "10.38"
+  ],
+  "slicer_prediction_s": [
+   "3574"
+  ],
+  "bed_type": "Textured PEI Plate",
+  "bed": [
+   "0",
+   "55"
+  ],
+  "bed_55": true,
+  "nozzle": [
+   "0",
+   "140",
+   "200",
+   "220"
+  ],
+  "p1s_start": true,
+  "layer_height": "0.2",
+  "filament": [
+   "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+  ],
+  "warnings_slice_info": [],
+  "warnings_log": [],
+  "slicer_result": {
+   "error": "Success.",
+   "return_code": 0,
+   "warning_message": [
+    ""
+   ],
+   "total_prediction_s": [
+    3574.04296875
+   ]
+  }
+ }
+}

@@ -1,0 +1,67 @@
+PURSUIT-1 carrier c7: ripple on the 4 x 330 uF bank against the ESC's PWM (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7_bank.cir
+* Hover 8.7 A, burst 24 A (the one limit), 96 kHz, cell 3.60 V or 3.30 V. Cases: two or one pack, clocks in phase or drifting.
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.include net/carrier_path_7n.inc
+.include ../net/esc_pwm.inc
+* a 1 us average of the pad voltage: the 30 ns spike peaks depend on each program's time step
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+foreach vc 3.60 3.30
+alterparam voc1 = $vc
+alterparam voc2 = $vc
+foreach ibv 24
+alterparam ib = $ibv
+foreach k 1 2 3 4
+  if $k = 1
+    alterparam r2c = 1u
+    alterparam stg = 0
+    alterparam fk1 = 1
+    alterparam fk2 = 1
+    alterparam fk3 = 1
+  end
+  if $k = 2
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+  end
+  if $k = 3
+    alterparam r2c = 1e9
+    alterparam stg = 0
+    alterparam fk1 = 1
+    alterparam fk2 = 1
+    alterparam fk3 = 1
+  end
+  if $k = 4
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+  end
+  reset
+  tran 50n 12m 0 50n
+  meas tran pph pp v(pav) from=1m to=2m
+  meas tran ppb pp v(pav) from=10m to=12m
+  meas tran vmin min v(pav) from=2m to=12m
+  meas tran vmn avg v(pav) from=10m to=12m
+  meas tran hmn avg v(pav) from=1m to=2m
+  meas tran hmin min v(pav) from=1m to=2m
+  meas tran vmax max v(pad) from=1m to=12m
+  meas tran vavg max v(pav) from=1m to=12m
+  let lkv = v(vbat) - v(pad)
+  meas tran lkmax max lkv from=10m to=12m
+  meas tran irh rms i(Vibk) from=1m to=2m
+  meas tran irb rms i(Vibk) from=10m to=12m
+  let ph = irh/4
+  let pb = irb/4
+  echo "result: cell $vc burst $ibv A case $k: pad ripple $&pph V hover, $&ppb V burst; pad lowest $&vmin V, burst mean $&vmn V, hover mean $&hmn V, hover lowest $&hmin V, highest $&vavg V (raw spike $&vmax V); bank $&irh A hover, $&irb A burst; each part $&ph A, $&pb A; lead drop peak $&lkmax V"
+end
+end
+end
+.endc
+.end

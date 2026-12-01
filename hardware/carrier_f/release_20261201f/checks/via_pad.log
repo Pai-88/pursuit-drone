@@ -1,0 +1,3 @@
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+72 vias x 99 SMD pads: 0 close but harmless, 0 FAIL (limit 0.10 mm)
+via-pad: PASS

@@ -1,0 +1,6 @@
+carrier.kicad_pcb  net GND
+  reference plane: B.Cu 712.2 mm2
+  objects: 11 pour polygons, 16 pads, 10 tracks, 34 vias
+  pour fragments off the plane: 0
+  pads off the plane: 0
+  RESULT: PASS

@@ -1,4 +1,4 @@
-# PURSUIT-1: build of the Quatrefoil r3 aircraft on carrier rev A
+# PURSUIT-1: build of the Quatrefoil r6 aircraft on carrier rev F
 
 From printed parts to the first tethered hover. Each stage ends with a check; start the next only after it passes.
 Nothing in this document is bought, printed, built, powered or flown, and no maker has made the carrier.
@@ -10,9 +10,9 @@ otherwise. [SIM-nn pending] marks a number the simulations still owe (DEPLOY_COR
 | What | Where |
 |----|----|
 | Spec, gates, steps 1 to 21 | [deploy/DEPLOY_CORE.md](deploy/DEPLOY_CORE.md) section 7 |
-| Parts and order | [BOM.csv](BOM.csv), deploy/ORDER_LEAN.md release e |
-| Body | `cad/concepts2/quatrefoil_r3/` (frame, cap, tray, camera adapter, tail pin, XIAO retainer); range mount from `cad/concepts2/quatrefoil_r4/` |
-| Carrier | Release e, `hardware/carrier/release_20261129e/` (board md5 54d113cb6e464a79e08ad346d1ff8e39); fallback release d, `release_20261123d/` (md5 0b73f20c1094bf061182c011eab71307). [RELEASE.md](../hardware/carrier/RELEASE.md), [bringup.md](../hardware/carrier/bringup.md) |
+| Parts and order | [BOM.csv](BOM.csv), deploy/ORDER_LEAN.md, carrier release f |
+| Body | `cad/concepts2/quatrefoil_r6/`: tray and two corner blocks (new), frame, cap, camera adapter, tail pin, XIAO retainer (r5 files). Range mount from `cad/concepts2/quatrefoil_r4/`. Steps below that name r3 or r5 files: the r6 part of the same name |
+| Carrier | Release f, `hardware/carrier_f/release_20261201f/` (board md5 ec8d2477074f802239f8b588ac9de852), not ordered. [RELEASE.md](../hardware/carrier_f/RELEASE.md), [bringup.md](../hardware/carrier_f/bringup.md). Release e does not fit the Matrix: do not use it |
 | Motor test | [deploy/MOTOR_TEST.md](deploy/MOTOR_TEST.md) |
 | Betaflight CLI | [deploy/betaflight_matrix1s.txt](deploy/betaflight_matrix1s.txt) |
 
@@ -194,7 +194,7 @@ Conditional (PCB_SPEC section 11): +12 if the motor rule stands, +2 if the facto
 
 1. Visual, unpowered (`bringup.md` section 1). Capacitor polarity: the black band, the negative side, toward -X on C1
    and C3 and +X on C2 and C4, the outer edges; the silk chamfers (the + side) toward the board centre line. D1's
-   cathode band toward -X; Q10's single lead toward the fork; Q11's and Q12's single leads toward -X; R10 (680 ohm) on
+   cathode band toward -X; Q10's single lead toward the tongue; Q11's and Q12's single leads toward -X; R10 (680 ohm) on
    the +X side, R11 (3.3k) on the -X side. No bridge on X1, X2, J3, J5 or J6; F1 and F2 marked 20 A; F3 to F5 empty,
    their bridges intact; JP2 open; C5 (220 pF) fitted.
 2. Meter, nothing plugged in: the ten checks of `bringup.md` section 2.
@@ -352,7 +352,7 @@ brings out no pad for XIAO D2 (`design.py`, X2 pin 3), and D2 stays unpulled (`b
 6. Bench mask: send `m` in an empty room, props off. Then gate R5: in an empty room no unmasked zone reads under
    0.5 m. The CAD field check finds no ray of the 45 x 45 deg field blocked (calc, `quatrefoil_r3/build/fov.json`).
 
-## 4. Assembly (Quatrefoil r3, r4 tray)
+## 4. Assembly (Quatrefoil r6 tray and blocks, r5 frame and cap)
 
 x forward, y left, z up, as in `r3_layout.py`. The tray is the service floor and closes the frame from below; the cap
 closes the pack hatch on top.
@@ -364,12 +364,15 @@ closes the pack hatch on top.
    lens sits 35.0 mm ahead of the motor centre (spec, `r3_layout.py`).
 3. MaixCAM into the tray's rails from the +y end; the frame wall closes that end when the tray goes in.
 4. Range module on its mount (section 3c step 2).
-5. Carrier and Matrix on the tray posts: carrier slots H1 to H4 on the four 25.5 mm posts, the Matrix on its dampers
-   above, arrow forward (+x, toward the camera), M1.4 x 5 self-tappers from above. Check they engage 2.5 mm or more;
-   otherwise use M1.4 x 6 (PCB_SPEC section 15), which ORDER_LEAN.md does not list. The Matrix sits 2.0 mm (spec) toward
-   +y of the motor centre, a shift with no `align_board` line (CLI file). Stop if the real board's antenna exit does not
-   reach the ELRS guide with the arrow forward: PCB_SPEC section 9 then turns the Matrix in 90 deg steps and sets
-   `align_board_yaw`, which neither the r3 layout nor the CLI file carries. Seat the XIAO (section 3 step 9), then the
+5. Carrier and Matrix (release f, body r6, `cad/concepts2/quatrefoil_r6/README.md`). **Measure the real Matrix first**: holes,
+   outline, part and plug heights, which face its lead leaves, motor lead length. The four motor plugs and the USB plug go in
+   from below. Matrix component side up, **arrow to the rear left**, on two fixed +y posts and the two loose corner blocks for
+   the -y posts; M1.4 x 6 from above, M1.4 x 3 from below into the blocks. The blocks' hooks hold the carrier's front edge,
+   H5 and H6 its other end. Motor plugs: 1 rear right to ESC4, 2 front right to ESC3, 3 rear left to ESC2, 4 front left to
+   ESC1. **50 mm motor leads (spec) do not reach one socket (51.5 mm in plan before slack) and leave 4.3 and 7.2 mm on two
+   others (calc): extend the short ones by about 15 mm.** Solder the BAT pair from below: BAT+ is the right pad (X 3.3), BAT-
+   the left (X -0.9), the other way round from release e. Read "rev F" on the board first. Then the two props-off checks of
+   the CLI file's board alignment block. Seat the XIAO (section 3 step 9), then the
    XIAO retainer with its feet on H5 and H6 under the two tail screws. Check the H5 and H6 posts against the J6 and J3
    solder fillets (RELEASE.md). Thread and solder the range wires (section 3c step 3).
 6. Camera: the GC4653 in portrait on the camera adapter, 0.5 mm foam tape between plate and board back, the adapter's
