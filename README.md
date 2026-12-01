@@ -92,6 +92,9 @@ No laptop, Wi-Fi or video link is in the loop while the aircraft is armed. Detai
 
 ## 4 Safety computer
 
+<p align="center"><img src="docs/media/hero/13_flight_states.jpg" width="92%" alt="Flight states of the safety computer"></p>
+<p align="center"><sub>Flight states and transitions. The later range shield and keep-out act on every state and are not drawn.</sub></p>
+
 - PlatformIO firmware for the XIAO ESP32-S3: take-off and landing ramps, height and flow hold, link-loss policy, battery rules, and a shield that will not approach faster than it can stop.
 - 414 host tests (test). Each fix has a test that fails without it; a million-state property check covers the keep-out braking rule (sim).
 - One wire protocol, generated from [protocol.py](vision/pursuit/protocol.py), with byte vectors shared between C++ and Python.
