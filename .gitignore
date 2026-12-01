@@ -62,6 +62,7 @@ fp-info-cache
 Thumbs.db
 *.swp
 *~
+*.code-workspace
 
 # ---------------------------------------------------------------- secrets --
 # The SoftAP passphrase. Anything joined to the drone's network can send it
