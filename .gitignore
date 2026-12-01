@@ -81,7 +81,6 @@ skidl_REPL.log
 # ------------------------------------------------------- local-only files --
 # Local tool configuration, the SKiDL plugin's pipeline state, and the
 # LinkedIn carousel (social media, not engineering). Kept locally.
-.claude/
 AGENTS.md
 pipeline_state.json
 docs/media/linkedin/
