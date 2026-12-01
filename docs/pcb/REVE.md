@@ -1,5 +1,7 @@
 # Rev E: a plain rectangular flight-controller board, built outside China (2026-10-03)
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 **Why.** JLCPCB cancelled rev D on 2026-10-02: "drone-related sensitive information", drone
 applications under "stricter regulatory oversight". Rev E is made openly, as a drone board, by a maker
 outside China (UK: PCB Train / Newbury Electronics; EU: Aisler, Eurocircuits). Those makers price by

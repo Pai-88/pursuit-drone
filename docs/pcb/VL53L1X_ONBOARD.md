@@ -1,5 +1,7 @@
 # Putting a bare VL53L1X on the board: researched, and not done
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 Researched 2026-08-22 against **ST DocID031281 Rev 3** (29-Nov-2018), read from
 the PDF rather than from search summaries. The conclusion is **do not do this**,
 but the pin map below is datasheet-confirmed and is here so nobody researches it

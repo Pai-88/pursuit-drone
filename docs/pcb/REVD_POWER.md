@@ -1,5 +1,7 @@
 # Rev D power section: design note
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 Status: **proposed, not drawn, not gated.** Nothing here is on a board yet.
 
 Rev D exists to fix one thing: **the flight controller browns out before the

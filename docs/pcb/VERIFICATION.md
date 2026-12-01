@@ -1,5 +1,7 @@
 # PURSUIT-1 verification log
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 Every gate below was run against the final `hardware/pursuit.kicad_pcb`
 (KiCad 10.0.4) before the gerbers in `gerbers/fab/` were exported.
 

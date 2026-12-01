@@ -1,5 +1,7 @@
 # Building PURSUIT-1
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 Ordering, assembly, the two requirements the board places on the firmware, first
 power-up, deliberate design compromises, and the mass budget. The step-by-step
 bring-up with its sign-off table is [`BRINGUP.md`](BRINGUP.md).

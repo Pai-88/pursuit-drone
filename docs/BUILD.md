@@ -10,7 +10,7 @@ otherwise. [SIM-nn pending] marks a number the simulations still owe (DEPLOY_COR
 | What | Where |
 |----|----|
 | Spec, gates, steps 1 to 21 | [deploy/DEPLOY_CORE.md](deploy/DEPLOY_CORE.md) section 7 |
-| Parts and order | [BOM.csv](BOM.csv), [deploy/ORDER_LEAN.md](deploy/ORDER_LEAN.md) release e |
+| Parts and order | [BOM.csv](BOM.csv), deploy/ORDER_LEAN.md release e |
 | Body | `cad/concepts2/quatrefoil_r3/` (frame, cap, tray, camera adapter, tail pin, XIAO retainer); range mount from `cad/concepts2/quatrefoil_r4/` |
 | Carrier | Release e, `hardware/carrier/release_20261129e/` (board md5 54d113cb6e464a79e08ad346d1ff8e39); fallback release d, `release_20261123d/` (md5 0b73f20c1094bf061182c011eab71307). [RELEASE.md](../hardware/carrier/RELEASE.md), [bringup.md](../hardware/carrier/bringup.md) |
 | Motor test | [deploy/MOTOR_TEST.md](deploy/MOTOR_TEST.md) |

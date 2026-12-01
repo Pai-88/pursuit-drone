@@ -1,6 +1,6 @@
 /* PURSUIT-1 board configuration.
  *
- * Pin numbers are the ESP32-S3 GPIO numbers, taken from scripts/design.py,
+ * Pin numbers are the ESP32-S3 GPIO numbers, taken from archive/pcb_airframe/scripts/design.py,
  * which is the canonical netlist the PCB was generated from. The XIAO silk
  * labels (D0, D1, ...) are given alongside because that is what is printed on
  * the module, and they are NOT the same numbers.

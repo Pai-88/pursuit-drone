@@ -1,5 +1,7 @@
 # PURSUIT-1: full defect audit and the path to "best person-follower"
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 Audited 2026-08-30 across 8 domains: power, motor drive, sensors/I2C,
 connectors/assembly, layout/RF, firmware safety, link, vision intelligence.
 Every finding below was verified against the cited file: claims that did not

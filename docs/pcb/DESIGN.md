@@ -1,5 +1,7 @@
 # PURSUIT-1: Person-Following PCB-Frame Micro Quad
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 The PCB **is** the airframe: a 4-layer 1.6 mm FR4 X-frame carrying a Seeed XIAO
 ESP32S3 Sense (flight controller + camera + Wi-Fi), an ICM-42688-P IMU, four
 brushed-motor MOSFET stages, and a belly header for a VL53L1X time-of-flight

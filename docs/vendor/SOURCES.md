@@ -33,24 +33,24 @@ provenance of every non-obvious constant is traceable:
   and the ~45 ms gyro settling time all come from the ICM-42688-P datasheet
   rev 1.7, section 14. The big-endian detail is the one that matters: read
   little-endian, the values look like plausible noise.
-- **`C6`/`C7` marked DNF, `scripts/design.py`**, the SGM6029 datasheet's
+- **`C6`/`C7` marked DNF, `archive/pcb_airframe/scripts/design.py`**, the SGM6029 datasheet's
   maximum output capacitance is the reason those two pads are populated in the
   footprint but deliberately not fitted.
-- **Boost converter, U3 in `scripts/design.py`**, the pin order (1 SW, 2 GND,
+- **Boost converter, U3 in `archive/pcb_airframe/scripts/design.py`**, the pin order (1 SW, 2 GND,
   3 FB, 4 EN, 5 VIN, 6 NC), the 0.600 V feedback reference that makes
   100k/15k come out at 4.60 V, the undervoltage lockout window, and the fact
   that the part is non-synchronous (so D5 is required, not optional) come from
   the Natlinear LN2220 datasheet rev 1.0. The feedback reference is the one
   constant that would put about 10 V on the module if it were wrong, which is
   why bring-up meters the rail before the XIAO is fitted.
-- **Reverse-polarity P-FET, Q5 in `scripts/design.py`**: the pin map (1 to 3
+- **Reverse-polarity P-FET, Q5 in `archive/pcb_airframe/scripts/design.py`**: the pin map (1 to 3
   source, 4 gate, 5 to 8 and the exposed pad drain) and the 0.65 mm pitch of
   the DFN 3x3 package come from the AON7407 datasheet. The land pattern in
-  `scripts/footprints.py` is JLCPCB's own footprint for the part (EasyEDA
+  `archive/pcb_airframe/scripts/footprints.py` is JLCPCB's own footprint for the part (EasyEDA
   `DFN-8_L3.0-W3.0-P0.65-BL`, read from their component API for C176756).
 - **Camera pin assignments, `firmware/src/camera.cpp`**: from the XIAO
   ESP32S3 Sense expansion schematic. These are on the module's internal
-  connector, which is why they do not appear in `scripts/design.py`.
+  connector, which is why they do not appear in `archive/pcb_airframe/scripts/design.py`.
 - **The microSD pin conflict**: the Sense expansion wires its card socket to
   D8/D9/D10, which this board uses for M4 PWM, the IMU interrupt and the LED.
   That conflict is why the blackbox logs to PSRAM instead of a card.

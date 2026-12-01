@@ -11,7 +11,7 @@
 namespace {
 
 /* XIAO ESP32S3 Sense camera pins. These are on the module's own internal
- * connector, which is why none of them appear in scripts/design.py: the
+ * connector, which is why none of them appear in archive/pcb_airframe/scripts/design.py: the
  * board never routes them. */
 constexpr int PIN_XCLK  = 10;
 constexpr int PIN_SIOD  = 40;

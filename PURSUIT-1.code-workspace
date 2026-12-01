@@ -2,9 +2,9 @@
   "folders": [
     { "name": "PURSUIT-1 (root)", "path": "." },
     { "name": "firmware  (ESP32-S3, PlatformIO)", "path": "firmware" },
-    { "name": "vision  (laptop: detection, follow, link)", "path": "vision" },
+    { "name": "vision  (MaixCAM and laptop: detection, follow, link)", "path": "vision" },
     { "name": "sim  (SIL, flight model, CFD)", "path": "sim" },
-    { "name": "hardware  (KiCad rev E.1)", "path": "hardware" },
+    { "name": "hardware  (KiCad carrier rev A)", "path": "hardware" },
     { "name": "docs  (requirements, FMEA, test cards)", "path": "docs" }
   ],
   "settings": {
@@ -12,7 +12,7 @@
       "**/.pio": true, "**/__pycache__": true, "**/.pytest_cache": true, "**/.DS_Store": true,
       "**/*.dylib": true, "sim/duct_cfd/cases/*/processor*": true
     },
-    "search.exclude": { "sim/duct_cfd/cases": true, "gerbers/fab": true, "**/.venv": true },
+    "search.exclude": { "sim/duct_cfd/cases": true, "archive": true, "**/.venv": true },
     "python.defaultInterpreterPath": "${workspaceFolder}/vision/.venv/bin/python",
     "python.testing.pytestEnabled": true,
     "python.testing.pytestArgs": ["vision/tests", "sim/sil", "sim/flight"],

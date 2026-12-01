@@ -1,5 +1,7 @@
 # PURSUIT-1 bring-up
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 `VERIFICATION.md` is what was checked **before** the gerbers went out. This is
 what gets checked **after** the boards come back, on the physical article, in
 an order chosen so that no step can destroy the one after it.

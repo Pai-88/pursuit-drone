@@ -1,5 +1,7 @@
 # Flying the rev A board with an off-the-shelf booster (plan, 2026-10-03)
 
+> Archived PCB airframe, not the current aircraft. Files: [archive/pcb_airframe](../../archive/pcb_airframe).
+
 **Why.** JLCPCB refused rev D on 2026-10-02 ("drone-related sensitive information", stricter
 regulatory oversight). Rev A's one fatal flaw was power, not logic: the XIAO is fed straight from
 the pack through J4, so its 3V3 buck browns out near 3.5 V while the motors pull the pack below that.

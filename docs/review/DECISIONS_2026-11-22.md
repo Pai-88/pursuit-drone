@@ -3,7 +3,7 @@
 The owner's instructions on 22 November 2026: follow the design review and the clean-sheet design studies of 21 November
 ("listen to them"), and keep the whole build at about GBP 200 while making it the best follow aircraft that money
 buys. This note records what that settles. The design is [FRONTIER_2026-11-21.md](FRONTIER_2026-11-21.md) (the
-onboard design, called PURSUIT-1F there) with the changes below; the order is [../deploy/ORDER_LEAN.md](../deploy/ORDER_LEAN.md),
+onboard design, called PURSUIT-1F there) with the changes below; the order is ../deploy/ORDER_LEAN.md,
 tagged `order-2026-11-22`.
 
 ## 1. What changes from FRONTIER_2026-11-21.md
@@ -46,7 +46,7 @@ airflow change is proved.
 
 ## 4. The Neo 2 and same-budget study (22 Nov, evening)
 
-[NEO2_STUDY_2026-11-22.md](NEO2_STUDY_2026-11-22.md) judged the order against the DJI Neo 2 and against four
+NEO2_STUDY_2026-11-22.md judged the order against the DJI Neo 2 and against four
 same-budget concepts, with three judges: frontier capability, value per pound and per gram, and safety near people
 indoors. Under the owner's rule to follow the design review, the majority verdict stands:
 

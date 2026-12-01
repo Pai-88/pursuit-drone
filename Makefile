@@ -21,10 +21,10 @@ HWDIR   ?= $(HOME)/hw/scripts
 help:
 	@echo "make            everything that needs no hardware and no weights"
 	@echo "make counts     run the host suites and print their test counts"
-	@echo "make vision     Python suite for the off-board stack"
+	@echo "make vision     Python suite for the vision stack"
 	@echo "make sim        closed-loop flight model + its tests"
 	@echo "make firmware   host tests for the flight-critical logic"
-	@echo "make target     build the PCB-airframe firmware for the ESP32-S3"
+	@echo "make target     build the archived PCB-airframe firmware"
 	@echo "make companion  build the XIAO companion image"
 	@echo "make e2e        whole chain under packet loss and corruption"
 	@echo "make sweep      transport-delay stability sweep (writes the plot)"
@@ -35,8 +35,8 @@ help:
 	@echo "make docker     build and run the reproducible container"
 	@echo "make demo       run the pipeline on the webcam (needs weights)"
 	@echo ""
-	@echo "make board      regenerate the rev E.1 PCB and run every order gate"
-	@echo "make board-gates  the gates only, without regenerating"
+	@echo "make board      archived PCB airframe: regenerate rev E.1 and run its gates"
+	@echo "make board-gates  archived PCB airframe: the gates only"
 
 all: hygiene protocol vision sim firmware target companion
 	@echo ""
@@ -54,45 +54,45 @@ all: hygiene protocol vision sim firmware target companion
 #     reports TAIL's exit code, not kicad-cli's. A run that returned 5 with
 #     199 violations was once read as clean through exactly that mistake.
 #     Every gate below writes to a file and is read afterwards.
-#   * gerbers/BOM.csv is hand-maintained, so it has no generator to refresh
-#     its mtime; preflight fails any file in gerbers/ older than the board.
+#   * archive/pcb_airframe/gerbers/BOM.csv is hand-maintained, so it has no generator to refresh
+#     its mtime; preflight fails any file in archive/pcb_airframe/gerbers/ older than the board.
 DRC_OUT := /tmp/pursuit_drc.json
 ERC_OUT := /tmp/pursuit_erc.json
 
 board:
 	@echo "--- 1/9  footprints (hole pitch asserted) ---"
-	$(SPY) scripts/footprints.py
+	$(SPY) archive/pcb_airframe/scripts/footprints.py
 	@echo "--- 2/9  netlist audit ---"
-	$(SPY) scripts/design.py
+	$(SPY) archive/pcb_airframe/scripts/design.py
 	@echo "--- 3/9  placement + edge + back-side gates ---"
-	$(SPY) scripts/check_place.py
+	$(SPY) archive/pcb_airframe/scripts/check_place.py
 	@echo "--- 4/9  schematic ---"
-	$(SPY) scripts/gen_sch.py
+	$(SPY) archive/pcb_airframe/scripts/gen_sch.py
 	@echo "--- 5/9  board ---"
-	$(KPY) scripts/gen_pcb.py > /dev/null
+	$(KPY) archive/pcb_airframe/scripts/gen_pcb.py > /dev/null
 	@$(MAKE) --no-print-directory board-gates
 
 board-gates:
 	@echo "--- 6/9  ERC (unpiped, exit code honoured) ---"
 	@$(CLI) sch erc --severity-error --severity-warning \
 	    --exit-code-violations -o $(ERC_OUT) --format json \
-	    hardware/pursuit.kicad_sch > /tmp/pursuit_erc.txt 2>&1; \
+	    archive/pcb_airframe/hardware/pursuit.kicad_sch > /tmp/pursuit_erc.txt 2>&1; \
 	  rc=$$?; grep -i '^found' /tmp/pursuit_erc.txt; exit $$rc
 	@echo "--- 7/9  DRC, zones refilled out of process, board saved ---"
 	@$(CLI) pcb drc --severity-all --exit-code-violations \
 	    --refill-zones --save-board -o $(DRC_OUT) --format json \
-	    hardware/pursuit.kicad_pcb > /tmp/pursuit_drc.txt 2>&1; \
+	    archive/pcb_airframe/hardware/pursuit.kicad_pcb > /tmp/pursuit_drc.txt 2>&1; \
 	  rc=$$?; grep -i '^found' /tmp/pursuit_drc.txt; exit $$rc
 	@echo "--- 8/9  netlist parity, pour islands, plane continuity ---"
-	$(SPY) scripts/check_sch.py
-	$(KPY) scripts/audit_islands.py
-	$(SPY) $(HWDIR)/check_ground.py hardware/pursuit.kicad_pcb --net GND
-	$(SPY) $(HWDIR)/check_ground.py hardware/pursuit.kicad_pcb --net VBAT
+	$(SPY) archive/pcb_airframe/scripts/check_sch.py
+	$(KPY) archive/pcb_airframe/scripts/audit_islands.py
+	$(SPY) $(HWDIR)/check_ground.py archive/pcb_airframe/hardware/pursuit.kicad_pcb --net GND
+	$(SPY) $(HWDIR)/check_ground.py archive/pcb_airframe/hardware/pursuit.kicad_pcb --net VBAT
 	@echo "--- 9/9  release package + order gate ---"
-	$(KPY) scripts/release.py
-	$(KPY) scripts/gen_jlcpcb.py > /dev/null
-	@touch gerbers/BOM.csv
-	$(KPY) scripts/preflight.py
+	$(KPY) archive/pcb_airframe/scripts/release.py
+	$(KPY) archive/pcb_airframe/scripts/gen_jlcpcb.py > /dev/null
+	@touch archive/pcb_airframe/gerbers/BOM.csv
+	$(KPY) archive/pcb_airframe/scripts/preflight.py
 
 test: all
 

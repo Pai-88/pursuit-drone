@@ -2,7 +2,7 @@
 
 Document PUR-SE-001, revision E, 30 November 2026, amended 1 December 2026 (SAF-18). Configuration: the final build of 23 November 2026
 ([../deploy/DEPLOY_CORE.md](../deploy/DEPLOY_CORE.md), [../BUILD.md](../BUILD.md), the order
-[../deploy/ORDER_LEAN.md](../deploy/ORDER_LEAN.md) release e; decisions in
+../deploy/ORDER_LEAN.md release e; decisions in
 [../review/DECISIONS_2026-11-22.md](../review/DECISIONS_2026-11-22.md); design in
 [../review/FRONTIER_2026-11-21.md](../review/FRONTIER_2026-11-21.md); carrier in
 [../review/PCB_SPEC_2026-11-22.md](../review/PCB_SPEC_2026-11-22.md)). BetaFPV Matrix 1S 4IN1 flight board (no video
