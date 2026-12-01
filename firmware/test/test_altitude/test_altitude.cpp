@@ -23,7 +23,7 @@ static const float MAX_TILT = 35.0f;
  * what different pack voltages do to it. Thrust goes as (duty*V)^2: a full
  * pack needs LESS duty than reference, a sagged one MORE. Before this
  * existed the baseline was a constant, so a FAILSAFE descent late in the
- * pack commanded a duty that could not hover (AUDIT_REVD.md C3). */
+ * pack commanded a duty that could not hover. */
 static float steady_output_at(float volts)
 {
     AltitudeHold ah;
@@ -55,6 +55,18 @@ void test_implausible_voltage_disables_compensation(void)
     TEST_ASSERT_FLOAT_WITHIN(1e-4f, base, steady_output_at(NAN));          /* NaN: off */
 }
 
+void test_compensation_is_continuous_below_three_volts(void)
+{
+    /* It used to switch OFF below 3.0 V: a loaded rev D pack crossing 3.0 V
+     * in a late-flight burst lost ~19 % of its hover baseline in one step.
+     * Below 2.96 V the 1.25 clamp holds, so both sides must agree. */
+    const float above = steady_output_at(3.01f);
+    const float below = steady_output_at(2.90f);
+    /* 3.70/3.01 = 1.229 vs the 1.25 clamp: a 1.5 % step at most, not 19 %. */
+    TEST_ASSERT_FLOAT_WITHIN(0.02f, above, below);
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.69f * 1.25f, below);
+}
+
 void test_learner_stores_the_reference_voltage_baseline(void)
 {
     /* Learn while hovering on a SAGGED pack, then ask for the baseline. If
@@ -81,7 +93,7 @@ void test_bank_is_projected_back_to_vertical(void)
 {
     /* Banked 30 degrees over a floor 1m below, the beam travels 1/cos(30) =
      * 1.155m. Without this correction the aircraft believes it is 15% higher
-     * than it is and descends to fix an error that does not exist — so every
+     * than it is and descends to fix an error that does not exist, so every
      * bank becomes an unintended sink. */
     const float slant = 1.0f / cosf(30.0f * 3.14159265f / 180.0f);
     TEST_ASSERT_FLOAT_WITHIN(0.005f, 1.0f,
@@ -217,7 +229,7 @@ void test_a_badly_wrong_baseline_is_NOT_rescued_by_the_learner(void)
 void test_climb_does_not_corrupt_the_learned_hover(void)
 {
     /* Learning during a climb teaches the aircraft that climb throttle is
-     * hover throttle — and it then climbs forever. */
+     * hover throttle, and it then climbs forever. */
     AltitudeHold alt;
     Airframe af;
     af.height = 0.5f;
@@ -264,7 +276,7 @@ void test_setpoint_is_rate_limited(void)
 
 void test_falls_back_when_the_rangefinder_drops_out(void)
 {
-    /* An aircraft that cannot measure height must still be flyable — just not
+    /* An aircraft that cannot measure height must still be flyable, just not
      * hands-off. Holding an altitude it can no longer see is how it drifts
      * silently into the floor. */
     AltitudeHold alt;
@@ -338,7 +350,7 @@ void test_without_a_barometer_the_ceiling_is_the_rangefinder(void)
 
 void test_with_a_barometer_thirty_feet_is_allowed(void)
 {
-    /* 30 ft is 9.14m — the number this whole sensor was fitted for. */
+    /* 30 ft is 9.14m: the number this whole sensor was fitted for. */
     TEST_ASSERT_FLOAT_WITHIN(1e-4f, 9.14f,
         pursuit_clamp_alt_setpoint(9.14f, true, CEIL_TOF, CEIL_BARO));
 }
@@ -365,6 +377,26 @@ void test_a_garbled_setpoint_descends_rather_than_climbing(void)
 
 /* ----------------------------------------------------------------- main */
 
+void test_a_30hz_height_at_1khz_does_not_chatter_the_throttle(void)
+{
+    /* Found by the software-in-the-loop sim: the loop runs at 1 kHz, the height arrives at 30 Hz
+     * and is held. Steady hover at the setpoint with +/-1 cm of sensor noise:
+     * the throttle must stay smooth, not pulse at the sample rate. */
+    AltitudeHold alt;
+    alt.arm(1.0f);
+    float held = 1.0f, lo = 1e9f, hi = -1e9f;
+    unsigned seed = 7;
+    for (int i = 0; i < 6000; i++) {                 /* 6 s at 1 kHz */
+        if (i % 33 == 0) {                           /* new rangefinder sample */
+            seed = seed * 1103515245u + 12345u;
+            held = 1.0f + 0.01f * (((seed >> 16) & 0x7fff) / 16383.5f - 1.0f);
+        }
+        const float t = alt.update(1.0f, held, true, 0.69f, 0.001f);
+        if (i > 3000) { lo = fminf(lo, t); hi = fmaxf(hi, t); }
+    }
+    TEST_ASSERT_TRUE_MESSAGE(hi - lo < 0.10f, "throttle chatters at the height sample rate");
+}
+
 int main(int, char **)
 {
     UNITY_BEGIN();
@@ -379,6 +411,7 @@ int main(int, char **)
     RUN_TEST(test_sagged_pack_commands_more_duty_than_full);
     RUN_TEST(test_implausible_voltage_disables_compensation);
     RUN_TEST(test_learner_stores_the_reference_voltage_baseline);
+    RUN_TEST(test_compensation_is_continuous_below_three_volts);
     RUN_TEST(test_hover_throttle_is_learned);
     RUN_TEST(test_a_badly_wrong_baseline_is_NOT_rescued_by_the_learner);
     RUN_TEST(test_climb_does_not_corrupt_the_learned_hover);
@@ -387,6 +420,7 @@ int main(int, char **)
     RUN_TEST(test_output_stays_within_limits);
     RUN_TEST(test_arming_does_not_command_a_step);
     RUN_TEST(test_survives_degenerate_dt);
+    RUN_TEST(test_a_30hz_height_at_1khz_does_not_chatter_the_throttle);
 
     RUN_TEST(test_without_a_barometer_the_ceiling_is_the_rangefinder);
     RUN_TEST(test_with_a_barometer_thirty_feet_is_allowed);

@@ -1,0 +1,137 @@
+{
+ "case": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/cases/g4_29k",
+ "geom": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/geom_none",
+ "domain": {
+  "min": [
+   -0.15239999999999998,
+   -0.15239999999999998,
+   -0.30479999999999996
+  ],
+  "max": [
+   0.15239999999999998,
+   0.15239999999999998,
+   0.15239999999999998
+  ]
+ },
+ "base": 0.0127,
+ "location": [
+  0.110998,
+  0.099314,
+  0.07950199999999999
+ ],
+ "cofr": [
+  0,
+  0,
+  0
+ ],
+ "ranks": 1,
+ "iters": 1300,
+ "write_every": 100,
+ "write": "ascii",
+ "rotors": [
+  {
+   "name": "r1",
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "spin": 1
+  }
+ ],
+ "disk": {
+  "thickness": 0.0015875,
+  "hub": 0.003048,
+  "R": 0.0254
+ },
+ "flow": {
+  "type": "hover"
+ },
+ "walls": {},
+ "outlet": "zmin",
+ "regions": [
+  {
+   "type": "box",
+   "min": [
+    -0.07619999999999999,
+    -0.07619999999999999,
+    -0.2794
+   ],
+   "max": [
+    0.07619999999999999,
+    0.07619999999999999,
+    0.07619999999999999
+   ],
+   "level": 1
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.2032
+   ],
+   "p2": [
+    0,
+    0,
+    0.015239999999999998
+   ],
+   "radius": 0.038099999999999995,
+   "level": 2
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.02032
+   ],
+   "p2": [
+    0,
+    0,
+    0.007619999999999999
+   ],
+   "radius": 0.03175,
+   "level": 3
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.0027781249999999998
+   ],
+   "p2": [
+    0,
+    0,
+    0.001984375
+   ],
+   "radius": 0.029209999999999996,
+   "level": 4
+  }
+ ],
+ "relax_U": 0.2,
+ "rotor_model": "rotorDisk",
+ "rotordisk": {
+  "blade": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/blades/gf2015_29000.json",
+  "rpm": 29000.0,
+  "frame": "inflow",
+  "tip_B": 0.9,
+  "cw": "mirror",
+  "rhoRef": 1.2
+ },
+ "rotor_test": {
+  "prop": "gf2015",
+  "rpm": 29000.0,
+  "level": 4,
+  "h": 0.00079375,
+  "R": 0.0254
+ },
+ "init_downwash": 7.827,
+ "note": "relax_U 0.3 to the first end time, then continued at 0.2 to remove a period-2 thrust oscillation"
+}

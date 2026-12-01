@@ -1,0 +1,140 @@
+PURSUIT-1 electrical 8: the 5 V rail at a 3.30 V cell, onboard build (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* Circuit: net/rail_5v.inc and net/models.inc, shared unchanged with the LTspice decks ltspice/q8_dc.net,
+* q8_sweep.net and q8_tran.net. The battery pads are held at vpad (3.30 V, the throttle-cap point, unless swept).
+*
+* Asked: does the flight board's 5 V rail feed the MaixCAM, the XIAO (and the VL53L5CX on its 3.3 V) and the flow
+* sensor with margin when the pads read 3.30 V?
+*   1. corners: regulator set point 4.75, 5.00 and 5.25 V (est), both 1N5817 on the library model or at their
+*      maximum forward voltage, junctions at 0, 25 and 50 C, and three load cases:
+*        lc 1 in flight, typical: XIAO 3.3 V load 0.195 A (ESP32-S3 with Wi-Fi off 0.10 A, est, plus VL53L5CX
+*             0.095 A typical, spec), MaixCAM 1.6 W (est)
+*        lc 2 in flight, high: 0.25 A (0.10 A plus the VL53L5CX's 0.15 A peak, spec), MaixCAM 2.0 W (est)
+*        lc 3 on the ground with Wi-Fi: 0.49 A (ESP32-S3 transmit peak 0.34 A, spec, plus 0.15 A), MaixCAM 2.0 W
+*   2. the pads swept from 2.4 to 4.35 V: the 5 V pad, the regulator's input current, the MaixCAM input
+*   3. load steps at a 3.30 V pad, 0 C, both diodes at their maximum: a 2 ms Wi-Fi burst on the XIAO (0.25 to
+*      0.49 A) and a MaixCAM step from 1.2 to 2.0 W (est), for set points 4.75 and 5.00 V and a regulator loop
+*      crossover of 10, 20 and 40 kHz (est)
+* Criteria: MaixCAM input 4.40 V or more (est: the lowest VBUS a USB 2.0 device is expected to accept; Sipeed
+* publishes no input range); XIAO VIN 3.3 V + i33 x 0.36 Ohm or more (q3); flow sensor 4.5 V or more (spec);
+* VL53L5CX supply 3.0 V or more (spec, DS13754 Table 10, 3.3 V configuration).
+*
+* Run from sim/electrical:  ngspice -b q8_rail_5v.cir   (run_onboard.sh runs both programs)
+* Out: raw/ng/q8_*.raw (read by plots/lt_q8.m), "result:" lines in the log.
+* ------------------------------------------------------------------------------------------------
+.param vpad=3.30 vref=5.00 fc5=20k dsel=0 t33=0 i33a=0.195 i33b=0.195 pma=1.6 pmb=1.6
+.include net/models.inc
+.include net/rail_5v.inc
+Vpad   pad   0     {vpad}
+* one Wi-Fi burst on the XIAO's 3.3 V load from 1 ms, 2 ms long; one MaixCAM power step from 6 ms, 5 ms long
+Vi33   i33n  0     PULSE({i33a} {i33b} 1m 10u 10u 2m 100)
+Vpm    pmn   0     PULSE({pma} {pmb} 6m 10u 10u 5m 100)
+* options in the netlist, so that every reset in the control block keeps them
+.options numdgt=7 itl1=1000 itl6=200 gminsteps=50
+
+.control
+set noaskquit
+
+* ---- 1. corners (each a 3 ms transient at a 3.30 V pad with steady loads, read at its end: ngspice holds the
+* rail's .nodeset guesses on the operating point it reports, which leaves 4 mV on the XIAO's VIN, so the corners
+* are read after the circuit has settled from it; LTspice's q8_dc.net reads its operating point directly) ----
+set appendwrite
+foreach vr 4.75 5.00 5.25
+  foreach ds 0 1
+    foreach t 0 25 50
+      foreach lc 1 2 3
+        alterparam vref = $vr
+        alterparam dsel = $ds
+        if $lc = 1
+          alterparam i33a = 0.195
+          alterparam i33b = 0.195
+          alterparam pma = 1.6
+          alterparam pmb = 1.6
+        end
+        if $lc = 2
+          alterparam i33a = 0.25
+          alterparam i33b = 0.25
+          alterparam pma = 2.0
+          alterparam pmb = 2.0
+        end
+        if $lc = 3
+          alterparam i33a = 0.49
+          alterparam i33b = 0.49
+          alterparam pma = 2.0
+          alterparam pmb = 2.0
+        end
+        reset
+        set temp = $t
+        tran 2u 3m 0 2u
+        write raw/ng/q8_dc.raw v(v5) v(mx) v(xvin) v(fl) v(tof) v(icf) i(Vpad)
+      end
+    end
+  end
+end
+unset appendwrite
+set temp = 27
+
+* ---- 2. the pads swept, flight loads typical: set point 5.00 V library diodes, and 4.75 V maximum diodes ----
+alterparam i33a = 0.195
+alterparam i33b = 0.195
+alterparam pma = 1.6
+alterparam pmb = 1.6
+foreach k 1 2
+  if $k = 1
+    alterparam vref = 5.00
+    alterparam dsel = 0
+  end
+  if $k = 2
+    alterparam vref = 4.75
+    alterparam dsel = 1
+  end
+  reset
+  dc Vpad 4.35 2.4 -0.005
+  write raw/ng/q8_sweep_k{$k}.raw v(v5) v(mx) v(xvin) v(icf) i(Vpad)
+end
+
+* ---- 3. load steps at a 3.30 V pad, 0 C, diodes at their maximum ----
+alterparam dsel = 1
+alterparam i33a = 0.25
+alterparam i33b = 0.49
+alterparam pma = 1.2
+alterparam pmb = 2.0
+foreach k 1 2 3 4 5 6
+  if $k = 1
+    alterparam vref = 4.75
+    alterparam fc5 = 10k
+  end
+  if $k = 2
+    alterparam vref = 4.75
+    alterparam fc5 = 20k
+  end
+  if $k = 3
+    alterparam vref = 4.75
+    alterparam fc5 = 40k
+  end
+  if $k = 4
+    alterparam vref = 5.00
+    alterparam fc5 = 10k
+  end
+  if $k = 5
+    alterparam vref = 5.00
+    alterparam fc5 = 20k
+  end
+  if $k = 6
+    alterparam vref = 5.00
+    alterparam fc5 = 40k
+  end
+  reset
+  set temp = 0
+  tran 1u 14m 0 1u
+  write raw/ng/q8_tran_k{$k}.raw v(v5) v(mx) v(xvin) v(fl) v(icf)
+  meas tran v5min min v(v5) from=0.5m to=14m
+  meas tran v5max max v(v5) from=0.5m to=14m
+  meas tran mxmin min v(mx) from=0.5m to=14m
+  meas tran xvmin min v(xvin) from=0.5m to=14m
+  meas tran flmin min v(fl) from=0.5m to=14m
+  meas tran icmax max v(icf) from=0.5m to=14m
+  echo "result: step case $k: 5 V $&v5min to $&v5max V; MaixCAM lowest $&mxmin V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; inductor current highest $&icmax A"
+end
+.endc
+.end

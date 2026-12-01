@@ -1,4 +1,4 @@
-/* Bench self-test — the checks that stop a first flight ending in ten seconds.
+/* Bench self-test: the checks that stop a first flight ending in ten seconds.
  *
  * On a hand-built quad the usual causes of an immediate flip are not subtle
  * bugs. They are:
@@ -44,7 +44,7 @@ bool bench_key(char c, const BenchDeps &d);
 /* Call every loop. Owns the motors only while a test is running. */
 void bench_update(uint32_t now_ms, const BenchDeps &d);
 
-/* True while a test has the motors — the main loop must not drive them. */
+/* True while a test has the motors: the main loop must not drive them. */
 bool bench_active(void);
 
 /* Abort immediately. Called whenever a link command arrives. */

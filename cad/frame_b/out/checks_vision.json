@@ -1,0 +1,386 @@
+{
+ "design": "as ordered 2026-11-22",
+ "vision_option": "maixcam",
+ "board_x": -34.0,
+ "board_x_mode": "auto (solved for zero x moment, clamped to vision_board_x_range)",
+ "board_x_range": [
+  -45.0,
+  -34.0
+ ],
+ "clamped": true,
+ "maixcam": {
+  "centre_xyz": [
+   -34.06,
+   0.75,
+   22.08
+  ],
+  "x_range": [
+   -45.5,
+   -22.5
+  ],
+  "z_range": [
+   4.0,
+   40.0
+  ],
+  "outline_MEASURE": [
+   23.0,
+   36.0,
+   1.2
+  ],
+  "mass_g (est)": 8.5
+ },
+ "gc4653": {
+  "axis_z": 26.0,
+  "board_back_x": 38.2,
+  "lens_front_x": 52.7,
+  "pivot": [
+   29.0,
+   16.5
+  ],
+  "field_deg_portrait": [
+   51.0,
+   81.0
+  ],
+  "mass_g (est)": 5.0
+ },
+ "mass_g": {
+  "vision_tray": 1.999,
+  "vision_cam_adapter": 0.699
+ },
+ "ffc": {
+  "route_mm": 116.1,
+  "stock_mm (MEASURE)": 50.0,
+  "buy_mm": 150,
+  "stock_reaches": false,
+  "spec": "22-pin 0.5 mm FFC, same-side contacts as ORDER_LEAN.md lists; check the contact sides against both connectors on arrival",
+  "through": "up from the camera's top edge, over the cheek bosses, down between the cheeks in front of the plate's front edge, aft under the plate below the strap, round the rear tongue, a fold under the MaixCAM into its connector"
+ },
+ "leads": {
+  "route_mm_each": 51.1,
+  "power": "flight board 5 V pad through the second 1N5817 (FRONTIER 6.2)",
+  "xiao_pads": {
+   "TX": "D8 (GPIO7) through 1 kOhm",
+   "RX": "D9 (GPIO8) through 1 kOhm",
+   "GND": "common"
+  },
+  "baud": 460800
+ },
+ "camera_sweep": {
+  "0": {
+   "overlap_frame_mm3": 0.0,
+   "adapter_to_frame": 0.2,
+   "camera_to_frame": 4.22,
+   "to_canopy": 15.3,
+   "to_aio": 13.91,
+   "to_cell": 16.58,
+   "to_elrs_antenna": 15.53,
+   "to_front_range": 0.5,
+   "overlap_front_range_mm3": 0.0,
+   "to_guards": 2.9,
+   "to_inflow": 1.91,
+   "to_props": 7.21,
+   "to_driver_path": 1.4,
+   "lens_front_xyz": [
+    52.7,
+    0.0,
+    26.0
+   ]
+  },
+  "5": {
+   "overlap_frame_mm3": 0.0,
+   "adapter_to_frame": 0.2,
+   "camera_to_frame": 4.86,
+   "to_canopy": 15.01,
+   "to_aio": 13.91,
+   "to_cell": 16.35,
+   "to_elrs_antenna": 15.53,
+   "to_front_range": 0.88,
+   "overlap_front_range_mm3": 0.0,
+   "to_guards": 3.44,
+   "to_inflow": 1.92,
+   "to_props": 7.62,
+   "to_driver_path": 1.4,
+   "lens_front_xyz": [
+    51.78,
+    0.0,
+    28.03
+   ]
+  },
+  "10": {
+   "overlap_frame_mm3": 0.0,
+   "adapter_to_frame": 0.2,
+   "camera_to_frame": 5.33,
+   "to_canopy": 14.75,
+   "to_aio": 13.91,
+   "to_cell": 16.15,
+   "to_elrs_antenna": 15.53,
+   "to_front_range": 1.17,
+   "overlap_front_range_mm3": 0.0,
+   "to_guards": 3.91,
+   "to_inflow": 1.93,
+   "to_props": 8.05,
+   "to_driver_path": 1.4,
+   "lens_front_xyz": [
+    50.69,
+    0.0,
+    29.97
+   ]
+  },
+  "15": {
+   "overlap_frame_mm3": 0.0,
+   "adapter_to_frame": 0.2,
+   "camera_to_frame": 5.32,
+   "to_canopy": 14.51,
+   "to_aio": 13.91,
+   "to_cell": 16.0,
+   "to_elrs_antenna": 15.53,
+   "to_front_range": 1.35,
+   "overlap_front_range_mm3": 0.0,
+   "to_guards": 4.38,
+   "to_inflow": 1.95,
+   "to_props": 8.43,
+   "to_driver_path": 1.4,
+   "lens_front_xyz": [
+    49.43,
+    0.0,
+    31.81
+   ]
+  },
+  "20": {
+   "overlap_frame_mm3": 0.0,
+   "adapter_to_frame": 0.2,
+   "camera_to_frame": 5.32,
+   "to_canopy": 14.31,
+   "to_aio": 13.91,
+   "to_cell": 15.89,
+   "to_elrs_antenna": 15.53,
+   "to_front_range": 1.51,
+   "overlap_front_range_mm3": 0.0,
+   "to_guards": 4.85,
+   "to_inflow": 1.98,
+   "to_props": 8.82,
+   "to_driver_path": 1.4,
+   "lens_front_xyz": [
+    48.02,
+    0.0,
+    33.53
+   ]
+  }
+ },
+ "camera_field": {
+  "0": {
+   "rays": 1925,
+   "blocked_pct": 0.0,
+   "prop_blocked_pct": 0.0,
+   "nearest_hit_mm": null,
+   "lens_xyz": [
+    52.7,
+    0.0,
+    26.0
+   ]
+  },
+  "10": {
+   "rays": 1925,
+   "blocked_pct": 0.0,
+   "prop_blocked_pct": 0.0,
+   "nearest_hit_mm": null,
+   "lens_xyz": [
+    50.69,
+    0.0,
+    29.97
+   ]
+  },
+  "20": {
+   "rays": 1925,
+   "blocked_pct": 0.0,
+   "prop_blocked_pct": 0.0,
+   "nearest_hit_mm": null,
+   "lens_xyz": [
+    48.02,
+    0.0,
+    33.53
+   ]
+  }
+ },
+ "tray_fit": {
+  "frame": 0.0,
+  "canopy": 11.14,
+  "aio": 6.55,
+  "cell70": 12.0,
+  "xiao": 11.64,
+  "flow": 6.54,
+  "strap": 0.47,
+  "feet": 10.16,
+  "elrs_antenna": 33.04,
+  "xt30": 33.31,
+  "cell_leads": 3.2,
+  "capacitor": 20.45,
+  "front_range": 49.34,
+  "overlap_frame_mm3": 0.0,
+  "on_tongue_contact_mm": 0.0,
+  "to_guards": 1.71,
+  "to_inflow": 6.76,
+  "to_downwash": 2.63,
+  "to_props": 8.29
+ },
+ "maixcam_fit": {
+  "frame": 2.4,
+  "canopy": 12.34,
+  "aio": 7.75,
+  "cell70": 13.2,
+  "xiao": 14.12,
+  "flow": 8.69,
+  "strap": 2.05,
+  "feet": 16.75,
+  "elrs_antenna": 37.22,
+  "xt30": 39.54,
+  "cell_leads": 4.53,
+  "capacitor": 24.36,
+  "front_range": 50.78,
+  "to_tray": 0.0,
+  "overlap_tray_mm3": 0.0,
+  "to_guards": 7.16,
+  "to_inflow": 6.9,
+  "to_downwash": 7.16,
+  "to_props": 11.31
+ },
+ "ffc_fit": {
+  "route_mm": 116.1,
+  "overlap_frame_mm3": 0.0,
+  "to_xiao": 0.35,
+  "to_flow": 0.35,
+  "to_aio": 5.85,
+  "to_canopy": 13.55,
+  "to_feet": 13.3,
+  "overlap_tray_mm3": 0.0,
+  "overlap_adapter_mm3": 0.0,
+  "overlap_front_range_mm3": 0.0,
+  "to_front_range": 3.96,
+  "to_adapter_bars": 1.05,
+  "to_guards": 5.61,
+  "to_props": 12.79,
+  "overlap_maixcam_mm3": 0.0
+ },
+ "lead_fit": {
+  "route_mm_each": 51.1,
+  "overlap_frame_mm3": 0.0,
+  "to_frame": 0.5,
+  "to_xiao": 0.0,
+  "to_flow": 8.36,
+  "to_aio": 2.42,
+  "to_canopy": 7.03,
+  "overlap_tray_mm3": 0.0,
+  "overlap_maixcam_mm3": 0.0,
+  "to_strap": 0.53,
+  "to_feet": 8.25,
+  "to_camera_cable": 8.25,
+  "to_guards": 2.24
+ },
+ "tray_pilots_on_frame_holes": true,
+ "stl_gate": {
+  "vision_tray.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 2692
+  },
+  "vision_cam_adapter.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 1360
+  }
+ },
+ "adapter_print_face_flat": true,
+ "pieces": {
+  "vision_tray": 1,
+  "vision_cam_adapter": 1
+ },
+ "valid": true,
+ "cg": {
+  "thrust_centre": [
+   0,
+   0
+  ],
+  "tol_mm": 1.0,
+  "cases": {
+   "front_only_0": {
+    "auw_g": 131.69,
+    "cg_xyz_mm": [
+     -0.3,
+     -0.12,
+     15.17
+    ],
+    "cg_xy_off_mm": 0.32
+   },
+   "front_only_10": {
+    "auw_g": 131.69,
+    "cg_xyz_mm": [
+     -0.38,
+     -0.12,
+     15.26
+    ],
+    "cg_xy_off_mm": 0.39
+   },
+   "front_only_20": {
+    "auw_g": 131.69,
+    "cg_xyz_mm": [
+     -0.47,
+     -0.12,
+     15.35
+    ],
+    "cg_xy_off_mm": 0.48
+   },
+   "with_rear_0": {
+    "auw_g": 133.0,
+    "cg_xyz_mm": [
+     -0.75,
+     -0.13,
+     15.09
+    ],
+    "cg_xy_off_mm": 0.76
+   },
+   "with_rear_10": {
+    "auw_g": 133.0,
+    "cg_xyz_mm": [
+     -0.83,
+     -0.13,
+     15.19
+    ],
+    "cg_xy_off_mm": 0.84
+   },
+   "with_rear_20": {
+    "auw_g": 133.0,
+    "cg_xyz_mm": [
+     -0.92,
+     -0.13,
+     15.27
+    ],
+    "cg_xy_off_mm": 0.93
+   }
+  },
+  "camera_mass_sensitivity_mm_per_g (calc)": 0.336
+ },
+ "mass_table": "out/mass_table.json",
+ "auw_g (est)": 131.69,
+ "auw_with_rear_range_g (est)": 133.0,
+ "auw_check_g (frame.py floor check)": 134.0,
+ "tray_screws": {
+  "screw": "M1.4 x 5 self-tapper, 2 off (est)",
+  "engagement_in_tray_mm (calc)": 3.4,
+  "pilot_depth_above_tongue_mm": 5.0,
+  "boss_d_mm": 4.0,
+  "material_in_the_screw_path_mm3": 0.0
+ },
+ "bbox_in_place_mm (x, y, z; frame axes, camera at 0 deg)": {
+  "vision_tray": [
+   25.4,
+   19.2,
+   39.4
+  ],
+  "vision_cam_adapter": [
+   11.7,
+   18.0,
+   22.0
+  ]
+ },
+ "FAILS": []
+}

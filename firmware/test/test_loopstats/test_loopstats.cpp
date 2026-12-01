@@ -1,6 +1,6 @@
 /* Loop-timing statistics.
  *
- * The point of these tests is not that a histogram counts correctly — it is
+ * The point of these tests is not that a histogram counts correctly: it is
  * that the instrument reports a stall as a stall. `config.h` declares
  * LOOP_HZ 1000, and the version of this measurement that everybody writes
  * first (iterations per second) would report a perfectly healthy 1 kHz on a
@@ -71,7 +71,7 @@ void test_a_stall_is_not_hidden_by_the_mean(void)
 void test_percentiles_are_conservative_not_interpolated(void)
 {
     /* 90 fast, 10 slow. p95 must land in the slow group and be reported as the
-     * bucket's UPPER edge — a percentile that rounded down would understate
+     * bucket's UPPER edge: a percentile that rounded down would understate
      * the worst case, which is the only direction that matters here. */
     LoopStats s(1000);
     for (int i = 0; i < 90; i++) s.sample(400);   /* bucket <=500  */

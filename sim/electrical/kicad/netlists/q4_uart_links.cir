@@ -1,0 +1,23 @@
+.title KiCad schematic
+* input clamp, assumed
+.model DCLAMP D(Is=1e-14 N=1 Rs=10)
+* RX pin capacitance; rail load
+.param crx=7p rload=1k
+D1 k2 k3 DCLAMP
+R7 n0 n2 33
+V3 n0 0 DC 3.3 
+C3 rx 0 {crx}
+L1 w2 rx 80n
+R3 w1 w2 21.3m
+C2 rx 0 2.5p
+V1 src 0 PWL( 0 3.3 0.999u 3.3 1.001u 0 20.999u 0 21.001u 3.3 45u 3.3 ) 
+R1 src t1 33
+R2 t1 w1 1k
+C1 w1 0 2.5p
+R8 n3 0 {rload}
+D2 n2 n3 DCLAMP
+R4 k0 k1 33
+V2 k0 0 DC 3.3 
+R6 k3 0 {rload}
+R5 k1 k2 1k
+.end

@@ -154,14 +154,16 @@ def mix(throttle: float, roll: float, pitch: float, yaw: float) -> np.ndarray:
     can be given up safely.
 
     Motor order M1 front-left, M2 front-right, M3 rear-left, M4 rear-right.
-    Yaw right speeds up the CCW pair (M2, M3): reaction torque opposes the
-    rotation the prop is producing.
+    Roll right lifts the left side (M1, M3). Yaw right speeds up the CCW pair
+    (M2, M3): reaction torque opposes the rotation the prop is producing.
+    Signs identical to firmware/src/mixer.cpp (S-01: the roll row used to be
+    inverted here to cancel a matching error in quadrotor.py).
     """
     m = np.array([
-        throttle - roll - pitch - yaw,   # M1 front-left,  CW
-        throttle + roll - pitch + yaw,   # M2 front-right, CCW
-        throttle - roll + pitch + yaw,   # M3 rear-left,   CCW
-        throttle + roll + pitch - yaw,   # M4 rear-right,  CW
+        throttle + roll - pitch - yaw,   # M1 front-left,  CW
+        throttle - roll - pitch + yaw,   # M2 front-right, CCW
+        throttle + roll + pitch + yaw,   # M3 rear-left,   CCW
+        throttle - roll + pitch - yaw,   # M4 rear-right,  CW
     ])
 
     low, high = m.min(), m.max()

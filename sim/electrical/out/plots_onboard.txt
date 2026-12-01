@@ -1,0 +1,39 @@
+lt_q6: pads against current, 366 points, largest |LTspice - ngspice| 7.01e-06 mV
+q6 open circuit at 3.30 and 3.15 V, rfuse 1u largest |LTspice - ngspice| 2.39e-09 V over 2 values
+q6 open circuit at 3.30 and 3.15 V, rfuse 2.5m largest |LTspice - ngspice| 2.39e-09 V over 2 values
+q6 burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u largest |LTspice - ngspice| 7.76e-09 V over 6 values
+q6 burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m largest |LTspice - ngspice| 8.16e-09 V over 6 values
+q6 short: time after it to 1130 A2s (4 cases) largest |LTspice - ngspice| 6.01e-08 s over 4 values
+wrote /Users/paing/Documents/pursuit_drone/docs/record/fig/lt_q6.pdf and .png
+q7 impedance at 24, 48, 96 kHz (64 cases) largest |LTspice - ngspice| 8.47e-10 Ohm over 192 values
+q7 peak impedance (64 cases)          largest |LTspice - ngspice| 6.02e-09 Ohm over 64 values
+q7 470 uF rms current, hover and burst (14 cases) largest |LTspice - ngspice| 0.0164 A over 28 values
+q7 cell-lead rms current, hover (14 cases) largest |LTspice - ngspice| 0.0142 A over 14 values
+q7 pads lowest through the step (14 cases) largest |LTspice - ngspice| 0.385 V over 14 values
+q7 5 V pad lowest through the step (14 cases) largest |LTspice - ngspice| 0.000454 V over 14 values
+q7 polymer bank rms current, hover and burst (7 cases) largest |LTspice - ngspice| 0.0799 A over 14 values
+q7 polymer bank: pads lowest through the step (7 cases) largest |LTspice - ngspice| 0.492 V over 7 values
+q7 polymer bank: pads highest (7 cases) largest |LTspice - ngspice| 0.338 V over 7 values
+q7 polymer bank: 5 V pad lowest (7 cases) largest |LTspice - ngspice| 0.0014 V over 7 values
+q7 pads over 1 us: ripple and lowest (9 cases) largest |LTspice - ngspice| 0.00571 V over 27 values
+wrote /Users/paing/Documents/pursuit_drone/docs/record/fig/lt_q7.pdf and .png
+q8 corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54) largest |LTspice - ngspice| 0.000139 V over 270 values
+lt_q8: least MaixCAM margin -0.097 V (corner 12); least XIAO margin 0.300 V (corner 12)
+q8 sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 9.75e-07 V over 6 values
+q8 sweep k1 at 3.30, 2.85 V: regulator input current largest |LTspice - ngspice| 4.54e-06 A over 2 values
+q8 sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 1.02e-06 V over 6 values
+q8 sweep k2 at 3.30, 2.85 V: regulator input current largest |LTspice - ngspice| 4.46e-06 A over 2 values
+q8 step case 1: lowest 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 1.18e-05 V over 3 values
+q8 step case 2: lowest 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 1.46e-05 V over 3 values
+q8 step case 3: lowest 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 5.44e-05 V over 3 values
+q8 step case 4: lowest 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 1.08e-05 V over 3 values
+q8 step case 5: lowest 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 1.48e-05 V over 3 values
+q8 step case 6: lowest 5 V, MaixCAM, XIAO VIN largest |LTspice - ngspice| 5.86e-05 V over 3 values
+lt_q8: regulator input current 1.257 A at 3.30 V and 1.455 A at 2.85 V (5.00 V set point, typical loads)
+wrote /Users/paing/Documents/pursuit_drone/docs/record/fig/lt_q8.pdf and .png
+q9 SCL rise 30 to 70 % (7 pull-up cases) largest |LTspice - ngspice| 2.01e-10 s over 7 values
+q9 SCL lowest after the fall (7 cases) largest |LTspice - ngspice| 0.00192 V over 7 values
+q9 revision C: SCL rise (16 cases)    largest |LTspice - ngspice| 1e-10 s over 16 values
+q9 revision C: SCL lowest at the module (16 cases) largest |LTspice - ngspice| 0.000568 V over 16 values
+q9 SCL lowest at the module, drive cases 0 to 4 largest |LTspice - ngspice| 0.0031 V over 5 values
+wrote /Users/paing/Documents/pursuit_drone/docs/record/fig/lt_q9.pdf and .png

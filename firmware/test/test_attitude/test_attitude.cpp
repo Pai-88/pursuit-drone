@@ -14,6 +14,9 @@
 #include "frame.h"
 #include "madgwick.h"
 #include "pid.h"
+#include "mixer.h"
+#include "control_law.h"
+#include "pursuit_link.h"
 
 static const float DT = 1.0f / 1000.0f;   /* the real loop rate */
 static const float D2R = 3.14159265f / 180.0f;
@@ -29,7 +32,7 @@ static void settle(Madgwick &f, float ax, float ay, float az, float seconds)
  *
  * Spelled out as a helper because the sign convention is the single easiest
  * thing to get backwards here, and getting it backwards gives an estimate
- * that is exactly wrong rather than obviously broken — the aircraft would
+ * that is exactly wrong rather than obviously broken: the aircraft would
  * correct a 30-degree bank by rolling to 60.
  *
  * An accelerometer measures SPECIFIC FORCE. Level and upright it reads +1g
@@ -267,7 +270,7 @@ void test_cascade_stabilises_a_toy_airframe(void)
 {
     /* A crude first-order model: motor demand produces angular acceleration,
      * with some damping. Not a substitute for tuning on the real aircraft,
-     * but it does catch a cascade wired up with the wrong sign — which would
+     * but it does catch a cascade wired up with the wrong sign, which would
      * accelerate away from level instead of toward it.
      */
     Madgwick filt;
@@ -298,6 +301,49 @@ void test_cascade_stabilises_a_toy_airframe(void)
     TEST_ASSERT_TRUE(fabsf(rate_dps) < 30.0f);
 }
 
+/* ------------------------------------------------------------ pitch sign */
+
+void test_pitch_loop_converges_through_the_mixer(void)
+{
+    /* Closed loop through the REAL mixer and first-principles physics, so a
+     * sign error anywhere between the estimator and the motors diverges here.
+     *
+     * FLU, M1 front-left (x +a), M3 rear-left (x -a). tau_y = -x T, so rear
+     * thrust gives +tau_y and +q: nose DOWN, which is +pitch (frame.h). The
+     * estimator is fed the true rate (gy = q) and the true angle. */
+    AnglePid ang; ang.configure(6.0f, 180.0f);
+    RatePid rate; rate.configure(default_pitch_rate_gains());
+    float pitch_deg = 8.0f, q_dps = 0.0f;
+    const float arm = 0.0354f, tmax = 0.343f, iyy = 3.1e-5f, r2d = 57.29578f;
+    for (int i = 0; i < 4000; i++) {
+        const float rate_sp = ang.update(0.0f, pitch_deg);
+        const float cmd = rate.update(rate_sp, q_dps, DT, 0.5f);
+        const MotorOutputs m = mix_quad_x(0.0f, cmd, 0.0f, 0.6f);
+        const float t1 = tmax * m.m1 * m.m1, t2 = tmax * m.m2 * m.m2;
+        const float t3 = tmax * m.m3 * m.m3, t4 = tmax * m.m4 * m.m4;
+        const float tau_y = arm * ((t3 + t4) - (t1 + t2));
+        q_dps += (tau_y / iyy) * r2d * DT;
+        pitch_deg += q_dps * DT;
+        TEST_ASSERT_TRUE_MESSAGE(fabsf(pitch_deg) < 60.0f, "pitch loop diverged: mixer sign");
+    }
+    TEST_ASSERT_FLOAT_WITHIN_MESSAGE(1.0f, 0.0f, pitch_deg, "pitch did not return to level");
+}
+
+void test_landing_detector_fires_only_on_a_measured_touchdown(void)
+{
+    LandingDetector d;
+    for (int i = 0; i < 1000; i++)       /* not landing: never */
+        TEST_ASSERT_FALSE(d.update(PURSUIT_STATE_FLYING, true, 0.0f, 0.001f));
+    for (int i = 0; i < 1000; i++)       /* no fresh height: never (the timer handles it) */
+        TEST_ASSERT_FALSE(d.update(PURSUIT_STATE_LANDING, false, 0.0f, 0.001f));
+    for (int i = 0; i < 1000; i++)       /* still 20 cm up: never */
+        TEST_ASSERT_FALSE(d.update(PURSUIT_STATE_LANDING, true, 0.20f, 0.001f));
+    bool fired = false; int n = 0;
+    while (!fired && n < 1000) { fired = d.update(PURSUIT_STATE_LANDING, true, 0.01f, 0.001f); n++; }
+    TEST_ASSERT_TRUE(fired);
+    TEST_ASSERT_INT_WITHIN(5, 300, n);   /* 0.3 s at 1 kHz */
+}
+
 /* -------------------------------------------------------------- yaw sign */
 
 void test_yaw_loop_converges_with_physical_gyro_sign(void)
@@ -325,7 +371,7 @@ void test_yaw_loop_converges_with_physical_gyro_sign(void)
     TEST_ASSERT_FLOAT_WITHIN_MESSAGE(10.0f, 90.0f, rate_cw,
         "yaw loop did not settle at the commanded clockwise rate");
 
-    /* And the uncorrected wiring must NOT converge — if it does, the model
+    /* And the uncorrected wiring must NOT converge: if it does, the model
      * above is meaningless and so is the test. */
     RatePid wrong;
     wrong.configure(default_yaw_rate_gains());
@@ -372,6 +418,8 @@ int main(int, char **)
 
     RUN_TEST(test_cascade_stabilises_a_toy_airframe);
 
+    RUN_TEST(test_pitch_loop_converges_through_the_mixer);
+    RUN_TEST(test_landing_detector_fires_only_on_a_measured_touchdown);
     RUN_TEST(test_yaw_loop_converges_with_physical_gyro_sign);
     RUN_TEST(test_yaw_rate_cw_is_a_pure_negation);
 

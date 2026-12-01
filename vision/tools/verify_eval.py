@@ -48,7 +48,7 @@ carries its N. The correct next step is 10-20 enrolled people, which needs
 consent and an afternoon, not a change of method — the harness does not change.
 
 Nothing personal is written out. The gallery is gitignored biometric data; what
-leaves this script is aggregate rates and a plot.
+leaves this script is aggregate rates and histogram counts, as CSV.
 """
 from __future__ import annotations
 
@@ -217,7 +217,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--gallery", default=None)
     ap.add_argument("--no-fixtures", action="store_true")
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--out", default=None,
+                    help="directory for verification_roc.csv "
+                         "(default docs/media/)")
     args = ap.parse_args()
 
     cfg = Config()
@@ -327,59 +329,52 @@ def main() -> int:
                   f"against observed errors, which is\n  the right way round "
                   f"given the asymmetry.")
 
-    _plot(pos, neg, grid, far, frr, cfg, n_ident, args.out)
+    _write_data(pos, neg, grid, far, frr, cfg, n_ident, args.out)
     return 0
 
 
-def _plot(pos, neg, grid, far, frr, cfg, n_ident, out) -> None:
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-    except ImportError:
-        print("\n(matplotlib not installed — skipping the plot)")
-        return
+def _write_data(pos, neg, grid, far, frr, cfg, n_ident, out_dir) -> None:
+    """Write the numbers behind docs/media/verification_roc.png as CSV.
+
+    Aggregates only: histogram counts per bin and the error rates on the
+    threshold grid. No individual similarity, embedding or name leaves this
+    script. The figure is drawn from this file by
+    tools/figures/verification_roc.m (MATLAB); nothing here plots.
+    Long format, one value per row: panel, series, x, y.
+    """
+    import csv
 
     repo = os.path.dirname(ROOT)
-    out = out or os.path.join(repo, "docs", "media", "verification_roc.png")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    out_dir = out_dir or os.path.join(repo, "docs", "media")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "verification_roc.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
+    def num(v) -> str:
+        return repr(float(v))
 
     bins = np.linspace(-0.2, 1.0, 45)
-    ax1.hist(neg, bins=bins, alpha=0.65, color="#d62728",
-             label=f"different person (n={neg.size})")
-    ax1.hist(pos, bins=bins, alpha=0.65, color="#2ca02c",
-             label=f"same person (n={pos.size})")
-    ax1.axvline(cfg.face.match_thres, color="#1f77b4", lw=2,
-                label=f"match_thres {cfg.face.match_thres}")
-    ax1.axvline(cfg.face.veto_thres, color="#ff7f0e", lw=2, ls="--",
-                label=f"veto_thres {cfg.face.veto_thres}")
-    ax1.set_xlabel("ArcFace cosine similarity")
-    ax1.set_ylabel("pairs")
-    ax1.set_title(f"Score separation ({n_ident} identities)")
-    ax1.legend(fontsize=8)
-    ax1.grid(alpha=0.3)
+    c_neg, _ = np.histogram(neg, bins=bins)
+    c_pos, _ = np.histogram(pos, bins=bins)
 
-    ax2.plot(grid, far, lw=2, color="#d62728", label="false accept (a stranger "
-                                                     "gets the lock)")
-    ax2.plot(grid, frr, lw=2, color="#2ca02c", label="false reject (one frame "
-                                                     "missed)")
-    ax2.axvline(cfg.face.match_thres, color="#1f77b4", lw=2,
-                label=f"shipped {cfg.face.match_thres}")
-    ax2.set_yscale("symlog", linthresh=1e-3)
-    ax2.set_xlabel("decision threshold")
-    ax2.set_ylabel("error rate")
-    ax2.set_title("The two errors are not equally bad")
-    ax2.legend(fontsize=8)
-    ax2.grid(alpha=0.3)
-
-    fig.suptitle("PURSUIT-1 face verification — operating point, and why\n"
-                 "SMALL SAMPLE: see the confidence interval in the tool output",
-                 fontsize=11)
-    fig.tight_layout()
-    fig.savefig(out, dpi=130)
-    print(f"\nplot -> {os.path.relpath(out, repo)}")
+    with open(out, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["panel", "series", "x", "y"])
+        for x, c in zip(bins[:-1], c_neg):
+            w.writerow(["hist", "different", num(x), num(c)])
+        for x, c in zip(bins[:-1], c_pos):
+            w.writerow(["hist", "same", num(x), num(c)])
+        for x, r in zip(grid, far):
+            w.writerow(["rates", "false_accept", num(x), num(r)])
+        for x, r in zip(grid, frr):
+            w.writerow(["rates", "false_reject", num(x), num(r)])
+        for k, v in (("bin_width", bins[1] - bins[0]),
+                     ("match_thres", cfg.face.match_thres),
+                     ("veto_thres", cfg.face.veto_thres),
+                     ("n_same", pos.size), ("n_different", neg.size),
+                     ("n_identities", n_ident)):
+            w.writerow(["meta", k, "", num(v)])
+    print(f"\ndata -> {os.path.relpath(out, repo)}  "
+          f"(draw with tools/figures/verification_roc.m)")
 
 
 if __name__ == "__main__":

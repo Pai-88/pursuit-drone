@@ -1,0 +1,12 @@
+PURSUIT-1 carrier rev e study rp0: VDMOS fit (LTspice)
+.param kpq=1059 rdq=0.3725m
+.include rp_models.inc
+Id 0 d 20
+M1 d g 0 QN
+Vg g 0 4.5
+.dc Vg 2.0 5.0 0.05
+.meas dc vd25 FIND V(d) AT=2.5
+.meas dc vd30 FIND V(d) AT=3.0
+.meas dc vd33 FIND V(d) AT=3.3
+.meas dc vd45 FIND V(d) AT=4.5
+.end

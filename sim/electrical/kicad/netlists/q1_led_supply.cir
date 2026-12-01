@@ -1,0 +1,16 @@
+.title KiCad schematic
+* 1N4001: fit to the DS28002 forward curve (Diodes Inc.)
+.model D1N4001_DS  D(Is=10.4p N=1.30 Rs=45m Eg=1.11 Xti=3 Tnom=25)
+* 1N400x: LTspice standard.dio, entry 1N4007
+.model D1N400X_LIB D(Is=90p N=1.4 Rs=40m Eg=1.11 Xti=3)
+R3 din 0 100k
+V3 vio 0 DC 3.300 
+R1 vio gp 33
+R2 gp din 330
+D1 pad vdda D1N4001_DS
+V2 ictl 0 DC 0.030 
+V1 pad 0 DC 5.00 
+G2 vddb 0 ictl 0 1
+G1 vdda 0 ictl 0 1
+D2 pad vddb D1N400X_LIB
+.end

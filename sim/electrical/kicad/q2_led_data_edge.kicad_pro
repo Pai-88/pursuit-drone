@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "q2_led_data_edge.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "isolated_pin_label": "ignore"
+    }
+  },
+  "schematic": {
+    "page_layout_descr_file": "circuits.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "5bad2e32-6df4-5bdc-8e80-7652af7cc123",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

@@ -1,4 +1,4 @@
-"""Camera geometry — tested exactly, because it is exact.
+"""Camera geometry: tested exactly, because it is exact.
 
 The controller-level tests can only check "did the coupling get smaller".
 Here the answer has a closed form: applying an attitude and then undoing it

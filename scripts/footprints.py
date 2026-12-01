@@ -204,6 +204,52 @@ def imu_lga14():
     return s
 
 
+def aos_dfn3x3_ep():
+    """AON7407, AOS "DFN 3x3 EP": the land pattern JLCPCB itself uses for C176756.
+
+    Rev D was first drawn on KiCad's generic DFN-8-1EP_3x3mm_P0.65mm_EP1.2x2.15mm.
+    That footprint has the right pitch and the wrong everything else: this
+    package's drain is one large tab, offset toward pins 5-8 and fused with
+    them, not a small centred pad. JLCPCB's DFM tool reported 35 % lead-to-pad
+    overlap on the tab and zero side margin on nine pin edges. Q5 carries the
+    whole pack current, so the tab is both the main joint and the heat path.
+
+    Numbers are EasyEDA's footprint for C176756 (DFN-8_L3.0-W3.0-P0.65-BL),
+    turned into this board's orientation (pin 1 top-left, pins 1-4 down the
+    left), which is that footprint rotated 90 degrees clockwise. The CPL
+    rotation derived for the old footprint therefore still holds:
+      pins  0.80 x 0.40 at x = +/-1.50, pitch 0.65
+      tab   2.10 x 2.40 centred at x = +0.35 (spans -0.70 .. +1.40), so it
+            overlaps pads 5-8 by 0.30 and stays 0.40 clear of pads 1-4.
+    Paste on the tab is one aperture, as in JLCPCB's footprint (see below).
+    Mask margin 0: the 0.25 mm dams between 0.40 mm pads survive.
+    """
+    s = HEADER.format(name="AOS_DFN3x3_EP", attr="smd")
+    s = s.replace('(attr smd)\n', '(attr smd)\n  (solder_mask_margin 0)\n')
+    s += _text("reference", "REF**", 0, -2.9)
+    s += _text("value", "AON7407", 0, 2.9, layer="F.Fab")
+    ys = (-0.975, -0.325, 0.325, 0.975)
+    for i, y in enumerate(ys):                  # 1-3 source, 4 gate
+        s += _smd_pad(i + 1, -1.50, y, 0.8, 0.4)
+    for i, y in enumerate(reversed(ys)):        # 5-8 drain, numbered upward
+        s += _smd_pad(5 + i, 1.50, y, 0.8, 0.4)
+    # ONE paste aperture on the tab, 0.05 inside the copper (2.0 x 2.3, ~96 %).
+    # Four windows at ~55 % were tried first, which is the usual advice for a
+    # thermal pad, and JLCPCB's DFM tool scored the tab at 0.14: it compares the
+    # lead with a single aperture. Their own footprint pastes the whole tab, the
+    # tab and the pins then sit on about the same solder height, and they are
+    # the ones assembling it, so their pattern wins.
+    s += ('  (pad "9" smd rect (at 0.350 0.000) (size 2.1 2.4) '
+          '(layers "F.Cu" "F.Paste" "F.Mask") (solder_paste_margin -0.05))\n')
+    s += _rect(-1.5, -1.5, 1.5, 1.5, "F.Fab")
+    # pin 1 marker, above pin 1 and clear of R16
+    s += ('  (fp_circle (center -1.5 -1.85) (end -1.37 -1.85) '
+          '(stroke (width 0.12) (type solid)) (fill solid) (layer "F.SilkS"))\n')
+    s += _rect(-2.15, -1.75, 2.15, 1.75, "F.CrtYd")
+    s += ")\n"
+    return s
+
+
 def motor_pads():
     """Two THT pads for 8520 motor wires, 2.54mm apart. Pad 1 = motor + ."""
     s = HEADER.format(name="Motor_Pads_2x", attr="through_hole")
@@ -341,6 +387,7 @@ def emit(outdir):
     os.makedirs(outdir, exist_ok=True)
     for name, fn in [("XIAO_ESP32S3_Carrier", xiao_carrier),
                      ("ICM42688P_LGA14", imu_lga14),
+                     ("AOS_DFN3x3_EP", aos_dfn3x3_ep),
                      ("Motor_Pads_2x", motor_pads),
                      ("Wire_Pads_2x", wire_pads),
                      ("TestPoint_1mm", test_point),

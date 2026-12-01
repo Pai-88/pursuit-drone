@@ -2,10 +2,14 @@
  *
  * Not a nice-to-have. SPICE on this board's own drive stage (docs/
  * VERIFICATION.md §6) puts the pack at 3.61V during a four-motor full-throttle
- * burst with an optimistic 60mR source model — a real 1S cell is worse. The
+ * burst with an optimistic 60mR source model: a real 1S cell is worse. The
  * XIAO's 3V3 comes from an SGM6029C buck that drops out around 3.5V in, so
  * without a limiter the flight controller browns out *in the air*, mid-burst,
  * with the motors still spinning.
+ *
+ * REV D moved the XIAO onto a boost converter that runs down to a 2.0 V
+ * pack, so on that board the limits protect the cell rather than the brain.
+ * The numbers live in config.h, selected by PURSUIT_BOARD_REV.
  *
  * Two mechanisms, because they solve different problems:
  *
@@ -34,9 +38,9 @@ public:
     /* Multiply the throttle command by this. 1.0 = full authority. */
     float throttle_scale() const { return scale_; }
 
-    /* Slow, filtered voltage — for telemetry and the land decision. */
+    /* Slow, filtered voltage: for telemetry and the land decision. */
     float volts() const { return slow_v_; }
-    /* Fast voltage — what the limiter reacts to. */
+    /* Fast voltage: what the limiter reacts to. */
     float instant_volts() const { return fast_v_; }
 
     /* True once the pack is genuinely flat, not merely sagging under load. */

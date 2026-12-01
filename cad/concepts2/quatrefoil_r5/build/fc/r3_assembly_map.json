@@ -1,0 +1,794 @@
+[
+ {
+  "name": "Part__Feature",
+  "label": "asm_carrier_release",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   -3.4,
+   -38.9,
+   3.29,
+   -1.8,
+   -38.1,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature001",
+  "label": "asm_carrier_release001",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 91,
+  "bbox": [
+   5.0,
+   -52.88,
+   3.29,
+   11.0,
+   -47.92,
+   6.26
+  ]
+ },
+ {
+  "name": "Part__Feature002",
+  "label": "asm_carrier_release002",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   1.8,
+   -33.8,
+   3.29,
+   3.4,
+   -33.0,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature003",
+  "label": "asm_carrier_release003",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   1.8,
+   -36.35,
+   3.29,
+   3.4,
+   -35.55,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature004",
+  "label": "asm_carrier_release004",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   -12.28,
+   -23.52,
+   3.29,
+   -9.21,
+   -17.48,
+   3.9
+  ]
+ },
+ {
+  "name": "Part__Feature005",
+  "label": "asm_carrier_release005",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 91,
+  "bbox": [
+   -11.0,
+   -52.88,
+   3.29,
+   -5.0,
+   -47.92,
+   6.26
+  ]
+ },
+ {
+  "name": "Part__Feature006",
+  "label": "asm_carrier_release006",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 40,
+  "bbox": [
+   -9.43,
+   -23.3,
+   3.29,
+   -0.82,
+   -14.7,
+   9.1
+  ]
+ },
+ {
+  "name": "Part__Feature007",
+  "label": "asm_carrier_release007",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 220,
+  "bbox": [
+   5.3,
+   -47.49,
+   3.29,
+   9.94,
+   -29.51,
+   10.7
+  ]
+ },
+ {
+  "name": "Part__Feature008",
+  "label": "asm_carrier_release008",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   1.8,
+   -44.0,
+   3.29,
+   3.4,
+   -43.2,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature009",
+  "label": "asm_carrier_release009",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   9.72,
+   -23.52,
+   3.29,
+   12.79,
+   -17.48,
+   3.9
+  ]
+ },
+ {
+  "name": "Part__Feature010",
+  "label": "asm_carrier_release010",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   -3.4,
+   -33.8,
+   3.29,
+   -1.8,
+   -33.0,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature011",
+  "label": "asm_carrier_release011",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 91,
+  "bbox": [
+   -3.0,
+   -52.88,
+   3.29,
+   3.0,
+   -47.92,
+   6.26
+  ]
+ },
+ {
+  "name": "Part__Feature012",
+  "label": "asm_carrier_release012",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 220,
+  "bbox": [
+   -9.94,
+   -47.49,
+   3.29,
+   -5.3,
+   -29.51,
+   10.7
+  ]
+ },
+ {
+  "name": "Part__Feature013",
+  "label": "asm_carrier_release013",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 59,
+  "bbox": [
+   -4.1,
+   -45.6,
+   3.29,
+   -0.3,
+   -44.0,
+   4.55
+  ]
+ },
+ {
+  "name": "Part__Feature014",
+  "label": "asm_carrier_release014",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 40,
+  "bbox": [
+   0.82,
+   -23.3,
+   3.29,
+   9.43,
+   -14.7,
+   9.1
+  ]
+ },
+ {
+  "name": "Part__Feature015",
+  "label": "asm_carrier_release015",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 27,
+  "bbox": [
+   -3.95,
+   -42.4,
+   3.29,
+   -0.45,
+   -40.8,
+   4.39
+  ]
+ },
+ {
+  "name": "Part__Feature016",
+  "label": "asm_carrier_release016",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 40,
+  "bbox": [
+   -9.43,
+   -30.3,
+   3.29,
+   -0.82,
+   -21.7,
+   9.1
+  ]
+ },
+ {
+  "name": "Part__Feature017",
+  "label": "asm_carrier_release017",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 40,
+  "bbox": [
+   0.82,
+   -30.3,
+   3.29,
+   9.43,
+   -21.7,
+   9.1
+  ]
+ },
+ {
+  "name": "Part__Feature018",
+  "label": "asm_carrier_release018",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   1.8,
+   -38.9,
+   3.29,
+   3.4,
+   -38.1,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature019",
+  "label": "asm_carrier_release019",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 26,
+  "bbox": [
+   -3.4,
+   -36.35,
+   3.29,
+   -1.8,
+   -35.55,
+   3.75
+  ]
+ },
+ {
+  "name": "Part__Feature020",
+  "label": "asm_carrier_release020",
+  "parents": [
+   "asm_carrier_release021",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 67,
+  "bbox": [
+   -15.0,
+   -54.8,
+   2.5,
+   15.0,
+   17.0,
+   3.21
+  ]
+ },
+ {
+  "name": "Part__Feature021",
+  "label": "asm_matrix",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   -14.75,
+   -14.75,
+   3.3,
+   14.75,
+   14.75,
+   8.8
+  ]
+ },
+ {
+  "name": "Part__Feature022",
+  "label": "asm_pack_front",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   -9.6,
+   -9.25,
+   12.3,
+   55.4,
+   9.25,
+   21.3
+  ]
+ },
+ {
+  "name": "Part__Feature023",
+  "label": "asm_pack_rear",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   -76.2,
+   -9.25,
+   12.3,
+   -11.2,
+   9.25,
+   21.3
+  ]
+ },
+ {
+  "name": "Part__Feature024",
+  "label": "asm_xiao",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 27,
+  "bbox": [
+   -8.9,
+   -49.9,
+   10.72,
+   8.9,
+   -28.0,
+   18.5
+  ]
+ },
+ {
+  "name": "Part__Feature025",
+  "label": "asm_maixcam",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 15,
+  "bbox": [
+   -11.5,
+   22.0,
+   0.2,
+   11.5,
+   58.0,
+   5.9
+  ]
+ },
+ {
+  "name": "Part__Feature026",
+  "label": "asm_camera",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 16,
+  "bbox": [
+   58.55,
+   -1.0,
+   2.16,
+   75.26,
+   15.0,
+   18.46
+  ]
+ },
+ {
+  "name": "Part__Feature027",
+  "label": "asm_flow",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   17.0,
+   -6.5,
+   0.85,
+   53.0,
+   6.5,
+   5.85
+  ]
+ },
+ {
+  "name": "Part__Feature028",
+  "label": "asm_range",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 11,
+  "bbox": [
+   71.25,
+   -20.2,
+   0.9,
+   73.75,
+   -0.2,
+   15.9
+  ]
+ },
+ {
+  "name": "Part__Feature029",
+  "label": "asm_motor_1",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 7,
+  "bbox": [
+   33.56,
+   33.56,
+   1.6,
+   47.06,
+   47.06,
+   10.8
+  ]
+ },
+ {
+  "name": "Part__Feature030",
+  "label": "asm_motor_2",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 7,
+  "bbox": [
+   -47.06,
+   33.56,
+   1.6,
+   -33.56,
+   47.06,
+   10.8
+  ]
+ },
+ {
+  "name": "Part__Feature031",
+  "label": "asm_motor_3",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 7,
+  "bbox": [
+   -47.06,
+   -47.06,
+   1.6,
+   -33.56,
+   -33.56,
+   10.8
+  ]
+ },
+ {
+  "name": "Part__Feature032",
+  "label": "asm_motor_4",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 7,
+  "bbox": [
+   33.56,
+   -47.06,
+   1.6,
+   47.06,
+   -33.56,
+   10.8
+  ]
+ },
+ {
+  "name": "Part__Feature033",
+  "label": "asm_plug_J6",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   -11.5,
+   -55.38,
+   3.6,
+   -4.5,
+   -52.91,
+   5.9
+  ]
+ },
+ {
+  "name": "Part__Feature034",
+  "label": "asm_plug_J5",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   -3.5,
+   -55.38,
+   3.6,
+   3.5,
+   -52.91,
+   5.9
+  ]
+ },
+ {
+  "name": "Part__Feature035",
+  "label": "asm_plug_J3",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 6,
+  "bbox": [
+   4.5,
+   -55.38,
+   3.6,
+   11.5,
+   -52.91,
+   5.9
+  ]
+ },
+ {
+  "name": "Part__Feature036",
+  "label": "asm_range_lead",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 13,
+  "bbox": [
+   13.15,
+   -21.0,
+   3.85,
+   71.2,
+   -8.55,
+   9.25
+  ]
+ },
+ {
+  "name": "Part__Feature037",
+  "label": "asm_elrs_coax",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 3,
+  "bbox": [
+   7.44,
+   17.11,
+   9.09,
+   11.06,
+   25.44,
+   21.81
+  ]
+ },
+ {
+  "name": "Part__Feature038",
+  "label": "asm_elrs_wire",
+  "parents": [
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 3,
+  "bbox": [
+   -7.96,
+   24.62,
+   20.93,
+   10.96,
+   50.63,
+   22.07
+  ]
+ },
+ {
+  "name": "Part__Feature039",
+  "label": "COMPOUND",
+  "parents": [
+   "COMPOUND006",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 498,
+  "bbox": [
+   -85.43,
+   -73.35,
+   -0.0,
+   77.76,
+   71.42,
+   23.55
+  ]
+ },
+ {
+  "name": "Part__Feature040",
+  "label": "COMPOUND001",
+  "parents": [
+   "COMPOUND006",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 146,
+  "bbox": [
+   -78.8,
+   -60.32,
+   10.0,
+   58.3,
+   60.32,
+   23.55
+  ]
+ },
+ {
+  "name": "Part__Feature041",
+  "label": "COMPOUND002",
+  "parents": [
+   "COMPOUND006",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 478,
+  "bbox": [
+   -78.1,
+   -58.0,
+   0.0,
+   73.85,
+   58.7,
+   21.85
+  ]
+ },
+ {
+  "name": "Part__Feature042",
+  "label": "COMPOUND003",
+  "parents": [
+   "COMPOUND006",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 34,
+  "bbox": [
+   57.07,
+   -2.4,
+   1.9,
+   70.5,
+   16.4,
+   17.83
+  ]
+ },
+ {
+  "name": "Part__Feature043",
+  "label": "COMPOUND004",
+  "parents": [
+   "COMPOUND006",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 10,
+  "bbox": [
+   -85.0,
+   -2.3,
+   9.7,
+   -76.7,
+   2.3,
+   14.3
+  ]
+ },
+ {
+  "name": "Part__Feature044",
+  "label": "COMPOUND005",
+  "parents": [
+   "COMPOUND006",
+   "(Unsaved)"
+  ],
+  "solids": 1,
+  "faces": 36,
+  "bbox": [
+   -12.2,
+   -48.3,
+   3.3,
+   12.2,
+   -43.6,
+   19.35
+  ]
+ }
+]

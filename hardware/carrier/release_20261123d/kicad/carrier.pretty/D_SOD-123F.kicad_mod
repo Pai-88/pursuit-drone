@@ -1,0 +1,121 @@
+(footprint "D_SOD-123F"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Schottky diode, pad 1 cathode")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "cce759c8-796e-42de-8199-edd44be5caf8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "D_SOD-123F"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "4b42e536-9fff-48fd-a117-24e5ecf85324")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "98ce76a9-5d1c-479a-a72c-d92a4d2d198a")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9d95a273-fea5-44cc-881a-0f52d312acae")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.45 -0.5)
+		(end -0.45 0.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "64816f4a-317e-4885-8517-55f97a1f5d18")
+	)
+	(fp_rect
+		(start -2.15 -0.8)
+		(end 2.15 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "14ccc83f-e0e9-4bfa-9084-85037793bae5")
+	)
+	(fp_line
+		(start -0.75 -0.85)
+		(end -0.75 0.85)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fa9ad323-7625-445e-8fc2-342cf9940d09")
+	)
+	(fp_rect
+		(start -1.4 -0.85)
+		(end 1.4 0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "994751ac-db2e-4084-981f-2a3fa8992636")
+	)
+	(pad "1" smd roundrect
+		(at -1.5 0)
+		(size 1.1 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "d538ef3f-f782-44ea-9408-b714c54d32f1")
+	)
+	(pad "2" smd roundrect
+		(at 1.5 0)
+		(size 1.1 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "7b3bdc1e-f6b6-487f-9c2b-f0df406810b0")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

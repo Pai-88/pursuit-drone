@@ -1,0 +1,29 @@
+setting,value,type,scope,range,check,source
+gyro_hardware_lpf,NORMAL,VAR_UINT8,MASTER_VALUE,TABLE_GYRO_HARDWARE_LPF,ok,cli/settings.c line 735
+gyro_lpf1_type,PT1,VAR_UINT8,MASTER_VALUE,TABLE_GYRO_LPF_TYPE,ok,cli/settings.c line 741
+gyro_lpf1_static_hz,250,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 742
+gyro_lpf1_dyn_min_hz,250,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 794
+gyro_lpf1_dyn_max_hz,500,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 795
+gyro_lpf2_type,PT1,VAR_UINT8,MASTER_VALUE,TABLE_GYRO_LPF_TYPE,ok,cli/settings.c line 744
+gyro_lpf2_static_hz,500,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 745
+gyro_notch1_hz,0,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 747
+gyro_notch1_cutoff,0,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 748
+gyro_notch2_hz,0,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 749
+gyro_notch2_cutoff,0,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 750
+rpm_filter_harmonics,3,VAR_UINT8,MASTER_VALUE,0 to 3,ok,cli/settings.c line 1970
+rpm_filter_q,500,VAR_UINT16,MASTER_VALUE,250 to 3000,ok,cli/settings.c line 1972
+rpm_filter_min_hz,100,VAR_UINT8,MASTER_VALUE,30 to 200,ok,cli/settings.c line 1973
+rpm_filter_fade_range_hz,50,VAR_UINT16,MASTER_VALUE,0 to 1000,ok,cli/settings.c line 1974
+dyn_notch_count,3,VAR_UINT8,MASTER_VALUE,0 to 7,ok,cli/settings.c line 788
+dyn_notch_q,300,VAR_UINT16,MASTER_VALUE,1 to 1000,ok,cli/settings.c line 789
+dyn_notch_min_hz,100,VAR_UINT16,MASTER_VALUE,20 to 250,ok,cli/settings.c line 790
+dyn_notch_max_hz,600,VAR_UINT16,MASTER_VALUE,200 to 1000,ok,cli/settings.c line 791
+rpm_filter_weights,"100,100,100",VAR_UINT8,MASTER_VALUE,"array of 3, 0 to 100",ok,cli/settings.c line 1971
+dterm_lpf1_type,PT1,VAR_UINT8,PROFILE_VALUE,TABLE_DTERM_LPF_TYPE,ok,cli/settings.c line 1207
+dterm_lpf1_static_hz,75,VAR_INT16,PROFILE_VALUE,0 to 1000,ok,cli/settings.c line 1208
+dterm_lpf1_dyn_min_hz,75,VAR_UINT16,PROFILE_VALUE,0 to 1000,ok,cli/settings.c line 1203
+dterm_lpf1_dyn_max_hz,150,VAR_UINT16,PROFILE_VALUE,0 to 1000,ok,cli/settings.c line 1204
+dterm_lpf2_type,PT1,VAR_UINT8,PROFILE_VALUE,TABLE_DTERM_LPF_TYPE,ok,cli/settings.c line 1209
+dterm_lpf2_static_hz,150,VAR_INT16,PROFILE_VALUE,0 to 1000,ok,cli/settings.c line 1210
+dterm_notch_hz,0,VAR_UINT16,PROFILE_VALUE,0 to 1000,ok,cli/settings.c line 1211
+dterm_notch_cutoff,0,VAR_UINT16,PROFILE_VALUE,0 to 1000,ok,cli/settings.c line 1212

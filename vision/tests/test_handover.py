@@ -44,6 +44,13 @@ def rig():
     link = DroneLink(LinkConfig(host="127.0.0.1", port=cmd_port,
                                 telem_port=telem_port, enabled=True))
     arb = Arbiter(ControlConfig())
+    # The operator's un-arm before anything flies: the companion (and the
+    # sim) stay latched on the ground until they have seen one.
+    link.send(arb.update(PilotInput(connected=True, deadman=False), None, DT))
+    deadline = time.monotonic() + 2.0
+    while drone.accepted == 0 and time.monotonic() < deadline:
+        drone.poll()
+    assert drone.accepted == 1, "the un-arm never reached the sim"
     yield drone, link, arb
     link.close()
     drone.close()
@@ -89,8 +96,8 @@ def test_full_handover_sequence(rig):
     assert cmd.yaw_rate == pytest.approx(35.0)
     assert cmd.flags & FLAG_LOCKED
 
-    # 3. The autonomy does something alarming. The pilot grabs the sticks —
-    #    without touching a mode button — and control returns instantly.
+    # 3. The autonomy does something alarming. The pilot grabs the sticks,
+    #    without touching a mode button, and control returns instantly.
     cmd = fly(drone, link, arb, held(pitch=-0.9), vision_cmd(yaw_rate=35.0))
     assert arb.mode is FlightMode.ASSIST
     assert cmd.yaw_rate != pytest.approx(35.0)
@@ -118,7 +125,7 @@ def test_autonomy_cannot_arm_on_its_own(rig):
     """Vision commanding hard, nobody holding the deadman: nothing may move.
 
     Asserts the aircraft is not flying rather than pinning one specific state
-    constant — the arbiter sets FAILSAFE alongside clearing ARMED, so the
+    constant: the arbiter sets FAILSAFE alongside clearing ARMED, so the
     simulator lands in FAILSAFE, not IDLE, and both are correct answers to
     "the operator is not authorising this".
     """
@@ -157,6 +164,6 @@ def test_watchdog_still_covers_a_crashed_laptop(rig):
     fly(drone, link, arb, held(throttle=0.8), None)
     assert drone.state == STATE_FLYING
 
-    time.sleep(0.5)          # nothing sent — as if the process was killed
+    time.sleep(0.5)          # nothing sent: as if the process was killed
     drone.watchdog()
     assert drone.state == STATE_FAILSAFE

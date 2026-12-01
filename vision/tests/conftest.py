@@ -7,16 +7,16 @@ The distinction matters. `pursuit/onnxbase.py` raises `FileNotFoundError` when
 a graph is absent, and that is correct behaviour for the pipeline: someone
 trying to fly the aircraft with no detector should be told loudly and pointed
 at `fetch_models.py`. But the weights are ~295 MB, they are deliberately not in
-the repository, and two of them are over GitHub's file-size limit — so the
+the repository, and two of them are over GitHub's file-size limit, so the
 normal state of a fresh clone, and of every CI runner, is that they are not
 there yet.
 
 Without this, `pytest vision/tests` on a fresh clone reports 14 errors, which
 reads as "this project is broken" when it actually means "you have not
 downloaded 295 MB yet". The suite is designed so that everything not requiring
-weights — the protocol, the link, the lock machine, the arbiter, the control
-maths, the geometry — runs and passes with nothing downloaded at all, and that
-is the majority of it.
+weights runs and passes with nothing downloaded at all: the protocol, the
+link, the lock machine, the arbiter, the control maths, the geometry. That is
+the majority of it.
 
 Scoped deliberately narrowly: only a FileNotFoundError naming a missing model,
 and only during fixture setup. Any other error still fails.
@@ -45,4 +45,4 @@ def pytest_runtest_makereport(item, call):
         # The wantonly specific tuple shape is what pytest expects for a skip:
         # (path, lineno, reason).
         report.longrepr = (str(item.fspath), 0,
-                           f"Skipped: {missing} — run vision/fetch_models.py")
+                           f"Skipped: {missing}: run vision/fetch_models.py")

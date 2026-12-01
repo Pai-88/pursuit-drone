@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "q8_rail_5v.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "isolated_pin_label": "ignore"
+    }
+  },
+  "schematic": {
+    "page_layout_descr_file": "onboard.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "59131cb3-2db7-5c5c-9fb8-1404d93e017e",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

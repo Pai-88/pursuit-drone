@@ -4,7 +4,7 @@
  * intention, not a measurement: nothing sampled the real period and nothing
  * would have noticed if it were missed.
  *
- * The obvious instrument — count iterations, divide by elapsed seconds — is
+ * The obvious instrument (count iterations, divide by elapsed seconds) is
  * the one that hides the failure you care about. A loop that runs at 2 kHz for
  * 900 ms and then stalls for 100 ms reports a perfectly healthy 1 kHz mean.
  * That stall is 100 ms of an aircraft integrating gyro rates against a frozen
@@ -22,7 +22,7 @@
 #include <stdint.h>
 
 /* Bucket upper edges in microseconds. Chosen around the 1000 us budget rather
- * than as a uniform sweep — resolution matters most either side of the line
+ * than as a uniform sweep: resolution matters most either side of the line
  * that defines a miss, and everything past 10 ms is equally bad. */
 #define LOOPSTATS_BUCKETS 10
 
@@ -52,7 +52,7 @@ public:
      * max_us() instead of a fictional edge. */
     uint32_t percentile_us(float frac) const;
 
-    /* Fraction of periods that exceeded the budget, in parts per million —
+    /* Fraction of periods that exceeded the budget, in parts per million:
      * integer, because a jitter counter that allocates a float on an
      * ESP32 loop is its own small irony. */
     uint32_t overrun_ppm(void) const;
@@ -71,7 +71,7 @@ private:
 };
 
 /* The flight loop's own instance, defined in main.cpp. Declared here so the
- * bench console can report it. Only referenced from target builds — main.cpp
+ * bench console can report it. Only referenced from target builds: main.cpp
  * is excluded from the host build, where this stays an unused declaration. */
 extern LoopStats g_loop_stats;
 

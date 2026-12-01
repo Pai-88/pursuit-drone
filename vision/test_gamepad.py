@@ -9,7 +9,7 @@ of the two likely causes it is.
 
 macOS note: since Monterey the system's Game Controller framework claims Xbox
 and PlayStation pads exclusively, so raw HID (hidapi) reads nothing at all from
-them. That is why this uses GameController via pyobjc instead — named controls,
+them. That is why this uses GameController via pyobjc instead: named controls,
 no byte offsets, no per-pad calibration.
 """
 from __future__ import annotations
@@ -66,13 +66,13 @@ def main() -> int:
     gamepad = pad.extendedGamepad()
     if gamepad is None:
         print(f"\nFound '{pad.vendorName()}' but it has no extended gamepad "
-              f"profile — unsupported layout.")
+              f"profile: unsupported layout.")
         return 1
 
     print(f"\nconnected: {pad.productCategory()}  ({pad.vendorName()})")
 
     # GameController is event-driven. Polling `.value()` alone can read zero
-    # forever on some macOS versions unless a change handler is registered —
+    # forever on some macOS versions unless a change handler is registered:
     # registering one is what makes the framework actually start delivering
     # state for this process.
     events = {"n": 0}
@@ -120,12 +120,13 @@ def main() -> int:
     print("\n")
     if events["n"] and not moved:
         # Events arriving but every value zero means the framework is talking
-        # to us and the *decode* is wrong — a different problem from silence.
+        # to us and the *decode* is wrong: a different problem from silence.
         print(f"{events['n']} input events arrived but all values read zero.")
-        print("That is a decode problem, not a permission one — tell Claude.")
+        print("That is a decode problem, not a permission one: check the")
+        print("byte layout with calibrate_gamepad.py --learn.")
         return 1
     if moved:
-        print("WORKING — the controller is delivering input.")
+        print("WORKING: the controller is delivering input.")
         print("\n  right trigger = deadman (hold to arm)")
         print("  left stick    = roll / pitch")
         print("  right stick   = yaw / throttle")
@@ -135,7 +136,7 @@ def main() -> int:
         print(f"NO INPUT SEEN in {frames} samples.")
         print("\nThe controller was found but never reported a value, which is")
         print("almost always one of:")
-        print("  1. it is paired but asleep — press the Xbox button")
+        print("  1. it is paired but asleep: press the Xbox button")
         print("  2. another app has focus and is grabbing it")
         print("  3. macOS Input Monitoring: System Settings > Privacy &")
         print("     Security > Input Monitoring, and enable Terminal")

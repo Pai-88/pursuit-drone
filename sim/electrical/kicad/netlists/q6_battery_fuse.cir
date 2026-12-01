@@ -1,0 +1,37 @@
+.title KiCad schematic
+.param ltrser=0 lbk=18n voc=3.70 rfuse=2.5m
+.param iload=0 phov=32.2 hsel=0 ibst=24
+.param bsel=0 rsh=1e9 tsh=1m
+.model SWSHORT SW(Ron=1u Roff=1e12 Vt=0.5 Vh=0.1)
+V5 shc 0 PULSE(0 1 {tsh} 1u 1u 10 20)
+V4 wb 0 PWL(0 0 0.1 0 0.101 {bsel} 0.6 {bsel} 0.601 0)
+S1 pad sh shc 0 SWSHORT
+R11 sh 0 {rsh}
+B1 pad 0 I = hsel*(phov/max(V(vsl), 1.0)*(1 - V(wb)) + ibst*V(wb))
+R10 pad vsl 1k
+R4 t1 f1 {rfuse}
+R3 cell t1 1.371m
+V3 pad k0 DC 0 
+L5 k0 k1 {lbk}
+C1 c1n cell 22.2
+R2 c1n cell 9m
+C5 i2t 0 1
+B2 0 i2t I = I(V2)*I(V2)*V(shc)
+C2 b2 0 20u
+C3 k2 0 470u
+R9 k1 k2 94m
+C4 vsl 0 100u
+R12 i2t 0 1e+15
+L3 p1 pad 40n
+I1 pad 0 DC {iload} 
+R6 x1 x2 2.4m
+L2 x2 x3 5n
+R5 l1 x1 2.933m
+L1 f2 l1 115n
+V2 f1 f2 DC 0 
+R7 x3 p1 2.933m
+R1 oc c1n 8m
+V1 oc 0 DC {voc} 
+L4 b1 b2 1n
+R8 pad b1 3m
+.end

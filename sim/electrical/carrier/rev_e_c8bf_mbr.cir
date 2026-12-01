@@ -1,0 +1,69 @@
+PURSUIT-1 carrier release e, item 3: back-feed with the MaixCAM on its own USB, candidate A (design calculation)
+* Run from sim/electrical/carrier: ngspice -b rev_e_c8bf_mbr.cir
+.param vpad=3.30 vref=4.90 vusb=5.25 fc5=10k dsel=1 t33=0
+.include ../net/models.inc
+.include net/rev_e_models.inc
+.include net/rev_e_rail.inc
+.include net/rev_e_feed_mbr.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     0.305
+Vpm    pmn   0     1.6
+* the MaixCAM's own USB, joined at 0.5 ms
+Bus    0     mx    I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx))
+* current from the feed back into the 5 V rail (positive = back-feed), through the 25 mOhm copper
+Bbk    bk    0     V = (V(fa) - V(vi5))/25m
+Rbk    bk    0     1e6
+.options numdgt=7 itl1=1000 itl6=200 gminsteps=50
+.temp 0
+.control
+set noaskquit
+alterparam vpad = 0
+alterparam vref = 4.90
+alterparam vusb = 5.25
+reset
+tran 1u 4m 0 1u
+meas tran bkpre avg v(bk) from=0.3m to=0.5m
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran v5max max v(v5) from=0.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+echo "result: backfeed mbr case 1: into the rail before USB $&bkpre A, highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V, highest $&v5max V; MaixCAM $&mxend V"
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 5.25
+reset
+tran 1u 4m 0 1u
+meas tran bkpre avg v(bk) from=0.3m to=0.5m
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran v5max max v(v5) from=0.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+echo "result: backfeed mbr case 2: into the rail before USB $&bkpre A, highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V, highest $&v5max V; MaixCAM $&mxend V"
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 5.00
+reset
+tran 1u 4m 0 1u
+meas tran bkpre avg v(bk) from=0.3m to=0.5m
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran v5max max v(v5) from=0.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+echo "result: backfeed mbr case 3: into the rail before USB $&bkpre A, highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V, highest $&v5max V; MaixCAM $&mxend V"
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 5.15
+reset
+tran 1u 4m 0 1u
+meas tran bkpre avg v(bk) from=0.3m to=0.5m
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran v5max max v(v5) from=0.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+echo "result: backfeed mbr case 4: into the rail before USB $&bkpre A, highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V, highest $&v5max V; MaixCAM $&mxend V"
+.endc
+.end

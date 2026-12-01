@@ -1,0 +1,13 @@
+* PURSUIT-1 q4_fine: the KiCad netlist of sheet 4, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q4_uart_links.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(rx)
+.tran 0.01n 22u 0 0.02n
+.step param crx list 2p 5p 7p
+.meas tran t90f when V(rx)=2.97 fall=1
+.meas tran t10f when V(rx)=0.33 fall=1
+.meas tran t10r when V(rx)=0.33 rise=1
+.meas tran t90r when V(rx)=2.97 rise=1
+.meas tran tvil when V(rx)=0.825 fall=1
+.meas tran tvih when V(rx)=2.475 rise=1
+.end

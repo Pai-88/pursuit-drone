@@ -1,0 +1,1 @@
+ngspice -b q8_rail_5v.cir > out/q8_rail_5v.log 2>&1  0.90s user 0.08s system 43% cpu 2.218 total

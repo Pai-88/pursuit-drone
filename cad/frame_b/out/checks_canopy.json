@@ -1,0 +1,377 @@
+{
+ "design": "as ordered 2026-11-22",
+ "material": "PLA",
+ "section": {
+  "inner_half_width": 9.6,
+  "skirt_z": 16.0,
+  "shoulder_z": 30.07,
+  "inner_apex_z": 39.67,
+  "outer_top_z": 39.03,
+  "length_y": 80.32,
+  "width_x": 20.4,
+  "roof_deg": 45.0
+ },
+ "mass_g": {
+  "canopy_total_g": 3.65,
+  "black_body_g": 3.5,
+  "diffuser_g": 0.148,
+  "light_printed_parts_g": 0.431
+ },
+ "pieces": {
+  "whole": 1,
+  "black": 1,
+  "diffuser": 1
+ },
+ "valid": true,
+ "stl_gate": {
+  "asm3_canopy.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 29462
+  },
+  "canopy.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 29542
+  },
+  "canopy_body.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 29614
+  },
+  "canopy_diffuser.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 216
+  },
+  "coupon_snap_body.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 2018
+  },
+  "coupon_snap_diffuser.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 236
+  },
+  "coupon_snap_stub.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 72
+  },
+  "coupon_snap.stl": {
+   "solid": true,
+   "non_manifold": false,
+   "facets": 2034
+  }
+ },
+ "clearance_mm": {
+  "to_frame": 0.1,
+  "to_guards": 1.38,
+  "to_inflow_above_lips": 0.74,
+  "to_prop_disks": 5.69,
+  "to_cell_65": 0.2,
+  "to_cell_70_caps": 0.2,
+  "led_strip_to_cell": 2.0,
+  "to_board": 7.9,
+  "to_dampers": 10.14,
+  "to_xt30": 9.5,
+  "to_end_stops": 0.65,
+  "to_pos_lead": 1.86,
+  "to_far_lead": 1.89,
+  "to_vtx_antenna": null,
+  "to_elrs_antenna": 9.55,
+  "to_front_range_bracket": 18.78,
+  "to_camera_sweep_0_20": {
+   "0": 15.3,
+   "5": 15.01,
+   "10": 14.75,
+   "15": 14.51,
+   "20": 14.31
+  },
+  "to_cam_screw_driver_path": 17.8
+ },
+ "overlap_mm3": {
+  "frame": 0.0,
+  "guards": 0.0,
+  "inflow": 0.0,
+  "cell70": 0.0,
+  "led_strip": 0.0,
+  "xt30": 0.0,
+  "pos_lead": 0.0,
+  "far_lead": 0.0
+ },
+ "strap": {
+  "t_w_mm (MEASURE)": [
+   1.2,
+   10.0
+  ],
+  "to_canopy_mm": 0.26,
+  "overlap_mm3": 0.0,
+  "to_led_strip_mm": 0.8,
+  "to_gussets_mm": 2.5,
+  "crosses_flank_up_to_z": 28.65,
+  "notch_top_z": 29.35,
+  "shoulder_z": 30.07,
+  "roof_clearance_radius_mm": 10.8
+ },
+ "hold_down": {
+  "gusset_tip_xz": [
+   6.72,
+   31.12
+  ],
+  "gussets_to_cell_mm": 0.2,
+  "expected_gap_mm": 0.2,
+  "pad_t_mm (MEASURE)": 1.0,
+  "latch_float_mm": 0.6,
+  "gussets_to_cell_at_upper_stop_mm": 0.62,
+  "pad_preload_at_upper_stop_mm": 0.376,
+  "pad_preload_seated_mm": 0.8,
+  "shell_to_cell_mm": 0.3,
+  "gussets_overlap_cell_mm3": 0.0
+ },
+ "latch": {
+  "ligament_each_side_mm": 1.0,
+  "two_lines_mm": 0.84,
+  "window_z": [
+   17.8,
+   19.2
+  ],
+  "margin_under_nub_mm": 0.6,
+  "slit_top_z": 29.0,
+  "slit_end_under_shoulder_mm": 0.62,
+  "slits_to_strap_notch_y_mm": 8.35
+ },
+ "diffuser": {
+  "y_range": [
+   -27.7,
+   22.3
+  ],
+  "led_centres_y": [
+   -25.2,
+   -20.2,
+   -15.2,
+   -10.2,
+   -5.2,
+   -0.2,
+   4.8,
+   9.8,
+   14.8,
+   19.8
+  ],
+  "led1_inside_band_mm": 2.5,
+  "led10_inside_band_mm": 2.5,
+  "flange_w_deg": [
+   1.0,
+   30.0
+  ],
+  "flange_to_led_mm": 0.62,
+  "flange_mm3": 26.1
+ },
+ "coupon": {
+  "body_g": 1.09,
+  "diffuser_g": 0.067,
+  "stub_g": 0.45,
+  "pieces": [
+   1,
+   1,
+   1
+  ],
+  "valid": true,
+  "overlap_mm3": 0.0,
+  "tie_bars_g": 0.0057
+ },
+ "tie_bars": {
+  "h_mm": 0.4,
+  "openings_per_flank": 13,
+  "canopy_g": 0.0211,
+  "printed_canopy_g": 3.67,
+  "pieces_printed": [
+   1,
+   1
+  ],
+  "valid_printed": true
+ },
+ "xt30": {
+  "wxhxl_mm (MEASURE)": [
+   10.0,
+   5.0,
+   33.0
+  ],
+  "to_guards": 7.77,
+  "to_downwash": 6.26,
+  "to_canopy": 9.5,
+  "to_strap": 33.79,
+  "downwash_r_mm": 29.55,
+  "overlap_mm3": 0.0
+ },
+ "pos_lead": {
+  "route_mm": 22.6,
+  "lead_mm (MEASURE)": 30.0,
+  "to_guards": 8.55,
+  "to_downwash": 7.35,
+  "to_canopy": 1.86,
+  "to_strap": 26.64
+ },
+ "far_lead": {
+  "to_canopy": 1.89,
+  "to_strap": 1.09,
+  "overlap_canopy_mm3": 0.0
+ },
+ "snap": {
+  "tab_length_mm": 10.5,
+  "deflection_mm": 0.45,
+  "strain_pct": 0.37,
+  "force_per_tab_N": 0.33,
+  "engagement_mm": 0.4
+ },
+ "light": {
+  "led": "WS2812B-2020 / SK6805-2020, 4 mm FPC",
+  "count": 10,
+  "pitch_mm": 5.0,
+  "led_top_to_outer_ridge_mm": 2.28,
+  "depth_over_pitch": 0.46,
+  "plug": "JST-SH 1.0 3P in-line, pin 1 +V (about 4.3 V, AIO 5 V through a diode), 2 DATA, 3 GND"
+ },
+ "elrs_antenna": {
+  "route": [
+   [
+    13.5,
+    -12.0,
+    5.8
+   ],
+   [
+    13.5,
+    -16.0,
+    6.3
+   ],
+   [
+    12.5,
+    -21.5,
+    6.0
+   ],
+   [
+    11.0,
+    -25.0,
+    6.0
+   ],
+   [
+    3.3,
+    -29.1,
+    2.95
+   ],
+   [
+    3.3,
+    -32.1,
+    2.95
+   ],
+   [
+    6.5,
+    -34.8,
+    3.0
+   ],
+   [
+    7.5,
+    -37.5,
+    3.5
+   ],
+   [
+    7.5,
+    -50.0,
+    4.5
+   ],
+   [
+    7.5,
+    -81.0,
+    4.5
+   ]
+  ],
+  "d_mm (MEASURE)": 1.13,
+  "length_mm": 76.3,
+  "element_mm": 31.0,
+  "to_guards": 4.59,
+  "throat_overlap_mm3": 0.0,
+  "to_throats": 5.99,
+  "prop_disk_overlap_mm3": 0.0,
+  "to_prop_disks": 8.12,
+  "to_downwash": 2.69,
+  "element_to_xiao": 26.56,
+  "element_to_vtx_element": null,
+  "element_to_vtx_antenna": null,
+  "element_vs_vtx_element_deg": null,
+  "to_end_stops": 0.54,
+  "to_xt30": 1.9,
+  "to_far_lead": 3.24,
+  "to_pos_lead": 0.2,
+  "to_canopy": 9.55,
+  "to_strap": 7.87,
+  "to_frame": 0.54,
+  "overlap_frame_mm3": 0.0,
+  "to_cell70": 11.29,
+  "to_camera_0_20": 15.53
+ },
+ "slot_bundle": {
+  "slot_w_h": [
+   8.8,
+   4.4
+  ],
+  "wires_x_z_d": {
+   "pigtail_a": [
+    0.75,
+    1.1500000000000001,
+    2.2
+   ],
+   "pigtail_b": [
+    3.05,
+    1.1500000000000001,
+    2.2
+   ],
+   "led_1": [
+    -3.85,
+    0.5,
+    0.9
+   ],
+   "led_2": [
+    -3.85,
+    1.5,
+    0.9
+   ],
+   "led_3": [
+    -3.85,
+    2.5,
+    0.9
+   ]
+  },
+  "to_frame": {
+   "far_lead": 0.5,
+   "elrs_coax": 0.54,
+   "pigtail_a": 2.15,
+   "pigtail_b": 0.25,
+   "led_1": 0.1,
+   "led_2": 0.1,
+   "led_3": 0.1
+  },
+  "min_pair_gap_mm": 0.1,
+  "closest_pair": "pigtail_a/pigtail_b"
+ },
+ "materials": {
+  "PLA": {
+   "printed_canopy_g": 3.67,
+   "canopy_as_used_g": 3.65,
+   "snap_force_per_tab_N": 0.33,
+   "e_mpa": 3000.0,
+   "hdt_c": 54.0,
+   "tag": "Bambu PLA Basic TDS: HDT 54 C at 1.8 MPa (heat.md [BP]); E est"
+  },
+  "PETG": {
+   "printed_canopy_g": 3.7,
+   "canopy_as_used_g": 3.68,
+   "snap_force_per_tab_N": 0.21,
+   "e_mpa": 1900.0,
+   "hdt_c": 68.0,
+   "tag": "density 1.25 (spec: Bambu Studio's Bambu PETG Basic profile, filament_density); modulus 1900 and HDT 68 C est, not read from a data sheet (read the TDS before the canopy is printed in PETG)"
+  }
+ },
+ "status_light_fitted": false,
+ "FAILS": []
+}

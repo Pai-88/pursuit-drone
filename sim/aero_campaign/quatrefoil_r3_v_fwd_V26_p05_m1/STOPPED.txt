@@ -1,0 +1,1 @@
+Stopped by owner decision 2026-11-29 at iteration 169: CFD rebuilt with OpenFOAM rotorDisk, mesh study and validation. Not a result.

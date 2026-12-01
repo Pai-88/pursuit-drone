@@ -1,0 +1,6 @@
+until grep -q -E "MESHED|FAIL .*mesh$" v_hover_m1.runlog; do sleep 20; done; grep -q MESHED v_hover_m1.runlog && tools/run3d_v3.sh pipetest_hover_m1 solve > pipetest_hover_m1.solvelog 2>&1; tail -1 pipetest_hover_m1.solvelog
+tools/run3d_v3.sh iso_bead_m2 all > iso_bead_m2.runlog 2>&1; tail -1 iso_bead_m2.runlog
+until grep -q -E "SOLVED|FAIL" pipetest_hover_m1.solvelog 2>/dev/null; do sleep 30; done; grep -q SOLVED pipetest_hover_m1.solvelog && AERO_FORCE=1 python3 tools/specs.py pipetest_fwd > /dev/null && python3 tools/gen3d.py specs/pipetest_fwd.json > /dev/null && tools/run3d_v3.sh pipetest_fwd_V26_p10 all > pipetest_fwd.runlog 2>&1; tail -1 pipetest_fwd.runlog
+tools/run3d_v3.sh smoke_ground all > smoke_ground.runlog 2>&1; tail -1 smoke_ground.runlog
+tools/run3d_v3.sh smoke_wall all > smoke_wall.runlog 2>&1; tail -1 smoke_wall.runlog
+tools/run3d_v3.sh smoke_dw all > smoke_dw.runlog 2>&1; tail -1 smoke_dw.runlog

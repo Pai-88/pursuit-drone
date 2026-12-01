@@ -15,6 +15,8 @@ PENDING = "PENDING-RESEARCH"
 # ---------------------------------------------------------------------------
 NETS = [
     "VBAT", "GND", "+3V3",
+    # rev D power entry, see docs/pcb/REVD_POWER.md
+    "VBAT_RAW", "PFET_GATE", "+5V", "BOOST_SW", "BOOST_FB",
     "SDA", "SCL", "IMU_INT", "VBAT_SENSE",
     "M1_PWM", "M2_PWM", "M3_PWM", "M4_PWM",
     "M1_GATE", "M2_GATE", "M3_GATE", "M4_GATE",
@@ -47,7 +49,9 @@ COMPONENTS = {
             "6": "SCL",          # D5 / GPIO6  (XIAO default SCL)
             "7": None,           # D6 / GPIO43 U0TXD — debug via USB-C or
                                  # tack wires to the module castellations
-            "8": None,           # 5V = USB VBUS passthrough — unconnected
+            "8": "+5V",          # 5V pin: REV D, fed by the on-board boost U3.
+                                 # Raw pack here was rejected (below); a
+                                 # regulated 5V inverts that argument.
             "9": "GND",          # GND
             "10": "+3V3",        # 3V3 (600 mA buck budget; ~420 mA streaming)
             "11": "LED_CTRL",    # D10 / GPIO9
@@ -56,7 +60,14 @@ COMPONENTS = {
             "14": None,          # D7  / GPIO44 U0RXD — spare
         },
     ),
-    # Solder-jumper pads to the XIAO's underside battery pads (2 short wires).
+    # REV D: J4 IS DELETED. The two flying wires to the module's underside BAT
+    # pads (four hand joints, and the pair that killed board 1 with a reversed
+    # pack) are gone: the module is powered through U1 pin 8 (5V) by the boost
+    # U3, i.e. through the socket it already sits in. The analysis below is
+    # kept because it is CORRECT for raw pack voltage -- it is only a
+    # regulated 5V that changes the answer (see docs/pcb/REVD_POWER.md s2).
+    #
+    # (rev C) Solder-jumper pads to the XIAO's underside battery pads.
     #
     # ASKED AND ANSWERED 2026-08-22: could these four hand joints be deleted by
     # feeding board VBAT into U1 pin 8 instead -- the module's 5V pin, which is
@@ -79,19 +90,21 @@ COMPONENTS = {
     #
     # The reversal hazard these two wires carry is real and stays real. The fix
     # for it is a KEYED connector at J4, not deletion (see also the J4 entry in
-    # docs/VERIFICATION.md section 14 -- deleting J4 outright leaves the module
+    # docs/pcb/VERIFICATION.md section 14 -- deleting J4 outright leaves the module
     # with no power path at all, because there is no regulator on this board).
-    "J4": dict(
-        value="XIAO-BAT-wires",
-        lib=None, footprint="Wire_Pads_2x",
-        pins={"1": "VBAT", "2": "GND"},
-    ),
 
     # -- IMU ----------------------------------------------------------------
-    # ICM-42688-P LGA-14, I2C mode, AD0 low -> addr 0x68.
-    # Pin map locked from TDK DS-000347 v1.2 (research, confirmed-datasheet).
+    # ICM-42686-P LGA-14, I2C mode, AD0 low -> addr 0x68. REV E.1 (2026-10-19):
+    # the ICM-42688-P went out of stock at every Western distributor (DigiKey
+    # and Farnell both quote late 2027), so the Aisler build carries the wide-
+    # range ICM-42686-P: same 2.5 x 3 x 0.91 mm LGA-14, same register map
+    # (Zephyr icm4268x treats it as a variant), WHO_AM_I 0x44, FS_SEL table one
+    # step wider (firmware/src/icm42688_part.h). Pin map below was locked from
+    # the 42688-P datasheet DS-000347 v1.2; the 42686-P datasheet DS-000639 is
+    # behind TDK's login wall, so the pin-for-pin identity rests on the package
+    # and family evidence until someone with a TDK login checks table 13.
     "U2": dict(
-        value="ICM-42688-P",
+        value="ICM-42686-P",
         lib=None, footprint="ICM42688P_LGA14",
         pins={
             "1": "GND",       # AP_SDO/AP_AD0 low -> addr 0x68 (never float)
@@ -178,16 +191,117 @@ COMPONENTS = {
         # origin is the BODY CENTRE where the THT part's is PIN 1 -- so even
         # re-anchored correctly it lands on U2 (the IMU) and hangs over the
         # rear plate edge. There is nowhere else on the plate for it.
-        value="JST-PH-2 BATT",
-        lib="Connector_JST", footprint="JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
-        pins={"1": "VBAT", "2": "GND"},
+        #
+        # REV D: JST-PH -> XT30UPB-M (Amass, LCSC C428721), VERTICAL, on the
+        # BELLY at rear-centre, plug pointing down toward the pack. JST-PH is
+        # rated 2A/contact and this board pulls 11A; every sag figure ever
+        # measured on PURSUIT-1 went through it. XT30 is 15A at 0.65mOhm.
+        # Belly because the right-angle XT30PW's body is 14.3 x 15.9mm and
+        # would consume the whole rear plate on top; THT parts are hand-
+        # soldered and never enter the PCBA job, so the belly costs nothing.
+        # Lands on VBAT_RAW, the PACK side of Q5; nothing else may connect to
+        # VBAT_RAW.
+        # POLARITY: KiCad's AMASS footprint marks pad 2 "+" and pad 1 "-"
+        # (fp_text in the .kicad_mod, same on the PW and UPB variants).
+        # Meter the physical part against the belly silk before the first
+        # pack; preflight [7] checks that silk exists.
+        # REV D second pass, TRIED AND REVERSED: the right-angle XT30PW. Tried
+        # because a vertical XT30 with its plug mated hangs ~15mm under the
+        # belly, below the ~13mm landing legs. But the PW footprint carries
+        # two MECHANICAL PTH tabs 10mm behind its signal pins, which land in
+        # the middle of the power bay (35 DRC violations). Landing clearance
+        # is handled in the printed parts instead: the legs are sized off the
+        # mated connector (pursuit_printed/params.py lowest_belly_z), a one-
+        # parameter change with its own gate.
+        value="XT30UPB-M BATT",
+        lib="Connector_AMASS", footprint="AMASS_XT30UPB-M_1x02_P5.0mm_Vertical",
+        pins={"2": "VBAT_RAW", "1": "GND"},
     ),
-    "J5": dict(  # direct-solder pigtail pads paralleling J1 (PH is the sag
-        # point at 11A burst; a soldered 20AWG pigtail bypasses it)
-        value="BATT-pigtail",
-        lib=None, footprint="Wire_Pads_2x_HD",
-        pins={"1": "VBAT", "2": "GND"},
+
+    # -- REV D power entry: reverse protection + boosted MCU rail ----------
+    # Full rationale and the SPICE that sized it: docs/pcb/REVD_POWER.md.
+    #
+    #   pack -> J1 -> VBAT_RAW -> Q5 -> VBAT (protected rail, everything else)
+    #                                    |
+    #                                    +-> U3/L1/D5 boost -> +5V -> U1.8
+    #
+    # Q5: P-FET, DRAIN on the pack side, SOURCE on the load side, gate to GND
+    # via R15. Body diode (anode at drain) conducts pack->load, so the rail is
+    # live before the channel enhances; reversed pack: Vgs=0, channel off,
+    # body diode blocking. AON7407 (LCSC C176756) chosen for Rds SPECIFIED AT
+    # Vgs=1.8V (<18mOhm, datasheet p1): on 1S the gate sees 3.2-4.2V and it
+    # falls exactly when the FET must stay on. Vgs abs max +/-8V, so no zener.
+    # ID 40A continuous. Pinout (AOS datasheet p1, DFN 3x3_EP top view):
+    # 1,2,3 = S; 4 = G; 5,6,7,8 = D; exposed pad (9) = D.
+    # FOOTPRINT PITCH: KiCad DFN-8 3x3 exists at P0.5 and P0.65; AOS DFN3x3-8L
+    # is 0.65. VERIFY against the AOS package drawing before layout.
+    # Q5 carries the full pack current: it is on the SOLID zone-connection
+    # list in gen_pcb.build(), like J1.
+    "Q5": dict(
+        value="AON7407",
+        # 2026-09-30, before ordering: KiCad's generic DFN-8 (EP 1.2 x 2.15) is NOT
+        # this part's land pattern. JLCPCB's DFM tool put the drain tab at 35 %
+        # overlap. footprints.aos_dfn3x3_ep() is JLCPCB's own pattern for C176756.
+        lib=None, footprint="AOS_DFN3x3_EP",
+        pins={"1": "VBAT", "2": "VBAT", "3": "VBAT", "4": "PFET_GATE",
+              "5": "VBAT_RAW", "6": "VBAT_RAW", "7": "VBAT_RAW",
+              "8": "VBAT_RAW", "9": "VBAT_RAW"},
     ),
+    "R15": dict(value="100k", lib="Resistor_SMD", footprint="R_0603_1608Metric",
+                pins={"1": "PFET_GATE", "2": "GND"}),   # Q5 gate pulldown
+    #
+    # REV E: U3 is a TI TPS61023 (DRL, SOT-563), replacing the LN2220PAR.
+    # Why: rev E is built OUTSIDE China (JLCPCB refused the drone, 2026-10-02),
+    # and the LN2220 and its Changjiang inductor are sold only through LCSC. The
+    # TPS61023 is stocked by Mouser/DigiKey/Farnell. Read from TI SLVSF14B
+    # (Aug 2020), pp1-10:
+    #   pins: 1 FB, 2 EN, 3 VIN, 4 GND, 5 SW, 6 VOUT
+    #   VREF 0.595V typ (0.580-0.610 PWM); VOUT 2.2-5.5V; VIN 0.5-5.5V once
+    #   started, UVLO rising 1.8V max; 3.7A typ valley limit (2.7A min);
+    #   SYNCHRONOUS (68/47 mOhm), so there is no external Schottky: D5 is GONE.
+    #   L 0.37-2.9uH effective (1.0 nom); Cin >=1uF eff; Cout 4-1000uF eff.
+    #   Shutdown truly disconnects VOUT from VIN. With VOUT held above the
+    #   target (USB present) it stops switching and the high-side PMOS is off,
+    #   so USB does not reach the pack -- the job D5 used to do.
+    # Load: XIAO ~2W on a WiFi burst. At 3.0V in, 4.56V out, Eq.1 gives
+    # >1.5A of output before current limit: four times the need.
+    "U3": dict(
+        value="TPS61023",
+        lib="Package_TO_SOT_SMD", footprint="SOT-563",
+        pins={"1": "BOOST_FB", "2": "VBAT", "3": "VBAT", "4": "GND",
+              "5": "BOOST_SW", "6": "+5V"},
+    ),
+    # Wurth 74438335010, WE-MAPI 3015: 1.0uH, 39 mOhm typ, ISAT 3A at 10% /
+    # 5.95A at 30%, IR 4.95A; 3.0x3.0x1.5mm. Datasheet land pattern (two
+    # 1.3x3.4 pads, 0.8 gap) is exactly KiCad's L_Wuerth_MAPI-3015. Mouser
+    # 17,674 in stock 2026-10-03. (74438357010, first picked from its number,
+    # is the 4.1x4.1x3.1 MAPI 4030: the datasheet caught it.) Ripple at 3.3V
+    # in ~0.9A p-p; peak at the 0.5A working load ~1.2A.
+    # 2026-11-17: build part is now 74438336010 (WE-MAPI 3020, 3.0x3.0x2.0mm,
+    # 1.0uH, Isat 5A, 26 mOhm) because LCSC/JLC stock no 74438335010. KiCad's
+    # MAPI-3020 land pattern is identical to the 3015 (two 1.3x3.4 pads at
+    # +-1.05mm), so copper and routing are unchanged; only the height grows.
+    "L1": dict(value="1.0uH", lib="Inductor_SMD", footprint="L_Wuerth_MAPI-3020",
+               pins={"1": "BOOST_SW", "2": "VBAT"}),
+    "C14": dict(value="22uF", lib="Capacitor_SMD", footprint="C_0805_2012Metric",
+                pins={"1": "VBAT", "2": "GND"}),       # boost input, tight to U3.3/U3.4
+    "C15": dict(value="22uF", lib="Capacitor_SMD", footprint="C_0805_2012Metric",
+                pins={"1": "+5V", "2": "GND"}),        # boost output, tight to U3.6
+    # 4.56V = 0.595 * (1 + 100k/15k); 4.42..4.70 over the reference band and
+    # 1% resistors. Same parts as rev D (which assumed a 0.600V reference).
+    # It WAS 110k for 5.00V. The XIAO's 5V pin is the USB VBUS net itself, so
+    # with USB and the pack both connected a boost above the host's VBUS would
+    # push current back into the computer's port. Below 5V USB always wins and
+    # the boost idles. The XIAO's regulator sees ~4.5V, against ~3.5V dropout.
+    # BRING-UP GATE: power the board with the XIAO socket EMPTY and meter +5V
+    # (4.4 to 4.7V) before the module is ever fitted.
+    "R16": dict(value="100k", lib="Resistor_SMD", footprint="R_0603_1608Metric",
+                pins={"1": "+5V", "2": "BOOST_FB"}),
+    "R17": dict(value="15k", lib="Resistor_SMD", footprint="R_0603_1608Metric",
+                pins={"1": "BOOST_FB", "2": "GND"}),
+    # REV D: J5 (soldered 20AWG pigtail bypassing the JST) IS DELETED. The
+    # XT30 at J1 is rated for the current, so the bypass has no job left,
+    # and its two flying wires go with it.
     # REV C ATTEMPTED AND BACKED OUT: replacing this with six 100uF 1206
     # ceramics. The reasons were good -- C1 is polarity-critical, hand-fitted,
     # and sits across an unfused LiPo, so reversed it vents -- but the board
@@ -329,9 +443,15 @@ COMPONENTS = {
     # This needs the re-placement pass, like the bulk bank and the boost.
     "J2": dict(
         value="VL53L1X-Pololu",
-        lib="Connector_PinHeader_2.54mm", footprint="PinHeader_1x07_P2.54mm_Vertical",
-        pins={"1": None, "2": "+3V3", "3": "GND", "4": "SDA", "5": "SCL",
-              "6": None, "7": None},
+        # REV D: 7 pins -> 4 (row runs toward +x; pin 1 at the old pin-2 site).
+        # Pins 1 (VDD, the carrier's own 2.8V OUTPUT), 6
+        # (XSHUT, 47k pull-up on the carrier) and 7 (GPIO1) were never
+        # connected, so the header now covers carrier positions 2-5 only:
+        # VIN GND SDA SCL. Six hand joints fewer (3 here, 3 on the carrier).
+        # Check the carrier is rigid on 4 pins and nothing bears on the
+        # sensor cap (25N max).
+        lib="Connector_PinHeader_2.54mm", footprint="PinHeader_1x04_P2.54mm_Vertical",
+        pins={"1": "+3V3", "2": "GND", "3": "SDA", "4": "SCL"},
     ),
 
     # (No expansion power header: its bottom-layer 3V3 trunk had to wrap

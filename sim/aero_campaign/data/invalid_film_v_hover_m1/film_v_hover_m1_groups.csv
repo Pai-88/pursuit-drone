@@ -1,0 +1,20 @@
+group,area_mm2,h_area_weighted_W_per_m2K,note
+boards,3741.5084899999997,79.0024073,"flight board (AIO) in the channel under the cell, XIAO and flow sensor under the plate"
+camera,3032.1545100000003,121.672348,"camera adapter, GC4653 module and the front range sensor"
+canopy,6274.4740090000005,81.27834433939816,canopy outer surface (the shell filled to its envelope)
+cell,561.814019,97.308655,"18650 cell with holder caps, where it shows outside the canopy envelope"
+core,7305.25069,128.091334,
+duct1,5995.5253999999995,178.84953000000002,
+duct2,5995.7628,179.17623800000004,
+duct3,6046.029030000001,178.618573,
+duct4,6056.59507,179.51257700000002,
+ducts,24093.9123,179.03954887616064,"guard rings (lip ducts), one patch per rotor"
+feet,1229.94759,97.0750282,the four feet with their foam pads
+frame,35451.994329999994,167.97396857871288,"frame: core plate and keel, spokes and motor pods"
+motors,2385.7714,102.35572,motor bells and hubs
+spokes,4052.83134,174.07822519943005,
+spokes1,1013.1027700000001,174.180809,
+spokes2,1013.3048000000001,173.880028,
+spokes3,1012.93517,174.05642,
+spokes4,1013.4886000000001,174.195635,
+vision,4070.00281,108.588525,"tail fin, vision tray and MaixCAM Lite"

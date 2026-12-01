@@ -1,0 +1,3 @@
+tools/run3d_v3.sh iso_guard_m1 all > iso_guard_m1.runlog 2>&1; tail -1 iso_guard_m1.runlog
+python3 tools/specs.py v_hover_m2 > /dev/null && python3 tools/gen3d.py specs/v_hover_m2.json > /dev/null && tools/run3d_v3.sh v_hover_m2 all > v_hover_m2.runlog 2>&1; tail -1 v_hover_m2.runlog
+python3 tools/specs.py iso_guard_m2 > /dev/null && python3 tools/gen3d.py specs/iso_guard_m2.json > /dev/null && tools/run3d_v3.sh iso_guard_m2 all > iso_guard_m2.runlog 2>&1; tail -1 iso_guard_m2.runlog

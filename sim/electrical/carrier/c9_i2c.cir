@@ -1,0 +1,29 @@
+PURSUIT-1 carrier c9: I2C through the routed carrier copper and soldered range pads, 90 mm lead, drive strength 0 (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c9_i2c.cir
+* Board copper, 0.2 mm on 0.8 mm FR-4 over ground: 0.67 nH/mm, 0.05 pF/mm, 2.45 mOhm/mm (calc).
+* SCL 25.5 mm, SDA 46.2 mm as routed (calc), each with a 1 mOhm soldered joint (est). Lead: 76.8 mm routed, modelled at 90 mm.
+.param ltrser=0 rpm=1e9 rpx=2000 rrc=1e9 rpr=1e9 ron=141 isat=0.01 tdr=2n
+.param rbs=63.5m lbs=17.1n cbs=1.3p rbd=114.2m lbd=31.0n cbd=2.3p
+.include net/carrier_i2c.inc
+Vcscl  cscl  0     PULSE(0 1 1.2u {tdr} {tdr} {1.3u-tdr} 2.5u)
+Vcsda  csda  0     PWL(0 0 1.5u 0 1.502u 1 4.0u 1 4.002u 0 6.5u 0 6.502u 1 9.0u 1 9.002u 0)
+Vcack  cack  0     PWL(0 0 11.5u 0 11.502u 1 14.0u 1 14.002u 0)
+.options numdgt=7
+.control
+set noaskquit
+foreach m 1e9 10k 4.7k 2.2k
+  alterparam rpm = $m
+  reset
+  tran 0.1n 15u 0 0.2n
+  meas tran trf trig v(sclf) val=0.99 td=5.0u rise=1 targ v(sclf) val=2.31 td=5.0u rise=1
+  meas tran tfd trig v(sdaf) val=0.99 td=1.0u rise=1 targ v(sdaf) val=2.31 td=1.0u rise=1
+  meas tran vminf min v(sclf) from=3.6u to=4.4u
+  meas tran vmins min v(sdaf) from=6.4u to=7.0u
+  meas tran vsclo find v(sclf) at=4.6u
+  meas tran volf find v(sdaf) at=13u
+  let ns = trf*1e9
+  let nd = tfd*1e9
+  echo "result: module pull-ups $m: SCL rise $&ns ns; SDA rise $&nd ns (limit 120); SCL lowest $&vminf V, SDA lowest $&vmins V (limit -0.5); SCL low $&vsclo V; SDA low with the sensor's ACK $&volf V"
+end
+.endc
+.end

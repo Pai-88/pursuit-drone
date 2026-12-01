@@ -1,0 +1,19 @@
+(version 1)
+
+# PURSUIT-1 carrier: the board's own limits from constraints.md, tighter than either maker's rules.
+# Run by gates.sh. The only allowed exceptions are the F1 and F2 fuse pads to T1 to T4, stated in fab.md.
+
+(rule "Power copper to board edge"
+    (condition "A.NetName == '/VBAT' || A.NetName == '/PACK1' || A.NetName == '/PACK2'")
+    (constraint edge_clearance (min 1.0mm)))
+
+(rule "Power copper to holes"
+    (condition "(A.NetName == '/VBAT' || A.NetName == '/PACK1' || A.NetName == '/PACK2') && B.Pad_Type == 'NPTH, mechanical'")
+    (constraint hole_clearance (min 1.0mm)))
+
+(rule "Other copper to non-plated holes"
+    (condition "A.Type != 'Pad' && B.Pad_Type == 'NPTH, mechanical'")
+    (constraint hole_clearance (min 0.5mm)))
+
+(rule "Other copper to board edge"
+    (constraint edge_clearance (min 0.3mm)))

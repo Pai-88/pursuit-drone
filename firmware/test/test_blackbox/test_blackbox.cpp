@@ -1,6 +1,6 @@
 /* Flight recorder.
  *
- * Two things must hold. The logger must never be able to affect flight — it
+ * Two things must hold. The logger must never be able to affect flight: it
  * runs inside the 1kHz loop, so a blocking write or an allocation would be a
  * control-loop stall. And the scaling must round-trip, because a mismatch
  * between the writer and tools/decode_blackbox.py produces a plot that looks

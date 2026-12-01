@@ -11,7 +11,7 @@
  * bump in the airframe is read as a change in attitude and the aircraft
  * chases its own vibration. 0.04-0.1 is the usual band for a small quad.
  *
- * No magnetometer, so yaw is gyro-only and WILL drift — about a degree every
+ * No magnetometer, so yaw is gyro-only and WILL drift: about a degree every
  * few seconds. That is fine here: the controller commands a yaw *rate*, and
  * the human (or the vision loop) closes the heading loop by looking at where
  * the aircraft is actually pointing. Absolute heading is never used.
@@ -24,7 +24,7 @@
 #include <stdint.h>
 
 struct EulerAngles {
-    /* FLU body frame — see src/frame.h. The pitch sign is the one everyone
+    /* FLU body frame: see src/frame.h. The pitch sign is the one everyone
      * assumes wrong: in this implementation + is nose DOWN, which happens to
      * match the protocol's command convention exactly, so no conversion sits
      * between setpoint and estimate. The tests in test_attitude.cpp pin all

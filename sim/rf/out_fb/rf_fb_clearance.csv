@@ -1,0 +1,6 @@
+path,radius_mm,to_pack1_mm,to_pack2_mm,to_maixcam_mm,to_motor_mm,margin_to_15mm,tip_above_canopy_mm
+"r3 check: drawn element, WIRE_R 0.57",0.570,15.13,26.21,15.03,28.27,0.03,-1.8
+"lying: drawn element (0.15 radius)",0.150,15.55,26.63,15.45,28.69,0.45,-1.8
+"lying: coax, exit to element root",0.565,9.40,23.31,3.74,27.97,-11.26,-1.8
+"standing up: wire at the exit",0.150,7.35,22.81,5.10,31.09,-9.90,12.7
+"mast: element vertical at the root",0.150,15.55,26.63,15.45,28.69,0.45,29.2

@@ -1,0 +1,147 @@
+PURSUIT-1 electrical 2: status-light DATA edge against the WS2812-2020 bit timing (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* XIAO D0 (GPIO1, 3.3 V) -> 330 Ohm -> 100 mm of 28 AWG -> DATA of LED 1, 100 kOhm to GND at the plug
+*
+* Asked: rise and fall time at the first LED against the bit timing.
+*
+* Run:  ngspice -b q2_led_data_edge.cir   (from sim/electrical; run_all.sh turns out/*.dat into CSV)
+*
+* Sources
+*   WS2812-2020 V1.0, Worldsemi: input capacity CI 15 pF max; VIH 0.7 VDD, VIL 0.3 VDD;
+*     T0H 220 to 380 ns, T1H 580 ns to 1 us, T0L 580 ns to 1 us, T1L 220 to 420 ns, RES > 280 us
+*     https://cdn.shopify.com/s/files/1/2386/9605/files/WS2812-2020_V1.0_EN.pdf
+*   Firmware bit timing, firmware/src/companion/led_strip_rmt.cpp: T0H 300, T0L 850, T1H 800, T1L 325 ns
+*   28 AWG copper 212.9 mOhm/m at 20 C: https://en.wikipedia.org/wiki/American_wire_gauge
+*   ESP32-S3 Series Datasheet v2.2, Table 5-4 (pad drive): https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+*
+* Assumed (not published): pad output resistance 33 Ohm; pad edge 2 ns; wire beside its return
+* 0.8 uH/m and 50 pF/m (80 nH and 5 pF for 100 mm). Capacitance at DATA beyond the wire is swept
+* 5 to 200 pF; the datasheet maximum for one LED input is 15 pF.
+* Thresholds use VDD from q1: 4.271 V (pad 5.00 V, 30 mA, 25 C) and 4.596 V (pad 5.20 V, 5 mA, 50 C).
+* ------------------------------------------------------------------------------------------------
+
+* driver: amplitude x (bit pattern or long step), chosen by Vsel
+Vamp  amp  0  3.300
+Vsel  sel  0  0
+* one 0 code then one 1 code, 50 % points at 100, 400, 1250, 2050 ns
+Vbit  bit  0  PWL(0 0 99n 0 101n 1 399n 1 401n 0 1249n 0 1251n 1 2049n 1 2051n 0 2600n 0)
+* long pulse for the edge measurements: up at 100 ns, down at 1600 ns (50 % points)
+Vstp  stp  0  PWL(0 0 99n 0 101n 1 1599n 1 1601n 0 3300n 0)
+Bdrv  src  0  V = V(amp) * (V(sel) * V(stp) + (1 - V(sel)) * V(bit))
+
+Rout  src  gp   33
+R1    gp   a    330
+* 100 mm of 28 AWG, one pi section
+Cw1   a    0    2.5p
+Rw    a    b    21.3m
+Lw    b    din  80n
+Cw2   din  0    2.5p
+R2    din  0    100k
+Cin   din  0    15p
+
+* side circuit: strip unpowered (AIO off, XIAO on USB), DATA held high into the LED 1 input clamp.
+* Clamp diode and dead-rail load are assumed (generic junction, 100 Ohm); the datasheet gives neither.
+Vusb  u1   0    3.300
+Rou2  u1   u2   33
+R1u   u2   u3   330
+R2u   u3   0    100k
+Dcl   u3   uvdd DCLAMP
+Rvdd  uvdd 0    100
+.model DCLAMP D(Is=1e-14 N=1 Rs=10)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+let vdd_n = 4.271
+let vdd_c = 4.596
+let vih_n = 0.7 * vdd_n
+let vil_n = 0.3 * vdd_n
+let vih_c = 0.7 * vdd_c
+let vil_c = 0.3 * vdd_c
+
+* ---- waveforms: a 0 code and a 1 code at the LED, three capacitances, rail nominal ----
+alter Vsel = 0
+alter Vamp = 3.300
+alter Cin = 15p
+tran 0.2n 2.6u 0 0.5n
+wrdata out/q2_wave_c015.dat v(din) v(src)
+alter Cin = 50p
+tran 0.2n 2.6u 0 0.5n
+wrdata out/q2_wave_c050.dat v(din) v(src)
+alter Cin = 150p
+tran 0.2n 2.6u 0 0.5n
+wrdata out/q2_wave_c150.dat v(din) v(src)
+
+* ---- edge times and threshold delays against capacitance, long pulse ----
+* tr, tf: 10 to 90 % of the swing. d_r: driver 50 % to DATA crossing VIH, rising. d_f: to VIL, falling.
+* skew = d_r - d_f shortens every high time and lengthens every low time seen by the LED.
+* "nom" thresholds: VDD 4.271 V. "cor" thresholds: VDD 4.596 V. Rail 3.300 V, then 3.234 V (-2 %).
+alter Vsel = 1
+echo "c_pf,rail_v,tr_ns,tf_ns,dr_nom_ns,df_nom_ns,skew_nom_ns,dr_cor_ns,df_cor_ns,skew_cor_ns" > out/q2_edges.csv
+foreach rail 3.300 3.234
+  alter Vamp = $rail
+  foreach c 5p 10p 15p 20p 30p 50p 75p 100p 150p 200p
+    alter Cin = $c
+    tran 0.1n 3.3u 0 0.2n
+    let vh = $rail * 100e3 / (100e3 + 363.02)
+    let v10 = 0.1 * vh
+    let v90 = 0.9 * vh
+    meas tran t10r when v(din)=$&v10 rise=1
+    meas tran t90r when v(din)=$&v90 rise=1
+    meas tran t90f when v(din)=$&v90 fall=1
+    meas tran t10f when v(din)=$&v10 fall=1
+    meas tran trn when v(din)=$&vih_n rise=1
+    meas tran tfn when v(din)=$&vil_n fall=1
+    meas tran trc when v(din)=$&vih_c rise=1
+    meas tran tfc when v(din)=$&vil_c fall=1
+    let cpf = $c * 1e12
+    let tr = (t90r - t10r) * 1e9
+    let tf = (t10f - t90f) * 1e9
+    let drn = (trn - 100n) * 1e9
+    let dfn = (tfn - 1600n) * 1e9
+    let drc = (trc - 100n) * 1e9
+    let dfc = (tfc - 1600n) * 1e9
+    let skn = drn - dfn
+    let skc = drc - dfc
+    echo "$&cpf,$rail,$&tr,$&tf,$&drn,$&dfn,$&skn,$&drc,$&dfc,$&skc" >> out/q2_edges.csv
+  end
+end
+
+* ---- headline: datasheet-maximum LED input (15 pF) ----
+alter Vamp = 3.300
+alter Cin = 15p
+tran 0.1n 3.3u 0 0.2n
+let vh = 3.300 * 100e3 / (100e3 + 363.02)
+let v10 = 0.1 * vh
+let v90 = 0.9 * vh
+meas tran t10r when v(din)=$&v10 rise=1
+meas tran t90r when v(din)=$&v90 rise=1
+meas tran t90f when v(din)=$&v90 fall=1
+meas tran t10f when v(din)=$&v10 fall=1
+meas tran trn when v(din)=$&vih_n rise=1
+meas tran tfn when v(din)=$&vil_n fall=1
+let tr = (t90r - t10r) * 1e9
+let tf = (t10f - t90f) * 1e9
+let skn = ((trn - 100n) - (tfn - 1600n)) * 1e9
+let t0h = 300 - skn
+let t1l = 325 + skn
+echo "result: 15 pF at DATA plus 5 pF of wire, rail 3.300 V: rise $&tr ns, fall $&tf ns (10 to 90 %)"
+echo "result: thresholds at VDD 4.271 V: skew $&skn ns, T0H at the LED $&t0h ns (220 to 380), T1L $&t1l ns (220 to 420)"
+alter Vamp = 3.234
+tran 0.1n 3.3u 0 0.2n
+meas tran trc when v(din)=$&vih_c rise=1
+meas tran tfc when v(din)=$&vil_c fall=1
+let skc = ((trc - 100n) - (tfc - 1600n)) * 1e9
+let t0h = 300 - skc
+let t1l = 325 + skc
+echo "result: thresholds at VDD 4.596 V, rail 3.234 V: skew $&skc ns, T0H at the LED $&t0h ns, T1L $&t1l ns"
+
+* ---- strip unpowered, XIAO on USB, DATA held high: current into the LED 1 input clamp ----
+op
+let iclamp = -i(Vusb) * 1e3
+echo "result: strip unpowered, DATA high: $&iclamp mA through the 330 Ohm into the input clamp, DATA pin at $&v(u3) V"
+.endc
+.end

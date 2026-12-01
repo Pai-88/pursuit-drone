@@ -1,0 +1,29 @@
+set,tune,lags_ms,axis,pass,disk_pass,n,unstable,rate_pm,rate_gm,att_pm,att_gm,disk_db,disk_deg,rate_delay_ms,att_delay_ms,fc_min,fc_max,worst_case
+study inertia (check),First-hover tune,10 to 60,both,16636,13904,18144,0,43.3,3.39,82.3,8.40,3.11,20.1,4.4,245,3.8,27.8,BMI270 roll frame free x0.85 One GNB pack curve a lag 10 ms gain 1.2
+Quatrefoil, v3.4 frame modes,First-hover tune,10 to 60,both,11646,9744,13608,0,18.3,1.40,79.3,5.88,1.26,8.3,1.4,217,2.9,37.9,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 10 ms gain 1.2
+Quatrefoil, v3.4 frame modes,First-hover tune,20 to 60,both,8856,7746,9720,0,39.2,6.19,79.5,5.88,5.00,31.3,7.1,217,2.9,19.8,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,Lag 10 to 20 ms,10 to 20,both,5832,5582,5832,0,54.9,7.16,82.7,13.87,6.31,38.4,10.7,250,3.9,16.5,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 10 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 20 to 30 ms,20 to 30,both,3888,3574,3888,0,47.2,8.04,81.8,13.52,6.39,38.8,8.6,248,4.4,16.0,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 30 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 30 to 40 ms,30 to 40,both,3888,3544,3888,0,45.7,8.69,79.8,12.84,6.58,39.7,8.7,236,4.3,14.9,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 40 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 40 to 60 ms,40 to 60,both,5832,5526,5832,0,47.1,8.31,79.5,11.17,6.47,39.2,8.6,237,4.2,15.4,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,Default,10 to 60,both,3093,2291,13608,315,7.8,2.14,-22.5,-3.40,0.12,0.8,2.0,0,4.1,32.0,ICM42688P pitch frame free x0.85 Quatrefoil 128.42 g curve a lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,First-hover tune,10 to 60,roll,5706,4538,6804,0,18.3,1.40,83.6,10.79,1.26,8.3,1.4,257,4.8,37.9,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 10 ms gain 1.2
+Quatrefoil, v3.4 frame modes,First-hover tune,20 to 60,roll,4860,4344,4860,0,46.8,6.19,83.8,10.79,5.24,32.6,7.1,257,4.8,19.8,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 20 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 10 to 20 ms,10 to 20,roll,2916,2666,2916,0,54.9,7.16,85.9,16.16,6.31,38.4,10.7,275,6.2,16.5,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 10 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 20 to 30 ms,20 to 30,roll,1944,1630,1944,0,47.2,8.04,84.8,16.63,6.39,38.8,8.6,272,7.3,16.0,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 30 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 30 to 40 ms,30 to 40,roll,1944,1600,1944,0,45.7,8.69,84.0,16.33,6.58,39.7,8.7,268,7.5,14.9,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 40 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 40 to 60 ms,40 to 60,roll,2916,2610,2916,0,47.7,8.31,82.4,15.06,6.47,39.2,8.6,257,6.7,15.4,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 40 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Default,10 to 60,roll,861,150,6804,0,8.4,2.14,87.6,0.58,0.60,4.0,2.0,293,6.0,32.0,BMI270 roll frame bond x1.15 Quatrefoil 131.00 g curve go lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,First-hover tune,10 to 60,pitch,5940,5206,6804,0,39.2,6.77,79.3,5.88,5.00,31.3,14.9,217,2.9,15.0,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,First-hover tune,20 to 60,pitch,3996,3402,4860,0,39.2,11.68,79.5,5.88,5.00,31.3,24.3,217,2.9,8.7,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,Lag 10 to 20 ms,10 to 20,pitch,2916,2916,2916,0,54.9,12.31,82.7,13.87,9.89,54.5,24.2,250,3.9,7.7,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 20 ms gain 0.8
+Quatrefoil, v3.4 frame modes,Lag 20 to 30 ms,20 to 30,pitch,1944,1944,1944,0,51.4,13.38,81.8,13.52,9.03,51.1,20.1,248,4.4,8.4,BMI270 pitch frame free x0.85 Quatrefoil 125.00 g curve a lag 30 ms gain 1.2
+Quatrefoil, v3.4 frame modes,Lag 30 to 40 ms,30 to 40,pitch,1944,1944,1944,0,55.8,13.22,79.8,12.84,10.02,55.0,20.4,236,4.3,8.4,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 40 ms gain 0.8
+Quatrefoil, v3.4 frame modes,Lag 40 to 60 ms,40 to 60,pitch,2916,2916,2916,0,47.1,13.67,79.5,11.17,8.10,47.0,18.7,237,4.2,8.4,BMI270 pitch frame bond x1.15 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, v3.4 frame modes,Default,10 to 60,pitch,2232,2141,6804,315,7.8,6.85,-22.5,-3.40,0.12,0.8,4.6,0,4.1,15.0,ICM42688P pitch frame free x0.85 Quatrefoil 128.42 g curve a lag 60 ms gain 0.8
+Quatrefoil, rigid body,First-hover tune,20 to 60,both,8856,7776,9720,0,39.2,6.95,79.5,5.88,5.00,31.3,7.3,217,2.9,19.5,BMI270 pitch frame free x0.85 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, rigid body,First-hover tune,10 to 60,both,11898,9864,13608,0,24.9,2.33,79.3,5.88,2.00,13.1,2.0,217,2.9,35.3,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 10 ms gain 1.2
+Quatrefoil, rigid body,First-hover tune,20 to 60,roll,4860,4410,4860,0,46.8,6.95,83.8,10.79,5.62,34.7,7.3,257,4.8,19.5,BMI270 roll frame free x0.85 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, rigid body,First-hover tune,10 to 60,roll,5958,4626,6804,0,24.9,2.33,83.6,10.79,2.00,13.1,2.0,257,4.8,35.3,BMI270 roll frame free x0.85 Quatrefoil 125.00 g curve a lag 10 ms gain 1.2
+Quatrefoil, rigid body,First-hover tune,20 to 60,pitch,3996,3366,4860,0,39.2,13.05,79.5,5.88,5.00,31.3,24.5,217,2.9,8.6,BMI270 pitch frame free x0.85 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8
+Quatrefoil, rigid body,First-hover tune,10 to 60,pitch,5940,5238,6804,0,39.2,8.44,79.3,5.88,5.00,31.3,15.8,217,2.9,14.5,BMI270 pitch frame free x0.85 Quatrefoil 131.00 g curve b lag 60 ms gain 0.8

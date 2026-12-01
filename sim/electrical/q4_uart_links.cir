@@ -1,0 +1,122 @@
+PURSUIT-1 electrical 4: UART links with 1 kOhm in series (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* TX pin -> 1 kOhm -> 100 mm of 28 AWG -> RX pin, both directions, on
+*   XIAO D3/D4  <-> AIO UART (Betaflight MSP), 115200 baud, bit time 8.681 us
+*   XIAO D8/D9  <-> vision board UART (reserved, v2), 460800 baud, bit time 2.170 us
+*
+* Asked: edge time against the bit time at both rates; current through the resistor into an
+* unpowered board when only the other side is powered (clamp diode model).
+*
+* Run:  ngspice -b q4_uart_links.cir   (from sim/electrical; run_all.sh turns out/*.dat into CSV)
+*
+* Sources
+*   ESP32-S3 Series Datasheet v2.2, Table 5-4: pin capacitance 2 pF typ, VIH 0.75 VDD, VIL 0.25 VDD,
+*     weak pull-up 45 kOhm typ, IOH 40 mA at VOH >= 2.64 V (PAD_DRIVER = 3)
+*     https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+*   28 AWG copper 212.9 mOhm/m at 20 C: https://en.wikipedia.org/wiki/American_wire_gauge
+*   STM32G4 injected-current row (-5 / 0 mA on FT, TT and NRST pins), quoted in
+*     https://community.st.com/t5/stm32-mcus-products/questions-about-current-injection-on-stm32g431cbt3-pins/m-p/60491
+*     The STM32G473 datasheet itself was not retrieved; its pin capacitance is not used as a datasheet value.
+*
+* Assumed (not published or not retrieved): driver output resistance 33 Ohm and edge 2 ns; wire
+* 0.8 uH/m and 50 pF/m (80 nH and 5 pF for 100 mm); capacitance at the receiving pin (pin, pad,
+* connector) swept 2 to 500 pF, 7 pF taken as the working point (2 pF pin plus 5 pF stray);
+* clamp diode a generic junction (Is 1e-14 A, N 1, Rs 10 Ohm) from the pin to the unpowered rail;
+* load on the unpowered rail swept 10 Ohm to 100 kOhm.
+* Edge criterion used: 10 to 90 % edge time no more than 10 % of the bit time.
+* ------------------------------------------------------------------------------------------------
+
+* ---- part 1: edge ----
+* one low bit from idle high, 20 us wide here so that every capacitance settles before the next edge
+Vdrv  src  0    PWL(0 3.3 0.999u 3.3 1.001u 0 20.999u 0 21.001u 3.3 45u 3.3)
+Rdrv  src  t1   33
+Rs    t1   w1   1k
+Cw1   w1   0    2.5p
+Rw    w1   w2   21.3m
+Lw    w2   rx   80n
+Cw2   rx   0    2.5p
+Crx   rx   0    7p
+
+* ---- part 2: only one board powered ----
+* branch K: with the 1 kOhm. Powered TX idles high at its 3.3 V rail.
+Vtxk  k0   0    3.3
+Rdk   k0   k1   33
+Rsk   k1   k2   1k
+Dk    k2   k3   DCLAMP
+Rlk   k3   0    1k
+* branch N: no series resistor, for comparison
+Vtxn  n0   0    3.3
+Rdn   n0   n2   33
+Dn    n2   n3   DCLAMP
+Rln   n3   0    1k
+.model DCLAMP D(Is=1e-14 N=1 Rs=10)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ---- waveforms at three capacitances ----
+alter Crx = 7p
+tran 2n 6u 0 2n
+wrdata out/q4_wave_c007.dat v(rx) v(src)
+alter Crx = 100p
+tran 2n 6u 0 2n
+wrdata out/q4_wave_c100.dat v(rx) v(src)
+alter Crx = 500p
+tran 2n 6u 0 2n
+wrdata out/q4_wave_c500.dat v(rx) v(src)
+
+* ---- edge time against capacitance at the receiving pin ----
+* tf, tr: 10 to 90 % of the 3.3 V swing. d_f: driver edge to RX crossing 0.25 VDD (ESP32-S3 VIL),
+* d_r: driver edge to RX crossing 0.75 VDD (VIH).
+echo "c_pf,tf_ns,tr_ns,dfall_vil_ns,drise_vih_ns,pct_bit_115200,pct_bit_460800" > out/q4_edges.csv
+foreach c 2p 5p 7p 10p 20p 50p 100p 200p 500p
+  alter Crx = $c
+  tran 1n 45u 0 2n
+  meas tran t90f when v(rx)=2.97 fall=1
+  meas tran t10f when v(rx)=0.33 fall=1
+  meas tran t10r when v(rx)=0.33 rise=1
+  meas tran t90r when v(rx)=2.97 rise=1
+  meas tran tvil when v(rx)=0.825 fall=1
+  meas tran tvih when v(rx)=2.475 rise=1
+  let cpf = $c * 1e12
+  let tf = (t10f - t90f) * 1e9
+  let tr = (t90r - t10r) * 1e9
+  let dfl = (tvil - 1u) * 1e9
+  let dri = (tvih - 21u) * 1e9
+  let p115 = tr / 8680.6 * 100
+  let p460 = tr / 2170.1 * 100
+  echo "$&cpf,$&tf,$&tr,$&dfl,$&dri,$&p115,$&p460" >> out/q4_edges.csv
+end
+
+* ---- headline: working point 7 pF at the pin plus 5 pF of wire ----
+alter Crx = 7p
+tran 1n 45u 0 2n
+meas tran t10r when v(rx)=0.33 rise=1
+meas tran t90r when v(rx)=2.97 rise=1
+let tr = (t90r - t10r) * 1e9
+let p115 = tr / 8680.6 * 100
+let p460 = tr / 2170.1 * 100
+echo "result: 7 pF at the pin plus 5 pF of wire: edge $&tr ns = $&p115 % of a bit at 115200, $&p460 % at 460800"
+
+* ---- one board powered: current into the unpowered board against its rail load ----
+echo "rload_ohm,i_1k_ma,vrail_1k_v,vpin_1k_v,i_none_ma,vrail_none_v" > out/q4_backfeed.csv
+foreach r 10 20 50 100 200 500 1k 2k 5k 10k 20k 50k 100k
+  alter Rlk = $r
+  alter Rln = $r
+  op
+  let rr = $r
+  let ik = -i(Vtxk) * 1e3
+  let in = -i(Vtxn) * 1e3
+  echo "$&rr,$&ik,$&v(k3),$&v(k2),$&in,$&v(n3)" >> out/q4_backfeed.csv
+end
+alter Rlk = 10
+alter Rln = 10
+op
+let ik = -i(Vtxk) * 1e3
+let in = -i(Vtxn) * 1e3
+echo "result: rail load 10 Ohm: $&ik mA with the 1 kOhm, $&in mA without it"
+.endc
+.end

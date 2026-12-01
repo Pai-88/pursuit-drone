@@ -1,0 +1,30 @@
+PURSUIT-1 carrier c7b, release e power study: Matrix lead inductance needed for the 5.5 V target on the 30 ns edge (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7b_bus_rev_e_lead.cir > out/rev_e_pwr/c7b_bus_rev_e_lead.log
+* Release-d bank and carrier, Matrix factory lead swept 15, 12.5, 10, 7.5 and 5 nH (est: 15 mm of a pair 4 mm apart is
+* about 14 nH; laid together, about 10 nH; 10 mm laid together, about 6 to 7 nH). Part B method of c7b_bus_rev_e.cir:
+* braking 24 A, clocks locked in phase, step at 0.2 ms, 2 ns largest step, read 0.6 to 1.2 ms. Two packs, 4.35 and 4.20 V.
+.param ltrser=0 voc1=4.35 voc2=4.35 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=-24
+.param tstep=0.2m tramp=0.2m tlen=20m
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include net/carrier_path_rev_e.inc
+.include ../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+foreach ll 15n 12.5n 10n 7.5n 5n
+  alterparam llink = $ll
+  foreach vc 4.35 4.20
+    alterparam voc1 = $vc
+    alterparam voc2 = $vc
+    reset
+    tran 2n 1.2m 0 2n
+    meas tran vbk max v(vbat) from=0.6m to=1.2m
+    meas tran vav max v(pav) from=0.6m to=1.2m
+    meas tran vpk max v(pad) from=0.6m to=1.2m
+    echo "resultL: lead $ll cell $vc: bank peak $&vbk V, pads 1 us peak $&vav V, pads raw peak (2 ns step) $&vpk V"
+  end
+end
+.endc
+.end

@@ -69,12 +69,14 @@ constexpr uint32_t MOTOR_RUN_MS = 2500;
  * is what keeps the step inside what the rail can follow.
  *
  * The run aborts itself if the pack collapses past ALL_ABORT_V. That is below
- * VBAT_CRITICAL_V on purpose — the point of this test is to find out how far
+ * VBAT_CRITICAL_V on purpose: the point of this test is to find out how far
  * it sags, so the abort is a backstop against a total collapse, not the
  * measurement threshold. */
 constexpr uint32_t ALL_RAMP_MS = 1500;
 constexpr uint32_t ALL_RUN_MS  = 4000;
-constexpr float    ALL_ABORT_V = 3.00f;
+/* 0.40 V under the land threshold on both boards: 3.00 V on rev A/C (as
+ * before), 2.65 V on rev D, still well above the boost's 2.0 V floor. */
+constexpr float    ALL_ABORT_V = VBAT_CRITICAL_V - 0.40f;
 
 uint32_t g_all_start_ms = 0;
 float    g_vmin = 99.0f;        /* lowest instantaneous pack volts seen */
@@ -138,7 +140,7 @@ void orientation_report(const BenchDeps &d)
 void bench_print_loop_timing(void)
 {
     /* config.h declares LOOP_HZ. This prints whether the aircraft actually
-     * achieved it, as a distribution rather than an average — an average is
+     * achieved it, as a distribution rather than an average: an average is
      * exactly the statistic a stall hides inside. */
     const LoopStats &s = g_loop_stats;
     if (s.count() == 0) { Serial.println("  loop        (no samples yet)"); return; }
@@ -222,7 +224,7 @@ void blackbox_dump_csv(void)
             (unsigned)r.loop_us);
         /* The USB CDC buffer is not deep enough for 500Hz of text arriving in
          * a tight loop. Yielding periodically lets it drain rather than drop
-         * lines — a log with silent holes is worse than no log. */
+         * lines: a log with silent holes is worse than no log. */
         if ((i & 0x3F) == 0) delay(1);
     }
     Serial.printf("#end (%lu records)\n\n", (unsigned long)n);
@@ -558,7 +560,7 @@ void bench_update(uint32_t now_ms, const BenchDeps &d)
         /* Print the battery WHILE the motor is actually turning. Polling it
          * with 's' cannot work: that key switches the bench out of motor mode
          * and stops the motor, so the sample is always taken with the load
-         * already removed. Cost a wasted bring-up session on 2026-08-19 —
+         * already removed. Cost a wasted bring-up session on 2026-08-19:
          * the reading looked reassuringly flat because nothing was loading
          * the pack at the instant it was sampled. */
         if (now_ms - g_last_print >= 200) {
@@ -627,7 +629,7 @@ void bench_update(uint32_t now_ms, const BenchDeps &d)
         Serial.println("\n--- sensor report ---");
         Serial.printf("  IMU        %s   who_am_i 0x%02X\n",
                       s.valid ? "OK" : "FAILED", d.imu->who_am_i());
-        /* Bus health. Read this WITH A MOTOR SPINNING (press A, then s) —
+        /* Bus health. Read this WITH A MOTOR SPINNING (press A, then s):
          * idle numbers are always clean and tell you nothing. */
         {
             const uint32_t r = d.imu->reads();
@@ -654,7 +656,7 @@ void bench_update(uint32_t now_ms, const BenchDeps &d)
                       d.battery->volts() < 3.5f ? "(LOW — charge before "
                                                   "flying)" : "");
         /* Rejected ADC samples. Zero at rest and climbing under motor PWM is
-         * the expected shape — see VBAT_SANE_MIN_V. Non-zero at REST would
+         * the expected shape: see VBAT_SANE_MIN_V. Non-zero at REST would
          * mean something new and worse. */
         Serial.printf("  vbat ADC   %lu glitches rejected\n",
                       (unsigned long)d.battery->glitches());
@@ -662,7 +664,7 @@ void bench_update(uint32_t now_ms, const BenchDeps &d)
                       d.tof->available() ? "OK" : "absent (no altitude hold)");
         if (d.baro && d.baro->present()) {
             /* Report the SPREAD over a second, not one reading. The absolute
-             * pressure altitude is meaningless — it moves tens of metres with
+             * pressure altitude is meaningless: it moves tens of metres with
              * the weather and the fusion filter subtracts it anyway. What
              * matters on a bench is how much the number wanders, because
              * that noise is what the altitude loop will be chasing. Run this

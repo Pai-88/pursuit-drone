@@ -6,3 +6,14 @@ __pycache__/
 targets/*.npz
 targets/**/*.npz
 docs/hud_*.png
+# Flight recordings, renders and consent records never go in git (review
+# item 36, RP-05): lossless and raw video, the replay runs, the onboard
+# sessions, and the consent logs that sit beside the galleries.
+runs/
+sessions/
+*.mkv
+*.webm
+*.h264
+*.h265
+targets/*.csv
+targets/**/*.csv

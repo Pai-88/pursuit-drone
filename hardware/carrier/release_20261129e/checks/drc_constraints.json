@@ -1,0 +1,1106 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T11:37:48",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [],
+    "source": "carrier.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Track [/3V3] on B.Cu, length 3.3941 mm",
+                    "pos": {
+                        "x": 159.0,
+                        "y": 110.2
+                    },
+                    "uuid": "03011187-7a46-40d5-a978-d46c6feddb7f"
+                },
+                {
+                    "description": "Track [/SDA] on B.Cu, length 7.3500 mm",
+                    "pos": {
+                        "x": 161.8,
+                        "y": 108.1
+                    },
+                    "uuid": "781d3c1a-da51-4a00-b2ff-05d48a193d5c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Track [/SDA] on B.Cu, length 0.8139 mm",
+                    "pos": {
+                        "x": 161.8,
+                        "y": 100.75
+                    },
+                    "uuid": "77cc0d85-0ae6-42d8-b920-5e13cfa91210"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 9.0500 mm",
+                    "pos": {
+                        "x": 161.4,
+                        "y": 107.8
+                    },
+                    "uuid": "db8651b7-c945-4555-8eb4-f01dad1a5f4a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Power copper to holes' clearance 1.0000 mm; actual 0.5086 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [/VBAT] of F2 on F.Cu",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 105.25
+                    },
+                    "uuid": "a053c96a-d52b-4f66-8de5-c949f2b8ce83"
+                },
+                {
+                    "description": "NPTH pad of T3",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 104.05
+                    },
+                    "uuid": "bb76a5f8-08a1-4cf1-b44e-512ecc0d4229"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Power copper to holes' clearance 1.0000 mm; actual 0.5601 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [/VBAT] of F2 on F.Cu",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 105.25
+                    },
+                    "uuid": "a053c96a-d52b-4f66-8de5-c949f2b8ce83"
+                },
+                {
+                    "description": "NPTH pad of T4",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 107.1
+                    },
+                    "uuid": "976648f4-bf5e-4ddd-ad59-d0116f8bc6a7"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Power copper to holes' clearance 1.0000 mm; actual 0.5000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [/PACK1] of F1 on F.Cu",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 99.75
+                    },
+                    "uuid": "6fdd4256-d289-47eb-b354-d8743e8bd579"
+                },
+                {
+                    "description": "NPTH pad of T1",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 99.4
+                    },
+                    "uuid": "28732c54-36a6-40f9-8d9e-4966006ef897"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'Power copper to holes' clearance 1.0000 mm; actual 0.8401 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [/VBAT] of F1 on F.Cu",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 105.25
+                    },
+                    "uuid": "5b767375-0f10-45b4-af8d-5a6888d9f2a6"
+                },
+                {
+                    "description": "NPTH pad of T2",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 103.2
+                    },
+                    "uuid": "6dee6202-0b6f-48d5-b844-87c9bd1346f9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP1",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 96.3
+                    },
+                    "uuid": "030e8cd9-2773-4f79-adc3-5693e14baa8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint C5",
+                    "pos": {
+                        "x": 153.75,
+                        "y": 123.0
+                    },
+                    "uuid": "096aa26b-ccc0-42ec-b9ed-4884509eee99"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP14",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 102.15
+                    },
+                    "uuid": "0a6644b4-ab20-43b5-8420-a9d8693d5db1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint Q12",
+                    "pos": {
+                        "x": 148.5,
+                        "y": 113.06
+                    },
+                    "uuid": "0b7a5649-7e39-46fe-b895-d80dd0937044"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint F5",
+                    "pos": {
+                        "x": 150.62,
+                        "y": 125.75
+                    },
+                    "uuid": "14960b95-34a0-4226-b996-d3f43d6d3260"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 132.4
+                    },
+                    "uuid": "14f25f3e-0aeb-4986-8622-40e367e4c9da"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP2",
+                    "pos": {
+                        "x": 142.1,
+                        "y": 96.3
+                    },
+                    "uuid": "15d2d360-9e1f-43d2-bf57-4173dddc1e23"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 102.5
+                    },
+                    "uuid": "22d6e0a0-365f-47d0-b7a6-8546270f21d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint X1",
+                    "pos": {
+                        "x": 142.38,
+                        "y": 120.5
+                    },
+                    "uuid": "262dbc90-7641-49cb-a50d-02b87b857b17"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 117.95
+                    },
+                    "uuid": "272b9022-2117-4e88-bc56-8772acd9a782"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 145.28,
+                        "y": 101.0
+                    },
+                    "uuid": "28d98daf-c6f0-4cff-9b12-8c4e8d4bf30c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 154.1,
+                        "y": 113.06
+                    },
+                    "uuid": "30b2f44a-707b-4e85-b988-8f0686042920"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP5",
+                    "pos": {
+                        "x": 157.9,
+                        "y": 96.3
+                    },
+                    "uuid": "3b913a4d-67ab-4758-97f6-cc55831c823c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 132.4
+                    },
+                    "uuid": "40434b22-75d1-4170-9d77-637819c9ba5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint Q11",
+                    "pos": {
+                        "x": 151.05,
+                        "y": 113.06
+                    },
+                    "uuid": "41dc62b7-253b-40a2-8b25-d044d01b9514"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 146.25,
+                        "y": 113.06
+                    },
+                    "uuid": "424c5908-0925-47a7-b552-1a0854d5b6bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP13",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 100.15
+                    },
+                    "uuid": "4db8852e-161c-494b-af8a-63d9436019b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 132.4
+                    },
+                    "uuid": "51115376-a43a-4925-ac90-2a86f6c530c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP3",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 96.3
+                    },
+                    "uuid": "53d77dae-711c-4113-b06c-9d87db482e80"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 154.72,
+                        "y": 108.0
+                    },
+                    "uuid": "62bf59bf-3cd8-4a10-9f23-38584d053f5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP7",
+                    "pos": {
+                        "x": 136.3,
+                        "y": 96.3
+                    },
+                    "uuid": "64f189ab-5ce0-4a83-a130-db0f80487515"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP12",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 98.15
+                    },
+                    "uuid": "692369ba-7df2-438b-90b2-beb4cf75d455"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint H6",
+                    "pos": {
+                        "x": 160.7,
+                        "y": 128.199999
+                    },
+                    "uuid": "6f45b2f9-f0f2-4a53-aaf8-5a8cd1055ef9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 125.6
+                    },
+                    "uuid": "708d9558-efdc-43ef-9b5c-f7acac99558c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint T1",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 99.4
+                    },
+                    "uuid": "77bd2344-dd81-4e73-b7ce-288cf960b131"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP6",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 96.3
+                    },
+                    "uuid": "82f5d769-0c3d-4c74-b1cd-2cbf59b0b112"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint H5",
+                    "pos": {
+                        "x": 139.3,
+                        "y": 128.199999
+                    },
+                    "uuid": "84381d7f-fe2b-46d2-93f1-fe811995d2ad"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 147.8,
+                        "y": 126.8
+                    },
+                    "uuid": "850640cc-dd3a-403b-a47d-4508b6c32ae2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint JP2",
+                    "pos": {
+                        "x": 152.95,
+                        "y": 128.25
+                    },
+                    "uuid": "874333ec-6d7c-4434-92fe-0664894cf3a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 115.4
+                    },
+                    "uuid": "8b0d5829-61ae-4b01-89fc-bc9feb20e28f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 145.28,
+                        "y": 108.0
+                    },
+                    "uuid": "9732ca80-ade9-48f8-a44f-f18fcca8ce3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 120.5
+                    },
+                    "uuid": "b0c41abb-8a94-4102-8988-60625e56fbf7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint F4",
+                    "pos": {
+                        "x": 138.4,
+                        "y": 107.5
+                    },
+                    "uuid": "b4620a0d-94ec-47d2-972c-a798aca30912"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 117.95
+                    },
+                    "uuid": "b46a68e3-e8cf-4b02-a596-d780ef726139"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 115.4
+                    },
+                    "uuid": "bae941a2-ef1b-41d8-8d11-7e6d903150e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 120.5
+                    },
+                    "uuid": "bb773ed8-1d9f-4c82-8a70-b42c3ec1e2c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint X2",
+                    "pos": {
+                        "x": 157.62,
+                        "y": 120.5
+                    },
+                    "uuid": "be66ed97-6fc5-40cf-9d0a-55f49c9ac39a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint FID1",
+                    "pos": {
+                        "x": 160.6,
+                        "y": 108.5
+                    },
+                    "uuid": "beb29ae1-84b5-404f-abf5-8e1409275d51"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP4",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 96.3
+                    },
+                    "uuid": "c1d609c3-46fc-47f9-8fc5-1e3ecb8381b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint T4",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 107.1
+                    },
+                    "uuid": "c2318160-e1c5-4c8c-92b7-a77b8eab37ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint Q10",
+                    "pos": {
+                        "x": 140.05,
+                        "y": 109.8
+                    },
+                    "uuid": "cc8b30aa-dc20-443d-9688-4d72af8d1943"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint F2",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 102.5
+                    },
+                    "uuid": "ce7877b8-497e-4087-87d4-b3ba0a616e03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint FID3",
+                    "pos": {
+                        "x": 147.0,
+                        "y": 128.479999
+                    },
+                    "uuid": "d00ec30a-0da7-4975-9ebc-53f941465586"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint FID2",
+                    "pos": {
+                        "x": 136.25,
+                        "y": 105.7
+                    },
+                    "uuid": "d2b01de2-c543-43d2-af5a-055bd76cce17"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint T3",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 104.05
+                    },
+                    "uuid": "da7d5eef-afac-4962-9c7d-6e27b259a720"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint WP11",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 96.15
+                    },
+                    "uuid": "dfbbbb12-78f5-459e-96e3-8fe61837b6e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint F3",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 125.2
+                    },
+                    "uuid": "e81658c0-f515-4baa-9fb8-e89062ed380f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint T2",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 103.2
+                    },
+                    "uuid": "e9fe813a-52de-45e6-81e8-1a1b0d7d6f6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 154.72,
+                        "y": 101.0
+                    },
+                    "uuid": "ea4579c4-e75a-41d8-9911-aa5a9b19f1c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP5",
+                    "pos": {
+                        "x": 139.65,
+                        "y": 115.72
+                    },
+                    "uuid": "17a75f6f-df65-4590-bc43-2dec7945bdf4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP1",
+                    "pos": {
+                        "x": 148.5,
+                        "y": 104.5
+                    },
+                    "uuid": "2e4ba513-bc0e-4c56-bb37-eb726a84cd6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP4",
+                    "pos": {
+                        "x": 144.78,
+                        "y": 127.77
+                    },
+                    "uuid": "3213b448-349f-4407-a1a9-a737321124b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP6",
+                    "pos": {
+                        "x": 146.42,
+                        "y": 121.2
+                    },
+                    "uuid": "3368400c-3636-4656-bb63-c18e6cd02308"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP8",
+                    "pos": {
+                        "x": 152.93,
+                        "y": 118.729999
+                    },
+                    "uuid": "342e3ea9-8bcd-4d30-9621-00a3de5eaa1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP11",
+                    "pos": {
+                        "x": 151.75,
+                        "y": 125.7
+                    },
+                    "uuid": "44e30d59-36a9-4009-b839-48f064efd299"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP9",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 118.83
+                    },
+                    "uuid": "51ba51f5-b5fd-4fa5-8a2b-d1e793d2f3dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP12",
+                    "pos": {
+                        "x": 156.05,
+                        "y": 118.41
+                    },
+                    "uuid": "a91ea232-ce79-452e-98f6-549ba1e385fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP13",
+                    "pos": {
+                        "x": 142.38,
+                        "y": 115.62
+                    },
+                    "uuid": "b6471aea-8633-4459-90d8-f34a88f82e42"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP3",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 111.6
+                    },
+                    "uuid": "b8df100d-c2b8-47c2-ad1d-14b75debda35"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP2",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 104.5
+                    },
+                    "uuid": "cf76064d-8bdb-4694-88a1-612df2245d7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP7",
+                    "pos": {
+                        "x": 153.07,
+                        "y": 116.78
+                    },
+                    "uuid": "d931b24e-063b-468e-b348-780fa3ebef5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'carrier'",
+            "items": [
+                {
+                    "description": "Footprint TP10",
+                    "pos": {
+                        "x": 144.46,
+                        "y": 129.639999
+                    },
+                    "uuid": "e336f5a8-a984-449f-80a5-bff88538982d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

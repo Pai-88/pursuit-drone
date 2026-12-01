@@ -1,0 +1,56 @@
+law,case,pm_deg,gm_db,disk,crossover_rad_s,delay_margin_s
+cur,lat 57.5 ms drag 0.05,44.0,10.0,0.76,1.50,0.51
+cur,lat 57.5 ms drag 0.10,59.0,10.7,0.92,1.38,0.75
+cur,lat 57.5 ms drag 0.15,73.4,11.3,1.02,1.19,1.07
+cur,lat 100.0 ms drag 0.05,40.4,8.8,0.68,1.50,0.47
+cur,lat 100.0 ms drag 0.10,55.6,9.6,0.84,1.38,0.70
+cur,lat 100.0 ms drag 0.15,70.5,10.3,0.95,1.19,1.03
+cur,lat 150.0 ms drag 0.05,36.1,7.6,0.59,1.50,0.42
+cur,lat 150.0 ms drag 0.10,51.7,8.5,0.75,1.38,0.65
+cur,lat 150.0 ms drag 0.15,67.1,9.3,0.87,1.19,0.98
+cur,worst corner range noise 0.04 m,39.5,9.0,0.68,,0.47
+cur,worst corner range noise [0.06 0.09] m,35.6,7.4,0.58,,0.41
+vff0,lat 57.5 ms drag 0.05,50.7,15.6,0.94,1.41,0.63
+vff0,lat 57.5 ms drag 0.10,65.3,16.2,1.19,1.30,0.88
+vff0,lat 57.5 ms drag 0.15,78.7,16.7,1.30,1.12,1.23
+vff0,lat 100.0 ms drag 0.05,49.4,16.2,0.92,1.38,0.63
+vff0,lat 100.0 ms drag 0.10,64.3,16.8,1.18,1.26,0.89
+vff0,lat 100.0 ms drag 0.15,77.6,17.3,1.31,1.09,1.25
+vff0,lat 150.0 ms drag 0.05,47.9,17.2,0.89,1.34,0.62
+vff0,lat 150.0 ms drag 0.10,63.0,17.7,1.17,1.23,0.89
+vff0,lat 150.0 ms drag 0.15,76.3,18.2,1.33,1.06,1.26
+vff0,worst corner range noise 0.04 m,45.1,14.2,0.82,,0.58
+vff0,worst corner range noise [0.06 0.09] m,44.2,14.1,0.80,,0.57
+ffd0,lat 57.5 ms drag 0.05,50.7,15.6,0.94,1.41,0.63
+ffd0,lat 57.5 ms drag 0.10,65.3,16.2,1.19,1.30,0.88
+ffd0,lat 57.5 ms drag 0.15,78.7,16.7,1.29,1.12,1.23
+ffd0,lat 100.0 ms drag 0.05,49.4,16.3,0.92,1.38,0.63
+ffd0,lat 100.0 ms drag 0.10,64.3,16.8,1.18,1.26,0.89
+ffd0,lat 100.0 ms drag 0.15,77.6,17.3,1.31,1.09,1.25
+ffd0,lat 150.0 ms drag 0.05,47.9,17.3,0.89,1.34,0.62
+ffd0,lat 150.0 ms drag 0.10,63.0,17.8,1.17,1.23,0.89
+ffd0,lat 150.0 ms drag 0.15,76.3,18.3,1.33,1.06,1.26
+ffd0,worst corner range noise 0.04 m,45.0,14.3,0.81,,0.56
+ffd0,worst corner range noise [0.06 0.09] m,43.7,14.2,0.78,,0.54
+vffT,lat 57.5 ms drag 0.05,43.7,8.4,0.66,2.81,0.27
+vffT,lat 57.5 ms drag 0.10,52.2,8.9,0.74,2.74,0.33
+vffT,lat 57.5 ms drag 0.15,61.2,9.3,0.80,2.61,0.41
+vffT,lat 100.0 ms drag 0.05,43.8,8.9,0.68,2.71,0.28
+vffT,lat 100.0 ms drag 0.10,52.6,9.4,0.76,2.62,0.35
+vffT,lat 100.0 ms drag 0.15,61.8,9.9,0.83,2.51,0.43
+vffT,lat 150.0 ms drag 0.05,44.1,9.8,0.71,2.58,0.30
+vffT,lat 150.0 ms drag 0.10,53.2,10.3,0.80,2.51,0.37
+vffT,lat 150.0 ms drag 0.15,62.6,10.8,0.88,2.38,0.46
+vffT,worst corner range noise 0.04 m,40.9,7.0,0.60,,0.25
+vffT,worst corner range noise [0.06 0.09] m,38.9,7.1,0.58,,0.24
+ffdT,lat 57.5 ms drag 0.05,44.2,7.3,0.61,3.23,0.24
+ffdT,lat 57.5 ms drag 0.10,51.8,7.7,0.66,3.16,0.29
+ffdT,lat 57.5 ms drag 0.15,59.9,8.2,0.72,3.05,0.34
+ffdT,lat 100.0 ms drag 0.05,44.9,7.7,0.63,3.13,0.25
+ffdT,lat 100.0 ms drag 0.10,52.6,8.2,0.69,3.07,0.30
+ffdT,lat 100.0 ms drag 0.15,61.1,8.7,0.75,2.94,0.36
+ffdT,lat 150.0 ms drag 0.05,45.9,8.4,0.67,3.02,0.27
+ffdT,lat 150.0 ms drag 0.10,54.0,8.9,0.73,2.94,0.32
+ffdT,lat 150.0 ms drag 0.15,62.7,9.3,0.79,2.82,0.39
+ffdT,worst corner range noise 0.04 m,39.5,5.9,0.51,,0.20
+ffdT,worst corner range noise [0.06 0.09] m,38.0,6.1,0.51,,0.20

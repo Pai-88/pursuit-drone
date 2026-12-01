@@ -1,0 +1,13 @@
+LTspice 26.0.2 for MacOS; every compared number in out/compare.csv
+q1: 75 numbers, largest difference 0.000749 % (VDD, 1N400x library, pad 4.75 V, 50 C, 5 mA: LTspice 4.1458, ngspice 4.14577 V)
+q2: 162 numbers, largest difference 0.0481 % (tf, 5 pF, rail 3.300 V: LTspice 7.64968, ngspice 7.646 ns)
+q3: 115 numbers, largest difference 0.00291 % (vin c, pad 4.75 V, 50 C, 100 mA: LTspice 3.96879, ngspice 3.96867 V)
+q4: 101 numbers, largest difference 1.61 % (dfall_vil, 2 pF at the pin: LTspice 10.0738, ngspice 9.914 ns)
+q5: 82 numbers, largest difference 0.00553 % (step: board under 3.15 V after the edge, 3.7 V open circuit: LTspice 87.8001, ngspice 87.7952 ms)
+q4 at a 0.02 ns step, 2 pF, LTspice / ngspice: tf 15.826 / 15.830 ns, tr 15.826 / 15.830 ns, delay to VIL 10.054 / 10.055 ns
+q4 at a 0.02 ns step, 5 pF, LTspice / ngspice: tf 22.544 / 22.542 ns, tr 22.544 / 22.540 ns, delay to VIL 14.266 / 14.264 ns
+q4 at a 0.02 ns step, 7 pF, LTspice / ngspice: tf 27.133 / 27.134 ns, tr 27.133 / 27.130 ns, delay to VIL 17.140 / 17.138 ns
+q3 operating point (4.75 V, 350 mA, 0 C), ngspice RELTOL 0.001: largest difference from LTspice 86.0 uV
+q3 operating point (4.75 V, 350 mA, 0 C), ngspice RELTOL 1e-06: largest difference from LTspice 5.1 uV
+q1 at 4.75 V, 50 C, 5 mA, ngspice RELTOL 0.001: largest difference from LTspice 31.0 uV
+q1 at 4.75 V, 50 C, 5 mA, ngspice RELTOL 1e-06: largest difference from LTspice 1.0 uV

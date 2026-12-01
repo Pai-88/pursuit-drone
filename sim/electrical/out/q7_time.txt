@@ -1,0 +1,1 @@
+ngspice -b q7_bulk_cap.cir > out/q7_bulk_cap.log 2>&1  44.64s user 1.64s system 57% cpu 1:20.06 total

@@ -1,0 +1,38 @@
+PURSUIT-1 carrier c7, release e power study: 4 x NJCON 22106R30606TR in the bank lands (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7_bank_rev_e_njcon.cir > out/rev_e_pwr/c7_bank_rev_e_njcon.log
+* As c7_bank_rev_e.cir cfg 1, with the part's printed ESR, 50 mOhm at 25 C and 100 kHz (spec, NJCON approval sheet
+* 2023-11-24, page 3); its printed ripple rating is 5.1 A at 105 C and 100 kHz. Cell 3.60 V, 24 A, 96 kHz.
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include net/carrier_path_rev_e.inc
+.include ../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+alterparam esrp = 50m
+foreach k 1 2
+  if $k = 1
+    alterparam stg = 0
+    alterparam fk1 = 1
+    alterparam fk2 = 1
+    alterparam fk3 = 1
+  end
+  if $k = 2
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+  end
+  reset
+  tran 50n 12m 0 50n
+  meas tran ppb pp v(pav) from=10m to=12m
+  meas tran vmin min v(pav) from=2m to=12m
+  meas tran irb rms i(Vibk) from=10m to=12m
+  meas tran ip1 rms i(Vif1) from=10m to=12m
+  echo "result: njcon case $k: bank group $&irb A rms, pack 1 lead $&ip1 A rms, pad ripple $&ppb V, pad lowest $&vmin V"
+end
+.endc
+.end

@@ -1,0 +1,44 @@
+.title KiCad schematic
+.param ltrser=0 rpm=10k rpx=1e9 rrc=1e9 rpr=1e9
+.param ron=35 isat=0.04 tdr=2n
+K1 L1 L2 0.5
+K2 L3 L4 0.5
+R1 vdd sclm {rpx}
+R2 sclm w1 21.3m
+C2 sclm 0 2.5p
+C8 sdaf 0 2.5p
+L2 w2 sdaf 80n
+C9 sdaf 0 13p
+B3 sdaf 0 I = V(cack)*0.012*tanh(V(sdaf)/(100*0.012))
+B1 sclm 0 I = V(cscl)*isat*tanh(V(sclm)/(ron*isat))
+C1 sclm 0 2p
+B2 sdam 0 I = V(csda)*isat*tanh(V(sdam)/(ron*isat))
+C7 sdam 0 2.5p
+R4 vdd sdam {rpx}
+R5 sdam w2 21.3m
+C6 sdam 0 2p
+V3 csda 0 PWL(0 0 1.5u 0 1.502u 1 4.0u 1 4.002u 0 6.5u 0 6.502u 1 9.0u 1 9.002u 0)
+V4 cack 0 PWL(0 0 11.5u 0 11.502u 1 14.0u 1 14.002u 0)
+V1 vdd 0 DC 3.3 
+V2 cscl 0 PULSE(0 1 1.2u {tdr} {tdr} {1.3u-tdr} 2.5u)
+C3 sclf 0 2.5p
+L1 w1 sclf 80n
+C4 sclf 0 7p
+R6 vdd sdaf {rpm}
+C5 sclf sdaf 2p
+R3 vdd sclf {rpm}
+R8 rc1 w3 32m
+C13 rc2 0 3.75p
+R14 sdam rc2 {rrc}
+R7 sclm rc1 {rrc}
+C10 rc1 0 3.75p
+R10 rc2 w4 32m
+L3 w3 sclr 120n
+C12 sclr 0 7p
+R9 vdd sclr {rpr}
+C11 sclr 0 3.75p
+L4 w4 sdar 120n
+C15 sdar 0 13p
+C14 sdar 0 3.75p
+R11 vdd sdar {rpr}
+.end

@@ -1,0 +1,46 @@
+{
+ "largest board width that fits r3 nose and bore, module as sold": [
+  22.6,
+  {
+   "flip": true,
+   "xb": 72.5,
+   "yc": -10.5,
+   "sz": 5.3,
+   "bore_ok": true,
+   "bore_worst": 5.32,
+   "bore_shift": 3.11
+  }
+ ],
+ "largest board width that fits r3 nose and bore, +y header removed": [
+  23.6,
+  {
+   "flip": true,
+   "xb": 71.25,
+   "yc": -11.0,
+   "sz": 8.3,
+   "bore_ok": true,
+   "bore_worst": 4.61,
+   "bore_shift": 0.81
+  }
+ ],
+ "largest board width that fits r3 nose and bore, both headers removed": [
+  23.6,
+  {
+   "flip": true,
+   "xb": 71.25,
+   "yc": -11.0,
+   "sz": 8.3,
+   "bore_ok": true,
+   "bore_worst": 4.61,
+   "bore_shift": 0.81
+  }
+ ],
+ "camera moved, module as sold": {
+  "dcam": null,
+  "limit": 0.75
+ },
+ "camera moved, +y header removed": {
+  "dcam": null,
+  "limit": 0.75
+ }
+}

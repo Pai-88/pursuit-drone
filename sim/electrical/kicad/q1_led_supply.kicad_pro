@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "q1_led_supply.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "isolated_pin_label": "ignore"
+    }
+  },
+  "schematic": {
+    "page_layout_descr_file": "circuits.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "d56aa725-e97b-50a7-9e6d-3f84e637a84b",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

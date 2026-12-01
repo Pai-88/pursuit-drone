@@ -1,0 +1,27 @@
+.title KiCad schematic
+* LED 1 input clamp, assumed
+.model DCLAMP D(Is=1e-14 N=1 Rs=10)
+* capacitance at DATA beyond the
+* wire; 15 pF: datasheet maximum
+* for one input
+.param cin=15p
+R6 u2 u3 330
+R5 u1 u2 33
+V5 u1 0 DC 3.300 
+R7 u3 0 100k
+D1 u3 uvdd DCLAMP
+R8 uvdd 0 100
+V2 sel 0 DC 0 
+V3 bit 0 PWL( 0 0 99n 0 101n 1 399n 1 401n 0 1249n 0 1251n 1 2049n 1 2051n 0 2600n 0 ) 
+V1 amp 0 DC 3.300 
+B1 src 0 V = V(amp) * (V(sel) * V(stp) + (1 - V(sel)) * V(bit))
+C1 a 0 2.5p
+R1 src gp 33
+R3 a b 21.3m
+R2 gp a 330
+C3 din 0 {cin}
+V4 stp 0 PWL( 0 0 99n 0 101n 1 1599n 1 1601n 0 3300n 0 ) 
+L1 b din 80n
+R4 din 0 100k
+C2 din 0 2.5p
+.end

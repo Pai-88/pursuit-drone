@@ -1,0 +1,26 @@
+* PURSUIT-1 carrier release e: fitted MaixCAM feed, c8 worst transient, largest drop, 2.5 W peak
+.param vpad=3.30 vref=4.90 fc5=10k dsel=1 t33=0 aq3=2.2 vos=3.9m
+.include ../../net/models.inc
+.include ../net/rev_e_models.inc
+.include ../net/rev_e_rail_fit.inc
+.include ../net/rev_e_feed_fit.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     PULSE(0.305 0.545 1m 10u 10u 2m 100)
+Vpm    pmn   0     PULSE(1.2 2.5 6m 10u 10u 5m 100)
+Bdf    df    0     V = V(fa) - V(fk)
+Rdf    df    0     1e6
+Bsg    vsg   0     V = V(fk) - V(g1)
+Rsg    vsg   0     1e6
+.options numdgt=7 plotwinsize=0 threads=2 cshunt=1e-13 gmin=1e-10 abstol=1e-9 chgtol=1e-12
+.temp 0
+.ic V(v5)=4.90 V(fa)=4.89 V(fk)=4.83 V(mx)=4.80 V(g1)=3.4 V(b1)=4.25 V(xpin)=4.6 V(xvin)=4.3
+.save V(v5) V(mx) V(xvin) V(fl) V(df) V(vsg)
+.tran 0 14m 0 2u
+.meas tran v5min MIN V(v5) FROM=0.5m TO=14m
+.meas tran mxmin MIN V(mx) FROM=0.5m TO=14m
+.meas tran mxend FIND V(mx) AT=10.9m
+.meas tran dfpk FIND V(df) AT=10.9m
+.meas tran xvmin MIN V(xvin) FROM=0.5m TO=14m
+.meas tran flmin MIN V(fl) FROM=0.5m TO=14m
+.meas tran vgmax MAX V(vsg) FROM=0.5m TO=14m
+.end

@@ -1,0 +1,39 @@
+{
+ "coupon_cam": {
+  "mass_g": 1.24,
+  "pieces_kept": 1,
+  "crumbs_dropped_mm3": [],
+  "solid": true,
+  "non_manifold": false,
+  "bbox": [
+   25.0,
+   21.1,
+   20.5
+  ]
+ },
+ "coupon_board": {
+  "mass_g": 2.27,
+  "pieces_kept": 1,
+  "crumbs_dropped_mm3": [],
+  "solid": true,
+  "non_manifold": false,
+  "bbox": [
+   33.0,
+   33.0,
+   19.4
+  ]
+ },
+ "coupon_pod": {
+  "mass_g": 0.41,
+  "pieces_kept": 1,
+  "crumbs_dropped_mm3": [],
+  "solid": true,
+  "non_manifold": false,
+  "bbox": [
+   17.3,
+   17.3,
+   5.5
+  ]
+ },
+ "FAILS": []
+}

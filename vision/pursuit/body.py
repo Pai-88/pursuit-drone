@@ -1,4 +1,4 @@
-"""Appearance descriptor — the fallback when there is no face to read.
+"""Appearance descriptor: the fallback when there is no face to read.
 
 Face recognition answers "who is this?" and is the only thing that can acquire
 a lock safely. But in flight the face is unavailable most of the time: the
@@ -20,10 +20,15 @@ hard; distinguishing the person wearing the red jacket that we confirmed by face
 """
 from __future__ import annotations
 
-import cv2
 import numpy as np
 
+from . import npimg
 from .config import BodyConfig
+
+try:
+    import cv2
+except ImportError:                 # onboard image without OpenCV: npimg
+    cv2 = None
 
 
 def torso_crop(frame: np.ndarray, xyxy: np.ndarray,
@@ -59,17 +64,22 @@ def describe(frame: np.ndarray, xyxy: np.ndarray,
     if crop is None:
         return None
 
-    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
-    # Very dark or very desaturated pixels carry no reliable hue — in shadow
+    # Very dark or very desaturated pixels carry no reliable hue: in shadow
     # every jacket is the same colour. Masking them out is what stops the
     # descriptor collapsing the moment the subject walks past a window.
-    mask = cv2.inRange(hsv, (0, 40, 40), (180, 255, 255))
-    if int(cv2.countNonZero(mask)) < 32:
-        mask = None
-
-    hist = cv2.calcHist([hsv], [0, 1, 2], mask,
-                        [cfg.bins_h, cfg.bins_s, cfg.bins_v],
-                        [0, 180, 0, 256, 0, 256])
+    if cv2 is not None:
+        hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, (0, 40, 40), (180, 255, 255))
+        if int(cv2.countNonZero(mask)) < 32:
+            mask = None
+        hist = cv2.calcHist([hsv], [0, 1, 2], mask,
+                            [cfg.bins_h, cfg.bins_s, cfg.bins_v],
+                            [0, 180, 0, 256, 0, 256])
+    else:
+        hsv = npimg.bgr2hsv(crop)
+        sel = (hsv[..., 1] >= 40) & (hsv[..., 2] >= 40)
+        mask = sel if int(sel.sum()) >= 32 else None
+        hist = npimg.hsv_hist(hsv, (cfg.bins_h, cfg.bins_s, cfg.bins_v), mask)
     hist = hist.reshape(-1).astype(np.float32)
     total = float(hist.sum())
     if total < 1e-6:
@@ -78,7 +88,7 @@ def describe(frame: np.ndarray, xyxy: np.ndarray,
 
 
 def similarity(a: np.ndarray | None, b: np.ndarray | None) -> float:
-    """Bhattacharyya coefficient — 1.0 identical, 0.0 disjoint.
+    """Bhattacharyya coefficient: 1.0 identical, 0.0 disjoint.
 
     Chosen over correlation or chi-square because it is bounded to [0, 1]
     without tuning, which lets the threshold in config mean the same thing
@@ -99,8 +109,8 @@ class BodyMemory:
     minute and then confidently confirm them.
 
     Backs onto either descriptor type. A learned re-ID embedding and a colour
-    histogram need different maths — cosine on a unit sphere versus a
-    Bhattacharyya coefficient on a probability vector — and, importantly,
+    histogram need different maths: cosine on a unit sphere versus a
+    Bhattacharyya coefficient on a probability vector, and, importantly,
     different thresholds. Sharing one number between them would silently put
     one of the two at the wrong operating point.
     """
@@ -150,7 +160,7 @@ class BodyMemory:
         Distinct from `observe()` because that treats every sample as one
         weak observation and needs several before it will vouch for anything.
         A model being restored after a re-acquisition is not a fresh
-        observation — it is the accumulated result of many, and re-earning
+        observation: it is the accumulated result of many, and re-earning
         `ready` from scratch would leave the lock unable to sustain itself
         for the first few frames after recovering.
         """

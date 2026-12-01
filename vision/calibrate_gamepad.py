@@ -4,7 +4,7 @@
 The profiles in `pursuit/pilot.py` come from public HID descriptors, not from
 testing against every pad, so treat them as hypotheses. This tool shows you the
 live report and tells you which byte each control moves, which is the whole
-job — HID gamepads are just fixed-layout byte arrays.
+job: HID gamepads are just fixed-layout byte arrays.
 
     python calibrate_gamepad.py              # watch the raw report
     python calibrate_gamepad.py --learn      # guided: move one control at a time
@@ -80,21 +80,21 @@ def learn(dev):
         input(f"\n  Move ONLY the {prompt}, then press Enter... ")
         samples = []
         end = time.monotonic() + 2.5
-        print("  sampling for 2.5s — keep moving it")
+        print("  sampling for 2.5s: keep moving it")
         while time.monotonic() < end:
             data = dev.read(64, timeout=20)
             if data:
                 samples.append(bytes(data))
         if len(samples) < 5:
-            print("  saw almost nothing — is the pad still connected?")
+            print("  saw almost nothing: is the pad still connected?")
             continue
 
         width = min(len(s) for s in samples)
 
         # An Xbox stick is 16-bit little-endian, so its LOW byte sweeps 0-255
         # over and over while the HIGH byte moves smoothly. Ranking on raw
-        # byte range alone therefore always picks the low byte — the noisiest
-        # one — and produces an axis that jitters wildly. So score 16-bit
+        # byte range alone therefore always picks the low byte, the noisiest
+        # one, and produces an axis that jitters wildly. So score 16-bit
         # pairs too, and prefer them when the high byte is genuinely moving.
         best8 = max(((max(s[i] for s in samples) - min(s[i] for s in samples), i)
                      for i in range(width)), default=(0, 0))
@@ -115,7 +115,7 @@ def learn(dev):
         elif best8[0] >= 20:
             idx, bits, rng = best8[1], 8, best8[0]
         else:
-            print(f"  nothing moved much (best byte range {best8[0]}) — skipped")
+            print(f"  nothing moved much (best byte range {best8[0]}): skipped")
             continue
 
         found[field] = (idx, bits)
@@ -126,7 +126,7 @@ def learn(dev):
           "(right trigger\n  is the natural choice), then press Enter... ")
     rest, moved = [], []
     end = time.monotonic() + 2.5
-    print("  sampling for 2.5s — squeeze it fully, then let go")
+    print("  sampling for 2.5s: squeeze it fully, then let go")
     while time.monotonic() < end:
         data = dev.read(64, timeout=20)
         if data:
@@ -156,7 +156,7 @@ def learn(dev):
         bits = {b for _, b in found.values()}
         axis_bits = bits.pop() if len(bits) == 1 else 8
         if len(bits):
-            print("    # NOTE: axes disagreed on width — check them by hand")
+            print("    # NOTE: axes disagreed on width: check them by hand")
         print("    PadProfile(\"my pad\", 0xVVVV, (0xPPPP,),")
         for field in ("axis_roll", "axis_pitch", "axis_yaw", "axis_throttle"):
             idx = found.get(field, (0, axis_bits))[0]

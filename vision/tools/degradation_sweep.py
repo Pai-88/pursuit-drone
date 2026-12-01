@@ -7,7 +7,7 @@ resolution, JPEG artefacts at quality ~12, rolling-shutter shear while the
 airframe rotates, motion blur, and exposure that hunts when sky enters frame.
 
 This applies those degradations to known-good images and measures what
-actually survives — so the resolution and threshold choices are set from
+actually survives, so the resolution and threshold choices are set from
 numbers rather than from my judgement about what "should" be fine.
 
     python tools/degradation_sweep.py
@@ -104,7 +104,7 @@ def main() -> int:
     print(f"reference ({img.shape[1]}x{img.shape[0]}): "
           f"{len(ref_people)} people, {len(ref_faces)} faces\n")
     if not ref_faces:
-        raise SystemExit("no reference face — pick an image with a clear face")
+        raise SystemExit("no reference face: pick an image with a clear face")
     target = ref_faces[0].embedding
 
     def measure(frame):
@@ -165,7 +165,7 @@ def main() -> int:
 
     print(f"\nface match threshold {cfg.face.match_thres}, "
           f"veto floor {cfg.face.veto_thres}")
-    print("Detection surviving with the face lost is fine — that is what the "
+    print("Detection surviving with the face lost is fine: that is what the "
           "body ReID channel is for.")
     return 0
 

@@ -1,0 +1,14 @@
+rank,variant,label,p10,p50,p90,p_better
+1,e3_ring_g1.25_holes_at_tip,"ring, gap 1.25 mm, cut-outs at prop plane",-7.7908,-2.7676,2.3166,0.2453
+2,c5_lip2.5_g1.25,"lip 2.5 mm, gap 1.25 mm",-5.4248,-0.2111,5.4256,0.4808
+3,b_ring_g1.25,"plain ring, gap 1.25 mm (baseline)",0.0000,0.0000,0.0000,0.0000
+4,c3_lip4.0_g0.8,"lip 4.0 mm, gap 0.8 mm",-5.6509,0.6146,7.1399,0.5483
+5,e1_ring_g1.25_lattice,"ring, gap 1.25 mm, lattice skirt",-2.7005,2.4433,7.6841,0.7228
+6,b1_ring_g0.8,"plain ring, gap 0.8 mm",-1.4774,3.1428,8.0020,0.8019
+7,c1_lip1.5_g0.8,"lip 1.5 mm, gap 0.8 mm",-1.2498,4.1548,9.7101,0.8348
+8,b2_ring_g0.6,"plain ring, gap 0.6 mm (rub risk)",-0.4316,4.2695,9.2240,0.8763
+9,c2_lip2.5_g0.8,"lip 2.5 mm, gap 0.8 mm (chosen)",-1.5128,4.5516,11.0325,0.8267
+10,d_lip2.5_g0.8_diff5,"lip 2.5 mm, gap 0.8 mm, 5 deg diffuser",-1.7757,4.7364,11.5524,0.8192
+11,e2_lip2.5_g0.8_lattice,"lip 2.5 mm, gap 0.8 mm, lattice skirt",-0.1652,5.9665,12.4237,0.8937
+12,c4_lip2.5_g0.6,"lip 2.5 mm, gap 0.6 mm (rub risk)",-0.1115,6.5278,13.4533,0.8963
+13,a_open,"open rotor, no guard (reference only)",14.7511,18.9370,23.6024,1.0000

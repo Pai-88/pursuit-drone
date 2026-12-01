@@ -1,0 +1,138 @@
+{
+ "case": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/cases/v4_20k",
+ "geom": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/geom_none",
+ "domain": {
+  "min": [
+   -0.1905,
+   -0.1905,
+   -0.381
+  ],
+  "max": [
+   0.1905,
+   0.1905,
+   0.1905
+  ]
+ },
+ "base": 0.015875,
+ "location": [
+  0.1387475,
+  0.1241425,
+  0.0993775
+ ],
+ "cofr": [
+  0,
+  0,
+  0
+ ],
+ "ranks": 1,
+ "iters": 500,
+ "write_every": 100,
+ "write": "ascii",
+ "rotors": [
+  {
+   "name": "r1",
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "spin": 1
+  }
+ ],
+ "disk": {
+  "thickness": 0.001984375,
+  "hub": 0.0047625,
+  "R": 0.03175
+ },
+ "flow": {
+  "type": "hover"
+ },
+ "walls": {},
+ "outlet": "zmin",
+ "regions": [
+  {
+   "type": "box",
+   "min": [
+    -0.09525,
+    -0.09525,
+    -0.34925
+   ],
+   "max": [
+    0.09525,
+    0.09525,
+    0.09525
+   ],
+   "level": 1
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.254
+   ],
+   "p2": [
+    0,
+    0,
+    0.01905
+   ],
+   "radius": 0.047625,
+   "level": 2
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.025400000000000002
+   ],
+   "p2": [
+    0,
+    0,
+    0.009525
+   ],
+   "radius": 0.0396875,
+   "level": 3
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.00347265625
+   ],
+   "p2": [
+    0,
+    0,
+    0.00248046875
+   ],
+   "radius": 0.036512499999999996,
+   "level": 4
+  }
+ ],
+ "relax_U": 0.3,
+ "rotor_model": "rotorDisk",
+ "rotordisk": {
+  "blade": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/blades/gws2.5x1_19987.json",
+  "rpm": 19987.0,
+  "frame": "inflow",
+  "tip_B": 0.93,
+  "cw": "mirror",
+  "rhoRef": 1.2
+ },
+ "rotor_test": {
+  "prop": "gws2.5x1",
+  "rpm": 19987.0,
+  "level": 4,
+  "h": 0.0009921875,
+  "R": 0.03175
+ },
+ "init_downwash": 4.615,
+ "mesh_from": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/cases/m4_15k",
+ "init_from": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/rotor_model/cases/m4_15k"
+}

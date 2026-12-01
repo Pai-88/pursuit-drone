@@ -1,0 +1,9 @@
+Refs,Qty per board,Value,Manufacturer,MPN,Distributors,Note
+C1 C2 C3 C4,4,220uF 6.3V,Chemi-Con,APXF6R3ARA221MF61G,Mouser 661-APXF6R3RA221MF61; DigiKey 565-3163-1-ND,"Same part. Unverified second source: Panasonic 6SVPE220M, C190067, D6.3 x L5.9"
+F1 F2,2,20A 2410,Bel Fuse,0ACA-9200-TE,Mouser 530-0ACA-9200-TE; DigiKey 5923-0ACA-9200-TECT-ND,"Primary is LCSC-only. Same 2410 case, 20 A, 500 A at 72 V. 2.3 mOhm, 210 A2s against 1.88 mOhm, 394 A2s"
+X1 X2,2,1x7 2.54mm SMD,Samtec,SSM-107-L-SV,Mouser 200-SSM107LSV; DigiKey 612-SSM-107-L-SV-ND,Primary is LCSC-only. 7.37 mm tall against 8.5 mm. Samtec land pattern not confirmed against these pads
+J3 J5 J6,3,SH 4P,JST,SM04B-SRSS-TB(LF)(SN),Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND,Primary is LCSC-only. The footprint is JST's own land pattern
+R1 R2 R5 R6 R7,5,1k,YAGEO,RC0603FR-071KL,Mouser 603-RC0603FR-071KL,Same 0603 1 %
+R8 R9,2,2k,YAGEO,RC0603FR-072KL,Mouser 603-RC0603FR-072KL,Same 0603 1 %
+D2,1,DSL34,Nexperia,"PMEG4030ER,115",Mouser 771-PMEG4030ER115,"SOD-123W, 3 A 40 V. Land pattern overlaps this footprint; check on the maker's drawing"
+D1,1,B5817W,MCC,B5817W-TP,Mouser 833-B5817W-TP,"Same SOD-123, 1 A 20 V"

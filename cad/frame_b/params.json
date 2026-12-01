@@ -1,0 +1,527 @@
+{
+ "_note": "mm. v3.3 2026-11-18 (guard_type selects the guard: lipduct = aero study section 6, ring = the v3.2 ring). Bought: GTS V3 1003 18000KV (3x M1.4 on 6.6, shaft 1.5, 13.5 x 9.2), Gemfan 2015 (50.8 listing; calliper), Molicel P30B 18650 (65.2 x 18.6 + holder caps = 70), BetaFPV Matrix 1S 5IN1 II (26 x 26 holes per listing, BetaFPV calls it 3-point: 4 pilots kept; M1.4 x 5 self-tappers), BetaFPV C04 (14.3 x 14 x 19, M2 side threads, 3 x M2x3 supplied), MATEK 3901-L0X, XIAO ESP32-S3. v3.4 2026-11-21: review closure: lip duct gap 0.85 (throat 52.5), thrust deflection term in the tip stack, seam boss over each throat relief, r 1.0 spoke and keel root fillets with a 1.2 root foot, 1 mm foam pads under the cell (saddles) and at the gussets, cell end stops with a lead slot, XT30 replaces BT2.0, 10 LEDs at 5.0, canopy slits to 24.0 and tie bars at the skirt. 2026-11-22 as ordered (docs/deploy/ORDER_LEAN.md, docs/review/DECISIONS_2026-11-22.md): BetaFPV Matrix 1S 4IN1 (25.5 x 25.5 holes, 3.6 g, no video transmitter; the 5IN1 II stays in aio_boards as the fallback), cell seat raised bay_lift 5.0 so the flight board sits in an open air path under the cell (canopy and latch heights move with it), cell end stops placed from the can (AF-08), feet 8.0 with a foam sole (AF-01 and the drop study's soft feet), a 30 A blade fuse inline at the cell-side XT30 (xt30_l grows by the fuse and its joints), the onboard vision (Sipeed MaixCAM Lite on a tail fin, GC4653 portrait on an adapter in the camera slot) and the time-of-flight sensors (front VL53L5CX, optional rear VL53L1X). The C04 camera keys (cam_body_*, cam_thread_*) stay as the slot's design reference: the camera slot and pivot are unchanged. cell_y 3.5: the cell, its saddles, latch arms, end stops, canopy and lead ends sit 3.5 toward +y to balance the fused XT30, its pigtail and the XIAO on the -y side (centre of gravity within vision_cg_tol); the strap stays on the frame centreline. 2026-11-22 later: the core plate grows a +y tab (core_tab_py) under the +y saddle and latch arms; pin_len 0.8 and latch_nub_z0 18.4 sit on the 0.2 mm layer grid; foot soles six layers of foam (DECISIONS section 2.3); the front VL53L5CX runs 4x4 (tof_front.zones).",
+ "prop_d": 50.8,
+ "tip_gap": 1.25,
+ "wall": 0.84,
+ "lip_r": 0.8,
+ "rotor_below_bead": 1.0,
+ "wb": 114.0,
+ "plate_t": 1.6,
+ "aio_pitch": 25.5,
+ "pod_d": 16.0,
+ "motor_pcd": 6.6,
+ "motor_holes": 3,
+ "motor_hole_d": 1.8,
+ "motor_bore_d": 3.5,
+ "motor_seat_h": 9.0,
+ "prop_above_seat": 1.0,
+ "pin_d": 1.6,
+ "tab_w": 4.0,
+ "lens_below_plate": 3.6,
+ "strap_slot": 2.2,
+ "rho": 1.24,
+ "batt_w": 18.6,
+ "cell_l": 65.2,
+ "aio_stack_h": 5.5,
+ "bay_lift": 5.0,
+ "guard_below_prop": 4.0,
+ "core_x": 47.0,
+ "core_y": 48.0,
+ "standoff_d": 4.5,
+ "standoff_h": 3.0,
+ "pilot_d": 1.2,
+ "strap_len": 11.0,
+ "strap_x": 21.0,
+ "rib_w": 1.2,
+ "rib_h": 2.2,
+ "fin_w": 1.2,
+ "fin_h": 4.0,
+ "fin_foot": 0.8,
+ "fin_foot_root": 1.2,
+ "fin_foot_root_len": 3.0,
+ "spoke_root_fillet_r": 1.0,
+ "pin_hole_d": 2.2,
+ "pin_hole_depth": 1.0,
+ "cam_w": 14.7,
+ "cam_cheek_t": 1.2,
+ "cam_pivot_d": 2.3,
+ "cheek_tof_hole": [
+  30.5,
+  6.0
+ ],
+ "flow_l": 36.0,
+ "flow_w": 13.0,
+ "xiao_l": 21.0,
+ "xiao_w": 17.8,
+ "aio_outline": 29.5,
+ "aio_mass_g": 3.6,
+ "aio_vtx": false,
+ "lighten_d": 14.0,
+ "window": 11.0,
+ "foot_d": 4.0,
+ "foot_h": 8.0,
+ "foot_r": 29.98,
+ "foot_sole_d": 7.0,
+ "foot_sole_t": 1.0,
+ "foot_pad": {
+  "fitted": true,
+  "layers": 6,
+  "layer_t": 1.0,
+  "d": 7.0,
+  "foam_e_mpa": 0.83,
+  "foam_e_tag": "est: the owned foam tape's compression modulus (0.83 MPa gives about 8 N/mm for four 1 mm layers on a 7 mm sole, the drop study's soft foot; six layers give about 5.3 N/mm); MEASURE by a press test",
+  "usable_strain": 0.6,
+  "material": "owned foam tape, six layers (at least 5 mm of foam: DECISIONS 2026-11-22 section 2.3), stuck to the foot sole"
+ },
+ "tape_t": 1.0,
+ "foot_k_frame_n_per_mm": 34.0,
+ "landing_v_check_mps": 2.44,
+ "landing_clear_margin": 1.0,
+ "auw_check_g": 134.0,
+ "_measure_on_arrival": {
+  "cam_thread_from_back": "C04 side M2 thread centre from the camera back face (no drawing found; mid-depth 9.5 assumed)",
+  "cam_thread_from_bottom": "C04 side thread centre above the camera bottom face (mid-height 7.0 assumed)",
+  "aio_outline": "Matrix 1S 4IN1 board outline (none published; 25.5 pitch + 2 x 2.0 assumed = 29.5), and the 5IN1 II's if it is the board fitted",
+  "aio_stack_h": "board underside to the tallest part on top (placeholder 5.5: sets the cell seat height)",
+  "motor_seat_h, prop_above_seat": "plate top to blade plane on the real motor + prop",
+  "motor_bore_d": "GTS underside: shaft clip / bearing boss diameter. If <= 2.6, set 3.0 (web 0.65 -> 0.90)",
+  "lens_below_plate": "3901-L0X lens below the plate",
+  "strap_t": "strap thickness (1.2 assumed): the canopy roof and the LED shelf clear it by 0.3",
+  "prop_d": "calliper the Gemfan tip-to-tip",
+  "motor_m2_phase_deg": "angle from an M1.4 hole to the M2 hole axis on the GTS base (drawing: 90); the pod coupon proves the pins",
+  "m2_minor_max": "the pins (1.5) must enter the base's M2 threads; sand if tight",
+  "tol_prop_r": "calliper the props: 0.15 assumed (study)",
+  "sh_inline_pair": "JST-SH 1.0 3P in-line plug pair envelope (4.6 x 3.0 x <=7.6 assumed): measure the plug width and set sh_plug_w; the cradle rails sit sh_cradle_x1 - sh_cradle_x0 apart (4.9)",
+  "tol_seam_r": "seam bump height on a printed throat (0.1 assumed): print PLATE_1, check the C coupon throat at its seam with a feeler; the frame puts its throat seam in a 0.25 mm relief at +y (seam_position back)",
+  "strap_w": "strap width (10 assumed): the canopy flank notches are strap_w + 0.6 wide",
+  "saddle_pad_t": "foam pad thickness under the cell at each saddle and at each canopy gusset (1.0 assumed): the gussets preload it from the upper latch stop",
+  "xt30_w": "mated XT30 pair width, height and length (10 x 5 x 20 assumed): calliper the pair as soldered, then rerun canopy.py",
+  "cell_lead_d": "cell lead outside diameter (2.2 assumed, the far-end lead and the 30 mm positive lead)",
+  "pos_lead_len": "positive lead from the -y end tab to the XT30 (30 assumed)",
+  "elrs_ant": "ELRS antenna: connector position on the 5IN1 II (13.5, -12 assumed, no drawing found), coax length and diameter (1.13 assumed), element 31 mm: route it as elrs_ant.route",
+  "xt30_pigtail_d": "XT30 board pigtail wire diameter (2.2 assumed, two wires) and status-light wire diameter (led_wire_d 0.9 assumed, three wires): they share the -y end-stop slot with the far-end lead and the ELRS coax",
+  "cell_len_caps": "the finished tabbed cell end to end over the can rims (r 6.8 out), wrap and ring included (65.8 assumed: 65.2 + 2 x 0.3); the end stops sit end_stop_gap past it",
+  "foot_pad": "press test of one foot on its six-layer foam pad: 1 kg (9.81 N) should compress it about 1.8 mm (calc from foam_e_mpa); set foam_e_mpa from the reading and rerun frame.py",
+  "tape_t": "foam tape under the flow sensor and the XIAO (1.0 assumed)",
+  "xt30_l": "cell-side XT30 with the inline blade fuse and its joints under the heat-shrink, plus the mated board half (33 assumed: 20 + 11 + 2)",
+  "strap_catch": "strap catch length, width and thickness as folded under the plate (8 x 12 x 3.5 assumed)",
+  "maixcam": "MaixCAM Lite board: outline, thickness, tallest part each side, CSI and USB-C connector positions, mass (weigh board, camera and cable apart)",
+  "gc4653": "GC4653 module: board, holder, lens diameter and length, the edge the cable leaves from, mass",
+  "vision_ffc": "stock camera cable length; the route needs the 150 mm 22-pin same-side FFC if it is shorter than the route in checks_vision.json",
+  "tof_front": "VL53L5CX module outline, sensor position on it, pin edge",
+  "tof_rear": "VL53L1X module outline (only if bought)"
+ },
+ "strap_t": 1.2,
+ "strap_w": 10.0,
+ "strap_catch": [
+  8.0,
+  12.0,
+  3.5
+ ],
+ "strap_catch_x": 14.5,
+ "cam_body_w": 14.3,
+ "cam_body_h": 14.0,
+ "cam_body_d": 19.0,
+ "cam_thread_from_back": 9.5,
+ "cam_thread_from_bottom": 7.0,
+ "cam_pivot_x": 29.0,
+ "cam_pivot_z": 16.5,
+ "cam_cheek_x0": 16.5,
+ "pin_len": 0.8,
+ "notch_w": 2.6,
+ "notch_h": 3.6,
+ "notch_ang": 0.3,
+ "saddle_wrap": 3.2,
+ "saddle_pad_t": 1.0,
+ "gusset_pad_preload": 0.2,
+ "guard_type": "lipduct",
+ "lipduct_tip_gap": 0.85,
+ "lipduct_rl": 2.5,
+ "lipduct_throat_above": 1.0,
+ "lipduct_dia_lo": 2.4,
+ "lipduct_dia_below_prop": 4.0,
+ "lipduct_dia_half": 2.6,
+ "motor_m2_spacing": 9.0,
+ "motor_m2_phase_deg": 90.0,
+ "motor_pin_d": 1.5,
+ "motor_pin_h": 1.0,
+ "m2_minor_max": 1.679,
+ "tol_pin_print_d": 0.1,
+ "tol_pin_position": 0.05,
+ "tol_throat_r": 0.1,
+ "tol_prop_r": 0.15,
+ "tol_runout": 0.05,
+ "tol_thrust_deflection": 0.053,
+ "tol_seam_r": 0.1,
+ "seam_relief_d": 0.25,
+ "seam_relief_w": 2.4,
+ "seam_boss_w": 3.4,
+ "seam_boss_h": 0.25,
+ "frame_seam_position": "back",
+ "tip_clearance_min": 0.3,
+ "tol_screw_print_r": 0.1,
+ "canopy": true,
+ "canopy_material": "PLA",
+ "materials": {
+  "PLA": {
+   "rho": 1.24,
+   "e_mpa": 3000.0,
+   "hdt_c": 54.0,
+   "tag": "Bambu PLA Basic TDS: HDT 54 C at 1.8 MPa (heat.md [BP]); E est"
+  },
+  "PETG": {
+   "rho": 1.25,
+   "e_mpa": 1900.0,
+   "hdt_c": 68.0,
+   "tag": "density 1.25 (spec: Bambu Studio's Bambu PETG Basic profile, filament_density); modulus 1900 and HDT 68 C est, not read from a data sheet (read the TDS before the canopy is printed in PETG)"
+  }
+ },
+ "status_light_fitted": false,
+ "canopy_clear": 0.3,
+ "canopy_wall": 0.6,
+ "canopy_roof_deg": 45.0,
+ "canopy_skirt_z": 16.0,
+ "canopy_end_clear": 0.3,
+ "canopy_apex_r_in": 3.0,
+ "cell_len_caps": 65.8,
+ "cell_y": 3.5,
+ "end_stop_gap": 0.5,
+ "end_stop_t": 1.2,
+ "end_stop_lip": 2.5,
+ "end_stop_half_deg": 45.0,
+ "end_stop_x": 18.0,
+ "lead_slot_w": 8.8,
+ "lead_slot_h": 4.4,
+ "cell_lead_d": 2.2,
+ "far_lead_x": -17.0,
+ "lead_slot_lead_x": -1.6,
+ "lead_slot_lead_z": 2.8,
+ "pos_lead_len": 30.0,
+ "xt30_w": 10.0,
+ "xt30_h": 5.0,
+ "xt30_pair_l": 20.0,
+ "fuse_l": 11.0,
+ "fuse_w": 9.0,
+ "fuse_h": 4.0,
+ "fuse_joint_l": 2.0,
+ "bulk_cap": {
+  "d": 6.3,
+  "l": 11.0,
+  "xyz": [
+   0.0,
+   -21.2,
+   4.75
+  ],
+  "axis": "x",
+  "tag": "spec 6.3 x 11 (Bitsbox line); position est: lying along x on the plate beside the board's -y edge, its leads bent up to the battery pads and glued to the board edge, outside the air path; MEASURE the pads' position"
+ },
+ "xt30_l": 33.0,
+ "xt30_y0": -36.5,
+ "xt30_z0": 2.0,
+ "vtx_ant": {
+  "feed": [
+   [
+    -13.5,
+    9.0,
+    6.1
+   ],
+   [
+    -34.0,
+    9.0,
+    19.6
+   ]
+  ],
+  "feed_d": 0.9,
+  "element": [
+   [
+    -33.0,
+    9.0,
+    18.8
+   ],
+   [
+    -33.0,
+    9.0,
+    34.6
+   ]
+  ],
+  "element_d": 1.2
+ },
+ "elrs_ant": {
+  "route": [
+   [
+    13.5,
+    -12.0,
+    5.8
+   ],
+   [
+    13.5,
+    -16.0,
+    6.3
+   ],
+   [
+    12.5,
+    -21.5,
+    6.0
+   ],
+   [
+    11.0,
+    -25.0,
+    6.0
+   ],
+   [
+    3.3,
+    -29.1,
+    2.95
+   ],
+   [
+    3.3,
+    -32.1,
+    2.95
+   ],
+   [
+    6.5,
+    -34.8,
+    3.0
+   ],
+   [
+    7.5,
+    -37.5,
+    3.5
+   ],
+   [
+    7.5,
+    -50.0,
+    4.5
+   ],
+   [
+    7.5,
+    -81.0,
+    4.5
+   ]
+  ],
+  "d": 1.13,
+  "element_len": 31.0
+ },
+ "xt30_pigtail_d": 2.2,
+ "led_wire_d": 0.9,
+ "latch_y": 20.5,
+ "latch_arm_x0": 6.0,
+ "latch_arm_x1": 9.5,
+ "latch_arm_w": 3.0,
+ "latch_arm_top": 19.4,
+ "latch_nub_z0": 18.4,
+ "latch_nub_z1": 19.0,
+ "latch_nub_proud": 0.5,
+ "latch_nub_flat": 0.2,
+ "latch_win_z0": 17.8,
+ "latch_win_z1": 19.2,
+ "latch_win_w": 3.2,
+ "latch_tab_w": 5.2,
+ "latch_slit_w": 0.6,
+ "latch_slit_top": 29.0,
+ "led_count": 10,
+ "led_pitch": 5.0,
+ "led_strip_w": 4.0,
+ "led_h": 1.05,
+ "light_floor_t": 0.5,
+ "light_floor_gap": 0.3,
+ "diffuser_w": 3.0,
+ "diffuser_flange_w": 1.0,
+ "diffuser_flange_deg": 30.0,
+ "sh_cradle_x0": 11.0,
+ "sh_cradle_x1": 15.9,
+ "sh_cradle_y0": -23.6,
+ "sh_cradle_y1": -16.0,
+ "sh_cradle_h": 3.0,
+ "canopy_dome_len": 7.0,
+ "canopy_dome_tip_wall": 0.8,
+ "skirt_vent_w": 4.0,
+ "skirt_vent_h": 1.2,
+ "skirt_vent_y": [
+  2.0,
+  7.0,
+  12.0,
+  28.5
+ ],
+ "vision_ready": true,
+ "vision_option": "maixcam",
+ "_vision_note": "2026-11-22 as ordered: the onboard vision computer is a Sipeed MaixCAM Lite (SG2002) standing on a tail fin behind the cell, on a printed tray screwed to a short rear tongue of the core plate; its GC4653 camera sits in portrait on an adapter whose tongue drops into the camera slot on the same pivot (0 to 20 deg tilt), with the camera in front of the cheeks so the front time-of-flight sensor fits under it. Sipeed publishes no board or camera drawing (wiki pages read 22 Nov 2026): the outlines below are estimates from the 2 x 14-pin 2.54 mm headers at 800 mil and the core board the MaixCAM is built on, and the masses are the order's 14 g split by estimate. MEASURE everything on arrival and rerun. The board x is solved for zero x moment.",
+ "vision_tray_hole_xy": [
+  [
+   -27.6,
+   7.6
+  ],
+  [
+   -27.6,
+   -7.6
+  ]
+ ],
+ "vision_tray_hole_d": 2.0,
+ "rear_tongue": {
+  "x0": -23.5,
+  "x1": -31.5,
+  "w": 20.0
+ },
+ "maixcam": {
+  "part": "Sipeed MaixCAM Lite (SG2002), no screen or case",
+  "pcb": [
+   23.0,
+   36.0,
+   1.2
+  ],
+  "pcb_tag": "est (x along the fin, z up, thickness): 2 x 14-pin 2.54 mm headers at 800 mil set at least 22.9 x 35.6; MEASURE",
+  "top_h": 3.0,
+  "bot_h": 1.5,
+  "comp_inset": 1.5,
+  "csi": [
+   14.0,
+   4.5,
+   2.0
+  ],
+  "csi_tag": "22-pin 0.5 mm connector envelope (along x, along z, proud of the component side), est",
+  "usb_c": [
+   9.0,
+   7.5,
+   3.3
+  ],
+  "mass_g": 8.5,
+  "mass_tag": "est: the order's 14 g for board, camera and stock cable, split 8.5 / 5.0 / 0.5",
+  "power_w": 1.6,
+  "power_tag": "est at 5 V (FRONTIER section 4)",
+  "z0": 4.0,
+  "fin_y": 0.0,
+  "slot_clear": 0.2,
+  "slot_clear_tag": "est: clearance each side between the board's edges and the tray's rails, so the board slides down them (FDM slot; FUSION_PLAN section 3 item 2: board + 0.4)"
+ },
+ "gc4653": {
+  "part": "Sipeed GC4653 4 MP camera, 3.05 mm F2.5 lens (Sipeed: D 90, H 81, V 51 deg)",
+  "pcb": [
+   16.0,
+   16.0,
+   1.0
+  ],
+  "holder": [
+   12.0,
+   12.0,
+   4.5
+  ],
+  "lens_d": 12.0,
+  "lens_l": 9.0,
+  "size_tag": "est: no drawing published; MEASURE",
+  "mass_g": 5.0,
+  "mass_tag": "est (see maixcam)",
+  "fov_deg": [
+   81.0,
+   51.0,
+   90.0
+  ],
+  "fov_tag": "spec (Sipeed sensor page): H, V, D in landscape",
+  "portrait": true,
+  "axis_z": 26.0,
+  "pcb_back_x": 38.2,
+  "ffc_edge": "top in portrait (MEASURE)"
+ },
+ "vision_ffc": {
+  "w": 11.5,
+  "t": 0.3,
+  "pins": 22,
+  "pitch": 0.5,
+  "g_per_mm": 0.003,
+  "stock_mm": 50.0,
+  "stock_tag": "est: the stock cable length is not published, MEASURE"
+ },
+ "tof_front": {
+  "part": "VL53L5CX 8x8 multizone module, 3.3 V, I2C (AliExpress)",
+  "pcb": [
+   20.0,
+   15.0,
+   1.0
+  ],
+  "pcb_tag": "est (along y, along z, thickness): listing not read, MEASURE",
+  "sensor": [
+   6.4,
+   3.0,
+   1.5
+  ],
+  "sensor_tag": "spec (ST VL53L5CX package 6.4 x 3.0 x 1.5)",
+  "fov_deg": [
+   45.0,
+   45.0
+  ],
+  "fov_tag": "spec (ST: 45 x 45 deg, 63 deg diagonal)",
+  "zones": 4,
+  "mass_g": 1.0,
+  "mass_tag": "est (BOM)",
+  "mask_mm": 6.0,
+  "lead_max_mm": 80.0,
+  "x_face": 34.6,
+  "z_c": 8.5,
+  "mode": "4x4 at 30 Hz (DECISIONS 2026-11-22 section 2.2: ST DS13754 guaranteed range 1.8 to 1.9 m dark, 0.85 to 0.9 m at 5 klx)"
+ },
+ "tof_rear": {
+  "part": "VL53L1X single-zone module (optional)",
+  "fitted": false,
+  "pcb": [
+   18.0,
+   13.0,
+   1.0
+  ],
+  "pcb_tag": "est (along y, along z, thickness), MEASURE",
+  "sensor": [
+   4.9,
+   2.5,
+   1.56
+  ],
+  "sensor_tag": "spec (ST VL53L1X package)",
+  "fov_deg": 27.0,
+  "fov_tag": "spec (ST: 27 deg)",
+  "mass_g": 0.5,
+  "mass_tag": "est (BOM)",
+  "mask_mm": 6.0,
+  "lead_max_mm": 80.0,
+  "z_c": 9.0
+ },
+ "vision_board_x": "auto",
+ "vision_board_x_range": [
+  -45.0,
+  -34.0
+ ],
+ "vision_cg_tol": 1.0,
+ "sh_plug_w": 4.6,
+ "aio_board": "matrix_1s_4in1",
+ "aio_boards": {
+  "matrix_1s_4in1": {
+   "part": "BetaFPV Matrix 1S 4IN1 (STM32G473, ELRS 2.4 GHz, 12 A ESC, no video transmitter)",
+   "pitch": 25.5,
+   "pitch_tag": "spec (retailer listings; BetaFPV calls the pattern 25.5 x 25.5)",
+   "outline": 29.5,
+   "outline_tag": "est (no drawing found: pitch + 2 x 2.0, MEASURE)",
+   "pcb_t": 1.0,
+   "pcb_t_tag": "spec (one listing)",
+   "mass_g": 3.6,
+   "mass_with_xt30_g": 4.6,
+   "mass_tag": "spec (3.6 +- 0.1 g without, 4.6 g with the battery connector)",
+   "vtx": false
+  },
+  "matrix_1s_5in1_ii": {
+   "part": "BetaFPV Matrix 1S 5IN1 II, solder-free (fallback only if the 4IN1 has gone; VTX in pit mode)",
+   "pitch": 26.0,
+   "pitch_tag": "spec (listing)",
+   "outline": 30.0,
+   "outline_tag": "est (26 + 2 x 2)",
+   "pcb_t": 1.0,
+   "pcb_t_tag": "est",
+   "mass_g": 4.13,
+   "mass_with_xt30_g": 5.93,
+   "mass_tag": "spec (4.13 g; 5.93 g with the 1.8 g pigtail)",
+   "vtx": true
+  }
+ },
+ "landing_v_rangeloss_mps": 1.44,
+ "landing_v_rangeloss_tag": "sim: the range-loss touchdown of the drop study (FUSION_PLAN_2026-11-22.md section 2); the foam must not bottom at it",
+ "core_tab_py": {
+  "hw": 11.0,
+  "out": 2.5,
+  "tag": "spec: the core plate grown on +y between x -11 and 11 to y 26.5, under the +y saddle and latch arms that cell_y moves onto the plate's edge (FUSION_PLAN_2026-11-22 section 3 item 3)"
+ }
+}

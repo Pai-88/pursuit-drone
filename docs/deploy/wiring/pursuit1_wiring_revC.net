@@ -1,0 +1,3754 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/paing/Documents/pursuit_drone/docs/deploy/wiring/pursuit1_wiring.kicad_sch")
+		(date "2026-11-22T20:21:28")
+		(tool "Eeschema 10.0.4")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Wiring, as ordered")
+				(company "Paing Hein Htet")
+				(rev "C")
+				(date "2026-11-22")
+				(source "pursuit1_wiring.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "AE1")
+			(value "ELRS antenna")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Antenna")
+				(description "Antenna")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "antenna")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c0167aa8-f86d-5028-97bb-2aac0c91bea0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "AE2")
+			(value "Wi-Fi antenna, ground only")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Antenna")
+				(description "Antenna")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "antenna")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7450cd09-e69b-5a3a-bc16-17c456c40d73")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "BT1")
+			(value "Molicel P30B 18650")
+			(fields
+				(field
+					(name "BOM") "Molicel P30B 18650")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "Cell_18650_tabbed")
+				(description "One 18650 cell with a pure nickel strip tab spot-welded to each end")
+			)
+			(property
+				(name "BOM")
+				(value "Molicel P30B 18650")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c6b03e65-625b-5ccd-92db-b5bf4e2d3ca1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "+")
+						)
+						(pin
+							(num "-")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1")
+			(value "10 uF 16 V")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "75ecb083-9982-516f-96af-c2f61df848a1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "470 uF 10 V low-ESR")
+			(fields
+				(field
+					(name "BOM") "Capacitor 470 uF 10 V low-ESR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "BOM")
+				(value "Capacitor 470 uF 10 V low-ESR")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1b34648d-8ada-5026-9ac6-06cd9429b204")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "1N5817")
+			(fields
+				(field
+					(name "BOM") "1N5817 Schottky diode")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "BOM")
+				(value "1N5817 Schottky diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f0c07962-f416-5e2e-84d1-84b9ee93f9e5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "1N5817")
+			(fields
+				(field
+					(name "BOM") "1N5817 Schottky diode")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "BOM")
+				(value "1N5817 Schottky diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c5366653-0523-528e-8a73-0fdcfa0a344c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "1N4001")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "df04a0c0-06d9-5845-a9f0-2ae865b7496f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "30 A fuse")
+			(fields
+				(field
+					(name "BOM") "30 A low-profile mini blade fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "BOM")
+				(value "30 A low-profile mini blade fuse")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bdbcf057-9db2-5e61-844f-3ee7a6da1276")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "XT30U female")
+			(fields
+				(field
+					(name "BOM") "XT30U connectors, 5 male and 5 female")
+				(field
+					(name "Lead") "+ 30, - 110 mm, 18 AWG")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "BOM")
+				(value "XT30U connectors, 5 male and 5 female")
+			)
+			(property
+				(name "Lead")
+				(value "+ 30, - 110 mm, 18 AWG")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a141204f-b1f4-5e98-b6f6-a97070835594")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "XT30 male wire")
+			(fields
+				(field
+					(name "BOM") "XT30 male battery wire, 70 mm, 18 AWG")
+				(field
+					(name "Lead") "70 mm, 18 AWG")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "BOM")
+				(value "XT30 male battery wire, 70 mm, 18 AWG")
+			)
+			(property
+				(name "Lead")
+				(value "70 mm, 18 AWG")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b6bef68f-802d-5867-a695-89814d51eb7f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "JST-SH 3-pin pair")
+			(fields
+				(field
+					(name "BOM") "Addressable LED strip, WS2812B-2020")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x03")
+				(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "BOM")
+				(value "Addressable LED strip, WS2812B-2020")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8ebb97b2-909b-5582-b811-1fdb08e0605a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "JST-SH 3-pin pair")
+			(fields
+				(field
+					(name "BOM") "Addressable LED strip, WS2812B-2020")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x03")
+				(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "BOM")
+				(value "Addressable LED strip, WS2812B-2020")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a64c4b5b-2b14-5d14-a152-c9f08efa65fa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "LED1")
+			(value "10 x WS2812B-2020")
+			(fields
+				(field
+					(name "BOM") "Addressable LED strip, WS2812B-2020")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "WS2812B-2020_strip")
+				(description "WS2812B-2020 strip on 4 mm FPC, input end: +5V, DIN of LED 1, GND")
+			)
+			(property
+				(name "BOM")
+				(value "Addressable LED strip, WS2812B-2020")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dd3f9c09-a54a-5cca-a715-e10f0cdbad35")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5V")
+						)
+						(pin
+							(num "DIN")
+						)
+						(pin
+							(num "GND")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M1")
+			(value "RCinpower GTS V3 1003 18000KV motor")
+			(fields
+				(field
+					(name "BOM") "RCinpower GTS V3 1003 18000KV motor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "Motor_GTS_V3_1003")
+				(description "RCinpower GTS V3 1003 18000KV motor: three phase leads")
+			)
+			(property
+				(name "BOM")
+				(value "RCinpower GTS V3 1003 18000KV motor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1aa37c80-dbdf-5533-aaad-7bdcecdf4b4c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A")
+						)
+						(pin
+							(num "B")
+						)
+						(pin
+							(num "C")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M2")
+			(value "RCinpower GTS V3 1003 18000KV motor")
+			(fields
+				(field
+					(name "BOM") "RCinpower GTS V3 1003 18000KV motor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "Motor_GTS_V3_1003")
+				(description "RCinpower GTS V3 1003 18000KV motor: three phase leads")
+			)
+			(property
+				(name "BOM")
+				(value "RCinpower GTS V3 1003 18000KV motor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "43cc002d-a93f-5ed9-943a-95005f3028f1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A")
+						)
+						(pin
+							(num "B")
+						)
+						(pin
+							(num "C")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M3")
+			(value "RCinpower GTS V3 1003 18000KV motor")
+			(fields
+				(field
+					(name "BOM") "RCinpower GTS V3 1003 18000KV motor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "Motor_GTS_V3_1003")
+				(description "RCinpower GTS V3 1003 18000KV motor: three phase leads")
+			)
+			(property
+				(name "BOM")
+				(value "RCinpower GTS V3 1003 18000KV motor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9013b421-bb9f-536d-b90a-6cab0ee24863")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A")
+						)
+						(pin
+							(num "B")
+						)
+						(pin
+							(num "C")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M4")
+			(value "RCinpower GTS V3 1003 18000KV motor")
+			(fields
+				(field
+					(name "BOM") "RCinpower GTS V3 1003 18000KV motor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "Motor_GTS_V3_1003")
+				(description "RCinpower GTS V3 1003 18000KV motor: three phase leads")
+			)
+			(property
+				(name "BOM")
+				(value "RCinpower GTS V3 1003 18000KV motor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cfced410-121b-5db2-ba30-fa9d9d13f6f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "A")
+						)
+						(pin
+							(num "B")
+						)
+						(pin
+							(num "C")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "1 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 1 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 1 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3fd77e3b-86f6-5c77-8291-44a98fd2f004")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "1 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 1 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 1 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ca21a630-4a37-5888-9fee-124cd0d5c08c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "330 Ohm")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9c8ba19e-ae6e-5a62-a8ff-5fdd371f4e86")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "100 kOhm")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4a54460f-dd71-5480-be65-4e53c8ea9e18")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "1 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 1 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 1 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "22f07332-2acf-5e93-a555-8cb3a723c913")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "1 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 1 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 1 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "05383a0c-6299-5a69-ad77-f7a3c95cb1b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "1 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 1 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 1 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0ad58306-b50c-5d87-bf0a-d0742c24ecac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "2 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 2 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 2 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "173b7356-e759-5e33-a82e-cfb37cad6f85")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "2 kOhm")
+			(fields
+				(field
+					(name "BOM") "Resistor 2 kOhm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "BOM")
+				(value "Resistor 2 kOhm")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7aed5220-fd0c-5376-9f3d-fe1881ddb542")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "BetaFPV Matrix 1S 4IN1")
+			(fields
+				(field
+					(name "BOM") "BetaFPV Matrix 1S 4IN1 flight board")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "Matrix_1S_4IN1")
+				(description "BetaFPV Matrix 1S 4IN1 flight board (no video transmitter): the pads this build uses")
+			)
+			(property
+				(name "BOM")
+				(value "BetaFPV Matrix 1S 4IN1 flight board")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "307fb850-1222-50cc-830c-e2694ddc2d08")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "M4A")
+						)
+						(pin
+							(num "M4B")
+						)
+						(pin
+							(num "M4C")
+						)
+						(pin
+							(num "BAT+")
+						)
+						(pin
+							(num "BAT-")
+						)
+						(pin
+							(num "M3A")
+						)
+						(pin
+							(num "M3B")
+						)
+						(pin
+							(num "M3C")
+						)
+						(pin
+							(num "ELRS")
+						)
+						(pin
+							(num "M2A")
+						)
+						(pin
+							(num "M2B")
+						)
+						(pin
+							(num "M2C")
+						)
+						(pin
+							(num "5V")
+						)
+						(pin
+							(num "RX")
+						)
+						(pin
+							(num "TX")
+						)
+						(pin
+							(num "GND")
+						)
+						(pin
+							(num "M1A")
+						)
+						(pin
+							(num "M1B")
+						)
+						(pin
+							(num "M1C")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "Seeed XIAO ESP32-S3")
+			(fields
+				(field
+					(name "BOM") "Seeed XIAO ESP32-S3 (plain")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "XIAO_ESP32-S3")
+				(description "Seeed XIAO ESP32-S3 (plain): header pins D0 to D10, 5V, GND, 3V3, the battery pads underneath and the U.FL antenna socket")
+			)
+			(property
+				(name "BOM")
+				(value "Seeed XIAO ESP32-S3 (plain")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3b223b3b-6a03-59e8-ae8f-7b99873c1c90")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5V")
+						)
+						(pin
+							(num "D3")
+						)
+						(pin
+							(num "D4")
+						)
+						(pin
+							(num "D5")
+						)
+						(pin
+							(num "3V3")
+						)
+						(pin
+							(num "D10")
+						)
+						(pin
+							(num "D2")
+						)
+						(pin
+							(num "D0")
+						)
+						(pin
+							(num "ANT")
+						)
+						(pin
+							(num "D1")
+						)
+						(pin
+							(num "D6")
+						)
+						(pin
+							(num "D7")
+						)
+						(pin
+							(num "BAT+")
+						)
+						(pin
+							(num "BAT-")
+						)
+						(pin
+							(num "D8")
+						)
+						(pin
+							(num "D9")
+						)
+						(pin
+							(num "GND")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "MATEK 3901-L0X flow and range")
+			(fields
+				(field
+					(name "BOM") "MATEK 3901-L0X optical flow and range sensor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "MATEK_3901-L0X")
+				(description "MATEK 3901-L0X optical flow and range sensor: 5V, TX, RX, GND")
+			)
+			(property
+				(name "BOM")
+				(value "MATEK 3901-L0X optical flow and range sensor")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "df6f6f6b-3874-5de5-83bc-b31dd69cdc43")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5V")
+						)
+						(pin
+							(num "TX")
+						)
+						(pin
+							(num "RX")
+						)
+						(pin
+							(num "GND")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "MaixCAM Lite, GC4653")
+			(fields
+				(field
+					(name "BOM") "Sipeed MaixCAM Lite")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "MaixCAM_Lite")
+				(description "Sipeed MaixCAM Lite (SG2002): 5 V input, GND and a free 3.3 V UART that is not the Linux console; the GC4653 camera plugs into its camera connector")
+			)
+			(property
+				(name "BOM")
+				(value "Sipeed MaixCAM Lite")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "93e10256-491f-57d8-9f59-4b79cbceb506")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5V")
+						)
+						(pin
+							(num "RX")
+						)
+						(pin
+							(num "TX")
+						)
+						(pin
+							(num "GND")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "VL53L5CX ToF, front")
+			(fields
+				(field
+					(name "BOM") "VL53L5CX 8x8 multizone time-of-flight module")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "VL53L5CX_module")
+				(description "VL53L5CX 8x8 multizone time-of-flight module, 3.3 V, I2C: VIN, GND, SCL, SDA (LPn left as the module ties it, high)")
+			)
+			(property
+				(name "BOM")
+				(value "VL53L5CX 8x8 multizone time-of-flight module")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f8d3f9b2-1648-53f9-b22f-96639bd3d8b0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "VIN")
+						)
+						(pin
+							(num "SCL")
+						)
+						(pin
+							(num "SDA")
+						)
+						(pin
+							(num "GND")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "VL53L1X ToF, rear")
+			(fields
+				(field
+					(name "BOM") "VL53L1X single-zone time-of-flight module")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "pursuit1_wiring")
+				(part "VL53L1X_module")
+				(description "VL53L1X single-zone time-of-flight module, 3.3 V, I2C: VIN, GND, SCL, SDA, XSHUT")
+			)
+			(property
+				(name "BOM")
+				(value "VL53L1X single-zone time-of-flight module")
+			)
+			(property
+				(name "Sheetname")
+				(value "pursuit1_wiring")
+			)
+			(property
+				(name "Sheetfile")
+				(value "pursuit1_wiring.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "42fe4abd-9b5d-5bc5-a910-3f691160efdf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "VIN")
+						)
+						(pin
+							(num "SCL")
+						)
+						(pin
+							(num "SDA")
+						)
+						(pin
+							(num "XSHUT")
+						)
+						(pin
+							(num "GND")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x03")
+			(description "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x03")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Antenna")
+			(description "Antenna")
+			(fields
+				(field
+					(name "Reference") "AE")
+				(field
+					(name "Value") "Antenna")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Antenna")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized")
+			(description "Polarized capacitor")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D")
+			(description "Diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Schottky")
+			(description "Schottky diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Schottky")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Fuse")
+			(description "Fuse")
+			(footprints
+				(fp "*Fuse*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "Cell_18650_tabbed")
+			(description "One 18650 cell with a pure nickel strip tab spot-welded to each end")
+			(fields
+				(field
+					(name "Reference") "BT")
+				(field
+					(name "Value") "Cell_18650_tabbed")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "One 18650 cell with a pure nickel strip tab spot-welded to each end")
+			)
+			(pins
+				(pin
+					(num "+")
+					(name "+")
+					(type "power_out")
+				)
+				(pin
+					(num "-")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "MATEK_3901-L0X")
+			(description "MATEK 3901-L0X optical flow and range sensor: 5V, TX, RX, GND")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MATEK_3901-L0X")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "MATEK 3901-L0X optical flow and range sensor: 5V, TX, RX, GND")
+			)
+			(pins
+				(pin
+					(num "5V")
+					(name "5V")
+					(type "power_in")
+				)
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "RX")
+					(name "RX")
+					(type "input")
+				)
+				(pin
+					(num "TX")
+					(name "TX")
+					(type "output")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "MaixCAM_Lite")
+			(description "Sipeed MaixCAM Lite (SG2002): 5 V input, GND and a free 3.3 V UART that is not the Linux console; the GC4653 camera plugs into its camera connector")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MaixCAM_Lite")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Sipeed MaixCAM Lite (SG2002): 5 V input, GND and a free 3.3 V UART that is not the Linux console; the GC4653 camera plugs into its camera connector")
+			)
+			(pins
+				(pin
+					(num "5V")
+					(name "5V in")
+					(type "passive")
+				)
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "RX")
+					(name "RX")
+					(type "input")
+				)
+				(pin
+					(num "TX")
+					(name "TX")
+					(type "output")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "Matrix_1S_4IN1")
+			(description "BetaFPV Matrix 1S 4IN1 flight board (no video transmitter): the pads this build uses")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Matrix_1S_4IN1")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "BetaFPV Matrix 1S 4IN1 flight board (no video transmitter): the pads this build uses")
+			)
+			(pins
+				(pin
+					(num "5V")
+					(name "5V")
+					(type "power_out")
+				)
+				(pin
+					(num "BAT+")
+					(name "BAT+")
+					(type "passive")
+				)
+				(pin
+					(num "BAT-")
+					(name "GND (battery)")
+					(type "passive")
+				)
+				(pin
+					(num "ELRS")
+					(name "ELRS")
+					(type "passive")
+				)
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "power_out")
+				)
+				(pin
+					(num "M1A")
+					(name "M1 A")
+					(type "passive")
+				)
+				(pin
+					(num "M1B")
+					(name "M1 B")
+					(type "passive")
+				)
+				(pin
+					(num "M1C")
+					(name "M1 C")
+					(type "passive")
+				)
+				(pin
+					(num "M2A")
+					(name "M2 A")
+					(type "passive")
+				)
+				(pin
+					(num "M2B")
+					(name "M2 B")
+					(type "passive")
+				)
+				(pin
+					(num "M2C")
+					(name "M2 C")
+					(type "passive")
+				)
+				(pin
+					(num "M3A")
+					(name "M3 A")
+					(type "passive")
+				)
+				(pin
+					(num "M3B")
+					(name "M3 B")
+					(type "passive")
+				)
+				(pin
+					(num "M3C")
+					(name "M3 C")
+					(type "passive")
+				)
+				(pin
+					(num "M4A")
+					(name "M4 A")
+					(type "passive")
+				)
+				(pin
+					(num "M4B")
+					(name "M4 B")
+					(type "passive")
+				)
+				(pin
+					(num "M4C")
+					(name "M4 C")
+					(type "passive")
+				)
+				(pin
+					(num "RX")
+					(name "UARTn RX")
+					(type "input")
+				)
+				(pin
+					(num "TX")
+					(name "UARTn TX")
+					(type "output")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "Motor_GTS_V3_1003")
+			(description "RCinpower GTS V3 1003 18000KV motor: three phase leads")
+			(fields
+				(field
+					(name "Reference") "M")
+				(field
+					(name "Value") "Motor_GTS_V3_1003")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "RCinpower GTS V3 1003 18000KV motor: three phase leads")
+			)
+			(pins
+				(pin
+					(num "A")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "B")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "C")
+					(name "C")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "VL53L1X_module")
+			(description "VL53L1X single-zone time-of-flight module, 3.3 V, I2C: VIN, GND, SCL, SDA, XSHUT")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "VL53L1X_module")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "VL53L1X single-zone time-of-flight module, 3.3 V, I2C: VIN, GND, SCL, SDA, XSHUT")
+			)
+			(pins
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "SCL")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "SDA")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "VIN")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "XSHUT")
+					(name "XSHUT")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "VL53L5CX_module")
+			(description "VL53L5CX 8x8 multizone time-of-flight module, 3.3 V, I2C: VIN, GND, SCL, SDA (LPn left as the module ties it, high)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "VL53L5CX_module")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "VL53L5CX 8x8 multizone time-of-flight module, 3.3 V, I2C: VIN, GND, SCL, SDA (LPn left as the module ties it, high)")
+			)
+			(pins
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "SCL")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "SDA")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "VIN")
+					(name "VIN")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "WS2812B-2020_strip")
+			(description "WS2812B-2020 strip on 4 mm FPC, input end: +5V, DIN of LED 1, GND")
+			(fields
+				(field
+					(name "Reference") "LED")
+				(field
+					(name "Value") "WS2812B-2020_strip")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "WS2812B-2020 strip on 4 mm FPC, input end: +5V, DIN of LED 1, GND")
+			)
+			(pins
+				(pin
+					(num "5V")
+					(name "+5V")
+					(type "passive")
+				)
+				(pin
+					(num "DIN")
+					(name "DIN")
+					(type "input")
+				)
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "pursuit1_wiring")
+			(part "XIAO_ESP32-S3")
+			(description "Seeed XIAO ESP32-S3 (plain): header pins D0 to D10, 5V, GND, 3V3, the battery pads underneath and the U.FL antenna socket")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "XIAO_ESP32-S3")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Seeed XIAO ESP32-S3 (plain): header pins D0 to D10, 5V, GND, 3V3, the battery pads underneath and the U.FL antenna socket")
+			)
+			(pins
+				(pin
+					(num "3V3")
+					(name "3V3")
+					(type "power_out")
+				)
+				(pin
+					(num "5V")
+					(name "5V")
+					(type "passive")
+				)
+				(pin
+					(num "ANT")
+					(name "ANT")
+					(type "passive")
+				)
+				(pin
+					(num "BAT+")
+					(name "BAT+ under")
+					(type "passive")
+				)
+				(pin
+					(num "BAT-")
+					(name "BAT- under")
+					(type "passive")
+				)
+				(pin
+					(num "D0")
+					(name "D0 DATA")
+					(type "output")
+				)
+				(pin
+					(num "D1")
+					(name "D1 RX")
+					(type "input")
+				)
+				(pin
+					(num "D2")
+					(name "D2 XSHUT")
+					(type "bidirectional")
+				)
+				(pin
+					(num "D3")
+					(name "D3 TX")
+					(type "output")
+				)
+				(pin
+					(num "D4")
+					(name "D4 RX")
+					(type "input")
+				)
+				(pin
+					(num "D5")
+					(name "D5 SCL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "D6")
+					(name "D6 boot log")
+					(type "bidirectional")
+				)
+				(pin
+					(num "D7")
+					(name "D7 boot log")
+					(type "bidirectional")
+				)
+				(pin
+					(num "D8")
+					(name "D8 TX")
+					(type "output")
+				)
+				(pin
+					(num "D9")
+					(name "D9 RX")
+					(type "input")
+				)
+				(pin
+					(num "D10")
+					(name "D10 SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "GND")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "pursuit1_wiring")
+			(uri "${KIPRJMOD}/pursuit1_wiring.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3V3")
+				(pinfunction "3V3_3V3")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U5")
+				(pin "VIN")
+				(pinfunction "VIN_VIN")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "VIN")
+				(pinfunction "VIN_VIN")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5V")
+				(pinfunction "5V_5V")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U3")
+				(pin "5V")
+				(pinfunction "5V_5V")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "/DATA")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D0")
+				(pinfunction "D0 DATA_D0")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "4")
+			(name "/SCL")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D5")
+				(pinfunction "D5 SCL_D5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "SCL")
+				(pinfunction "SCL_SCL")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "SCL")
+				(pinfunction "SCL_SCL")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "5")
+			(name "/SDA")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D10")
+				(pinfunction "D10 SDA_D10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "SDA")
+				(pinfunction "SDA_SDA")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "SDA")
+				(pinfunction "SDA_SDA")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "6")
+			(name "/XSHUT")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "D2")
+				(pinfunction "D2 XSHUT_D2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "XSHUT")
+				(pinfunction "XSHUT_XSHUT")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "7")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "BAT-")
+				(pinfunction "GND (battery)_BAT-")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U2")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "8")
+			(name "Net-(AE1-A)")
+			(class "Default")
+			(node
+				(ref "AE1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "ELRS")
+				(pinfunction "ELRS_ELRS")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "Net-(AE2-A)")
+			(class "Default")
+			(node
+				(ref "AE2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U2")
+				(pin "ANT")
+				(pinfunction "ANT_ANT")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "Net-(BT1-Pad+)")
+			(class "Default")
+			(node
+				(ref "BT1")
+				(pin "+")
+				(pinfunction "+_+")
+				(pintype "power_out")
+			)
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "Net-(D1-K)")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "5V")
+				(pinfunction "5V_5V")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "Net-(D2-K)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5V")
+				(pinfunction "5V in_5V")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "Net-(D3-K)")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "Net-(J1-Pin_1)")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "Net-(J1-Pin_2)")
+			(class "Default")
+			(node
+				(ref "BT1")
+				(pin "-")
+				(pinfunction "-_-")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "Net-(J2-Pin_1)")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "BAT+")
+				(pinfunction "BAT+_BAT+")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "Net-(J3-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "Net-(J4-Pin_1)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "LED1")
+				(pin "5V")
+				(pinfunction "+5V_5V")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "Net-(J4-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "LED1")
+				(pin "DIN")
+				(pinfunction "DIN_DIN")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "20")
+			(name "Net-(J4-Pin_3)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "LED1")
+				(pin "GND")
+				(pinfunction "GND_GND")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "Net-(R5-Pad2)")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "RX")
+				(pinfunction "RX_RX")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "22")
+			(name "Net-(R6-Pad2)")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "TX")
+				(pinfunction "TX_TX")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "23")
+			(name "Net-(R7-Pad2)")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "TX")
+				(pinfunction "TX_TX")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "24")
+			(name "Net-(U1-M1 A)")
+			(class "Default")
+			(node
+				(ref "M1")
+				(pin "A")
+				(pinfunction "A_A")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M1A")
+				(pinfunction "M1 A_M1A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "Net-(U1-M1 B)")
+			(class "Default")
+			(node
+				(ref "M1")
+				(pin "B")
+				(pinfunction "B_B")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M1B")
+				(pinfunction "M1 B_M1B")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "Net-(U1-M1 C)")
+			(class "Default")
+			(node
+				(ref "M1")
+				(pin "C")
+				(pinfunction "C_C")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M1C")
+				(pinfunction "M1 C_M1C")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "Net-(U1-M2 A)")
+			(class "Default")
+			(node
+				(ref "M2")
+				(pin "A")
+				(pinfunction "A_A")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M2A")
+				(pinfunction "M2 A_M2A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "Net-(U1-M2 B)")
+			(class "Default")
+			(node
+				(ref "M2")
+				(pin "B")
+				(pinfunction "B_B")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M2B")
+				(pinfunction "M2 B_M2B")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "Net-(U1-M2 C)")
+			(class "Default")
+			(node
+				(ref "M2")
+				(pin "C")
+				(pinfunction "C_C")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M2C")
+				(pinfunction "M2 C_M2C")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "Net-(U1-M3 A)")
+			(class "Default")
+			(node
+				(ref "M3")
+				(pin "A")
+				(pinfunction "A_A")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M3A")
+				(pinfunction "M3 A_M3A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "Net-(U1-M3 B)")
+			(class "Default")
+			(node
+				(ref "M3")
+				(pin "B")
+				(pinfunction "B_B")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M3B")
+				(pinfunction "M3 B_M3B")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "Net-(U1-M3 C)")
+			(class "Default")
+			(node
+				(ref "M3")
+				(pin "C")
+				(pinfunction "C_C")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M3C")
+				(pinfunction "M3 C_M3C")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "Net-(U1-M4 A)")
+			(class "Default")
+			(node
+				(ref "M4")
+				(pin "A")
+				(pinfunction "A_A")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M4A")
+				(pinfunction "M4 A_M4A")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "Net-(U1-M4 B)")
+			(class "Default")
+			(node
+				(ref "M4")
+				(pin "B")
+				(pinfunction "B_B")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M4B")
+				(pinfunction "M4 B_M4B")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "Net-(U1-M4 C)")
+			(class "Default")
+			(node
+				(ref "M4")
+				(pin "C")
+				(pinfunction "C_C")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "M4C")
+				(pinfunction "M4 C_M4C")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "Net-(U1-UARTn RX)")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "RX")
+				(pinfunction "UARTn RX_RX")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "37")
+			(name "Net-(U1-UARTn TX)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "TX")
+				(pinfunction "UARTn TX_TX")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "38")
+			(name "Net-(U2-D1 RX)")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D1")
+				(pinfunction "D1 RX_D1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "39")
+			(name "Net-(U2-D3 TX)")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D3")
+				(pinfunction "D3 TX_D3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "40")
+			(name "Net-(U2-D4 RX)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D4")
+				(pinfunction "D4 RX_D4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "41")
+			(name "Net-(U2-D8 TX)")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D8")
+				(pinfunction "D8 TX_D8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "42")
+			(name "Net-(U2-D9 RX)")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "D9")
+				(pinfunction "D9 RX_D9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "43")
+			(name "unconnected-(U2-BAT+ under-PadBAT+)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "BAT+")
+				(pinfunction "BAT+ under_BAT+")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "44")
+			(name "unconnected-(U2-BAT- under-PadBAT-)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "BAT-")
+				(pinfunction "BAT- under_BAT-")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "45")
+			(name "unconnected-(U2-D6 boot log-PadD6)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "D6")
+				(pinfunction "D6 boot log_D6")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "46")
+			(name "unconnected-(U2-D7 boot log-PadD7)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "D7")
+				(pinfunction "D7 boot log_D7")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "47")
+			(name "unconnected-(U3-PadRX)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "RX")
+				(pinfunction "RX_RX")
+				(pintype "input+no_connect")
+			)
+		)
+	)
+)

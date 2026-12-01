@@ -1,0 +1,12 @@
+lat 140 ms, ARM cycled 0: h max 0.53 m, age sent max 128, stale share 2 to 4 s 0.00, refusals 0
+  HANDBACK@0.00(reason 2) TAKEOFF@3.08(reason 0) FOLLOW@6.26(reason 0) 
+lat 140 ms, ARM cycled 1: h max 0.50 m, age sent max 128, stale share 2 to 4 s 0.00, refusals 0
+  HANDBACK@0.00(reason 2) TAKEOFF@3.08(reason 0) HANDBACK@5.08(reason 3) TAKEOFF@5.60(reason 0) FOLLOW@8.70(reason 0) 
+lat 145 ms, ARM cycled 0: h max -0.00 m, age sent max 133, stale share 2 to 4 s 0.18, refusals 0
+  HANDBACK@0.00(reason 2) TAKEOFF@3.08(reason 0) GROUNDED@3.24(reason 23) 
+lat 145 ms, ARM cycled 1: h max -0.00 m, age sent max 133, stale share 2 to 4 s 0.18, refusals [0 12]
+  HANDBACK@0.00(reason 2) TAKEOFF@3.08(reason 0) GROUNDED@3.24(reason 23) IDLE@5.56(reason 12) 
+lat 150 ms, ARM cycled 0: h max -0.00 m, age sent max 138, stale share 2 to 4 s 0.39, refusals [0 12]
+  HANDBACK@0.00(reason 2) IDLE@3.08(reason 12) 
+lat 150 ms, ARM cycled 1: h max -0.00 m, age sent max 138, stale share 2 to 4 s 0.39, refusals [0 12]
+  HANDBACK@0.00(reason 2) IDLE@3.08(reason 12) TAKEOFF@5.58(reason 0) GROUNDED@5.62(reason 23) 

@@ -1,0 +1,16 @@
+* PURSUIT-1 q1_dc: the KiCad netlist of sheet 1, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q1_led_supply.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(vdda) V(vddb)
+.dc V2 0.005 0.4 0.001
+.step V1 list 4.75 5.00 5.20
+.step temp list 0 25 50
+.meas dc vdda_5m find V(vdda) at=5m
+.meas dc vdda_30m find V(vdda) at=30m
+.meas dc vdda_60m find V(vdda) at=60m
+.meas dc vdda_360m find V(vdda) at=360m
+.meas dc vddb_5m find V(vddb) at=5m
+.meas dc vddb_30m find V(vddb) at=30m
+.meas dc vddb_60m find V(vddb) at=60m
+.meas dc vddb_360m find V(vddb) at=360m
+.end

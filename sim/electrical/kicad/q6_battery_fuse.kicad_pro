@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "q6_battery_fuse.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "isolated_pin_label": "ignore"
+    }
+  },
+  "schematic": {
+    "page_layout_descr_file": "onboard.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "d187abed-8f76-5751-ac33-c332886dffe7",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

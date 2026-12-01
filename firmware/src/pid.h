@@ -14,7 +14,7 @@
  * Three details that matter more than the gains:
  *
  * **D on measurement, not error.** A step change in setpoint makes the error
- * jump, and differentiating that jump produces an enormous one-frame spike —
+ * jump, and differentiating that jump produces an enormous one-frame spike:
  * "derivative kick". Differentiating the *measurement* gives the same
  * damping with no kick, because the aircraft's actual rotation rate cannot
  * step.
@@ -29,7 +29,7 @@
  * Freezing the integrator while saturated in the direction of saturation is
  * the fix; a plain clamp alone is not enough.
  *
- * Pure maths, no hardware — fully host-tested.
+ * Pure maths, no hardware: fully host-tested.
  */
 #ifndef PURSUIT_PID_H
 #define PURSUIT_PID_H
@@ -88,7 +88,7 @@ private:
  *
  * STARTING POINTS, NOT TUNED VALUES. They are scaled from typical brushed
  * whoop setups and have never flown this airframe. Expect to halve them if it
- * oscillates and raise them if it feels mushy — and do that with the aircraft
+ * oscillates and raise them if it feels mushy, and do that with the aircraft
  * held down, props on, one axis at a time.
  */
 PidGains default_roll_rate_gains();

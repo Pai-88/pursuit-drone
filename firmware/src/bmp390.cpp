@@ -7,7 +7,7 @@
  * fixed-point reference: the ESP32-S3 has an FPU, and the integer version's
  * intermediate scaling is the easiest thing in this file to get subtly wrong.
  *
- * No I2C in this section on purpose — it compiles and is tested on the host.
+ * No I2C in this section on purpose: it compiles and is tested on the host.
  * ------------------------------------------------------------------------ */
 
 float bmp390_compensate_temperature(const Bmp390Raw &raw,
@@ -158,7 +158,7 @@ bool Bmp390::read_calibration()
 
 bool Bmp390::begin()
 {
-    /* The bus is already up — the IMU brought it up in its own begin(). This
+    /* The bus is already up: the IMU brought it up in its own begin(). This
      * is harmless if called twice. */
     Wire.begin(PIN_SDA, PIN_SCL, I2C_FREQ_HZ);
 
@@ -181,7 +181,7 @@ bool Bmp390::begin()
      * and on an airframe that is already fighting prop wash the extra latency
      * costs more than the noise it removes. */
     if (!write_reg(REG_OSR, 0x03)) { err_ = "osr"; return false; }
-    /* ODR 50 Hz — comfortably above the 30 Hz altitude loop. */
+    /* ODR 50 Hz: comfortably above the 30 Hz altitude loop. */
     if (!write_reg(REG_ODR, 0x02)) { err_ = "odr"; return false; }
     /* IIR coefficient 3. Light: the real filtering is in altitude_fuse, where
      * its time constant is explicit rather than buried in a register. */
@@ -202,7 +202,7 @@ Bmp390Sample Bmp390::read()
 
     uint8_t st = 0;
     if (!read_regs(REG_STATUS, &st, 1)) { err_ = "status"; return s; }
-    if (!(st & STATUS_DRDY_PRESS)) return s;    /* nothing new — not an error */
+    if (!(st & STATUS_DRDY_PRESS)) return s;    /* nothing new, not an error */
 
     uint8_t b[6];
     if (!read_regs(REG_DATA, b, sizeof(b))) { err_ = "data"; return s; }
@@ -229,7 +229,7 @@ Bmp390Sample Bmp390::read()
     return s;
 }
 
-#else  /* PURSUIT_HOST_BUILD — no I2C on the host */
+#else  /* PURSUIT_HOST_BUILD: no I2C on the host */
 
 Bmp390::Bmp390()
     : calib_{}, addr_(0), chip_id_(0), present_(false), err_("host") {}

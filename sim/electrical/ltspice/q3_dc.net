@@ -1,0 +1,8 @@
+* PURSUIT-1 q3_dc: the KiCad netlist of sheet 3, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q3_xiao_supply.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(pinA) V(vinA) V(pinB) V(vinB) V(pinC) V(vinC)
+.dc V2 0.10 0.35 0.005
+.step V1 list 4.75 5.00 5.20
+.step temp list 0 25 50
+.end

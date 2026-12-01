@@ -57,8 +57,8 @@ void Madgwick::align_to_accel(float ax, float ay, float az)
      * the body by roll phi puts +sin(phi) on Y; by pitch theta puts
      * -sin(theta) on X.
      *
-     * Roll and pitch are observable from that vector. Yaw is not — rotating
-     * about the gravity vector does not change it — so yaw starts at zero and
+     * Roll and pitch are observable from that vector. Yaw is not: rotating
+     * about the gravity vector does not change it, so yaw starts at zero and
      * is only ever meaningful as a rate. */
     const float roll = atan2f(ay, az);
     const float pitch = atan2f(-ax, sqrtf(ay * ay + az * az));
@@ -92,7 +92,7 @@ void Madgwick::update(float gx, float gy, float gz,
     const float anorm = sqrtf(ax * ax + ay * ay + az * az);
     /* Only correct when the accelerometer is plausibly measuring gravity.
      * During a hard manoeuvre it measures thrust as well, and feeding that in
-     * tips the estimated horizon toward the acceleration — the classic
+     * tips the estimated horizon toward the acceleration: the classic
      * "leans into every turn" failure. Skipping the correction lets the gyro
      * carry those moments, which is exactly what it is good at. */
     if (anorm > 1e-6f && std::isfinite(anorm)) {
@@ -136,7 +136,7 @@ void Madgwick::update(float gx, float gy, float gz,
     if (qn > 0.0f) {
         q0_ *= qn; q1_ *= qn; q2_ *= qn; q3_ *= qn;
     } else {
-        /* Degenerate quaternion — should be unreachable, but a zero-norm
+        /* Degenerate quaternion: should be unreachable, but a zero-norm
          * attitude would produce NaN Euler angles and drive the mixer with
          * them. Recover rather than propagate. */
         q0_ = 1.0f; q1_ = q2_ = q3_ = 0.0f;
@@ -162,7 +162,7 @@ EulerAngles Madgwick::euler() const
                     1.0f - 2.0f * (q1_ * q1_ + q2_ * q2_)) * RAD2DEG;
 
     /* asin domain-clamped: accumulated rounding can push the argument a hair
-     * past 1.0 at 90 degrees of pitch, and asinf(1.0000001) is NaN — which
+     * past 1.0 at 90 degrees of pitch, and asinf(1.0000001) is NaN, which
      * would then reach the mixer. */
     float sp = 2.0f * (q0_ * q2_ - q3_ * q1_);
     sp = sp > 1.0f ? 1.0f : (sp < -1.0f ? -1.0f : sp);

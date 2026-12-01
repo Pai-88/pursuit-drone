@@ -1,0 +1,49 @@
+* PURSUIT-1 carrier release e, item 4: UART ground bounce at 24 A, case 3: clocks locked, J3 wires laid along BAT+ (est k 0.6 / 0.4)
+.param ltrser=1m voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7
+.param tstep=0.5m tramp=0.5m tlen=20m
+.param stg=0 fk1=1 fk2=1 fk3=1 ib=24 ksp=0.6 ksn=0.4 kpn=0.5 rgw=1000000000.0 rmd=1000000000.0
+.include ../net/rev_e_path_split.inc
+.include ../net/rev_e_esc_pwm.inc
+.include ../net/rev_e_uart.inc
+* indicator nodes: 1 while a receiver sits on the wrong side of its threshold (spec values in net/rev_e_uart.inc)
+Blk    lk    0     V = V(vbat) - V(pad)
+Rlk1   lk    0     1e6
+Botla  otla  0     V = u(V(xtla) - 0.825)
+Rotla  otla  0     1e6
+Botha  otha  0     V = u(2.475 - V(xtha))
+Rotha  otha  0     1e6
+Botlb  otlb  0     V = u(V(xtlb) - 0.825)
+Rotlb  otlb  0     1e6
+Bothb  othb  0     V = u(2.475 - V(xthb))
+Rothb  othb  0     1e6
+Bosrl  osrl  0     V = u(V(vsrl) - 0.99)
+Rosrl  osrl  0     1e6
+Bosrh  osrh  0     V = u(2.31 - V(vsrh))
+Rosrh  osrh  0     1e6
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(mgnd) V(lk) V(xtla) V(xtlb) V(xtlc) V(xtld) V(xtha) V(xthb) V(xthc) V(xthd) V(vsrl) V(vsrh) V(otla) V(otha) V(otlb) V(othb) V(osrl) V(osrh) I(Vigw)
+.tran 0 4m 0 20n
+.meas tran gbmax MAX V(mgnd) FROM=2.5m TO=4m
+.meas tran gbmin MIN V(mgnd) FROM=2.5m TO=4m
+.meas tran lkmax MAX V(lk) FROM=2.5m TO=4m
+.meas tran xla MAX V(xtla) FROM=2.5m TO=4m
+.meas tran xlb MAX V(xtlb) FROM=2.5m TO=4m
+.meas tran xlc MAX V(xtlc) FROM=2.5m TO=4m
+.meas tran xld MAX V(xtld) FROM=2.5m TO=4m
+.meas tran xha MIN V(xtha) FROM=2.5m TO=4m
+.meas tran xhb MIN V(xthb) FROM=2.5m TO=4m
+.meas tran xhc MIN V(xthc) FROM=2.5m TO=4m
+.meas tran xhd MIN V(xthd) FROM=2.5m TO=4m
+.meas tran srl MAX V(vsrl) FROM=2.5m TO=4m
+.meas tran srh MIN V(vsrh) FROM=2.5m TO=4m
+.meas tran fxla AVG V(otla) FROM=2.5m TO=4m
+.meas tran fxha AVG V(otha) FROM=2.5m TO=4m
+.meas tran fxlb AVG V(otlb) FROM=2.5m TO=4m
+.meas tran fxhb AVG V(othb) FROM=2.5m TO=4m
+.meas tran fsrl AVG V(osrl) FROM=2.5m TO=4m
+.meas tran fsrh AVG V(osrh) FROM=2.5m TO=4m
+.meas tran gwavg AVG I(Vigw) FROM=2.5m TO=4m
+.meas tran gwrms RMS I(Vigw) FROM=2.5m TO=4m
+.meas tran gwmax MAX I(Vigw) FROM=2.5m TO=4m
+.meas tran gwmin MIN I(Vigw) FROM=2.5m TO=4m
+.end

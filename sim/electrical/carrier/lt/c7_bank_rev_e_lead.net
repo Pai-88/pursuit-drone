@@ -1,0 +1,24 @@
+* PURSUIT-1 carrier c7_bank_rev_e_lead: Matrix lead 7.5 nH (k 1, 2) and 5 nH (k 3, 4); odd k two packs in phase, even k drifting; 3.60 V, 24 A
+.param ltrser=1m voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib=24 tstep=2m tramp=1m tlen=20m
+.param j={mod(k-1,2)+1}
+.param stg={table(j,1,0,2,1)}
+.param fk1={table(j,1,1,2,1.007)}
+.param fk2={table(j,1,1,2,0.993)}
+.param fk3={table(j,1,1,2,1.013)}
+.param llink={if(k<=2,7.5n,5n)}
+.param np=4 nx=0 nm=0 nd=0
+.include ../net/carrier_path_rev_e.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat) I(Vibk)
+.step param k 1 4 1
+.tran 0 12m 0 50n
+.meas tran ppb PP V(pav) FROM=10m TO=12m
+.meas tran vmin MIN V(pav) FROM=2m TO=12m
+.meas tran irb RMS I(Vibk) FROM=10m TO=12m
+.meas tran irh RMS I(Vibk) FROM=1m TO=2m
+.meas tran lkmax MAX V(vbat)-V(pad) FROM=10m TO=12m
+.four 96k 9 1 I(Vibk)
+.end

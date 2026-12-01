@@ -59,9 +59,10 @@ void test_roll_right_lifts_the_left_side(void)
 
 void test_pitch_forward_lifts_the_back(void)
 {
+    /* +pitch = nose down (frame.h): the back lifts, the front drops. */
     MotorOutputs m = mix_quad_x(0, 0.2f, 0, 0.5f);
-    TEST_ASSERT_TRUE(m.m1 > m.m3);   /* front > rear ... */
-    TEST_ASSERT_TRUE(m.m2 > m.m4);
+    TEST_ASSERT_TRUE(m.m3 > m.m1);   /* rear > front */
+    TEST_ASSERT_TRUE(m.m4 > m.m2);
 }
 
 void test_yaw_right_speeds_up_the_ccw_pair(void)
@@ -148,8 +149,8 @@ void test_a_fault_cannot_promote_boot_to_idle(void)
      * the aircraft reported IDLE over telemetry while its own boot banner
      * insisted it was held in BOOT.
      *
-     * Arming stayed correctly refused — that gate is sensors_ok_, which is
-     * independent of the state — but IDLE reads to every downstream consumer
+     * Arming stayed correctly refused (that gate is sensors_ok_, which is
+     * independent of the state), but IDLE reads to every downstream consumer
      * as "the sensors passed". A FAULT must never move the aircraft forward
      * through the state machine. */
     FlightState fs;
@@ -266,7 +267,7 @@ void test_watchdog_levels_off_then_lands(void)
 void test_failsafe_flag_holds_but_does_not_land(void)
 {
     /* Laptop alive, target lost. Different from silence, and must behave
-     * differently — otherwise the drone lands whenever someone steps behind
+     * differently, otherwise the drone lands whenever someone steps behind
      * a sofa. */
     FlightState fs;
     fs.sensors_ready();
@@ -327,7 +328,7 @@ void test_disarming_in_flight_lands_rather_than_dropping(void)
 void test_repeated_emergency_land_stays_in_landing(void)
 {
     /* A flat pack latches critical, so main.cpp calls emergency_land() on
-     * every battery tick — 50Hz, forever. Before the fix the second call fell
+     * every battery tick: 50Hz, forever. Before the fix the second call fell
      * through to the else branch and drove LANDING -> IDLE, cutting the
      * motors after a single 20 ms tick of controlled descent. */
     FlightState fs;
@@ -342,7 +343,7 @@ void test_repeated_emergency_land_stays_in_landing(void)
     fs.emergency_land();
     TEST_ASSERT_EQUAL_UINT8(PURSUIT_STATE_LANDING, fs.state());
 
-    /* 50 more calls — one second of a latched fault at the battery tick
+    /* 50 more calls: one second of a latched fault at the battery tick
      * rate. The descent must survive all of them. */
     for (int i = 0; i < 50; i++) {
         fs.emergency_land();
@@ -371,14 +372,14 @@ void test_landing_times_out_to_disarmed_but_not_early(void)
     /* Descent must actually get to run. Cutting early is the fall this whole
      * state exists to avoid, so the interesting half of this test is the
      * half that asserts NOTHING happens. */
-    for (uint32_t t = 1066; t < 1066 + 1900; t += 10) {
+    for (uint32_t t = 1066; t < 1066 + 4900; t += 10) {
         fs.tick(t);
         TEST_ASSERT_EQUAL_UINT8(PURSUIT_STATE_LANDING, fs.state());
         TEST_ASSERT_TRUE(fs.motors_enabled());
     }
 
     /* ...and then it must end. */
-    for (uint32_t t = 1066 + 1900; t <= 1066 + 2600; t += 10) fs.tick(t);
+    for (uint32_t t = 1066 + 4900; t <= 1066 + 5600; t += 10) fs.tick(t);
     TEST_ASSERT_EQUAL_UINT8(PURSUIT_STATE_IDLE, fs.state());
     TEST_ASSERT_FALSE(fs.motors_enabled());
 }
@@ -388,7 +389,7 @@ void test_landing_times_out_even_if_the_link_never_worked(void)
     /* IMU loss or a flat pack can put the aircraft into LANDING on a flight
      * where no command was ever accepted, leaving last_cmd_ms_ at 0. tick()
      * returns early on that, so a timer placed after the guard would never
-     * run — the one case where a stuck LANDING has no operator to notice. */
+     * run: the one case where a stuck LANDING has no operator to notice. */
     FlightState bench;
     bench.sensors_ready();
     pursuit_cmd_t c;
@@ -397,7 +398,7 @@ void test_landing_times_out_even_if_the_link_never_worked(void)
     bench.emergency_land();
     TEST_ASSERT_EQUAL_UINT8(PURSUIT_STATE_LANDING, bench.state());
 
-    for (uint32_t t = 0; t <= 2600; t += 10) bench.tick(t);
+    for (uint32_t t = 0; t <= 5600; t += 10) bench.tick(t);
     TEST_ASSERT_EQUAL_UINT8(PURSUIT_STATE_IDLE, bench.state());
     TEST_ASSERT_FALSE(bench.motors_enabled());
 }
@@ -405,7 +406,7 @@ void test_landing_times_out_even_if_the_link_never_worked(void)
 void test_a_disarm_packet_cannot_cut_a_landing_short(void)
 {
     /* The mirror image of the timeout: the arm bit is a HELD control, so the
-     * operator releasing it is exactly how a landing is commanded — and if
+     * operator releasing it is exactly how a landing is commanded, and if
      * the released bit also exited LANDING, letting go would cut the motors
      * mid-air. Only the timeout may end this state. */
     FlightState fs;
@@ -422,7 +423,7 @@ void test_a_disarm_packet_cannot_cut_a_landing_short(void)
     fs.on_packet((uint8_t *)&c, sizeof(c), 1066);
     TEST_ASSERT_EQUAL_UINT8(PURSUIT_STATE_LANDING, fs.state());
 
-    /* It stays released — 30Hz of disarmed packets for the next half second,
+    /* It stays released: 30Hz of disarmed packets for the next half second,
      * every one of which must leave the descent running. */
     uint32_t seq = 4;
     for (uint32_t t = 1099; t < 1600; t += 33, seq++) {
@@ -437,12 +438,12 @@ void test_a_disarm_packet_cannot_cut_a_landing_short(void)
 void test_armed_state_holds_idle_throttle(void)
 {
     /* A spring-centred stick rests at half travel, so without this gate the
-     * motors jump to 50% the instant the deadman is squeezed — before the
+     * motors jump to 50% the instant the deadman is squeezed, before the
      * state machine has declared FLYING. */
     TEST_ASSERT_EQUAL_FLOAT(MIN_SPIN_THROTTLE,
         pursuit_armed_idle_gate(PURSUIT_STATE_ARMED, 0.5f,
                                 MIN_SPIN_THROTTLE));
-    /* Below the floor passes through — zero commanded stays zero. */
+    /* Below the floor passes through: zero commanded stays zero. */
     TEST_ASSERT_EQUAL_FLOAT(0.0f,
         pursuit_armed_idle_gate(PURSUIT_STATE_ARMED, 0.0f,
                                 MIN_SPIN_THROTTLE));
@@ -469,9 +470,16 @@ void test_full_pack_gets_full_authority(void)
 void test_sag_reduces_throttle_quickly(void)
 {
     /* The whole point: the limiter must react within a burst, not after it. */
+    /* A healthy loaded pack, then 100 ms of burst sag into the limiter's
+     * window. The window differs by board (config.h), so do the points. */
+#if PURSUIT_BOARD_REV >= 4
+    const float healthy = 3.70f, burst = 2.80f;
+#else
+    const float healthy = 3.90f, burst = 3.55f;
+#endif
     Battery b;
-    b.reset(3.90f);
-    for (int i = 0; i < 5; i++) b.update(3.55f, 0.02f);   /* 100ms of sag */
+    b.reset(healthy);
+    for (int i = 0; i < 5; i++) b.update(burst, 0.02f);   /* 100ms of sag */
     TEST_ASSERT_TRUE(b.throttle_scale() < 0.95f);
     /* ...while the slow filter has barely noticed, so it does not land. */
     TEST_ASSERT_TRUE(b.volts() > VBAT_LOW_V);
@@ -480,12 +488,13 @@ void test_sag_reduces_throttle_quickly(void)
 
 void test_throttle_never_cut_entirely(void)
 {
-    /* Zero throttle at low voltage turns a descent into a fall — and a
+    /* Zero throttle at low voltage turns a descent into a fall, and a
      * falling aircraft draws no current, so the voltage recovers, throttle
      * returns, and it oscillates its way down. */
+    const float v = VBAT_LIMIT_FLOOR_V - 0.20f;   /* 3.20 rev A/C, 2.40 rev D */
     Battery b;
-    b.reset(3.20f);
-    for (int i = 0; i < 200; i++) b.update(3.20f, 0.02f);
+    b.reset(v);
+    for (int i = 0; i < 200; i++) b.update(v, 0.02f);
     TEST_ASSERT_TRUE(b.throttle_scale() > 0.2f);
 }
 
@@ -493,13 +502,54 @@ void test_sustained_low_voltage_latches_critical(void)
 {
     Battery b;
     b.reset(3.85f);
-    for (int i = 0; i < 1000; i++) b.update(3.35f, 0.02f);  /* 20s */
+    for (int i = 0; i < 1000; i++)                          /* 20s */
+        b.update(VBAT_CRITICAL_V - 0.05f, 0.02f);
     TEST_ASSERT_TRUE(b.critical());
 
     /* Latched: a recovering voltage does not un-declare a flat pack. */
     for (int i = 0; i < 500; i++) b.update(3.95f, 0.02f);
     TEST_ASSERT_TRUE(b.critical());
 }
+
+#if PURSUIT_BOARD_REV >= 4
+/* REV D. The loaded voltages docs/REVD_POWER.md 9.4 models for the GNB 660 at
+ * hover: 3.62-3.76 V on a full pack, 3.15-3.27 V at mid-discharge. The rev A
+ * limits capped throttle at 0.67-0.87 on the FULL pack and landed at about
+ * half charge. These pin that the rev D limits do neither. */
+void test_revd_hover_sag_keeps_full_authority(void)
+{
+    Battery b;
+    b.reset(4.30f);
+    for (int i = 0; i < 250; i++) b.update(3.62f, 0.02f);   /* 5 s, full pack */
+    TEST_ASSERT_FLOAT_WITHIN(1e-3, 1.0f, b.throttle_scale());
+    for (int i = 0; i < 3000; i++) b.update(3.15f, 0.02f);  /* 60 s, mid pack */
+    TEST_ASSERT_FLOAT_WITHIN(1e-3, 1.0f, b.throttle_scale());
+    TEST_ASSERT_FALSE(b.critical());
+}
+
+void test_revd_lands_before_the_cell_is_drained(void)
+{
+    /* 3.00 V loaded at hover sag is about 3.4-3.5 V resting: land. */
+    Battery b;
+    b.reset(3.30f);
+    for (int i = 0; i < 1000; i++) b.update(3.00f, 0.02f);  /* 20 s */
+    TEST_ASSERT_TRUE(b.critical());
+}
+
+void test_revd_a_climb_burst_late_in_the_pack_does_not_land(void)
+{
+    /* Half a second of full-throttle sag on a pack hovering at 3.30 V. The
+     * fast filter follows it into the limiter; the slow one must not land. */
+    Battery b;
+    b.reset(3.30f);
+    for (int i = 0; i < 25; i++) b.update(2.70f, 0.02f);    /* 0.5 s */
+    TEST_ASSERT_TRUE(b.throttle_scale() < 0.9f);
+    TEST_ASSERT_FALSE(b.critical());
+    for (int i = 0; i < 250; i++) b.update(3.30f, 0.02f);   /* back to hover */
+    TEST_ASSERT_FLOAT_WITHIN(1e-3, 1.0f, b.throttle_scale());
+    TEST_ASSERT_FALSE(b.critical());
+}
+#endif
 
 void test_adc_scaling(void)
 {
@@ -599,6 +649,11 @@ int main(int, char **)
     RUN_TEST(test_sag_reduces_throttle_quickly);
     RUN_TEST(test_throttle_never_cut_entirely);
     RUN_TEST(test_sustained_low_voltage_latches_critical);
+#if PURSUIT_BOARD_REV >= 4
+    RUN_TEST(test_revd_hover_sag_keeps_full_authority);
+    RUN_TEST(test_revd_lands_before_the_cell_is_drained);
+    RUN_TEST(test_revd_a_climb_burst_late_in_the_pack_does_not_land);
+#endif
     RUN_TEST(test_adc_scaling);
 
     return UNITY_END();

@@ -97,7 +97,7 @@ void motors_stop(void)
     for (const Chan &c : g_chan) write_one(c, 0.0f);
 }
 
-#else  /* PURSUIT_HOST_BUILD — no LEDC on the host */
+#else  /* PURSUIT_HOST_BUILD: no LEDC on the host */
 
 void motors_begin(void) {}
 void motors_write(const MotorOutputs &) {}

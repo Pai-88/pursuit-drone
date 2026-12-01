@@ -1,0 +1,33 @@
+PURSUIT-1 rev E power path: TPS61023 boost as a constant-power load
+* ---------------------------------------------------------------------------
+* Same model as revd_middischarge.cir (motor load calibrated in
+* sag_calibrate.cir), with the rev E boost:
+*   - TPS61023, synchronous, ~90-93 % at 3.0-3.6 V in and 0.5 A out
+*     (TI SLVSF14B Fig 6-1). Modelled at a conservative 90 %:
+*     2.5 W out -> 2.78 W in, I_in = 2.78/Vbat (constant-power load).
+*   - Keeps running down to 0.5 V in once started. UVLO (1.8 V rising) only
+*     matters at power-up, when the motors are off.
+* GNB 660 path 0.054-0.074 ohm (REVD_POWER 9.4); budget 0.10 ohm.
+* ---------------------------------------------------------------------------
+Voc   oc 0 3.70
+Rpath oc vbat 0.074
+Vduty duty 0 0
+Bmot  vbat 0 I=4*V(duty)*V(vbat)/1.45
+Bboost vbat 0 I=2.78/max(V(vbat),0.5)
+
+.control
+set noaskquit
+echo "=== rev E: pack volts at hover duty 0.69 and full throttle 0.95 ==="
+echo "Voc   Rtot    V@69%   V@95%"
+foreach voc 4.24 3.70
+  alter Voc = $voc
+  foreach rv 0.054 0.074 0.10
+    alter Rpath = $rv
+    dc Vduty 0.05 0.95 0.005
+    meas dc v69 find v(vbat) when v(duty)=0.69
+    meas dc v95 find v(vbat) when v(duty)=0.95
+    echo "$voc  $rv   $&v69   $&v95"
+  end
+end
+.endc
+.end

@@ -1,0 +1,92 @@
+PURSUIT-1 carrier c7, release e power study: ripple per bank part at 24 A for the rev-e candidates (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7_bank_rev_e.cir > out/rev_e_pwr/c7_bank_rev_e.log
+* Copy of c7_bank.cir (release d, unchanged) on net/carrier_path_rev_e.inc. Cell 3.60 V (the 3.30 V currents are the same
+* in release d). Burst 24 A, the one limit, 96 kHz.
+* Configurations (cfg):
+*   1  release d: 4 x 220 uF polymer, lead 15 nH
+*   2  + 2 x 0805 22 uF MLCC beside BAT+ (machine placed)
+*   3  6 x 220 uF polymer, 2 of them under the XIAO behind 3 nH (reference: no free land)
+*   4  release-d bank, Matrix lead laid together, 10 nH (build note, est)
+*   5  release-d bank + 220 uF polymer across the Matrix BAT pads (hand fitted)
+*   6  4 and 5 together
+* Cases (k): 1 two packs, clocks in phase; 2 two packs, drifting; 3 one fuse open, in phase; 4 one fuse open, drifting.
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include net/carrier_path_rev_e.inc
+.include ../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+set nfreqs=9
+foreach cfg 1 2 3 4 5 6
+  alterparam np = 4
+  alterparam nx = 0
+  alterparam nm = 0
+  alterparam nd = 0
+  alterparam llink = 15n
+  if $cfg = 2
+    alterparam nm = 2
+  end
+  if $cfg = 3
+    alterparam nx = 2
+  end
+  if $cfg = 4
+    alterparam llink = 10n
+  end
+  if $cfg = 5
+    alterparam nd = 1
+  end
+  if $cfg = 6
+    alterparam llink = 10n
+    alterparam nd = 1
+  end
+  foreach k 1 2 3 4
+    if $k = 1
+      alterparam r2c = 1u
+      alterparam stg = 0
+      alterparam fk1 = 1
+      alterparam fk2 = 1
+      alterparam fk3 = 1
+    end
+    if $k = 2
+      alterparam stg = 1
+      alterparam fk1 = 1.007
+      alterparam fk2 = 0.993
+      alterparam fk3 = 1.013
+    end
+    if $k = 3
+      alterparam r2c = 1e9
+      alterparam stg = 0
+      alterparam fk1 = 1
+      alterparam fk2 = 1
+      alterparam fk3 = 1
+    end
+    if $k = 4
+      alterparam stg = 1
+      alterparam fk1 = 1.007
+      alterparam fk2 = 0.993
+      alterparam fk3 = 1.013
+    end
+    reset
+    tran 50n 12m 0 50n
+    meas tran ppb pp v(pav) from=10m to=12m
+    meas tran vmin min v(pav) from=2m to=12m
+    meas tran irb rms i(Vibk) from=10m to=12m
+    meas tran irx rms i(Vixp) from=10m to=12m
+    meas tran irm rms i(Vimc) from=10m to=12m
+    meas tran ird rms i(Vidp) from=10m to=12m
+    meas tran irh rms i(Vibk) from=1m to=2m
+    let lkv = v(vbat) - v(pad)
+    meas tran lkmax max lkv from=10m to=12m
+    echo "result: cfg $cfg case $k: bank group $&irb A rms (hover $&irh), extra polymer group $&irx, MLCC group $&irm, Matrix-pad cap $&ird; pad ripple $&ppb V, pad lowest $&vmin V, lead drop peak $&lkmax V"
+    if $k = 1
+      echo "fourier: cfg $cfg case $k"
+      fourier 96k i(Vibk) i(Vixp) i(Vimc) i(Vidp)
+    end
+  end
+end
+.endc
+.end

@@ -1,0 +1,43 @@
+.title KiCad schematic
+* 1N5817, LTspice standard.dio (onsemi)
+.model D1N5817_LIB D(Is=31.7u Rs=.051
++ N=1.373 Cjo=190p M=.3 Eg=.69 Xti=2)
+* 1N5817 with Is lowered to its maximum VF
+.model D1N5817_MAX D(Is=13.6u Rs=.051
++ N=1.373 Cjo=190p M=.3 Eg=.69 Xti=2)
+* B5819W at its maximum VF
+.model DB5819W_MAX D(Is=6.4n Rs=.10
++ N=1.025 Cjo=110p M=.35 Eg=.69 Xti=2
++ Tnom=25)
+* LMBR4010 (D2 on the XIAO), maximum VF
+.model DLMBR4010_MAX D(Is=0.195u Rs=.161
++ N=1.10 Eg=.69 Xti=2 Tnom=25)
+* AIO output resistance
+.param rs=1u
+D1 aA pinA D1N5817_LIB
+D2 pinA vinA DLMBR4010_MAX
+D3 aB pinB D1N5817_MAX
+D4 pinB vinB DLMBR4010_MAX
+C1 pinA 0 1u
+G3 vinC 0 ictl 0 1
+C6 vinC 0 6.9u
+G1 vinA 0 ictl 0 1
+C2 vinA 0 6.9u
+G2 vinB 0 ictl 0 1
+C4 vinB 0 6.9u
+R1 pad p1A {rs}
+R3 pad p1B {rs}
+R2 p1A aA 42.6m
+R4 p1B aB 42.6m
+R5 pad p1C {rs}
+R6 p1C aC 42.6m
+D6 pinC vinC DLMBR4010_MAX
+C3 pinB 0 1u
+C5 pinC 0 1u
+D5 aC pinC DB5819W_MAX
+V2 idc 0 DC 0.35 
+V1 pad 0 DC 4.75 
+B1 ictl 0 V = V(idc) + V(sel) * V(ipul)
+V4 ipul 0 PULSE( 0 0.25 1m 10u 10u 2m 20m ) 
+V3 sel 0 DC 0 
+.end

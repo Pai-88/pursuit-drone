@@ -92,6 +92,54 @@ def test_motor_lag_is_step_size_independent():
     assert ends[0] == pytest.approx(1.0 - np.exp(-1.0), abs=1e-6)
 
 
+# ------------------------------------------------- moment signs (S-01)
+def _single_motor_moment(i):
+    """Body moment (tau_x, tau_y, tau_z) from raising motor i by a small amount."""
+    d = Quadrotor()
+    hover = d.frame.hover_duty()
+    cmd = np.full(4, hover)
+    cmd[i] += 0.05
+    d.duty = np.full(4, hover)
+    # One tiny step with lag disabled in effect: read the angular acceleration.
+    d.frame.tau_motor_s = 1e-9
+    d.step(cmd, 1e-6)
+    f = d.frame
+    return np.array([d.p * f.Ixx, d.q * f.Iyy, d.r * f.Izz]) / 1e-6
+
+
+# Motor positions (x forward, y left) and spin: +1 = CW seen from above.
+_POS = {0: (+1, +1, +1), 1: (+1, -1, -1), 2: (-1, +1, -1), 3: (-1, -1, +1)}
+
+
+@pytest.mark.parametrize("i", [0, 1, 2, 3])
+def test_single_motor_moment_signs_follow_r_cross_F(i):
+    """tau = r x F with F = (0, 0, T), FLU body: tau_x = y T, tau_y = -x T.
+    A CW prop loads the body +z, a CCW prop -z. Failed on the pre-S-01 code,
+    where roll and yaw had the opposite sign (and cascade.mix inverted roll to
+    hide it)."""
+    x, y, cw = _POS[i]
+    tx, ty, tz = _single_motor_moment(i)
+    assert np.sign(tx) == np.sign(y)
+    assert np.sign(ty) == np.sign(-x)
+    assert np.sign(tz) == cw
+
+
+@pytest.mark.parametrize("axis,cmd", [(0, (0.1, 0, 0)), (1, (0, 0.1, 0)),
+                                       (2, (0, 0, 0.1))])
+def test_mixer_command_produces_matching_body_moment(axis, cmd):
+    """Firmware convention (mixer.h): +roll lifts the left side (+tau_x), +pitch
+    lifts the back (+tau_y), +yaw speeds the CCW pair, whose reaction turns the
+    body clockwise (-tau_z). The mix and the plant must agree on all three."""
+    d = Quadrotor()
+    hover = d.frame.hover_duty()
+    d.duty = np.full(4, hover)
+    d.frame.tau_motor_s = 1e-9
+    d.step(C.mix(hover, *cmd), 1e-6)
+    got = np.array([d.p, d.q, d.r])[axis]
+    expected_sign = (+1, +1, -1)[axis]
+    assert np.sign(got) == expected_sign
+
+
 # -------------------------------------------------------------------- mixer
 def test_mixer_preserves_the_differential_when_it_desaturates():
     """The whole point of common-mode desaturation. Clipping one motor breaks
@@ -100,8 +148,8 @@ def test_mixer_preserves_the_differential_when_it_desaturates():
     hardest."""
     m = C.mix(0.95, 0.30, 0.0, 0.0)
     assert np.all(m >= 0.0) and np.all(m <= 1.0)
-    # right pair minus left pair should still be the commanded 2*roll
-    got = ((m[1] + m[3]) - (m[0] + m[2])) / 2.0
+    # left pair minus right pair should still be the commanded 2*roll
+    got = ((m[0] + m[2]) - (m[1] + m[3])) / 2.0
     assert got == pytest.approx(0.60, abs=1e-6)
 
 

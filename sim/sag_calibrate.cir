@@ -1,0 +1,30 @@
+PURSUIT-1 power path: calibrate R_total against measured bench sag
+* ---------------------------------------------------------------------------
+* worst_case.cir assumes Rbat=0.06 ohm. The bench says otherwise.
+* Measured 2026-08-21, charged pack 4.24 V rest, props ON, restrained:
+*     duty 17% -> 3.73 V    duty 23% -> 3.52 V    duty 29% -> 3.20 V
+*
+* Averaged DC model. Each 8520 is Rm=1.45 ohm (worst_case.cir's own figure).
+* Under low-side PWM the average motor current is duty*Vbat/Rm. Back-EMF is
+* neglected: fair for a restrained straining motor, and CONSERVATIVE, since
+* real current is lower so a fit here UNDERSTATES the true R.
+* ---------------------------------------------------------------------------
+Voc   oc 0 4.24
+Rpath oc vbat 0.35
+Vduty duty 0 0
+Bmot  vbat 0 I=4*V(duty)*V(vbat)/1.45
+
+.control
+set noaskquit
+echo "Rtot    V@17%   V@23%   V@29%   V@69%(hover)"
+foreach rv 0.06 0.20 0.30 0.35 0.40 0.10
+  alter Rpath = $rv
+  dc Vduty 0.05 0.95 0.005
+  meas dc v17 find v(vbat) when v(duty)=0.17
+  meas dc v23 find v(vbat) when v(duty)=0.23
+  meas dc v29 find v(vbat) when v(duty)=0.29
+  meas dc v69 find v(vbat) when v(duty)=0.69
+  echo "$rv  ->  $&v17   $&v23   $&v29   $&v69"
+end
+.endc
+.end

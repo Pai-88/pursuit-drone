@@ -1,0 +1,36 @@
+PURSUIT-1 carrier release e, item 3: MaixCAM feed, candidate C, boost low corner, VBAT 2.58 V (c7 pad minimum at a 3.30 V cell) (design calculation)
+* Run from sim/electrical/carrier: ngspice -b rev_e_c8_bstsag.cir
+* Worst transient of c8: 10 kHz loop, XIAO diode at maximum, 0 C, XIAO burst 0.305 to 0.545 A with the 150 mA range
+* sensor, MaixCAM 1.2 W stepping to the peak below. Same sources and loads as c8_rail.cir (release d).
+.param vpad=2.58 vref=5.00 fc5=10k dsel=1 t33=0 vrefb=4.79
+.include ../net/models.inc
+.include net/rev_e_models.inc
+.include net/rev_e_rail.inc
+.include net/rev_e_feed_boost.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     PULSE(0.305 0.545 1m 10u 10u 2m 100)
+Vpm    pmn   0     PULSE(1.2 2.0 6m 10u 10u 5m 100)
+* drop across the feed element (for the boost: 0, the feed has no input on the 5 V rail)
+Bdf    df    0     V = 0
+Rdf    df    0     1e6
+.options numdgt=7 itl1=1000 itl6=200 gminsteps=50
+.temp 0
+.control
+set noaskquit
+foreach vr 4.90 4.95 5.00 5.05 5.10
+  alterparam vref = $vr
+  reset
+  tran 1u 14m 0 1u
+  meas tran v5min min v(v5) from=0.5m to=14m
+  meas tran mxmin min v(mx) from=0.5m to=14m
+  meas tran mxend find v(mx) at=10.9m
+  meas tran mx12 find v(mx) at=5.9m
+  meas tran dfpk find v(df) at=10.9m
+  meas tran df12 find v(df) at=5.9m
+  meas tran xvmin min v(xvin) from=0.5m to=14m
+  meas tran flmin min v(fl) from=0.5m to=14m
+  meas tran ipad avg i(Vpad) from=7m to=10.9m
+  echo "result: feed bstsag set point $vr V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, at peak $&mxend V, at 1.2 W $&mx12 V; feed drop at peak $&dfpk V, at 1.2 W $&df12 V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; cell current $&ipad A"
+end
+.endc
+.end

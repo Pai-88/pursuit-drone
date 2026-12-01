@@ -1,0 +1,11 @@
+check,result,pass
+"energy balance, all runs","largest closure error 2.4e-07 of the heat made",1
+"vendor full-throttle point, 10.8 A for 3 s from 25 C (vendor 63 to 82 C, GF2015 70 C)","winding 55.7 C, stator 44.7 C, bell 28.0 C",1
+"vendor point with all 68 mOhm in the winding (lead share 0)","winding 68.4 C",1
+"hand bound, vendor point, winding and stator adiabatic","33.8 K rise in 3 s (model winding 30.7 K, stator 19.7 K)",1
+"steady hover (Newton) against 4 h of transient with the charge held at 1000 mAh","largest difference 1.50e-07 K over 45 nodes (4 Newton steps)",1
+"solver tolerance 1e-5 against 1e-8, flight and soak","largest peak change 0.003 K",1
+"3D mount conductance, coarse mesh against main","5.2 % (main 124477 nodes, coarse 55483)",1
+"mount conductance in hover: network / 1D fin / 3D","5.64 / 10.54 / 7.48 mW/K",1
+"calibrated network mount at rest against 3D (calibrated in hover only)","3.73 against 2.98 mW/K (+25 %)",1
+"seat peak, flight and soak: calibrated network minus uncalibrated","-0.71 K (radial links x 1.86)",1

@@ -1,0 +1,41 @@
+quantity,set,p05,p50,p95
+share of limit at 3.70 V,all draws,0.7599,0.8414,0.9639
+share of limit at 3.40 V,all draws,0.8269,0.9156,1.0489
+share of limit at 3.15 V,all draws,0.8926,0.9883,1.1322
+motor current A,all draws,2.6759,2.8958,3.1181
+shaft W per rotor,all draws,4.2267,4.7671,5.2694
+rpm,all draws,30968.7131,33658.1789,36138.4499
+electrical W total with avionics,all draws,27.0464,30.6420,35.1745
+minutes 4.20 V charge,all draws,11.7187,13.4521,15.2405
+model full-throttle g at 3.7 V,all draws,61.8950,82.2843,97.4812
+model full-throttle A at 3.7 V,all draws,5.2611,6.8894,8.1414
+share of limit at 3.70 V,weighted to vendor full throttle,0.7352,0.7765,0.8430
+share of limit at 3.40 V,weighted to vendor full throttle,0.8001,0.8450,0.9174
+share of limit at 3.15 V,weighted to vendor full throttle,0.8636,0.9121,0.9902
+motor current A,weighted to vendor full throttle,2.7021,2.9229,3.1313
+shaft W per rotor,weighted to vendor full throttle,4.1309,4.4836,5.0332
+rpm,weighted to vendor full throttle,30643.3882,31932.6637,34959.9661
+electrical W total with avionics,weighted to vendor full throttle,26.1877,28.7789,31.9723
+minutes 4.20 V charge,weighted to vendor full throttle,12.8924,14.3230,15.7402
+model full-throttle g at 3.7 V,weighted to vendor full throttle,82.0577,94.0019,103.3523
+model full-throttle A at 3.7 V,weighted to vendor full throttle,6.8815,7.8570,8.6836
+share of limit at 3.70 V,68 mOhm only,0.7564,0.8259,0.8953
+share of limit at 3.40 V,68 mOhm only,0.8231,0.8988,0.9743
+share of limit at 3.15 V,68 mOhm only,0.8884,0.9701,1.0516
+motor current A,68 mOhm only,2.6757,2.8955,3.1180
+shaft W per rotor,68 mOhm only,4.2272,4.7669,5.2688
+rpm,68 mOhm only,30967.4381,33656.1382,36138.3276
+electrical W total with avionics,68 mOhm only,26.8581,30.1006,33.4103
+minutes 4.20 V charge,68 mOhm only,12.3375,13.6941,15.3473
+model full-throttle g at 3.7 V,68 mOhm only,74.1870,84.9251,98.2904
+model full-throttle A at 3.7 V,68 mOhm only,6.1355,7.0967,8.2117
+share of limit at 3.70 V,162 mOhm only,0.8604,0.9316,1.0005
+share of limit at 3.40 V,162 mOhm only,0.9364,1.0138,1.0887
+share of limit at 3.15 V,162 mOhm only,1.0107,1.0942,1.1752
+motor current A,162 mOhm only,2.6763,2.8971,3.1183
+shaft W per rotor,162 mOhm only,4.2245,4.7680,5.2714
+rpm,162 mOhm only,30976.5388,33669.5608,36139.1586
+electrical W total with avionics,162 mOhm only,29.8602,33.4819,37.1705
+minutes 4.20 V charge,162 mOhm only,11.0894,12.3111,13.8043
+model full-throttle g at 3.7 V,162 mOhm only,58.4527,65.2093,73.5642
+model full-throttle A at 3.7 V,162 mOhm only,4.9203,5.5365,6.2127

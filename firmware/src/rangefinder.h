@@ -1,4 +1,4 @@
-/* VL53L1X belly rangefinder — height above whatever is directly below.
+/* VL53L1X belly rangefinder: height above whatever is directly below.
  *
  * The sensor points along the airframe's -Z axis, not at the ground. Those
  * are the same direction only while level, and the difference is not small:
@@ -10,7 +10,7 @@
  *
  *      height = range * cos(roll) * cos(pitch)
  *
- * Past `max_tilt_deg` the correction stops being trustworthy — the beam is
+ * Past `max_tilt_deg` the correction stops being trustworthy: the beam is
  * pointing at a wall or a chair leg rather than the floor, and no amount of
  * trigonometry recovers a measurement of the wrong surface. Those samples are
  * rejected outright and the estimate coasts.
@@ -43,7 +43,7 @@ public:
     bool available() const { return ready_; }
 
     /* Poll. Returns a sample whose `valid` is false when the sensor had
-     * nothing useful — out of range, too much ambient light, or the aircraft
+     * nothing useful: out of range, too much ambient light, or the aircraft
      * banked past the usable angle. */
     RangeSample update(float roll_deg, float pitch_deg);
 

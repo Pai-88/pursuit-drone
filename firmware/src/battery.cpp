@@ -49,7 +49,7 @@ void Battery::update(float volts, float dt_s)
      * is the whole point: 0.0f is perfectly finite, so before this check a
      * glitched sample went straight into the filters and dragged them down.
      * That is how a healthy pack came to report 1.47 V over telemetry and
-     * trip emergency_land(). Counted, not silently swallowed — a rising
+     * trip emergency_land(). Counted, not silently swallowed: a rising
      * glitch rate is itself the symptom worth seeing. */
     if (volts < VBAT_SANE_MIN_V) { glitches_++; return; }
 
@@ -63,28 +63,31 @@ void Battery::update(float volts, float dt_s)
     slow_v_ = lowpass(slow_v_, volts, dt_s, 2.0f);
 
     /* --- sag limiter ----------------------------------------------------
-     * Full authority above VBAT_NOMINAL_V, tapering to zero extra throttle
-     * at VBAT_CRITICAL_V. Reacting to the fast voltage is the point: by the
-     * time a 2s filter notices the sag, the buck has already dropped out.
+     * Full authority above VBAT_LIMIT_FULL_V, tapering to the floor at
+     * VBAT_LIMIT_FLOOR_V. Reacting to the fast voltage is the point: by the
+     * time a 2s filter notices the sag, the supply it protects has already
+     * dropped out. On rev A/C that supply is the XIAO's buck (window
+     * 3.85-3.40 V); on rev D it is the boost's 2.0 V input floor and the
+     * cell itself (window 3.00-2.60 V). See config.h.
      */
-    if (fast_v_ >= VBAT_NOMINAL_V) {
+    if (fast_v_ >= VBAT_LIMIT_FULL_V) {
         scale_ = 1.0f;
-    } else if (fast_v_ <= VBAT_CRITICAL_V) {
+    } else if (fast_v_ <= VBAT_LIMIT_FLOOR_V) {
         /* Never zero. Cutting throttle entirely at low voltage turns a
          * controlled descent into a fall, and a falling aircraft draws no
-         * current — so the voltage recovers, throttle returns, and it
+         * current, so the voltage recovers, throttle returns, and it
          * oscillates its way to the ground. A floor keeps it flyable. */
         scale_ = 0.35f;
     } else {
-        const float span = VBAT_NOMINAL_V - VBAT_CRITICAL_V;
-        const float t = (fast_v_ - VBAT_CRITICAL_V) / span;
+        const float span = VBAT_LIMIT_FULL_V - VBAT_LIMIT_FLOOR_V;
+        const float t = (fast_v_ - VBAT_LIMIT_FLOOR_V) / span;
         scale_ = 0.35f + 0.65f * t;
     }
     scale_ = clampf(scale_, 0.0f, 1.0f);
 
     /* --- state of charge -------------------------------------------------
-     * Latching, and driven by the SLOW voltage: a pack that dips to 3.4V
-     * under a burst is not flat, but one that sits there is. Latching stops
+     * Latching, and driven by the SLOW voltage: a pack that dips below
+     * VBAT_CRITICAL_V under a burst is not flat, but one that sits there is. Latching stops
      * it flickering as load varies.
      */
     if (slow_v_ <= VBAT_CRITICAL_V) critical_ = true;

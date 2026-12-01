@@ -1,0 +1,14 @@
+.title KiCad schematic
+R4 t1 x1 3.331m
+R5 x1 x2 2.4m
+R6 x2 board 2.933m
+B1 board 0 I = V(idc) + V(sel) * V(istp)
+R3 cell t1 1.371m
+R2 c1 cell 9m
+R1 oc c1 8m
+V4 istp 0 PULSE( 0 17 0.1 1m 1m 0.499 5 ) 
+V2 idc 0 DC 7 
+V1 oc 0 DC 3.70 
+C1 c1 cell 22.2
+V3 sel 0 DC 0 
+.end

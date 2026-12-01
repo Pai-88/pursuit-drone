@@ -12,7 +12,7 @@
  *
  * THE TRAP, and the reason this is its own tested module: the barometer's zero
  * is not the ground. If you switch sources at 3.5 m you get a step of however
- * far apart the two datums happen to be — metres, mid-climb, under power, into
+ * far apart the two datums happen to be: metres, mid-climb, under power, into
  * an altitude loop that will faithfully try to correct it. So the offset
  * between them is learned continuously WHILE the rangefinder is valid, and the
  * barometer is only ever used with that offset already subtracted.
@@ -38,7 +38,7 @@ enum class AltSource : uint8_t {
 struct AltFuseConfig {
     /* Below this the rangefinder is the only thing used. */
     float tof_trust_m = 3.0f;
-    /* Above this the rangefinder is ignored entirely — it is past its spec
+    /* Above this the rangefinder is ignored entirely: it is past its spec
      * and returning noise or nothing. */
     float tof_max_m = 3.5f;
     /* Time constant for learning the baro-to-ground offset. Slow: the offset
@@ -52,7 +52,7 @@ struct AltFuseConfig {
     /* Do not learn the datum offset until the barometer's own filter has
      * settled. Seeding from a sample taken while it is still converging bakes
      * that transient into the offset, and it then decays with the SLOW offset
-     * time constant — visible as a metre of drift over the first ten seconds
+     * time constant: visible as a metre of drift over the first ten seconds
      * of a flight. Three baro time constants is 95% converged. */
     float baro_settle_s = 1.2f;
 };
@@ -65,7 +65,7 @@ public:
 
     /* Call on arm. Captures the current barometric altitude as the datum, so
      * height is measured from where the aircraft took off rather than from
-     * sea level — which is the only definition the pilot cares about, and the
+     * sea level, which is the only definition the pilot cares about, and the
      * only one that survives the weather changing between flights. */
     void arm(float baro_alt_m);
     void reset();
@@ -75,7 +75,7 @@ public:
     void push_baro(float baro_alt_m, float dt_s);
 
     /* Tilt-compensated height from the rangefinder. `valid` false when the
-     * sensor reported nothing usable — do NOT pass a stale value. */
+     * sensor reported nothing usable: do NOT pass a stale value. */
     void push_tof(float height_m, bool valid, float dt_s);
 
     /* Metres above the arming point. Only meaningful when valid(). */
@@ -84,7 +84,7 @@ public:
     AltSource source() const { return source_; }
 
     /* How far apart the two datums are, metres. Exposed because a large or
-     * rapidly moving offset means the barometer is being disturbed — prop
+     * rapidly moving offset means the barometer is being disturbed: prop
      * wash reaching the port is the usual cause, and it is worth seeing in
      * the blackbox rather than guessing at it later. */
     float offset() const { return offset_m_; }

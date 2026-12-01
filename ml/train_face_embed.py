@@ -6,7 +6,7 @@ cost of not using a pretrained model.
 
 Why this exists
 ---------------
-PURSUIT-1's identity layer runs ArcFace — a 174 MB model somebody else trained.
+PURSUIT-1's identity layer runs ArcFace, a 174 MB model somebody else trained.
 That is the correct engineering decision and it is also a decision I had never
 put a number on. This trains a small embedding from scratch on real data and
 benchmarks both on the same protocol, so "use the pretrained one" stops being
@@ -15,7 +15,7 @@ an assumption and becomes a measured result.
 The data is real
 ----------------
 Labeled Faces in the Wild: 13,233 photographs of 5,749 people, collected from
-news wire images. Not synthetic, not augmented from a handful of faces — real
+news wire images. Not synthetic, not augmented from a handful of faces: real
 photographs with real pose, lighting and expression variation. Restricted here
 to identities with at least 10 images, which leaves 4,324 images of 158 people.
 
@@ -25,11 +25,11 @@ Verification asks "are these two photographs the same person", and the only
 honest way to measure it is on people the model has NEVER SEEN. So the split is
 by IDENTITY, not by image:
 
-    train   126 identities  ->  the model learns to separate these faces
-    test     32 identities  ->  never seen; all pairs built from these only
+    train   127 identities  ->  the model learns to separate these faces
+    test     31 identities  ->  never seen; all pairs built from these only
 
-Splitting by image instead — the default `train_test_split` on a flat array,
-which is what most tutorials do — leaves the same faces on both sides. The
+Splitting by image instead (the default `train_test_split` on a flat array,
+which is what most tutorials do) leaves the same faces on both sides. The
 model then recognises individuals it memorised, the number looks excellent, and
 it means nothing. This script reports BOTH so the size of that inflation is
 visible rather than argued about.
@@ -69,7 +69,7 @@ def device():
 class Embedder(nn.Module):
     """A small convolutional embedding.
 
-    Deliberately tiny — this is the model that would have to run on an edge
+    Deliberately tiny: this is the model that would have to run on an edge
     device, and the interesting question is how much accuracy that costs
     against a 174 MB ResNet-50 trained on millions of faces.
 
@@ -82,7 +82,7 @@ class Embedder(nn.Module):
         # Read the module global at CALL time, not as a default argument.
         # `emb=EMB_DIM` binds once when the class is defined, so an ablation
         # that sets EMB_DIM before constructing silently got the original
-        # width every time — five identical runs that looked like a real
+        # width every time: five identical runs that looked like a real
         # result.
         emb = EMB_DIM if emb is None else emb
         def block(i, o):
@@ -112,7 +112,9 @@ class Embedder(nn.Module):
 def load_identity_split(rng):
     """Real LFW images, split by IDENTITY so train and test share no people."""
     d = fetch_lfw_people(min_faces_per_person=MIN_FACES, resize=0.5, color=True)
-    X = d.images.astype(np.float32) / 255.0          # (N, 62, 47, 3)
+    # fetch_lfw_people already returns pixel values from 0 to 1. Dividing by
+    # 255 again fed the network values of at most 0.004.
+    X = d.images.astype(np.float32)                  # (N, 62, 47, 3), 0 to 1
     # ascontiguousarray is load-bearing: np.transpose returns a STRIDED VIEW,
     # and fancy-indexing that view hands torch.from_numpy a tensor with
     # non-standard strides. It trains fine forward and then dies in backward
@@ -206,7 +208,7 @@ def train(X, y, tr, train_ids, dev, rng, log):
             sel = itr[order[i:i+BATCH]]
             xb = torch.from_numpy(Xtr[sel]).to(dev)
             yb = torch.from_numpy(ytr[sel]).long().to(dev)
-            # Horizontal flip — the one augmentation that is unambiguously
+            # Horizontal flip, the one augmentation that is unambiguously
             # label-preserving for faces.
             if rng.random() < 0.5:
                 xb = torch.flip(xb, dims=[3]).contiguous()
@@ -247,7 +249,7 @@ def main() -> int:
     print(f"LFW: {len(X)} real photographs, {len(names)} identities")
     print(f"  train  {len(tr):5d} images  {len(train_ids):3d} identities")
     print(f"  test   {len(te):5d} images  {len(test_ids):3d} identities  "
-          f"(DISJOINT — never seen in training)\n")
+          f"(DISJOINT: never seen in training)\n")
 
     log = []
     t0 = time.time()
@@ -288,7 +290,7 @@ def main() -> int:
                          images=int(len(X)), identities=int(len(names)),
                          min_faces_per_person=MIN_FACES,
                          image_shape=list(X.shape[1:]),
-                         split="by IDENTITY — train and test share no people",
+                         split="by IDENTITY: train and test share no people",
                          train_images=int(len(tr)), test_images=int(len(te)),
                          train_identities=int(len(train_ids)),
                          test_identities=int(len(test_ids))),

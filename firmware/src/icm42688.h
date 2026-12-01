@@ -1,18 +1,18 @@
 /* ICM-42688-P 6-axis IMU, I2C.
  *
  * TDK's low-noise successor to the MPU-6000 family. On this board it sits at
- * 0x68 (AD0 tied low on the PCB — never floating, which is why the address is
+ * 0x68 (AD0 tied low on the PCB, never floating, which is why the address is
  * not configurable at runtime) on the same 400kHz bus as the VL53L1X.
  *
  * Configured for 1kHz output on both gyro and accel in Low Noise mode, which
  * is what the 1kHz control loop wants. Full scale is deliberately wide:
  * +/-2000 deg/s and +/-16g. A crash or a hard flick easily exceeds narrower
  * ranges, and a saturated gyro reads a plausible-but-wrong number rather than
- * failing — the attitude estimate then rotates to something arbitrary while
+ * failing: the attitude estimate then rotates to something arbitrary while
  * the aircraft is already in trouble.
  *
  * Axis convention delivered by this driver is the FLU body frame:
- *   +X forward (USB-C edge), +Y LEFT, +Z up (right-handed — "Y right, Z up"
+ *   +X forward (USB-C edge), +Y LEFT, +Z up (right-handed: "Y right, Z up"
  *   would be left-handed, and every quaternion identity assumes right-handed;
  *   see src/frame.h). Gyro in deg/s, accel in g.
  *
@@ -38,7 +38,7 @@ public:
     Icm42688();
 
     /* Probe and configure. Returns false if WHO_AM_I is wrong or the bus is
-     * dead — the caller must NOT arm in that case. */
+     * dead: the caller must NOT arm in that case. */
     bool begin();
 
     /* One burst read of the 12-byte accel+gyro block. */
@@ -63,14 +63,14 @@ public:
     /* --- bus health ------------------------------------------------------
      * Added 2026-08-19. The bench logged 58 "[E][Wire.cpp:499] requestFrom()"
      * lines in 135 lines of serial output while a motor was spinning, and
-     * zero with the motors idle — but that is a count of LOG LINES, not of
+     * zero with the motors idle, but that is a count of LOG LINES, not of
      * transactions, so the actual failure RATE was unknown. Nothing in the
      * firmware counted them. Without a rate there is no way to tell whether
      * any fix helped.
      *
      * worst_consecutive_failures() matters more than the total: main.cpp
      * clears g_imu_bad_s on ANY successful read, so an intermittent fault
-     * interleaved with successes — exactly the observed pattern — never
+     * interleaved with successes, exactly the observed pattern, never
      * accumulates toward IMU_LOSS_TIMEOUT_S no matter how bad it gets. The
      * consecutive count is the number that would actually catch it. */
     uint32_t reads() const { return reads_; }

@@ -11,8 +11,8 @@
  * Staggering the channels by 90 degrees (hpoint = 0, T/4, T/2, 3T/4) spreads
  * the four edges across the period. Peak pack current drops to roughly one
  * motor's worth, and C1's ripple heating roughly halves. It costs nothing but
- * setting a register field the simple Arduino ledcWrite() API does not expose
- * — which is why this uses the IDF driver directly.
+ * setting a register field the simple Arduino ledcWrite() API does not expose,
+ * which is why this uses the IDF driver directly.
  */
 #ifndef PURSUIT_MOTORS_H
 #define PURSUIT_MOTORS_H

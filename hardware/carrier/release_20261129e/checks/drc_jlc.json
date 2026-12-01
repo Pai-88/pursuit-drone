@@ -1,0 +1,3235 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T11:37:22",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [],
+    "source": "carrier.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'MAIX' on F.Silkscreen",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 135.95
+                    },
+                    "uuid": "2c16927f-2ed6-416b-86c6-77a0a8ac3067"
+                },
+                {
+                    "description": "Rectangle of J6 on F.Courtyard",
+                    "pos": {
+                        "x": 138.55,
+                        "y": 129.55
+                    },
+                    "uuid": "00fcbb25-1232-48c9-945c-1be05dc7233e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FLOW' on F.Silkscreen",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 135.95
+                    },
+                    "uuid": "95c866d9-5355-4507-9561-7da1e9230dcd"
+                },
+                {
+                    "description": "Rectangle of J5 on F.Courtyard",
+                    "pos": {
+                        "x": 146.55,
+                        "y": 129.55
+                    },
+                    "uuid": "e68eb6ab-8c74-4054-b35e-0d851accc76e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FC' on F.Silkscreen",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 135.95
+                    },
+                    "uuid": "45aa44af-7b1f-4aa6-8e42-707c1206423a"
+                },
+                {
+                    "description": "Rectangle of J3 on F.Courtyard",
+                    "pos": {
+                        "x": 154.55,
+                        "y": 129.55
+                    },
+                    "uuid": "9736a81c-48c8-49e7-b7ac-fe2e73b9c1e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0848 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'USB' on F.Silkscreen",
+                    "pos": {
+                        "x": 161.3,
+                        "y": 118.7
+                    },
+                    "uuid": "e82f0062-5e7d-45e0-9ae4-c6f1522dc781"
+                },
+                {
+                    "description": "Polygon of X2 on F.Courtyard",
+                    "pos": {
+                        "x": 156.25,
+                        "y": 111.55
+                    },
+                    "uuid": "c64ce46f-8f2f-4c33-881c-f413d3a362c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0801 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BAT+' on F.Silkscreen",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 94.45
+                    },
+                    "uuid": "aa7710de-1a95-4af5-9dbd-9fdfb30e77a7"
+                },
+                {
+                    "description": "Circle of WP3 on F.Courtyard",
+                    "pos": {
+                        "x": 148.0,
+                        "y": 96.3
+                    },
+                    "uuid": "33469052-7611-4bbd-a362-bdfe10043b19"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0801 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'BAT-' on F.Silkscreen",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 94.45
+                    },
+                    "uuid": "7c5df8dc-aafd-4f99-bd8f-8b35f7e25180"
+                },
+                {
+                    "description": "Circle of WP4 on F.Courtyard",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 96.3
+                    },
+                    "uuid": "4811d39d-0bcb-429f-a4e5-dd8df170a00c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'MAIX' on F.Silkscreen",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 135.95
+                    },
+                    "uuid": "2c16927f-2ed6-416b-86c6-77a0a8ac3067"
+                },
+                {
+                    "description": "Rectangle of J6 on F.Fab",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 131.1
+                    },
+                    "uuid": "655772d3-5afc-4f71-a45f-9c79284ef841"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FLOW' on F.Silkscreen",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 135.95
+                    },
+                    "uuid": "95c866d9-5355-4507-9561-7da1e9230dcd"
+                },
+                {
+                    "description": "Rectangle of J5 on F.Fab",
+                    "pos": {
+                        "x": 147.0,
+                        "y": 131.1
+                    },
+                    "uuid": "e963220f-50cd-4dde-bed6-9189e7eb1887"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of D1 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.35,
+                        "y": 126.3
+                    },
+                    "uuid": "74600245-f4e5-448f-99bc-426ab4a5b75f"
+                },
+                {
+                    "description": "Reference field of D1",
+                    "pos": {
+                        "x": 147.8,
+                        "y": 126.8
+                    },
+                    "uuid": "30cb24d3-6fc5-45ef-8ec3-ec9d6dcad4a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FC' on F.Silkscreen",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 135.95
+                    },
+                    "uuid": "45aa44af-7b1f-4aa6-8e42-707c1206423a"
+                },
+                {
+                    "description": "Rectangle of J3 on F.Fab",
+                    "pos": {
+                        "x": 155.0,
+                        "y": 131.1
+                    },
+                    "uuid": "7d5a2b68-6c51-4f83-87ff-b40bced55142"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'MAIX' on F.Silkscreen",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 135.95
+                    },
+                    "uuid": "2c16927f-2ed6-416b-86c6-77a0a8ac3067"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0780 mm)",
+            "items": [
+                {
+                    "description": "Circle of J6 on F.Silkscreen",
+                    "pos": {
+                        "x": 139.8,
+                        "y": 130.4
+                    },
+                    "uuid": "f3bcf970-1a71-449f-b659-acf02dbd8996"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0060 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FLOW' on F.Silkscreen",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 135.95
+                    },
+                    "uuid": "95c866d9-5355-4507-9561-7da1e9230dcd"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Circle of J5 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.8,
+                        "y": 130.4
+                    },
+                    "uuid": "c7825bf1-8fee-42ff-b14d-982505e751ea"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0585 mm)",
+            "items": [
+                {
+                    "description": "Segment of D1 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.35,
+                        "y": 126.3
+                    },
+                    "uuid": "74600245-f4e5-448f-99bc-426ab4a5b75f"
+                },
+                {
+                    "description": "Rule area 'fiducial FID3' on F.Cu",
+                    "pos": {
+                        "x": 148.1,
+                        "y": 128.479999
+                    },
+                    "uuid": "1c042747-ecd4-44bb-8095-6ffeb2e80428"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0584 mm)",
+            "items": [
+                {
+                    "description": "Segment of D1 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.35,
+                        "y": 126.3
+                    },
+                    "uuid": "74600245-f4e5-448f-99bc-426ab4a5b75f"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0930 mm)",
+            "items": [
+                {
+                    "description": "Segment of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.55,
+                        "y": 128.55
+                    },
+                    "uuid": "7ca3a344-c48f-437d-a4e3-ff8671045d7c"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0060 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FC' on F.Silkscreen",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 135.95
+                    },
+                    "uuid": "45aa44af-7b1f-4aa6-8e42-707c1206423a"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0301 mm)",
+            "items": [
+                {
+                    "description": "Circle of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 155.8,
+                        "y": 130.4
+                    },
+                    "uuid": "c2f9c67c-ec99-4d00-8322-5c7f44f58e46"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Arc of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.65,
+                        "y": 128.55
+                    },
+                    "uuid": "bb8534df-3b47-4da6-9229-ce764f386d6b"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Arc of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.65,
+                        "y": 128.55
+                    },
+                    "uuid": "bb8534df-3b47-4da6-9229-ce764f386d6b"
+                },
+                {
+                    "description": "Track [/J3_P2] on F.Cu, length 1.1402 mm",
+                    "pos": {
+                        "x": 153.6,
+                        "y": 128.25
+                    },
+                    "uuid": "0dd6baf0-3ce9-4abd-b26c-232e78d73bea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Arc of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.65,
+                        "y": 128.55
+                    },
+                    "uuid": "bb8534df-3b47-4da6-9229-ce764f386d6b"
+                },
+                {
+                    "description": "Track [/J3_P2] on F.Cu, length 2.9000 mm",
+                    "pos": {
+                        "x": 154.3,
+                        "y": 129.15
+                    },
+                    "uuid": "cf5b2993-9c11-415e-8446-dd753c8a2611"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.25,
+                        "y": 127.25
+                    },
+                    "uuid": "51c28fa5-ad25-45fc-bc38-09dbf3d8bc92"
+                },
+                {
+                    "description": "Track [/5V_IN] on F.Cu, length 1.0920 mm",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 127.2
+                    },
+                    "uuid": "c316b973-dc14-407c-a72b-5da57ca12325"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0828 mm)",
+            "items": [
+                {
+                    "description": "Segment of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.25,
+                        "y": 127.25
+                    },
+                    "uuid": "51c28fa5-ad25-45fc-bc38-09dbf3d8bc92"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.25,
+                        "y": 127.25
+                    },
+                    "uuid": "51c28fa5-ad25-45fc-bc38-09dbf3d8bc92"
+                },
+                {
+                    "description": "Track [/5V_IN] on F.Cu, length 3.3000 mm",
+                    "pos": {
+                        "x": 152.6,
+                        "y": 123.9
+                    },
+                    "uuid": "4a1c1856-6b1c-4c22-a543-2a084ad031cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.65,
+                        "y": 129.25
+                    },
+                    "uuid": "ad15cb3c-f542-4eda-9fe7-4df21b372163"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0745 mm)",
+            "items": [
+                {
+                    "description": "Arc of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.249999,
+                        "y": 127.949999
+                    },
+                    "uuid": "0e2bc6fc-784b-472c-bd6d-2fd00cfe306a"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Arc of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.249999,
+                        "y": 128.550001
+                    },
+                    "uuid": "a481d04e-6c4d-463a-9b81-6341430dee7a"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Arc of JP2 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.65,
+                        "y": 127.95
+                    },
+                    "uuid": "3d2de324-fc4e-41ef-9933-67148b4d0efb"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment on F.Silkscreen",
+                    "pos": {
+                        "x": 161.25,
+                        "y": 120.7
+                    },
+                    "uuid": "54ebe500-22a7-480d-905e-410dc6ee976e"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0743 mm)",
+            "items": [
+                {
+                    "description": "Segment on F.Silkscreen",
+                    "pos": {
+                        "x": 161.25,
+                        "y": 124.7
+                    },
+                    "uuid": "99bd91d3-ba1e-48be-8645-e39bd968cf23"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment on F.Silkscreen",
+                    "pos": {
+                        "x": 161.25,
+                        "y": 124.7
+                    },
+                    "uuid": "acbbbed3-ad2e-4244-a601-48cde36c4d03"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0632 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'USB' on F.Silkscreen",
+                    "pos": {
+                        "x": 161.3,
+                        "y": 118.7
+                    },
+                    "uuid": "e82f0062-5e7d-45e0-9ae4-c6f1522dc781"
+                },
+                {
+                    "description": "Zone 'GND tail' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 111.5
+                    },
+                    "uuid": "f6a2c2bc-9d48-47e7-88e8-82d63de56651"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.42,
+                        "y": 106.9
+                    },
+                    "uuid": "4737e77b-0197-4cbe-8acb-f57f1018fb66"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.42,
+                        "y": 109.9
+                    },
+                    "uuid": "77801bd3-0fb9-423d-80da-c1f88f3d2161"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.82,
+                        "y": 111.3
+                    },
+                    "uuid": "1fa277a0-d950-4544-8271-ccfd113c0fd6"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 158.02,
+                        "y": 109.1
+                    },
+                    "uuid": "fb260b82-d028-4875-b647-b4bb0c914ff7"
+                },
+                {
+                    "description": "Zone 'C return' [GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 154.15,
+                        "y": 107.15
+                    },
+                    "uuid": "849a6005-ccee-43b3-8660-dbee3cd46b7f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0581 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 158.02,
+                        "y": 111.3
+                    },
+                    "uuid": "23b5b459-0959-4ee1-937b-332d9b95f21d"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.82,
+                        "y": 104.7
+                    },
+                    "uuid": "b534a80f-388b-411b-8003-10032bb05b11"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 157.12,
+                        "y": 106.45
+                    },
+                    "uuid": "0563eae4-1f48-48a1-8245-fc31b8c68fca"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 158.02,
+                        "y": 104.7
+                    },
+                    "uuid": "b8fdfb4d-90b9-4189-a21b-077e0c3295b2"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.42,
+                        "y": 106.1
+                    },
+                    "uuid": "1aa30558-5bfc-4bd3-8556-fc75e8d3ed48"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.72,
+                        "y": 106.45
+                    },
+                    "uuid": "331c9255-cdf8-4fff-808c-315582c19e3e"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.02,
+                        "y": 106.15
+                    },
+                    "uuid": "a2a7ba42-f329-4654-a15a-f1b85dd04c7e"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 104.7
+                    },
+                    "uuid": "8fc3fab7-028c-42d4-a1c0-c96026afff9e"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.58,
+                        "y": 106.1
+                    },
+                    "uuid": "46094872-d502-4e91-8e75-d29538792128"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 104.7
+                    },
+                    "uuid": "4a639dae-dda8-409b-a056-5092bc3157d4"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 106.9
+                    },
+                    "uuid": "08ce6e7c-786b-4920-bcf4-4212119769ac"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 111.3
+                    },
+                    "uuid": "e0aaa1ab-539b-421a-a0f1-90f5cc59db33"
+                },
+                {
+                    "description": "Zone 'C return' [GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 140.75,
+                        "y": 107.15
+                    },
+                    "uuid": "4c1c3afa-308f-4283-b1bf-2816b3545fdb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 111.3
+                    },
+                    "uuid": "e0aaa1ab-539b-421a-a0f1-90f5cc59db33"
+                },
+                {
+                    "description": "Zone 'Q10 source' [/5V_CAM] on F.Cu, priority 3",
+                    "pos": {
+                        "x": 140.6,
+                        "y": 110.0
+                    },
+                    "uuid": "bae97da0-8921-4ccb-b188-a61177818db6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 111.3
+                    },
+                    "uuid": "e0aaa1ab-539b-421a-a0f1-90f5cc59db33"
+                },
+                {
+                    "description": "Track [/5V_CAM] on F.Cu, length 4.3000 mm",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 110.4
+                    },
+                    "uuid": "81eb9584-1bb8-4b3c-ae08-7b560121e07c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 142.88,
+                        "y": 109.55
+                    },
+                    "uuid": "447eef18-4c80-4797-b510-f60c959f215a"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 142.32,
+                        "y": 109.35
+                    },
+                    "uuid": "01cb6670-3d0e-4d8c-9e36-f9e97b2f6117"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 142.88,
+                        "y": 109.55
+                    },
+                    "uuid": "447eef18-4c80-4797-b510-f60c959f215a"
+                },
+                {
+                    "description": "Zone 'C return' [GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 140.75,
+                        "y": 107.15
+                    },
+                    "uuid": "4c1c3afa-308f-4283-b1bf-2816b3545fdb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0250 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 111.3
+                    },
+                    "uuid": "f09a79db-3c89-44ba-9baf-8ac7561223d4"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 111.3
+                    },
+                    "uuid": "f09a79db-3c89-44ba-9baf-8ac7561223d4"
+                },
+                {
+                    "description": "Track [/5V_CAM] on F.Cu, length 0.8500 mm",
+                    "pos": {
+                        "x": 145.55,
+                        "y": 110.65
+                    },
+                    "uuid": "57f55339-e7c7-4b1a-a5b6-8a33276215a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0250 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 111.3
+                    },
+                    "uuid": "f09a79db-3c89-44ba-9baf-8ac7561223d4"
+                },
+                {
+                    "description": "Track [/5V_CAM] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 145.55,
+                        "y": 111.5
+                    },
+                    "uuid": "65c3534c-1ef0-4142-b119-233e75258802"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 111.3
+                    },
+                    "uuid": "f09a79db-3c89-44ba-9baf-8ac7561223d4"
+                },
+                {
+                    "description": "Zone 'Q10 source' [/5V_CAM] on F.Cu, priority 3",
+                    "pos": {
+                        "x": 140.6,
+                        "y": 110.0
+                    },
+                    "uuid": "bae97da0-8921-4ccb-b188-a61177818db6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.98,
+                        "y": 109.85
+                    },
+                    "uuid": "af0f992c-94ab-4d87-9205-426000a79034"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.28,
+                        "y": 109.55
+                    },
+                    "uuid": "d38bc3fd-d5c2-4ffe-897b-f54fbe07e3e0"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.58,
+                        "y": 109.1
+                    },
+                    "uuid": "d0570f19-3ff5-4c90-8a7d-4636abb88019"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.58,
+                        "y": 109.9
+                    },
+                    "uuid": "7cbde902-3d9a-40d9-a72e-c9ea2570abd8"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on F.Silkscreen",
+                    "pos": {
+                        "x": 136.15,
+                        "y": 94.75
+                    },
+                    "uuid": "cb01fba7-afb2-4778-9772-f44fc6a55d0e"
+                },
+                {
+                    "description": "Rule area 'slot H3' on F.Cu and B.Cu",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 92.75
+                    },
+                    "uuid": "39bd49de-26ba-43e8-82d3-fefe6287467a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '1+' on F.Silkscreen",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 94.45
+                    },
+                    "uuid": "7c9a65e2-17a2-424a-9012-84030cf3207d"
+                },
+                {
+                    "description": "Rule area 'slot H3' on F.Cu and B.Cu",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 92.75
+                    },
+                    "uuid": "39bd49de-26ba-43e8-82d3-fefe6287467a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 99.9
+                    },
+                    "uuid": "dea23895-7930-434f-8712-d80ef936106f"
+                },
+                {
+                    "description": "Zone 'C return' [GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 140.75,
+                        "y": 99.25
+                    },
+                    "uuid": "71977ded-9cfc-4eb5-b052-f16a0c543d88"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 97.7
+                    },
+                    "uuid": "5ca69331-26ac-4b7c-9042-038a6993e1bf"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.28,
+                        "y": 102.55
+                    },
+                    "uuid": "746ebcd9-9206-4061-8797-d5e9f5a1e937"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.58,
+                        "y": 99.1
+                    },
+                    "uuid": "1a078ffe-68ae-4d5a-9806-38e741a0f2d2"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.98,
+                        "y": 104.3
+                    },
+                    "uuid": "5f574aab-77a2-49f8-b58e-3f9dda10f345"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0404 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 142.88,
+                        "y": 102.55
+                    },
+                    "uuid": "fb3cd367-2c38-40b4-bb7a-e72b8cb39399"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 104.3
+                    },
+                    "uuid": "b728a3b4-80df-456c-8536-2381caed7912"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.98,
+                        "y": 102.85
+                    },
+                    "uuid": "9be3619b-7e13-480b-b8e4-88f7c98f2e8d"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.58,
+                        "y": 102.1
+                    },
+                    "uuid": "c1583aa6-2f44-4100-893b-42ac885fa999"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 148.58,
+                        "y": 102.9
+                    },
+                    "uuid": "c8c08db5-9eef-4f8c-8cef-f1a0cdf2a8b8"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.82,
+                        "y": 97.7
+                    },
+                    "uuid": "a858d693-608f-4047-92e6-412ad0e1e7da"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 157.12,
+                        "y": 99.45
+                    },
+                    "uuid": "1f107070-180c-417e-9930-88497ba91c1f"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 157.68,
+                        "y": 99.65
+                    },
+                    "uuid": "b9ea4138-7e63-401a-ae34-5565527db2d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 157.12,
+                        "y": 99.45
+                    },
+                    "uuid": "1f107070-180c-417e-9930-88497ba91c1f"
+                },
+                {
+                    "description": "Zone 'C return' [GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 154.15,
+                        "y": 99.25
+                    },
+                    "uuid": "766a9902-ab4b-40ad-a034-9efce49fa84a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 158.02,
+                        "y": 97.7
+                    },
+                    "uuid": "444df555-d1fe-4a0e-a265-aa47128bdd52"
+                },
+                {
+                    "description": "Zone 'C return' [GND] on F.Cu, priority 1",
+                    "pos": {
+                        "x": 154.15,
+                        "y": 99.25
+                    },
+                    "uuid": "766a9902-ab4b-40ad-a034-9efce49fa84a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 158.02,
+                        "y": 102.1
+                    },
+                    "uuid": "594191e8-4db5-4439-bbc8-3664e83d38d6"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 158.02,
+                        "y": 104.3
+                    },
+                    "uuid": "f1f14864-a66c-446a-9690-bb7a16b61ab8"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'TOF' on F.Silkscreen",
+                    "pos": {
+                        "x": 163.52,
+                        "y": 94.67
+                    },
+                    "uuid": "c56779bb-1197-4cfd-b3f8-46340dbab41f"
+                },
+                {
+                    "description": "Rule area 'slot H4' on F.Cu and B.Cu",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 92.75
+                    },
+                    "uuid": "f5b794b6-cee4-463a-9270-144647395879"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 147.18,
+                        "y": 97.7
+                    },
+                    "uuid": "57eb5d1a-3e3e-4018-bb5c-57929f5b55a2"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.42,
+                        "y": 99.1
+                    },
+                    "uuid": "115bb1a9-8f37-4b9a-aba2-c60a664a4e11"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.42,
+                        "y": 99.9
+                    },
+                    "uuid": "16a9c931-0370-4958-b52f-a6f521155630"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.42,
+                        "y": 102.9
+                    },
+                    "uuid": "503584e1-e23a-4aa8-bcf1-61435b2aadbf"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 151.72,
+                        "y": 99.45
+                    },
+                    "uuid": "58d8b9ff-97d3-4638-8f96-2395f995acef"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.02,
+                        "y": 99.15
+                    },
+                    "uuid": "b26cd358-adc9-4c38-be10-5611f0817147"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C2 on F.Silkscreen",
+                    "pos": {
+                        "x": 152.82,
+                        "y": 104.3
+                    },
+                    "uuid": "77aef71d-a76a-43f0-9050-6b972c0dc363"
+                },
+                {
+                    "description": "Zone 'VBAT bus' [/VBAT] on F.Cu, priority 2",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 95.3
+                    },
+                    "uuid": "b0faa1fc-ae09-4091-bfa4-7cd9cc8e09c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0127 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5VC' on B.Silkscreen",
+                    "pos": {
+                        "x": 139.85,
+                        "y": 114.12
+                    },
+                    "uuid": "6ddf20e0-6e4e-4feb-92fc-334590e6bd7d"
+                },
+                {
+                    "description": "Reference field of TP5",
+                    "pos": {
+                        "x": 139.65,
+                        "y": 113.72
+                    },
+                    "uuid": "db0fa143-3228-4025-ad27-8e9fd25e08fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0505 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on B.Silkscreen",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 110.05
+                    },
+                    "uuid": "022595f2-1006-478d-8ff4-eb6c4f821631"
+                },
+                {
+                    "description": "Reference field of TP3",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 109.6
+                    },
+                    "uuid": "604187a7-5618-4592-bc6e-1f53d76f28dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0724 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 102.95
+                    },
+                    "uuid": "6fb351ac-9eba-453b-9db2-58cc7fc06544"
+                },
+                {
+                    "description": "Reference field of TP2",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 102.5
+                    },
+                    "uuid": "c819767d-d2bd-4098-a321-8013803e5923"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0127 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FTX' on B.Silkscreen",
+                    "pos": {
+                        "x": 153.07,
+                        "y": 115.18
+                    },
+                    "uuid": "978b698c-d171-4f6f-a5e2-1bf846faa5ba"
+                },
+                {
+                    "description": "Reference field of TP7",
+                    "pos": {
+                        "x": 153.07,
+                        "y": 114.78
+                    },
+                    "uuid": "dfdf2999-3b37-44a8-8bf7-485b9470929d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'MAIXCAM' on B.Silkscreen",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 135.95
+                    },
+                    "uuid": "35756da8-4b94-4552-9064-2441e1cbb085"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'CTX' on B.Silkscreen",
+                    "pos": {
+                        "x": 147.0,
+                        "y": 129.639999
+                    },
+                    "uuid": "cef834a8-6cdb-469d-bac6-293f96377cdd"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5VX' on B.Silkscreen",
+                    "pos": {
+                        "x": 147.32,
+                        "y": 127.77
+                    },
+                    "uuid": "45eb1bf4-b3ae-4eb7-9645-9af6646f526f"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FLOW' on B.Silkscreen",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 135.95
+                    },
+                    "uuid": "3c6f5018-6261-4c07-96ba-7a547b0d8f62"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'MATRIX' on B.Silkscreen",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 135.95
+                    },
+                    "uuid": "9fa2e134-98e4-427b-9023-701029126775"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5VC' on B.Silkscreen",
+                    "pos": {
+                        "x": 139.85,
+                        "y": 114.12
+                    },
+                    "uuid": "6ddf20e0-6e4e-4feb-92fc-334590e6bd7d"
+                },
+                {
+                    "description": "Zone '5V_CAM strip' [/5V_CAM] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 138.35,
+                        "y": 111.65
+                    },
+                    "uuid": "94d4d62d-c069-450e-8891-dd99e51a4bd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5VC' on B.Silkscreen",
+                    "pos": {
+                        "x": 139.85,
+                        "y": 114.12
+                    },
+                    "uuid": "6ddf20e0-6e4e-4feb-92fc-334590e6bd7d"
+                },
+                {
+                    "description": "Track [/5V_CAM] on B.Cu, length 2.9992 mm",
+                    "pos": {
+                        "x": 140.8,
+                        "y": 112.95
+                    },
+                    "uuid": "98a98b10-52b6-4ad5-8b45-a7400a9e7945"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 144.92,
+                        "y": 115.62
+                    },
+                    "uuid": "44efbc99-f942-43ab-b61e-54e7aa3ac255"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0798 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 144.92,
+                        "y": 115.62
+                    },
+                    "uuid": "44efbc99-f942-43ab-b61e-54e7aa3ac255"
+                },
+                {
+                    "description": "Rule area 'I2C return lane' on B.Cu",
+                    "pos": {
+                        "x": 142.8,
+                        "y": 114.32
+                    },
+                    "uuid": "cf6e57ad-0c44-4263-9040-089920005fa6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0060 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on B.Silkscreen",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 110.05
+                    },
+                    "uuid": "022595f2-1006-478d-8ff4-eb6c4f821631"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0311 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on B.Silkscreen",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 110.05
+                    },
+                    "uuid": "022595f2-1006-478d-8ff4-eb6c4f821631"
+                },
+                {
+                    "description": "Track [/5V_IN] on B.Cu, length 2.0839 mm",
+                    "pos": {
+                        "x": 145.6,
+                        "y": 110.55
+                    },
+                    "uuid": "f0e3497c-4c81-4b97-a3ef-aa3edf292aa9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'VBAT' on B.Silkscreen",
+                    "pos": {
+                        "x": 148.5,
+                        "y": 106.05
+                    },
+                    "uuid": "73422326-872d-45ed-b51f-5e846e20fa21"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 102.95
+                    },
+                    "uuid": "6fb351ac-9eba-453b-9db2-58cc7fc06544"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'CRX' on B.Silkscreen",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 120.38
+                    },
+                    "uuid": "9d018e37-b6f7-4c33-92a6-0cd3c7317653"
+                },
+                {
+                    "description": "Track [/CAM_TX] on B.Cu, length 11.0500 mm",
+                    "pos": {
+                        "x": 143.7,
+                        "y": 119.5
+                    },
+                    "uuid": "23f359e0-51f8-4e3b-a136-9241506091e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'CRX' on B.Silkscreen",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 120.38
+                    },
+                    "uuid": "9d018e37-b6f7-4c33-92a6-0cd3c7317653"
+                },
+                {
+                    "description": "Track [/CAM_RX] on B.Cu, length 12.6000 mm",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 117.0
+                    },
+                    "uuid": "637929c7-aa7d-4fb9-aa32-9dfa3e9b2254"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'CRX' on B.Silkscreen",
+                    "pos": {
+                        "x": 143.15,
+                        "y": 120.38
+                    },
+                    "uuid": "9d018e37-b6f7-4c33-92a6-0cd3c7317653"
+                },
+                {
+                    "description": "Zone '5V_CAM strip' [/5V_CAM] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 138.35,
+                        "y": 111.65
+                    },
+                    "uuid": "94d4d62d-c069-450e-8891-dd99e51a4bd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 148.96,
+                        "y": 121.2
+                    },
+                    "uuid": "394d70f6-856e-44b0-8895-d256cfbdc5d4"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 3.8500 mm",
+                    "pos": {
+                        "x": 148.85,
+                        "y": 121.2
+                    },
+                    "uuid": "a9036271-558b-4550-bb09-e60dd34426e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0372 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 148.96,
+                        "y": 121.2
+                    },
+                    "uuid": "394d70f6-856e-44b0-8895-d256cfbdc5d4"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 148.96,
+                        "y": 121.2
+                    },
+                    "uuid": "394d70f6-856e-44b0-8895-d256cfbdc5d4"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 0.3905 mm",
+                    "pos": {
+                        "x": 149.15,
+                        "y": 120.95
+                    },
+                    "uuid": "efacea78-55ca-4825-bbc0-3d780165dbde"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 148.96,
+                        "y": 121.2
+                    },
+                    "uuid": "394d70f6-856e-44b0-8895-d256cfbdc5d4"
+                },
+                {
+                    "description": "Track [/5V_IN] on B.Cu, length 10.0000 mm",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 113.4
+                    },
+                    "uuid": "80e91d69-04a0-4052-967f-4602127bf697"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FLW' on B.Silkscreen",
+                    "pos": {
+                        "x": 151.75,
+                        "y": 127.25
+                    },
+                    "uuid": "14179031-f475-43fc-98a4-083a6d0c549b"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FLW' on B.Silkscreen",
+                    "pos": {
+                        "x": 151.75,
+                        "y": 127.25
+                    },
+                    "uuid": "14179031-f475-43fc-98a4-083a6d0c549b"
+                },
+                {
+                    "description": "Track [/FLOW_TX] on B.Cu, length 2.9992 mm",
+                    "pos": {
+                        "x": 150.6,
+                        "y": 128.47
+                    },
+                    "uuid": "25ac553e-1e13-4593-b7f3-df97b24266d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 148.96,
+                        "y": 121.2
+                    },
+                    "uuid": "394d70f6-856e-44b0-8895-d256cfbdc5d4"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 149.15,
+                        "y": 119.75
+                    },
+                    "uuid": "e0f431af-65bd-4ef4-82d9-c50828ca1748"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FRX' on B.Silkscreen",
+                    "pos": {
+                        "x": 152.33,
+                        "y": 120.33
+                    },
+                    "uuid": "9498aa7d-73f2-4952-b65a-e8d464f554a0"
+                },
+                {
+                    "description": "Track [/FC_RX] on B.Cu, length 2.9992 mm",
+                    "pos": {
+                        "x": 151.78,
+                        "y": 121.5
+                    },
+                    "uuid": "e7e7112d-98ab-4c71-b689-b6182d3a07bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FRX' on B.Silkscreen",
+                    "pos": {
+                        "x": 152.33,
+                        "y": 120.33
+                    },
+                    "uuid": "9498aa7d-73f2-4952-b65a-e8d464f554a0"
+                },
+                {
+                    "description": "Track [/FC_TX] on B.Cu, length 3.1000 mm",
+                    "pos": {
+                        "x": 150.95,
+                        "y": 118.9
+                    },
+                    "uuid": "66211f07-ba82-4380-b460-7021bc81092c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FTX' on B.Silkscreen",
+                    "pos": {
+                        "x": 153.07,
+                        "y": 115.18
+                    },
+                    "uuid": "978b698c-d171-4f6f-a5e2-1bf846faa5ba"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0622 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FTX' on B.Silkscreen",
+                    "pos": {
+                        "x": 153.07,
+                        "y": 115.18
+                    },
+                    "uuid": "978b698c-d171-4f6f-a5e2-1bf846faa5ba"
+                },
+                {
+                    "description": "Rule area 'I2C return lane' on B.Cu",
+                    "pos": {
+                        "x": 152.2,
+                        "y": 114.32
+                    },
+                    "uuid": "61d8e879-18ed-42ee-bbc7-ef054bad865b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'FTX' on B.Silkscreen",
+                    "pos": {
+                        "x": 153.07,
+                        "y": 115.18
+                    },
+                    "uuid": "978b698c-d171-4f6f-a5e2-1bf846faa5ba"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 2.1700 mm",
+                    "pos": {
+                        "x": 151.78,
+                        "y": 116.35
+                    },
+                    "uuid": "014f70c3-c510-44fc-ae40-4d6b3d45b443"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 156.05,
+                        "y": 119.96
+                    },
+                    "uuid": "e331b7d1-b852-46a2-9236-ef80ae8f27e8"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0910 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 98.3
+                    },
+                    "uuid": "7bc115cb-0ee3-4628-af40-8ca097db1868"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 98.3
+                    },
+                    "uuid": "7bc115cb-0ee3-4628-af40-8ca097db1868"
+                },
+                {
+                    "description": "Track [GND] on B.Cu, length 1.0000 mm",
+                    "pos": {
+                        "x": 162.45,
+                        "y": 97.05
+                    },
+                    "uuid": "f62e4258-7ca9-445b-bfa5-aceb1dfd9b22"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 98.3
+                    },
+                    "uuid": "7bc115cb-0ee3-4628-af40-8ca097db1868"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 0.9708 mm",
+                    "pos": {
+                        "x": 161.4,
+                        "y": 98.75
+                    },
+                    "uuid": "ed803d4c-a838-44c5-937a-c939f4d00cae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 98.3
+                    },
+                    "uuid": "7bc115cb-0ee3-4628-af40-8ca097db1868"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 1.8007 mm",
+                    "pos": {
+                        "x": 162.2,
+                        "y": 98.2
+                    },
+                    "uuid": "724c44c0-2d80-4956-b568-457781892c13"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text '3V3' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 98.3
+                    },
+                    "uuid": "7bc115cb-0ee3-4628-af40-8ca097db1868"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 9.0500 mm",
+                    "pos": {
+                        "x": 161.4,
+                        "y": 107.8
+                    },
+                    "uuid": "db8651b7-c945-4555-8eb4-f01dad1a5f4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 100.15
+                    },
+                    "uuid": "75343efc-6814-4673-a1eb-38fdaa61ff86"
+                },
+                {
+                    "description": "Track [/SDA] on B.Cu, length 0.8139 mm",
+                    "pos": {
+                        "x": 161.8,
+                        "y": 100.75
+                    },
+                    "uuid": "77cc0d85-0ae6-42d8-b920-5e13cfa91210"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0856 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 100.15
+                    },
+                    "uuid": "75343efc-6814-4673-a1eb-38fdaa61ff86"
+                },
+                {
+                    "description": "Track [/SDA] on B.Cu, length 1.6008 mm",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 100.2
+                    },
+                    "uuid": "1486235a-4eb2-4524-9f96-ba42e8c77160"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0237 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 100.15
+                    },
+                    "uuid": "75343efc-6814-4673-a1eb-38fdaa61ff86"
+                },
+                {
+                    "description": "Track [/SDA] on B.Cu, length 7.3500 mm",
+                    "pos": {
+                        "x": 161.8,
+                        "y": 108.1
+                    },
+                    "uuid": "781d3c1a-da51-4a00-b2ff-05d48a193d5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0643 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 100.15
+                    },
+                    "uuid": "75343efc-6814-4673-a1eb-38fdaa61ff86"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 9.0500 mm",
+                    "pos": {
+                        "x": 161.4,
+                        "y": 107.8
+                    },
+                    "uuid": "db8651b7-c945-4555-8eb4-f01dad1a5f4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0886 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SDA' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 100.15
+                    },
+                    "uuid": "75343efc-6814-4673-a1eb-38fdaa61ff86"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 102.15
+                    },
+                    "uuid": "b4d6e209-53e6-49e6-9e82-90f0020b2ca0"
+                },
+                {
+                    "description": "Track [/SCL] on B.Cu, length 0.8485 mm",
+                    "pos": {
+                        "x": 162.2,
+                        "y": 102.75
+                    },
+                    "uuid": "e9d3596e-7da4-412c-9f54-a1f77f76d87b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 102.15
+                    },
+                    "uuid": "b4d6e209-53e6-49e6-9e82-90f0020b2ca0"
+                },
+                {
+                    "description": "Track [/SCL] on B.Cu, length 6.0500 mm",
+                    "pos": {
+                        "x": 162.2,
+                        "y": 108.8
+                    },
+                    "uuid": "70078b77-ed13-481b-845c-ba7e59a44c9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0940 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 102.15
+                    },
+                    "uuid": "b4d6e209-53e6-49e6-9e82-90f0020b2ca0"
+                },
+                {
+                    "description": "Track [/SDA] on B.Cu, length 7.3500 mm",
+                    "pos": {
+                        "x": 161.8,
+                        "y": 108.1
+                    },
+                    "uuid": "781d3c1a-da51-4a00-b2ff-05d48a193d5c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0893 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 102.15
+                    },
+                    "uuid": "b4d6e209-53e6-49e6-9e82-90f0020b2ca0"
+                },
+                {
+                    "description": "Track [/SCL] on B.Cu, length 1.2000 mm",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 102.15
+                    },
+                    "uuid": "1235af30-5625-4c51-9f7e-9a6555a69735"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0833 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 102.15
+                    },
+                    "uuid": "b4d6e209-53e6-49e6-9e82-90f0020b2ca0"
+                },
+                {
+                    "description": "Track [/3V3] on B.Cu, length 9.0500 mm",
+                    "pos": {
+                        "x": 161.4,
+                        "y": 107.8
+                    },
+                    "uuid": "db8651b7-c945-4555-8eb4-f01dad1a5f4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on B.Silkscreen",
+                    "pos": {
+                        "x": 161.45,
+                        "y": 102.15
+                    },
+                    "uuid": "b4d6e209-53e6-49e6-9e82-90f0020b2ca0"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0343 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 94.62
+                    },
+                    "uuid": "cc0bb953-efc7-4c46-bae2-c353c91a6b10"
+                },
+                {
+                    "description": "Rule area 'slot H4' on F.Cu and B.Cu",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 92.75
+                    },
+                    "uuid": "f5b794b6-cee4-463a-9270-144647395879"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 94.62
+                    },
+                    "uuid": "cc0bb953-efc7-4c46-bae2-c353c91a6b10"
+                },
+                {
+                    "description": "Zone 'GND plane' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 95.0
+                    },
+                    "uuid": "c03da48e-0ac7-421e-8fe5-ccfb2d05f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'Minimum solder mask sliver' clearance 0.1000 mm; actual 0.0933 mm)",
+            "items": [
+                {
+                    "description": "PCB text 'GND' on B.Silkscreen",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 94.62
+                    },
+                    "uuid": "cc0bb953-efc7-4c46-bae2-c353c91a6b10"
+                },
+                {
+                    "description": "Arc on Edge.Cuts",
+                    "pos": {
+                        "x": 163.0682,
+                        "y": 93.0682
+                    },
+                    "uuid": "4949770a-80d7-465d-87f1-3d2b8155f5a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

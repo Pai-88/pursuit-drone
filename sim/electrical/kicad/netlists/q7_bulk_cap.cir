@@ -1,0 +1,41 @@
+.title KiCad schematic
+.param ltrser=0 lbk=18n voc=3.5843 rfuse=2.5m lld=115n
+.param cbrd=20u cbk=470u rbk=0.094
+.param fpwm=96k stg=0 fk1=1 fk2=1 fk3=1
+.param dh=0.45 db=0.70 ih=8.44 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.param tedge=30n tsoft=100u wsw={tedge*fpwm/1.1}
+.param vref=5.00 fc5=20k dsel=0 t33=0
+.include ../net/models.inc
+.include ../net/rail_5v.inc
+V7 pmn 0 DC 1.6 
+V6 i33n 0 DC 0.23 
+V5 iav 0 PWL(0 {ih} {tstep} {ih} {tstep+tramp} {ib} {tstep+tlen} {ib} {tstep+tlen+tramp} {ih})
+V4 dty 0 PWL(0 {dh} {tstep} {dh} {tstep+tramp} {db} {tstep+tlen} {db} {tstep+tlen+tramp} {dh})
+C3 k2 0 {cbk}
+C2 b2 0 {cbrd}
+R9 k1 k2 {rbk}
+L5 k0 k1 {lbk}
+I1 pad 0 DC 0 AC 1
+B1 pad 0 I = V(iav)*(1 - min(1, time/tsoft)) + min(1, time/tsoft)*V(iav)/(4*V(dty))*( 0.5*(1 + tanh((V(dty) - V(sw0))/wsw)) + 0.5*(1 + tanh((V(dty) - V(sw1))/wsw)) + 0.5*(1 + tanh((V(dty) - V(sw2))/wsw)) + 0.5*(1 + tanh((V(dty) - V(sw3))/wsw)) )
+R8 pad b1 3m
+V3 pad k0 DC 0 
+L4 b1 b2 1n
+R7 x3 p1 2.933m
+L3 p1 pad 40n
+B3 sw1 0 V = 1 - abs(2*(time*fpwm*fk1 - stg/4 - floor(time*fpwm*fk1 - stg/4)) - 1)
+B2 sw0 0 V = 1 - abs(2*(time*fpwm - floor(time*fpwm)) - 1)
+L2 x2 x3 5n
+R6 x1 x2 2.4m
+V1 oc 0 DC {voc} 
+C1 c1n cell 22.2
+B4 sw2 0 V = 1 - abs(2*(time*fpwm*fk2 - stg/2 - floor(time*fpwm*fk2 - stg/2)) - 1)
+B5 sw3 0 V = 1 - abs(2*(time*fpwm*fk3 - 3*stg/4 - floor(time*fpwm*fk3 - 3*stg/4)) - 1)
+R5 l1 x1 2.933m
+L1 f2 l1 {lld}
+V2 f1 f2 DC 0 
+R4 t1 f1 2.5m
+R1 oc c1n 8m
+R2 c1n cell 9m
+R3 cell t1 1.371m
+.end

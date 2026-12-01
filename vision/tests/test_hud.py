@@ -1,6 +1,6 @@
 """The preview window.
 
-A HUD is the one part of this stack whose correctness cannot be asserted —
+A HUD is the one part of this stack whose correctness cannot be asserted:
 whether it READS well is a judgement, made by looking at it. What can be
 asserted is everything around that judgement: that it renders at all in every
 state the pipeline can hand it, that it never quietly corrupts the frame the
@@ -77,7 +77,7 @@ class _Pilot:
 def _result(state, w=1280, h=720, box=(498, 168, 622, 600)):
     frame = np.full((h, w, 3), 90, np.uint8)
     tracks = [_Track(3, box, True, "paing", 0.94),
-              _Track(7, (868, 168, 992, 600), False, "sina", 0.81)]
+              _Track(7, (868, 168, 992, 600), False, "person2", 0.81)]
     faces = [_Face((524, 172, 596, 258))]
     lock = LockResult(
         state=state,
@@ -134,7 +134,7 @@ def test_a_narrow_capture_is_pillarboxed_rather_than_relaid_out():
 
 
 def test_the_frame_is_never_drawn_on():
-    """The pipeline still holds this array — the tracker's appearance model
+    """The pipeline still holds this array: the tracker's appearance model
     reads from it. Annotating in place would feed the HUD's own overlay back
     into re-identification, which is a failure that would look like the model
     drifting rather than like a drawing bug."""

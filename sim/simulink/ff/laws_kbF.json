@@ -1,0 +1,71 @@
+{
+"cur_N": {
+"law": "cur",
+"clamp": 12,
+"nocap": 0,
+"rear": 0,
+"rmode": 0
+},
+"cur_I": {
+"law": "cur",
+"clamp": 12,
+"nocap": 0,
+"rear": 1,
+"rmode": 0
+},
+"cur_R": {
+"law": "cur",
+"clamp": 12,
+"nocap": 0,
+"rear": 1,
+"rmode": 1
+},
+"vffT_N": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 0,
+"rmode": 0
+},
+"vffT_I": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 1,
+"rmode": 0
+},
+"vffT_R": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 1,
+"rmode": 1
+}
+}

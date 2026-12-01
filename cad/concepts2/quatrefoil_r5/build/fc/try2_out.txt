@@ -1,0 +1,5 @@
+16:16:05 try2 step read+classify s 34.0
+16:17:07 try2 step mesh volume r3 18556.721
+16:17:09 try2 step rim fillet done
+16:18:57 try2 step cut1 done
+16:20:38 try2 step cut2 done

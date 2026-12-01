@@ -1,0 +1,5 @@
+copied 43 s 8.5
+solids built, tray lumps 1 field mm3 [324.547, 359.796] s 8.5
+tilt 0 pairs [] s 25.6
+tilt 5 pairs [] s 22.7
+tilt 10 pairs [] s 21.9

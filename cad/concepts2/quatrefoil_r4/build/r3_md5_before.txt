@@ -1,0 +1,5 @@
+ebdc250ef88431f6610ff8e2e0c2f056 /Users/paing/Documents/pursuit_drone/cad/concepts2/quatrefoil_r3/quatrefoil_r3.f3d
+2d4a2beb0cb875ecb65e8e44ba646e56 /Users/paing/Documents/pursuit_drone/cad/concepts2/quatrefoil_r3/quatrefoil_r3_frame.stl
+666f758dc75d18468d2f8743ab3fa7e9 /Users/paing/Documents/pursuit_drone/cad/concepts2/quatrefoil_r3/quatrefoil_r3_cap.stl
+053a8dfac007e5d69d633531469d5089 /Users/paing/Documents/pursuit_drone/cad/concepts2/quatrefoil_r3/quatrefoil_r3_tray.stl
+f866b5697f0af731240d9401ec37e549 /Users/paing/Documents/pursuit_drone/cad/concepts2/quatrefoil_r3/quatrefoil_r3_assembled_cfd.stl

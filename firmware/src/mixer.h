@@ -1,8 +1,8 @@
 /* X-quad motor mixing.
  *
  * Turns a desired (roll, pitch, yaw, throttle) into four motor demands. Pure
- * arithmetic, no Arduino headers, so the host test build compiles it directly
- * — a sign error here flips the aircraft on take-off and is not something to
+ * arithmetic, no Arduino headers, so the host test build compiles it directly:
+ * a sign error here flips the aircraft on take-off and is not something to
  * find with props fitted.
  *
  * Geometry, seen from above with the USB-C edge forward:
@@ -36,13 +36,13 @@ struct MotorOutputs {
  * Naive clipping silently changes the attitude command: clip one motor and
  * the differential between that pair no longer matches what the controller
  * asked for, so the aircraft rolls when it was told to climb. Instead the
- * whole mix is shifted in common mode — trading throttle, which the pilot
+ * whole mix is shifted in common mode: trading throttle, which the pilot
  * barely notices, for attitude authority, which keeps it upright.
  */
 MotorOutputs mix_quad_x(float roll, float pitch, float yaw, float throttle);
 
 /* Motors below a small floor stop turning entirely, and a stopped motor
- * produces no control authority at all — the aircraft becomes uncontrollable
+ * produces no control authority at all: the aircraft becomes uncontrollable
  * on that axis until it spins up again, which takes tens of milliseconds.
  * Holding an idle floor keeps every axis live.
  */

@@ -1,8 +1,9 @@
 name: CI
 
-# A README that says "252 tests pass" is a claim. This makes it a fact that a
-# stranger can check without installing anything, and makes it fail loudly the
-# first time it stops being true.
+# A test count typed into a README goes stale. The documents point at
+# `make counts`; this runs the same suites on every push, so a stranger can
+# check them without installing anything, and it fails the first time one
+# stops passing.
 
 on:
   push:
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   vision:
-    name: vision — Python suite
+    name: "vision: Python suite"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,7 +41,7 @@ jobs:
         run: pytest vision/tests -q --tb=short -rs
 
   simulation:
-    name: sim — closed-loop flight model
+    name: "sim: closed-loop flight model"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +55,7 @@ jobs:
         run: python sim/flight/lag_sweep.py --max-ms 51 --step-ms 17
 
   firmware-host:
-    name: firmware — host tests
+    name: "firmware: host tests"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,12 +66,15 @@ jobs:
       - name: Native suite
         # Mixer, flight state machine, battery limiter, attitude filter, PID
         # cascade, blackbox scaling, loop statistics and the cross-language
-        # interop vectors — all without an ESP32 attached.
+        # interop vectors, and the companion's logic, all without an ESP32 attached.
         run: pio test -e native
+        working-directory: firmware
+      - name: Native suite, old-board (rev A/B/C) battery limits
+        run: pio test -e native_reva
         working-directory: firmware
 
   firmware-target:
-    name: firmware — ESP32-S3 build
+    name: "firmware: ESP32-S3 builds"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -90,11 +94,12 @@ jobs:
         # passphrase is a real credential, and main.cpp #errors rather than
         # build with a published default. CI gets the template.
         run: cp firmware/include/secrets.h.example firmware/include/secrets.h
-      - run: pio run -e xiao
+      - name: PCB-airframe images and the XIAO companion image
+        run: pio run -e xiao -e xiao_reva -e companion
         working-directory: firmware
 
   protocol-drift:
-    name: protocol — generated header is current
+    name: "protocol: generated header is current"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -119,7 +124,7 @@ jobs:
           echo "generated header matches protocol.py"
 
   container:
-    name: docker — the reproducible environment actually builds
+    name: "docker: the reproducible environment builds"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -134,7 +139,7 @@ jobs:
         run: docker run --rm pursuit
 
   hygiene:
-    name: hygiene — no secrets, no biometrics, no large blobs
+    name: "hygiene: no secrets, no biometrics, no large blobs"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -146,12 +151,12 @@ jobs:
           # Any tracked .npz is suspicious, EXCEPT ml/runs/, which .gitignore
           # documents as deliberately tracked training artefacts. Without that
           # exclusion this gate failed on every run for eval.npz, and a check
-          # that is always red is a check nobody reads -- which is how a real
+          # that is always red is a check nobody reads, which is how a real
           # embedding slipped through on 2026-08-20.
           #
           # Grep the full path, not a bare *.npz: the gitignore rule
           # vision/targets/*.npz does not match subdirectories, so an embedding
-          # moved into vision/targets/sessions/ is NOT ignored and this is the
+          # moved into vision/targets/sessions/ is not ignored and this is the
           # only thing standing between it and a public repository.
           if git ls-files | grep -E '\.npz$' | grep -vE '^ml/runs/'; then
             echo "::error::a face embedding is tracked"; fail=1
@@ -160,7 +165,7 @@ jobs:
             echo "::error::secrets.h is tracked"; fail=1
           fi
           if git ls-files | grep -E '\.onnx$'; then
-            echo "::error::a model blob is tracked — fetch_models.py downloads these"; fail=1
+            echo "::error::a model blob is tracked; fetch_models.py downloads these"; fail=1
           fi
           if grep -rn 'pursuit1flies' --include='*.cpp' --include='*.h' \
                --include='*.py' . 2>/dev/null | grep -v secrets.h; then

@@ -2,22 +2,54 @@
 
 Two graphs:
 
-  det_10g.onnx    SCRFD — anchor-free face detector, 3 strides (8/16/32),
+  det_10g.onnx    SCRFD: anchor-free face detector, 3 strides (8/16/32),
                   2 anchors per cell, emits box distances *and* 5 landmarks.
-  w600k_r50.onnx  ArcFace R50 — 512-d embedding of a 112x112 aligned crop.
+  w600k_r50.onnx  ArcFace R50: 512-d embedding of a 112x112 aligned crop.
 
 The alignment step between them is not optional. ArcFace is trained on faces
 warped onto a fixed 5-point template; feeding it a raw crop costs roughly half
-the recognition accuracy, and the failure is silent — you just get a gallery
+the recognition accuracy, and the failure is silent: you just get a gallery
 that never quite matches.
 """
 from __future__ import annotations
+
+import os
 
 import cv2
 import numpy as np
 
 from .config import FaceConfig
+from .facequality import FaceQualityConfig, assess
 from .onnxbase import Session, make_session, nms
+
+
+def fixed_det_path(det_model: str, size: int) -> str:
+    """Fixed-input-shape copy of SCRFD for `size` (tools/fix_scrfd_shape.py).
+
+    Added 2026-11-18, review H2.
+    """
+    base, ext = os.path.splitext(det_model)
+    return f"{base}_fixed{int(size)}{ext}"
+
+
+def open_det_session(det_model: str, size: int, providers) -> Session:
+    """SCRFD session for one input size, on the right provider.
+
+    A fixed-shape copy, when present, gets the accelerator (CoreML takes the
+    whole static graph). The dynamic original always runs on CPU: CoreML
+    splits a dynamic graph into islands and, at any size but 640, fails on
+    the 640-based output annotations. Measured 2026-11-18 on this machine
+    (median of 60 runs):
+
+        192px  dynamic CPU  7.0 ms   dynamic CoreML  FAIL
+               fixed   CPU  5.0 ms   fixed   CoreML  1.2 ms
+        640px  dynamic CPU 49.2 ms   dynamic CoreML 58.9 ms
+               fixed   CPU 56.3 ms   fixed   CoreML  5.5 ms
+    """
+    fixed = fixed_det_path(det_model, size)
+    if os.path.exists(fixed):
+        return make_session(fixed, providers, static_only_accel=True)
+    return make_session(det_model, ["CPUExecutionProvider"])
 
 # ArcFace canonical landmark template for a 112x112 crop:
 # left eye, right eye, nose tip, left mouth corner, right mouth corner.
@@ -31,13 +63,16 @@ ARCFACE_TEMPLATE = np.array([
 
 
 class Face:
-    __slots__ = ("xyxy", "score", "kps", "embedding")
+    __slots__ = ("xyxy", "score", "kps", "embedding", "quality")
 
     def __init__(self, xyxy: np.ndarray, score: float, kps: np.ndarray):
         self.xyxy = xyxy.astype(np.float32)
         self.score = float(score)
         self.kps = kps.astype(np.float32).reshape(5, 2)
         self.embedding: np.ndarray | None = None
+        # facequality.FaceQuality measured at detection time (size, score,
+        # sharpness, landmark pose). The lock re-applies its own thresholds.
+        self.quality = None
 
     @property
     def w(self) -> float:
@@ -58,7 +93,7 @@ def umeyama(src: np.ndarray, dst: np.ndarray) -> np.ndarray:
 
     Closed form, deterministic, and exact for the 5-point case. Preferred over
     cv2.estimateAffinePartial2D, whose RANSAC/LMEDS path can return a slightly
-    different matrix run to run — which would make the same face produce
+    different matrix run to run, which would make the same face produce
     different embeddings on different frames.
     """
     n = src.shape[0]
@@ -74,7 +109,7 @@ def umeyama(src: np.ndarray, dst: np.ndarray) -> np.ndarray:
 
     u, s, vt = np.linalg.svd(cov)
     if np.linalg.matrix_rank(cov) == 1:
-        # Degenerate (collinear landmarks) — fall back to a pure rotation.
+        # Degenerate (collinear landmarks): fall back to a pure rotation.
         if np.linalg.det(u) * np.linalg.det(vt) > 0:
             rot = u @ vt
         else:
@@ -123,40 +158,53 @@ class FaceAnalyzer:
 
     def __init__(self, cfg: FaceConfig, providers):
         self.cfg = cfg
-        self.det: Session = make_session(cfg.det_model, providers)
-        self.rec: Session = make_session(cfg.rec_model, providers)
-        self.det_size = cfg.det_size
+        self.det_size = max(64, (cfg.det_size // 32) * 32)
         self.roi_size = max(64, (cfg.roi_size // 32) * 32)
-        self._anchor_cache: dict[tuple[int, int, int], np.ndarray] = {}
-        self.det.warmup((1, 3, self.det_size, self.det_size))
-        self.rec.warmup((1, 3, 112, 112))
         self.providers = providers
+        self.rec: Session = make_session(cfg.rec_model, providers)
+        self.quality_cfg = FaceQualityConfig()
+        self._anchor_cache: dict[tuple[int, int, int], np.ndarray] = {}
+        self.rec.warmup((1, 3, 112, 112))
 
-        # The ROI pass runs on CPU, deliberately. SCRFD's graph advertises a
-        # dynamic input, but measured on this machine:
-        #
-        #     CPU     640px  36.2ms      CoreML  640px  31.1ms
-        #     CPU     320px  11.0ms      CoreML  320px  FAIL
-        #     CPU     192px   5.7ms      CoreML  192px  FAIL
-        #
-        # CoreML compiles the graph against 640-based constants and rejects
-        # every other size ("static output shape ... different ranks"), no
-        # matter how fresh the session. CPU handles all of them — and CPU at
-        # 192px is 5.4x faster than CoreML at 640px, which is the whole point.
-        # Built lazily, so use_roi=False costs nothing.
+        # The ROI pass runs at a fixed small size (tools/fix_scrfd_shape.py
+        # makes the fixed-shape copy CoreML takes whole: 7.0 ms -> 1.2 ms at
+        # 192 px). It is the one the flight loop uses, so it is built and
+        # warmed HERE (review item 10, GS-11: compiling it when the first
+        # person appeared stopped the loop for 0.43 to 0.73 s). The 640 px
+        # full-frame session serves enroll.py and use_roi=False, and is the
+        # lazy one now.
+        self._det_full: Session | None = None
         self._det_roi: Session | None = None
+        if cfg.use_roi:
+            self._roi_session()
+        else:
+            self._full_session()
+
+    def _full_session(self) -> Session:
+        if self._det_full is None:
+            self._det_full = open_det_session(self.cfg.det_model,
+                                              self.det_size, self.providers)
+            self._det_full.warmup((1, 3, self.det_size, self.det_size))
+        return self._det_full
 
     def _roi_session(self) -> Session:
         if self._det_roi is None:
-            self._det_roi = make_session(self.cfg.det_model,
-                                         ["CPUExecutionProvider"])
+            self._det_roi = open_det_session(self.cfg.det_model,
+                                             self.roi_size, self.providers)
             self._det_roi.warmup((1, 3, self.roi_size, self.roi_size))
         return self._det_roi
 
     @property
+    def det(self) -> Session:
+        """The detector session the loop uses (ROI when use_roi)."""
+        return self._roi_session() if self.cfg.use_roi \
+            else self._full_session()
+
+    @property
     def last_ms(self) -> float:
-        det_ms = self.det.last_ms if self._det_roi is None \
-            else self._det_roi.last_ms
+        det_ms = self._det_roi.last_ms if self._det_roi is not None \
+            else (self._det_full.last_ms if self._det_full is not None
+                  else 0.0)
         return det_ms + self.rec.last_ms
 
     # ------------------------------------------------------------- anchors --
@@ -179,7 +227,7 @@ class FaceAnalyzer:
 
         Face detection on a full 1280x720 frame is the most expensive stage in
         the pipeline. But once tracks exist, the only places a relevant face
-        can be are their heads — so scan those instead. SCRFD's graph has a
+        can be are their heads: so scan those instead. SCRFD's graph has a
         dynamic input, so a 192px square costs roughly (192/640)^2, about a
         tenth of the full-frame pass.
 
@@ -200,8 +248,13 @@ class FaceAnalyzer:
                 continue
 
             crop = frame[ry1:ry2, rx1:rx2]
-            for face in self._detect(crop, self._roi_session(),
-                                     size or self.roi_size):
+            # A fixed-shape session only accepts its own size.
+            roi = self._roi_session()
+            want = size or self.roi_size
+            if want != self.roi_size and roi.input_shape and \
+                    isinstance(roi.input_shape[-1], int):
+                want = self.roi_size
+            for face in self._detect(crop, roi, want):
                 face.xyxy = face.xyxy + np.array([rx1, ry1, rx1, ry1],
                                                  dtype=np.float32)
                 face.kps = face.kps + np.array([rx1, ry1], dtype=np.float32)
@@ -235,7 +288,7 @@ class FaceAnalyzer:
     # -------------------------------------------------------------- detect --
     def detect(self, frame: np.ndarray) -> list[Face]:
         """Full-frame detection at the configured detector size."""
-        return self._detect(frame, self.det, self.det_size)
+        return self._detect(frame, self._full_session(), self.det_size)
 
     def _detect(self, frame: np.ndarray, session: Session,
                 size: int) -> list[Face]:
@@ -245,8 +298,8 @@ class FaceAnalyzer:
         size = max(64, (int(size) // 32) * 32)
         fh, fw = frame.shape[:2]
 
-        # SCRFD wants the image top-left anchored in a square canvas — not
-        # centred like YOLO's letterbox — because its anchor grid is absolute.
+        # SCRFD wants the image top-left anchored in a square canvas, not
+        # centred like YOLO's letterbox, because its anchor grid is absolute.
         scale = min(size / fw, size / fh)
         nw, nh = int(round(fw * scale)), int(round(fh * scale))
         canvas = np.zeros((size, size, 3), dtype=np.uint8)
@@ -267,7 +320,7 @@ class FaceAnalyzer:
             hw = size // stride
             points = self._anchors(hw, hw, stride)
             if points.shape[0] != scores.shape[0]:
-                # Graph disagrees with our anchor assumption — rebuild from
+                # Graph disagrees with our anchor assumption: rebuild from
                 # the actual row count rather than emitting shifted boxes.
                 n = scores.shape[0] // self.NUM_ANCHORS
                 side = int(round(n ** 0.5))
@@ -300,7 +353,12 @@ class FaceAnalyzer:
             b = np.array([max(0.0, b[0]), max(0.0, b[1]),
                           min(fw - 1.0, b[2]), min(fh - 1.0, b[3])],
                          dtype=np.float32)
-            faces.append(Face(b, float(scores[i]), kpts[i]))
+            face = Face(b, float(scores[i]), kpts[i])
+            # Measured here, where the pixels are at hand; `frame` is the
+            # image the box coordinates refer to (the ROI crop for ROI
+            # passes, before the caller shifts the box into frame space).
+            face.quality = assess(frame, face, self.quality_cfg)
+            faces.append(face)
         return faces
 
     # --------------------------------------------------------------- embed --

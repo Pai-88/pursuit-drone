@@ -1,5 +1,8 @@
 # Closed-loop flight simulation
 
+This models the PCB airframe (rev A to E.1, brushed motors, the ESP32-S3 attitude cascade). The deployment build flies
+Betaflight's attitude loops instead; the vision side of the result (attitude compensation) carries over.
+
 ```bash
 python sim/flight/lag_sweep.py              # the sweep, the table, the plot
 python sim/flight/lag_sweep.py --trace 34   # one delay, both arms
@@ -10,15 +13,12 @@ python sim/flight/lag_sweep.py --tau-motor 25   # sensitivity to the worst-known
 
 Every gain in this project was a guess. `ANGLE_KP = 6.0f` in `main.cpp` and the
 rate gains in `pid.cpp` are scaled from typical brushed-whoop values and have
-never touched this airframe. `vision/sim_drone.py` could not help — it is a
+never touched this airframe. `vision/sim_drone.py` could not help: it is a
 *link* simulator and says so; its altitude "dynamics" are a first-order lag
 toward the setpoint, a plant that is stable by construction and therefore
-incapable of telling you whether yours is.
+says nothing about whether the real loop is.
 
-So the first question anyone asks about a control system — how do you know it
-is stable? — had the honest answer "I don't."
-
-This is the smallest model that can answer it: rigid-body rotational dynamics,
+So there was no evidence that the control loop was stable. This is the smallest model that can answer it: rigid-body rotational dynamics,
 first-order motor lag, quadratic thrust, saturation, and the real three-loop
 cascade with the real gains.
 
@@ -43,7 +43,7 @@ delay and it oscillates.
 | 51 ms (2 frames) | **15.8 deg p-p** | settled |
 | 102 ms (3 frames) | **22.3 deg p-p** | settled |
 | 187 ms (6 frames) | **33.3 deg p-p** | settled |
-| boundary | **~17 ms — the first frame** | **> 200 ms** |
+| boundary | **~17 ms: the first frame** | **> 200 ms** |
 
 The measured round trip is about 20 ms on the loopback harness
 (`vision/tools/e2e_loop.py`). Uncompensated, that is already past the boundary.
@@ -55,6 +55,12 @@ attitude compensation in `vision/pursuit/geometry.py` was added because the
 coupling was reasoned about and the sign worked out on paper. It now has a
 number attached: it converts a loop that oscillates at the first frame of delay
 into one with more than an order of magnitude of margin.
+
+Note (finding S-01 in [../sil/README.md](../sil/README.md), fixed 2026-11-18): the roll and yaw moment signs in quadrotor.py
+and the roll row of `cascade.mix` used to be wrong together (they cancelled).
+Both now follow tau = r x F and firmware/src/mixer.cpp. The sweep above is
+pitch-only, so its numbers are unchanged; the signs are pinned by
+test_cascade.py.
 
 ## What this does not establish
 
@@ -74,11 +80,11 @@ Stated plainly, because a simulation that oversells itself is worse than none:
 - **No aerodynamics.** No drag, no ground effect, no prop wash, no wind, no
   battery sag. Sag in particular will reduce authority exactly when the loop is
   working hardest.
-- **The cascade in `cascade.py` is a PORT, not the firmware.** Retuning
+- **The cascade in `cascade.py` is a port, not the firmware.** Retuning
   `pid.cpp` does not update it. This is the same duplication the wire protocol
   deliberately avoids by generating one side from the other, and no equivalent
-  guard exists here — `test_cascade.py` pins the values so drift is at least
-  loud rather than silent.
+  guard exists here: `test_cascade.py` pins the values so drift at least fails
+  a test.
 
 Treat the boundary as an order of magnitude with a named sensitivity, not a
 specification. What survives all of the above is the *shape*: the uncompensated

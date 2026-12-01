@@ -1,0 +1,217 @@
+{
+ "case": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/iso_bead_m2",
+ "geom": "/Users/paing/Documents/pursuit_drone/sim/aero_campaign/geom/iso_bead",
+ "domain": {
+  "min": [
+   -0.32256,
+   -0.32256,
+   -0.32256
+  ],
+  "max": [
+   0.32256,
+   0.32256,
+   0.16128
+  ]
+ },
+ "base": 0.05376,
+ "location": [
+  0.25,
+  0.25,
+  0.1
+ ],
+ "cofr": [
+  0,
+  0,
+  0
+ ],
+ "ranks": 3,
+ "iters": 2500,
+ "slip_groups": [
+  "hub"
+ ],
+ "rotors": [
+  {
+   "name": "r1",
+   "centre": [
+    0,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "spin": -1,
+   "thrust": 0.2828
+  }
+ ],
+ "disk": {
+  "thickness": 0.00168,
+  "hub": 0.003048,
+  "R": 0.0254
+ },
+ "flow": {
+  "type": "hover"
+ },
+ "outlet": "zmin",
+ "surface_level": {
+  "duct": [
+   8,
+   8
+  ]
+ },
+ "regions": [
+  {
+   "type": "box",
+   "min": [
+    -0.2,
+    -0.2,
+    -0.3
+   ],
+   "max": [
+    0.2,
+    0.2,
+    0.12
+   ],
+   "level": 1
+  },
+  {
+   "type": "box",
+   "min": [
+    -0.12,
+    -0.12,
+    -0.22
+   ],
+   "max": [
+    0.12,
+    0.12,
+    0.08
+   ],
+   "level": 2
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.18
+   ],
+   "p2": [
+    0,
+    0,
+    0.05
+   ],
+   "radius": 0.07,
+   "level": 3
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.12
+   ],
+   "p2": [
+    0,
+    0,
+    0.025
+   ],
+   "radius": 0.042,
+   "level": 4
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.045
+   ],
+   "p2": [
+    0,
+    0,
+    0.012
+   ],
+   "radius": 0.034,
+   "level": 5
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.0025
+   ],
+   "p2": [
+    0,
+    0,
+    0.0025
+   ],
+   "radius": 0.0275,
+   "level": 6
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.09
+   ],
+   "p2": [
+    0,
+    0,
+    0.02
+   ],
+   "radius": 0.036,
+   "level": 5
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.016
+   ],
+   "p2": [
+    0,
+    0,
+    0.008
+   ],
+   "radius": 0.0335,
+   "level": 6
+  },
+  {
+   "type": "cylinder",
+   "p1": [
+    0,
+    0,
+    -0.0015
+   ],
+   "p2": [
+    0,
+    0,
+    0.0015
+   ],
+   "radius": 0.0262,
+   "level": 7
+  },
+  {
+   "type": "distance",
+   "surface": "duct",
+   "levels": [
+    [
+     0.0003,
+     8
+    ],
+    [
+     0.0012,
+     7
+    ],
+    [
+     0.003,
+     6
+    ]
+   ]
+  }
+ ]
+}

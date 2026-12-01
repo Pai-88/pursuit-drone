@@ -1,0 +1,175 @@
+PURSUIT-1 electrical 9: I2C edges at 400 kHz, XIAO to VL53L5CX (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* Circuit: net/i2c_bus.inc, shared unchanged with the LTspice decks ltspice/q9_edges.net and q9_drive.net.
+*
+* Asked: rise and fall of SCL and SDA at 400 kHz with the pull-ups the build could have, against the VL53L5CX's
+* own limits (tR and tF 120 ns maximum in Fast mode, tLOW 1.3 us, tHIGH 0.6 us, spec, DS13754 Rev 2 Table 8; I2C
+* pads switching at 1.8 V thresholds, VIL 0.54 V and VIH 1.13 V, spec, Table 16) and the XIAO's (VIH 0.75 VDD =
+* 2.475 V, VIL 0.25 VDD = 0.825 V, spec, ESP32-S3 Table 5-4); rise time measured from 30 % to 70 % of VDD, fall
+* from 70 % to 30 %, as the I2C-bus specification defines them.
+*   pull-up cases (XIAO drive strength 2, 35 Ohm and 40 mA, est):
+*     k 1  10 kOhm on the front module (est: a common breakout value; the module's own value is not published)
+*     k 2  4.7 kOhm on the front module (est)
+*     k 3  2.2 kOhm on the front module (the value DS13754 Figure 5 shows)
+*     k 4  no module pull-ups, the ESP32-S3's internal 45 kOhm only (spec)
+*     k 5  10 kOhm on the module and 2.2 kOhm added at the XIAO
+*     k 6  10 kOhm on the module and the rear VL53L1X fitted with 10 kOhm of its own (est, as the Pololu carrier)
+*     k 7  case 6 with 2.2 kOhm added at the XIAO
+*   drive cases at 2.2 kOhm on the module: d 0 to 3, XIAO strength 0, 1, 2, 3 (141, 71, 35, 17.7 Ohm; 10, 20, 40,
+*   80 mA; est from the 28 mA at 0.495 V of strength 3, spec), the driver turning on over 2 ns (est); d 4 and 5,
+*   strengths 2 and 3 turning on over 5 ns
+* SCL: the XIAO holds it low 1.3 us and releases it for 1.2 us (400 kHz, est split). SDA: driven low 1.5 to 4.0 us
+* and 6.5 to 9.0 us, released otherwise; the VL53L5CX acknowledges, pulling SDA low, 11.5 to 14.0 us.
+*
+* Run from sim/electrical:  ngspice -b q9_i2c_bus.cir   (run_onboard.sh runs both programs)
+* Out: raw/ng/q9_*.raw (read by plots/lt_q9.m), "result:" lines in the log.
+* ------------------------------------------------------------------------------------------------
+.param ltrser=0 rpm=10k rpx=1e9 rrc=1e9 rpr=1e9 ron=35 isat=0.04 tdr=2n
+.include net/i2c_bus.inc
+Vcscl  cscl  0     PULSE(0 1 1.2u {tdr} {tdr} {1.3u-tdr} 2.5u)
+Vcsda  csda  0     PWL(0 0 1.5u 0 1.502u 1 4.0u 1 4.002u 0 6.5u 0 6.502u 1 9.0u 1 9.002u 0)
+Vcack  cack  0     PWL(0 0 11.5u 0 11.502u 1 14.0u 1 14.002u 0)
+* options in the netlist, so that every reset in the control block keeps them
+.options numdgt=7
+
+.control
+set noaskquit
+
+* ---- pull-up cases ----
+foreach k 1 2 3 4 5 6 7
+  if $k = 1
+    alterparam rpm = 10k
+    alterparam rpx = 1e9
+    alterparam rrc = 1e9
+    alterparam rpr = 1e9
+  end
+  if $k = 2
+    alterparam rpm = 4.7k
+  end
+  if $k = 3
+    alterparam rpm = 2.2k
+  end
+  if $k = 4
+    alterparam rpm = 1e9
+    alterparam rpx = 45k
+  end
+  if $k = 5
+    alterparam rpm = 10k
+    alterparam rpx = 2.2k
+  end
+  if $k = 6
+    alterparam rpx = 1e9
+    alterparam rrc = 1u
+    alterparam rpr = 10k
+  end
+  if $k = 7
+    alterparam rpx = 2.2k
+  end
+  reset
+  tran 0.1n 15u 0 0.2n
+  write raw/ng/q9_edges_k{$k}.raw v(sclf) v(sclm) v(sdaf) v(sdam) v(cscl)
+  meas tran trf trig v(sclf) val=0.99 td=5.0u rise=1 targ v(sclf) val=2.31 td=5.0u rise=1
+  meas tran tvihf trig v(cscl) val=0.5 td=4.9u fall=1 targ v(sclf) val=1.13 td=5.0u rise=1
+  meas tran tvihm trig v(cscl) val=0.5 td=4.9u fall=1 targ v(sclm) val=2.475 td=5.0u rise=1
+  meas tran tff trig v(sclf) val=2.31 td=3.69u fall=1 targ v(sclf) val=0.99 td=3.69u fall=1
+  meas tran vminf min v(sclf) from=3.6u to=4.4u
+  meas tran thigh trig v(sclf) val=1.13 td=5.0u rise=1 targ v(sclf) val=0.54 td=5.1u fall=1
+  meas tran dipsda min v(sdaf) from=11.1u to=11.45u
+  meas tran volm find v(sdam) at=13u
+  meas tran volf find v(sdaf) at=13u
+  echo "result: pull-up case $k: SCL rise $&trf s, to 1.13 V $&tvihf s, to 2.475 V at the XIAO $&tvihm s, fall $&tff s, lowest $&vminf V, high above VIH $&thigh s; SDA lowest at an SCL edge $&dipsda V; acknowledge low $&volm V at the XIAO, $&volf V at the module"
+end
+
+* ---- drive strength, 2.2 kOhm on the front module ----
+alterparam rpm = 2.2k
+alterparam rpx = 1e9
+alterparam rrc = 1e9
+alterparam rpr = 1e9
+foreach d 0 1 2 3 4 5
+  if $d = 0
+    alterparam ron = 141
+    alterparam isat = 0.01
+    alterparam tdr = 2n
+  end
+  if $d = 1
+    alterparam ron = 71
+    alterparam isat = 0.02
+  end
+  if $d = 2
+    alterparam ron = 35
+    alterparam isat = 0.04
+  end
+  if $d = 3
+    alterparam ron = 17.7
+    alterparam isat = 0.08
+  end
+  if $d = 4
+    alterparam ron = 35
+    alterparam isat = 0.04
+    alterparam tdr = 5n
+  end
+  if $d = 5
+    alterparam ron = 17.7
+    alterparam isat = 0.08
+    alterparam tdr = 5n
+  end
+  reset
+  tran 0.05n 6u 0 0.1n
+  write raw/ng/q9_drive_d{$d}.raw v(sclf) v(sclm) v(sdaf) v(cscl)
+  meas tran tff trig v(sclf) val=2.31 td=3.69u fall=1 targ v(sclf) val=0.99 td=3.69u fall=1
+  meas tran tfm trig v(sclm) val=2.31 td=3.69u fall=1 targ v(sclm) val=0.99 td=3.69u fall=1
+  meas tran vminf min v(sclf) from=3.6u to=4.4u
+  meas tran vminm min v(sclm) from=3.6u to=4.4u
+  meas tran vmaxsda max v(sdaf) from=3.69u to=3.95u
+  echo "result: drive case $d: SCL fall $&tff s at the module, $&tfm s at the XIAO; lowest $&vminf V at the module, $&vminm V at the XIAO; SDA (held low) highest $&vmaxsda V at the SCL edge"
+end
+
+* ---- wiring revision C: pull-ups at the XIAO (R8, R9) with a reduced drive strength ----
+* cases f 1 to 16:
+*   XIAO strength: f 1 to 8 strength 0 (141 Ohm, 10 mA); f 9 to 16 strength 1 (71 Ohm, 20 mA), est as above
+*   R8 and R9 at the XIAO: f 1 to 4 and 9 to 12 2.0 kOhm (the value in the owner's kit); the rest 2.2 kOhm
+*   the module's own pull-ups, not known until it arrives: f 1, 5, 9, 13 none; 2, 6, 10, 14 10 kOhm;
+*   3, 7, 11, 15 4.7 kOhm; 4, 8, 12, 16 2.2 kOhm
+* No rear module. The driver turns on over 2 ns. SDA is also read at the module where the XIAO pulls it low (6.5 us).
+alterparam rrc = 1e9
+alterparam rpr = 1e9
+alterparam tdr = 2n
+foreach f 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+  alterparam ron = 141
+  alterparam isat = 0.01
+  if $f > 8
+    alterparam ron = 71
+    alterparam isat = 0.02
+  end
+  alterparam rpx = 2000
+  if $f = 5 | $f = 6 | $f = 7 | $f = 8 | $f = 13 | $f = 14 | $f = 15 | $f = 16
+    alterparam rpx = 2200
+  end
+  alterparam rpm = 1e9
+  if $f = 2 | $f = 6 | $f = 10 | $f = 14
+    alterparam rpm = 10k
+  end
+  if $f = 3 | $f = 7 | $f = 11 | $f = 15
+    alterparam rpm = 4.7k
+  end
+  if $f = 4 | $f = 8 | $f = 12 | $f = 16
+    alterparam rpm = 2.2k
+  end
+  reset
+  tran 0.05n 15u 0 0.1n
+  write raw/ng/q9_revc_f{$f}.raw v(sclf) v(sclm) v(sdaf) v(sdam) v(cscl)
+  meas tran trf trig v(sclf) val=0.99 td=5.0u rise=1 targ v(sclf) val=2.31 td=5.0u rise=1
+  meas tran tvihm trig v(cscl) val=0.5 td=4.9u fall=1 targ v(sclm) val=2.475 td=5.0u rise=1
+  meas tran thigh trig v(sclf) val=1.13 td=5.0u rise=1 targ v(sclf) val=0.54 td=5.1u fall=1
+  meas tran tff trig v(sclf) val=2.31 td=3.69u fall=1 targ v(sclf) val=0.99 td=3.69u fall=1
+  meas tran vminf min v(sclf) from=3.6u to=4.4u
+  meas tran vminm min v(sclm) from=3.6u to=4.4u
+  meas tran vmins min v(sdaf) from=6.4u to=7.0u
+  meas tran vsclo find v(sclf) at=4.6u
+  meas tran vmaxsda max v(sdaf) from=3.69u to=3.95u
+  meas tran dipsda min v(sdaf) from=11.1u to=11.45u
+  meas tran volf find v(sdaf) at=13u
+  echo "result: rev C case $f: SCL rise $&trf s, to 2.475 V at the XIAO $&tvihm s, high above VIH $&thigh s, fall $&tff s; lowest $&vminf V at the module, $&vminm V at the XIAO, SDA $&vmins V at the module; SCL low $&vsclo V; SDA (held low) highest $&vmaxsda V, lowest at an SCL edge $&dipsda V; acknowledge low $&volf V at the module"
+end
+.endc
+.end

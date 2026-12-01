@@ -30,7 +30,7 @@
  *    carry it. One armed packet does not licence the next second of flight.
  *
  * 2. A stale command is never re-applied. On timeout the aircraft levels and
- *    holds, then descends — it does not keep the last yaw rate, which would
+ *    holds, then descends: it does not keep the last yaw rate, which would
  *    fly it in a circle at constant speed into whatever is nearby.
  *
  * 3. Packets failing validation are DISCARDED, not clamped. A command you
@@ -71,11 +71,11 @@ public:
 
     /* Latched-flat pack. Pushed in from main() alongside emergency_land() so
      * FlightState does not have to know what a Battery is. Refuses arming
-     * only — it can never permit anything. */
+     * only: it can never permit anything. */
     void set_battery_critical(bool c) { batt_critical_ = c; }
     bool battery_critical() const { return batt_critical_; }
 
-    /* Force a safe state — used by a low battery or a failed sensor. */
+    /* Force a safe state: used by a low battery or a failed sensor. */
     void emergency_land();
     void disarm();
 

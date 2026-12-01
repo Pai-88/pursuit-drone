@@ -1,6 +1,6 @@
 """ONNX Runtime session factory.
 
-The whole pipeline is ONNX — no torch, no ultralytics. That is partly forced
+The whole pipeline is ONNX: no torch, no ultralytics. That is partly forced
 (this machine runs Python 3.14, which torch has no wheels for) and partly the
 better engineering: ORT's CoreML provider puts the detector on the Apple
 Neural Engine, the install is ~40MB instead of ~2.5GB, and the same graph
@@ -20,14 +20,70 @@ import numpy as np
 import onnxruntime as ort
 
 
-class Session:
-    """A loaded ONNX graph plus the bookkeeping the pipeline wants."""
+def graph_input_shape(path: str) -> list | None:
+    """First input's declared shape, read from the file without a session.
 
-    def __init__(self, path: str, providers: Sequence[str]):
+    Ints for fixed dims, strings (dim_param) or None for dynamic ones. Uses the
+    `onnx` package when installed (no weights loaded); otherwise falls back to
+    a throwaway CPU session, which is slower but always available.
+    """
+    try:
+        import onnx
+        m = onnx.load(path, load_external_data=False)
+        inits = {i.name for i in m.graph.initializer}
+        for inp in m.graph.input:
+            if inp.name in inits:
+                continue
+            return [d.dim_value if d.HasField("dim_value") else
+                    (d.dim_param or None)
+                    for d in inp.type.tensor_type.shape.dim]
+        return None
+    except ImportError:
+        pass
+    opts = ort.SessionOptions()
+    opts.log_severity_level = 4
+    s = ort.InferenceSession(path, sess_options=opts,
+                             providers=["CPUExecutionProvider"])
+    return list(s.get_inputs()[0].shape)
+
+
+def is_static_shape(shape) -> bool:
+    return (isinstance(shape, (list, tuple)) and len(shape) > 0 and
+            all(isinstance(d, int) and d > 0 for d in shape))
+
+
+def static_input_hw(path: str) -> tuple[int, int] | None:
+    """(H, W) of an NCHW graph whose input is fully fixed, else None."""
+    shape = graph_input_shape(path)
+    if is_static_shape(shape) and len(shape) == 4:
+        return int(shape[2]), int(shape[3])
+    return None
+
+
+class Session:
+    """A loaded ONNX graph plus the bookkeeping the pipeline wants.
+
+    `static_only_accel`: keep an accelerator provider (CoreML) only when the
+    graph's input shape is fully fixed. ORT's CoreML EP cannot compile a
+    dynamic-shape graph as one unit; it splits it into CoreML islands joined by
+    CPU copies, which measured SLOWER than plain CPU for yolo11n.
+    So a dynamic graph is sent to the CPU on purpose, and `fallback_reason`
+    says why. Opt-in, so sessions owned by other modules keep their behaviour.
+    """
+
+    def __init__(self, path: str, providers: Sequence[str],
+                 static_only_accel: bool = False):
         if not os.path.exists(path):
             raise FileNotFoundError(
                 f"model not found: {path}\n"
                 f"  run:  python fetch_models.py")
+        self.fallback_reason = ""
+        if static_only_accel:
+            shape = graph_input_shape(path)
+            if not is_static_shape(shape):
+                providers = ["CPUExecutionProvider"]
+                self.fallback_reason = (f"dynamic input {shape}: CoreML "
+                                        f"skipped, CPU used")
 
         opts = ort.SessionOptions()
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
@@ -90,15 +146,21 @@ class Session:
                 f"{self.last_ms:.1f}ms>")
 
 
-def make_session(path: str, providers: Sequence[str]) -> Session:
-    return Session(path, providers)
+def make_session(path: str, providers: Sequence[str],
+                 static_only_accel: bool = False) -> Session:
+    return Session(path, providers, static_only_accel=static_only_accel)
 
 
 # ------------------------------------------------------------------ helpers --
 
-def letterbox(img: np.ndarray, size: int,
+def letterbox(img: np.ndarray, size,
               pad_value: int = 114) -> tuple[np.ndarray, float, int, int]:
-    """Resize preserving aspect ratio, pad to a square.
+    """Resize preserving aspect ratio, pad to the model input.
+
+    `size` is an int (square input) or an (H, W) pair. A rectangular input
+    matters for the analog FPV camera: its 640x480 frames fill a 480x640 input
+    exactly, with no grey bars, where a square 640 input wastes a quarter of
+    every inference on padding.
 
     Returns the padded image plus the scale and offsets needed to map boxes
     back to original-image coordinates. Getting this inverse wrong is the
@@ -107,58 +169,26 @@ def letterbox(img: np.ndarray, size: int,
     """
     import cv2
 
+    if isinstance(size, (tuple, list)):
+        out_h, out_w = int(size[0]), int(size[1])
+    else:
+        out_h = out_w = int(size)
     h, w = img.shape[:2]
-    scale = min(size / w, size / h)
-    nw, nh = int(round(w * scale)), int(round(h * scale))
-    resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
+    scale = min(out_w / w, out_h / h)
+    nw = min(out_w, int(round(w * scale)))
+    nh = min(out_h, int(round(h * scale)))
+    if (nw, nh) == (w, h):
+        resized = img
+    else:
+        resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
 
-    out = np.full((size, size, 3), pad_value, dtype=img.dtype)
-    dx, dy = (size - nw) // 2, (size - nh) // 2
+    out = np.full((out_h, out_w, 3), pad_value, dtype=img.dtype)
+    dx, dy = (out_w - nw) // 2, (out_h - nh) // 2
     out[dy:dy + nh, dx:dx + nw] = resized
     return out, scale, dx, dy
 
 
-def nms(boxes: np.ndarray, scores: np.ndarray, iou_thres: float,
-        max_det: int = 300) -> np.ndarray:
-    """Greedy NMS on xyxy boxes. Returns kept indices, best score first."""
-    if len(boxes) == 0:
-        return np.empty((0,), dtype=np.int64)
+# Box helpers live in boxes.py (numpy only, so the onboard tracker can use
+# them without ONNX Runtime). Re-exported here for existing callers.
+from .boxes import iou_matrix, nms  # noqa: E402,F401
 
-    x1, y1, x2, y2 = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
-    areas = np.maximum(0.0, x2 - x1) * np.maximum(0.0, y2 - y1)
-    order = scores.argsort()[::-1]
-
-    keep: list[int] = []
-    while order.size > 0 and len(keep) < max_det:
-        i = order[0]
-        keep.append(int(i))
-        if order.size == 1:
-            break
-        rest = order[1:]
-        xx1 = np.maximum(x1[i], x1[rest])
-        yy1 = np.maximum(y1[i], y1[rest])
-        xx2 = np.minimum(x2[i], x2[rest])
-        yy2 = np.minimum(y2[i], y2[rest])
-        inter = np.maximum(0.0, xx2 - xx1) * np.maximum(0.0, yy2 - yy1)
-        union = areas[i] + areas[rest] - inter
-        iou = np.where(union > 0, inter / np.maximum(union, 1e-9), 0.0)
-        order = rest[iou <= iou_thres]
-
-    return np.asarray(keep, dtype=np.int64)
-
-
-def iou_matrix(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    """Pairwise IoU between two sets of xyxy boxes -> (len(a), len(b))."""
-    if len(a) == 0 or len(b) == 0:
-        return np.zeros((len(a), len(b)), dtype=np.float32)
-
-    area_a = np.maximum(0.0, a[:, 2] - a[:, 0]) * np.maximum(0.0, a[:, 3] - a[:, 1])
-    area_b = np.maximum(0.0, b[:, 2] - b[:, 0]) * np.maximum(0.0, b[:, 3] - b[:, 1])
-
-    lt = np.maximum(a[:, None, :2], b[None, :, :2])
-    rb = np.minimum(a[:, None, 2:4], b[None, :, 2:4])
-    wh = np.clip(rb - lt, 0.0, None)
-    inter = wh[..., 0] * wh[..., 1]
-
-    union = area_a[:, None] + area_b[None, :] - inter
-    return (inter / np.maximum(union, 1e-9)).astype(np.float32)

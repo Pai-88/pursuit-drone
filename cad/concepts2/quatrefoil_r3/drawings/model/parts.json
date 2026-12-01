@@ -1,0 +1,105 @@
+{
+ "frame": {
+  "valid": true,
+  "closed": true,
+  "faces": 498,
+  "edges": 1521,
+  "volume_brep": 19234.943,
+  "volume_mesh": 18570.77,
+  "bbox": [
+   -85.851,
+   -69.314,
+   -0.046,
+   76.797,
+   69.315,
+   24.261
+  ],
+  "note": "B-rep volume integral over-reads on spline faces; mesh at 0.02 mm deflection 18570.77 mm3, Fusion body 18570.963 mm3 (CAD). Surface within 0.067 mm of the r3 frame STL (40000 samples, p99 0.019).",
+  "mass_g_pla_1p24": 23.028
+ },
+ "cap": {
+  "valid": true,
+  "closed": true,
+  "faces": 146,
+  "edges": 427,
+  "volume_brep": 4627.639,
+  "volume_mesh": 4632.563,
+  "bbox": [
+   -79.729,
+   -60.971,
+   9.999,
+   58.805,
+   60.971,
+   24.429
+  ],
+  "mass_g_pla_1p24": 5.744
+ },
+ "tray": {
+  "valid": true,
+  "closed": true,
+  "faces": 478,
+  "edges": 1447,
+  "volume_brep": 4578.661,
+  "volume_mesh": 4578.464,
+  "bbox": [
+   -78.1,
+   -58.0,
+   -0.001,
+   73.85,
+   58.7,
+   21.854
+  ],
+  "mass_g_pla_1p24": 5.677
+ },
+ "camera_adapter": {
+  "valid": true,
+  "closed": true,
+  "faces": 34,
+  "edges": 96,
+  "volume_brep": 254.298,
+  "volume_mesh": 254.3,
+  "bbox": [
+   58.3,
+   -2.4,
+   3.6,
+   70.5,
+   16.4,
+   19.6
+  ],
+  "mass_g_pla_1p24": 0.315
+ },
+ "tail_pin": {
+  "valid": true,
+  "closed": true,
+  "faces": 10,
+  "edges": 18,
+  "volume_brep": 47.736,
+  "volume_mesh": 47.735,
+  "bbox": [
+   -85.0,
+   -2.3,
+   9.7,
+   -76.7,
+   2.3,
+   14.3
+  ],
+  "mass_g_pla_1p24": 0.059
+ },
+ "xiao_retainer": {
+  "valid": true,
+  "closed": true,
+  "faces": 36,
+  "edges": 108,
+  "volume_brep": 119.385,
+  "volume_mesh": 119.385,
+  "bbox": [
+   -12.2,
+   -48.3,
+   3.3,
+   12.2,
+   -43.6,
+   19.35
+  ],
+  "mass_g_pla_1p24": 0.148
+ }
+}

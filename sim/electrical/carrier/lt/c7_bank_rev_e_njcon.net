@@ -1,0 +1,21 @@
+* PURSUIT-1 carrier c7_bank_rev_e_njcon: 4 x NJCON 22106R30606TR (ESR 50 mOhm, spec) in the bank lands, 3.60 V, 24 A. k 1: two packs in phase, k 2: drifting. esrp 10m repeats release d as a check (LTspice refuses a one-value .step and a second .param)
+.param ltrser=1m voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib=24 tstep=2m tramp=1m tlen=20m
+.param stg={table(k,1,0,2,1)}
+.param fk1={table(k,1,1,2,1.007)}
+.param fk2={table(k,1,1,2,0.993)}
+.param fk3={table(k,1,1,2,1.013)}
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include ../net/carrier_path_rev_e.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat) I(Vibk) I(Vif1)
+.step param k 1 2 1
+.step param esrp list 10m 50m
+.tran 0 12m 0 50n
+.meas tran ppb PP V(pav) FROM=10m TO=12m
+.meas tran vmin MIN V(pav) FROM=2m TO=12m
+.meas tran irb RMS I(Vibk) FROM=10m TO=12m
+.meas tran ip1 RMS I(Vif1) FROM=10m TO=12m
+.end

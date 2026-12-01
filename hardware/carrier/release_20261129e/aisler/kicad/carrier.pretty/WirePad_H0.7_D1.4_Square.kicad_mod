@@ -1,0 +1,73 @@
+(footprint "WirePad_H0.7_D1.4_Square"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Plated wire pad, 0.7 mm hole, 1.4 mm square pad")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "b2da2205-99fa-4068-bb12-6d839ecfdeda")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WirePad_H0.7_D1.4_Square"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "d1026e20-4554-4e45-b21d-aaa5018b667a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ad499475-f321-4d29-a26e-5495ac72a49c")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3cd38367-59ec-4cdb-9cea-d297104c7617")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr through_hole exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.75 -0.75)
+		(end 0.75 0.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "37a24c0c-2b21-4d4c-bb2a-a0f342391ee3")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.4 1.4)
+		(drill 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e993e43e-7725-41af-827a-ff0adce138ec")
+	)
+	(embedded_fonts no)
+)

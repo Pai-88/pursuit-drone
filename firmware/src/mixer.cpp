@@ -22,15 +22,21 @@ MotorOutputs mix_quad_x(float roll, float pitch, float yaw, float throttle)
     if (!std::isfinite(throttle)) throttle = 0.0f;
 
     /* Signs per the table in mixer.h. */
-    float m1 = throttle + roll + pitch - yaw;   /* front-left,  CW  */
-    float m2 = throttle - roll + pitch + yaw;   /* front-right, CCW */
-    float m3 = throttle + roll - pitch + yaw;   /* rear-left,   CCW */
-    float m4 = throttle - roll - pitch - yaw;   /* rear-right,  CW  */
+    /* Pitch: +pitch is nose DOWN (frame.h), so a +pitch demand lifts the BACK
+     * (M3, M4), as the table in mixer.h says. Until 2026-11-17 this row had the
+     * opposite sign and the test was written to the code, not to the table: a
+     * positive-feedback pitch loop that no host test could see, because pitch
+     * had no closed-loop test. Found by the software-in-the-loop run
+     * (sim/sil) and pinned by test_pitch_loop_converges. */
+    float m1 = throttle + roll - pitch - yaw;   /* front-left,  CW  */
+    float m2 = throttle - roll - pitch + yaw;   /* front-right, CCW */
+    float m3 = throttle + roll + pitch + yaw;   /* rear-left,   CCW */
+    float m4 = throttle - roll + pitch - yaw;   /* rear-right,  CW  */
 
     /* --- desaturation ----------------------------------------------------
      * Shift the whole mix in common mode rather than clipping individual
      * motors. Clipping one motor breaks the differential the controller
-     * asked for, so a pure throttle command starts producing roll — the
+     * asked for, so a pure throttle command starts producing roll: the
      * aircraft tips at exactly the moment it is working hardest.
      */
     const float hi = fmaxf(fmaxf(m1, m2), fmaxf(m3, m4));
@@ -47,7 +53,7 @@ MotorOutputs mix_quad_x(float roll, float pitch, float yaw, float throttle)
     }
 
     /* If the demand was so large that shifting both ways cannot satisfy it,
-     * attitude wins and throttle is sacrificed — an aircraft at the wrong
+     * attitude wins and throttle is sacrificed: an aircraft at the wrong
      * height is recoverable, one at the wrong attitude is not. The clamp
      * below is what actually gives up, and only after both shifts. */
     MotorOutputs out;

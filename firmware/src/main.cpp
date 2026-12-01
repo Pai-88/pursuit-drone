@@ -1,4 +1,4 @@
-/* PURSUIT-1 flight firmware — top level.
+/* PURSUIT-1 flight firmware: top level.
  *
  * Division of labour with the laptop:
  *
@@ -7,13 +7,13 @@
  *   here    keeps the aircraft in the air at 1kHz, and refuses to act on
  *           anything it cannot verify.
  *
- * Everything genuinely safety-critical — the mixer, the watchdog, the arming
- * interlocks, the battery limiter, the attitude filter and the PID cascade —
+ * Everything genuinely safety-critical (the mixer, the watchdog, the arming
+ * interlocks, the battery limiter, the attitude filter and the PID cascade)
  * lives in files with no Arduino headers and is tested on the host
  * (`pio test -e native`, 40 tests). This file is the hardware wiring around
  * that logic, and is deliberately thin.
  *
- * STATUS: complete stabilisation path — IMU -> Madgwick -> angle PID -> rate
+ * STATUS: complete stabilisation path: IMU -> Madgwick -> angle PID -> rate
  * PID -> mixer -> staggered PWM. NEVER FLOWN. The PID gains are scaled from
  * typical brushed-whoop values and have not touched this airframe, so the
  * first power-up is props-off, on the bench, watching telemetry.
@@ -37,6 +37,7 @@
 #include "loopstats.h"
 #include "madgwick.h"
 #include "mixer.h"
+#include "control_law.h"
 #include "motors.h"
 #include "pid.h"
 #include "pursuit_link.h"
@@ -46,7 +47,7 @@
  * The laptop joins this network; the link config in the vision stack defaults
  * to 192.168.4.1, which is the ESP32's own AP address.
  *
- * The passphrase lives in secrets.h, which is gitignored — see
+ * The passphrase lives in secrets.h, which is gitignored: see
  * include/secrets.h.example. Packet validation (magic, version, CRC, strict
  * sequence, held ARM authority) proves a command is well-formed, not that it
  * came from the operator; WPA2 is what makes that distinction, so the key is
@@ -84,8 +85,11 @@ LoopStats g_loop_stats(1000000UL / LOOP_HZ);
 
 static Icm42688 g_imu;
 static Madgwick g_ahrs(0.06f);
-static AnglePid g_ang_roll, g_ang_pitch;
-static RatePid  g_rate_roll, g_rate_pitch, g_rate_yaw;
+/* The cascade (angle P, rate PID, throttle limits, mixer) lives in control_law.cpp so the
+ * software-in-the-loop harness runs the same compiled code. */
+static ControlLaw g_law;
+static ImuWatchdog g_imu_wd;
+static LandingDetector g_landed;
 static Rangefinder g_tof;
 static Bmp390 g_baro;
 static AltitudeFuse g_altfuse;
@@ -94,7 +98,7 @@ static AltitudeHold g_alt;
 static EulerAngles g_att = {0.0f, 0.0f, 0.0f};
 static ImuSample g_imu_sample{};
 
-/* The FUSED height above the arming point — rangefinder low down, barometer
+/* The FUSED height above the arming point: rangefinder low down, barometer
  * above it, blended across the handover. Everything downstream (altitude hold,
  * telemetry, the blackbox) reads this rather than either sensor directly, so
  * there is exactly one definition of "how high is it" in the firmware. */
@@ -106,17 +110,11 @@ static uint32_t g_last_height_ms = 0;
  * filter can be re-zeroed at the instant of arming. Never used as a height. */
 static float g_baro_alt_m = 0.0f;
 
-/* Outer-loop gain: 6 deg/s of rotation demanded per degree of attitude
- * error, capped at the airframe's rate limit. Gentle on purpose — the angle
- * loop's input is a filtered estimate with real lag, and pushing it hard is
- * how a cascade starts fighting itself. */
-static constexpr float ANGLE_KP = 6.0f;
+/* ANGLE_KP: see control_law.h. */
 
 /* How long the estimate has been stale, in seconds. Accumulated rather than
- * counted, because the loop rate is not a constant when the IMU is failing —
+ * counted, because the loop rate is not a constant when the IMU is failing:
  * see IMU_LOSS_TIMEOUT_S in config.h. */
-static float g_imu_bad_s = 0.0f;
-static bool g_imu_loss_declared = false;
 
 /* One conversion normally; a median of three only when the reading looks
  * wrong.
@@ -198,7 +196,7 @@ void prof_report(void)
     if (!g_prof_laps) { Serial.println("  profiler: no laps yet"); return; }
     Serial.println("\n--- loop section profile ---");
     /* Read WORST, not mean. bench_active() returns early from loop() before
-     * the last two laps, so those slots see fewer laps than the counter — the
+     * the last two laps, so those slots see fewer laps than the counter: the
      * means are deflated for them. The maxima are unaffected, and overruns are
      * a worst-case question anyway. */
     Serial.println("  section        mean_us   WORST_us");
@@ -224,14 +222,14 @@ static void attitude_update(float dt_s)
      * straight into g_imu_sample and test .valid afterwards. A failed burst
      * read returns a value-initialised ImuSample (icm42688.cpp builds
      * `ImuSample s{}` over a plain aggregate with no default member
-     * initialisers), so every axis is 0.0 — and that zeroed sample was
+     * initialisers), so every axis is 0.0, and that zeroed sample was
      * already in the global by the time anyone asked whether it was real.
      * Madgwick was correctly spared by the early return below, but NOTHING
      * between here and mix_quad_x() re-checks validity, so the rate PIDs were
      * handed 0.0 deg/s as a measurement of the airframe's actual rotation.
      *
      * That is not a benign zero. pid.cpp rejects only non-finite values, so
-     * 0.0f sails through, and it differentiates on the MEASUREMENT — a
+     * 0.0f sails through, and it differentiates on the MEASUREMENT: a
      * real-rate -> 0 -> real-rate round trip is two large steps in
      * d(measurement)/dt. The kick is kd*|rate|/(rc+dt) = 0.0164 per deg/s
      * against the 0.5 limit passed below: saturated above ~30 deg/s, and
@@ -244,7 +242,7 @@ static void attitude_update(float dt_s)
      * would leave the global's flag stuck true from the last good read: the
      * accumulator below would never advance, the emergency_land() would be
      * unreachable, and a totally dead IMU would fly on a frozen sample
-     * forever — worse than the bug this fixes.
+     * forever: worse than the bug this fixes.
      *
      * Deliberately NOT resetting the rate PIDs on the recovery edge:
      * RatePid::reset() also zeroes integral_, which would dump the
@@ -252,23 +250,16 @@ static void attitude_update(float dt_s)
      * recovery step is the genuine rate change the D term should see.
      */
     const ImuSample s = g_imu.read();
-    if (!s.valid) {
-        /* Flying on a frozen attitude estimate is unrecoverable: the PID
-         * holds whatever correction it last computed while the aircraft
-         * drifts out from under it. */
-        if (dt_s > 0.0f) g_imu_bad_s += dt_s;
-        if (!g_imu_loss_declared && g_imu_bad_s >= IMU_LOSS_TIMEOUT_S
-            && g_state.motors_enabled()) {
-            g_imu_loss_declared = true;
-            Serial.printf("IMU LOST IN FLIGHT (%.0f ms) — emergency landing\n",
-                          g_imu_bad_s * 1000.0f);
-            g_state.emergency_land();
-        }
-        return;
+    /* Flying on a frozen attitude estimate is unrecoverable: the PID holds
+     * whatever correction it last computed while the aircraft drifts out from
+     * under it. The watchdog (control_law.cpp) declares the loss once. */
+    if (g_imu_wd.update(s.valid, dt_s, g_state.motors_enabled())) {
+        Serial.printf("IMU LOST IN FLIGHT (%.0f ms) — emergency landing\n",
+                      g_imu_wd.bad_s() * 1000.0f);
+        g_state.emergency_land();
     }
+    if (!s.valid) return;
     g_imu_sample = s;
-    g_imu_bad_s = 0.0f;
-    g_imu_loss_declared = false;
 
     g_ahrs.update(g_imu_sample.gx, g_imu_sample.gy, g_imu_sample.gz,
                   g_imu_sample.ax, g_imu_sample.ay, g_imu_sample.az, dt_s);
@@ -382,7 +373,7 @@ static void link_begin(void)
 #endif
 
     WiFi.mode(WIFI_AP);
-    /* Channel is chosen, not defaulted — see WIFI_AP_CHANNEL in config.h.
+    /* Channel is chosen, not defaulted: see WIFI_AP_CHANNEL in config.h.
      * Arguments after the passphrase are (channel, hidden, max_connections):
      * one client, because a second station on this AP is either a mistake or
      * someone else, and both share the airtime the control link needs. */
@@ -422,7 +413,7 @@ static void telemetry_send(uint32_t now_ms)
     t.seq = ++g_telem_seq;
     /* Echo the timestamp from the last accepted COMMAND rather than the local
      * clock. The two ends have no shared time base, so an absolute reading
-     * from here is meaningless to the laptop — but echoing its own stamp back
+     * from here is meaningless to the laptop, but echoing its own stamp back
      * lets it subtract and get a true round-trip. That number is what the
      * controller's lead compensation needs, and it is currently a guess. */
     t.t_ms = g_state.last_cmd_t_ms();
@@ -432,7 +423,7 @@ static void telemetry_send(uint32_t now_ms)
     t.pitch = g_att.pitch;
     t.yaw = g_att.yaw;
     /* The vision loop subtracts roll and pitch from the target's apparent
-     * position, so these must be the real attitude — not the commanded one.
+     * position, so these must be the real attitude, not the commanded one.
      * Sending the setpoint here would make the correction a no-op and the
      * altitude axis would couple to pitch exactly as before. */
     t.loop_hz = (uint16_t)g_loop_hz;
@@ -448,6 +439,19 @@ static void telemetry_send(uint32_t now_ms)
 void setup(void)
 {
     Serial.begin(115200);
+    /* Never let a print stall the control loop. With ARDUINO_USB_CDC_ON_BOOT
+     * this Serial is the S3's USB-Serial-JTAG (HWCDC), whose write() waits up
+     * to its TX timeout -- 100 ms by default -- whenever a host is attached
+     * but not draining the port: a cable plugged in with no monitor open, or
+     * a monitor that has fallen behind. Worst case is (timeout + 1) ms per
+     * stalled attempt, times the timeout in attempts, so 2 ms bounds a print
+     * at about 6 ms and anything that cannot be sent is dropped instead.
+     * The "101 ms worst while streaming video" measured on the bench matches
+     * the default timeout plus one loop almost exactly; the bench profiler
+     * ('p') while streaming is the check that this was it.
+     * NOT 0: this core's retry counter is unsigned and starts at the timeout,
+     * so 0 underflows and the write spins until the watchdog fires. */
+    Serial.setTxTimeoutMs(2);
 
     /* Motors first, before anything that can block or fail. A half-configured
      * peripheral must never leave a gate floating near threshold. */
@@ -460,29 +464,25 @@ void setup(void)
     analogReadResolution(12);
     /* analogReadMilliVolts applies the factory eFuse calibration. The raw
      * count path (adc_to_pack_volts) assumes a linear 3.3V ADC, and the
-     * S3's ADC is 5-10% nonlinear — 0.2-0.4V of error against a sag-limiter
+     * S3's ADC is 5-10% nonlinear: 0.2-0.4V of error against a sag-limiter
      * window that is only 0.45V wide. */
     g_batt.reset((float)analogReadMilliVolts(PIN_VBAT_SENSE) * 1e-3f *
                  VBAT_DIVIDER);
 
     link_begin();
 
-    g_ang_roll.configure(ANGLE_KP, MAX_YAW_RATE_DPS);
-    g_ang_pitch.configure(ANGLE_KP, MAX_YAW_RATE_DPS);
-    g_rate_roll.configure(default_roll_rate_gains());
-    g_rate_pitch.configure(default_pitch_rate_gains());
-    g_rate_yaw.configure(default_yaw_rate_gains());
+    g_law.configure();
 
     /* --- sensors, and the gate that depends on them ---------------------
-     * The aircraft stays in BOOT — motors physically disabled — unless the
+     * The aircraft stays in BOOT, motors physically disabled, unless the
      * IMU answers, self-tests and calibrates. Arming on a sensor that is not
      * there is worse than refusing to arm.
      *
      * A failure here used to `return` immediately. That kept the aircraft
      * safe and made it undiagnosable: without an IMU the firmware never
-     * reached the camera, the blackbox or the link, so a bare XIAO on a desk
-     * — which is exactly the state hardware arrives in, before the PCB
-     * exists — could not be used to verify any of them.
+     * reached the camera, the blackbox or the link, so a bare XIAO on a desk,
+     * which is exactly the state hardware arrives in, before the PCB
+     * exists, could not be used to verify any of them.
      *
      * Now it degrades into bring-up mode instead. Every optional subsystem is
      * still brought up and can be exercised from the bench console; the
@@ -568,6 +568,13 @@ void setup(void)
         g_state.sensors_ready();
         Serial.println("PURSUIT-1 ready — NEVER FLOWN, GAINS UNTUNED, "
                        "PROPS OFF");
+        /* Which battery limits this image carries. A rev D image on a rev
+         * A/C board would let the pack sag through the old board's 3.5 V
+         * brownout, so say it every boot rather than trusting memory. */
+        Serial.printf("firmware built for board rev %s: land %.2f V, "
+                      "limiter %.2f-%.2f V (loaded)\n",
+                      PURSUIT_BOARD_REV >= 4 ? "D" : "A/B/C",
+                      VBAT_CRITICAL_V, VBAT_LIMIT_FULL_V, VBAT_LIMIT_FLOOR_V);
     } else {
         /* Deliberately loud. The dangerous version of this state is the one
          * where someone assumes the aircraft is merely quiet. */
@@ -604,7 +611,7 @@ void setup(void)
     /* Hardware watchdog, armed LAST in setup so slow init (WiFi join) cannot
      * trip it. 500 ms is 500 missed cycles of a 1 kHz loop -- nothing
      * legitimate stalls that long, but a wedged I2C transaction with motors
-     * at their last commanded duty would (AUDIT_REVD C4). panic=true resets
+     * at their last commanded duty would. panic=true resets
      * the chip; motors drop to Hi-Z through the drivers' input pulldowns and
      * the boot-time idle state, which beats full throttle into the floor.
      * Arduino-ESP32 core 2.x API (espressif32 platform, see platformio.ini). */
@@ -631,13 +638,13 @@ void loop(void)
     last_loop_us = now_us;
 
     /* Characterise the loop rather than assert it. The very first iteration
-     * measures the gap since last_loop_us was zero-initialised — an artefact
-     * of boot, not a stall — so it is skipped. */
+     * measures the gap since last_loop_us was zero-initialised, an artefact
+     * of boot, not a stall, so it is skipped. */
     static bool first_loop = true;
     if (first_loop) first_loop = false;
     else            g_loop_stats.sample(period_us);
 
-    /* Bench console. Only ever reachable while IDLE — bench_key() and
+    /* Bench console. Only ever reachable while IDLE: bench_key() and
      * bench_update() both re-check the state, so a command arriving mid-test
      * cancels it rather than racing it. */
     prof_start();
@@ -661,12 +668,34 @@ void loop(void)
 
     prof_lap(PROF_ATT);
 
-    /* Barometer at its own rate, pushed in RAW on its own datum — the fusion
+    /* At most ONE slow task per pass. The IMU burst alone is
+     * ~380 us of a 1000 us budget; a rangefinder read (~0.5 ms of blocking
+     * I2C) or the battery ADC (162 us per sample, up to three) landing in
+     * the same pass is what pushes a cycle over. Each of these runs at
+     * 30-50 Hz against a 1 kHz loop, so deferring one by a pass costs it
+     * 1 ms of latency and nothing else. Order is priority: battery first,
+     * because it decides whether to land. */
+    bool slow_done = false;
+
+    if (now_ms - last_batt_ms >= 1000 / BATT_HZ) {
+        slow_done = true;
+        const float v = read_pack_volts(g_batt.instant_volts());
+        g_batt.update(v, (float)(now_ms - last_batt_ms) * 1e-3f);
+        last_batt_ms = now_ms;
+
+        /* A flat pack is not a reason to keep flying and hope. */
+        g_state.set_battery_critical(g_batt.critical());
+        if (g_batt.critical()) g_state.emergency_land();
+    }
+
+    prof_lap(PROF_BATT);
+
+    /* Barometer at its own rate, pushed in RAW on its own datum: the fusion
      * filter subtracts a reference captured at arming, so an absolute
      * pressure altitude that is tens of metres out with the weather costs
      * nothing. read() returns invalid when no conversion is ready, which at
      * 50Hz against a 1kHz loop is most of the time. */
-    if (now_ms - last_baro_ms >= 1000 / BARO_HZ) {
+    if (!slow_done && now_ms - last_baro_ms >= 1000 / BARO_HZ) {
         /* A gap longer than this is a stall, not a sample interval. Feeding
          * the real number into a first-order filter would collapse it to a
          * pass-through for that step. */
@@ -679,14 +708,17 @@ void loop(void)
             g_baro_alt_m = b.altitude_m;
             g_altfuse.push_baro(b.altitude_m, baro_dt);
         }
+        /* An absent barometer returns at once (rev D fits none), so it only
+         * claims the pass when there is a real sensor to talk to. */
+        if (g_baro.present()) slow_done = true;
     }
 
-    /* Rangefinder at its own rate — it only produces a new sample at 30Hz,
+    /* Rangefinder at its own rate: it only produces a new sample at 30Hz,
      * and the attitude is passed in so the reading can be projected back onto
      * the vertical before anything acts on it. */
     prof_lap(PROF_BARO);
 
-    if (now_ms - last_tof_ms >= 1000 / TOF_HZ) {
+    if (!slow_done && now_ms - last_tof_ms >= 1000 / TOF_HZ) {
         const float tof_dt =
             fminf((float)(now_ms - last_tof_ms) * 1e-3f, 0.2f);
         last_tof_ms = now_ms;
@@ -695,7 +727,7 @@ void loop(void)
         /* Pushed on EVERY cycle, valid or not. This call is also what ages
          * both sources inside the filter, so skipping it after a bad reading
          * would freeze the staleness check that decides when to stop trusting
-         * altitude at all — the reading would simply never grow old. */
+         * altitude at all: the reading would simply never grow old. */
         g_altfuse.push_tof(r.height_m, r.valid, tof_dt);
 
         if (g_altfuse.valid()) {
@@ -707,19 +739,9 @@ void loop(void)
 
     prof_lap(PROF_TOF);
 
-    if (now_ms - last_batt_ms >= 1000 / BATT_HZ) {
-        const float v = read_pack_volts(g_batt.instant_volts());
-        g_batt.update(v, (float)(now_ms - last_batt_ms) * 1e-3f);
-        last_batt_ms = now_ms;
-
-        /* A flat pack is not a reason to keep flying and hope. */
-        g_state.set_battery_critical(g_batt.critical());
-        if (g_batt.critical()) g_state.emergency_land();
-    }
-
     /* Capture the barometric datum at the INSTANT of arming, on the rising
      * edge only. arm() deliberately discards the learned baro-to-ground
-     * offset — the aircraft may not be standing where it stood last flight —
+     * offset (the aircraft may not be standing where it stood last flight),
      * so calling it every pass while disarmed, the way the altitude setpoint
      * is re-seated below, would mean the offset is never learned at all.
      *
@@ -727,8 +749,6 @@ void loop(void)
      * matter: whatever error it carries lands in the offset and is subtracted
      * again. That is the whole point of learning an offset instead of
      * trusting a datum. */
-    prof_lap(PROF_BATT);
-
     static bool was_enabled = false;
     const bool motors_on = g_state.motors_enabled();
     if (motors_on && !was_enabled) g_altfuse.arm(g_baro_alt_m);
@@ -748,71 +768,32 @@ void loop(void)
         const Setpoint &sp = g_state.setpoint();
         if (!blackbox_recording()) blackbox_start();
 
-        /* --- cascade: angle -> rate -> motor demand ----------------------
-         * The outer loop turns "be at 10 degrees" into "rotate at N deg/s";
-         * the inner loop makes that rotation actually happen. Yaw skips the
-         * outer loop entirely because the command is already a rate — there
-         * is no absolute heading to hold without a magnetometer.
-         */
-        const float roll_rate_sp = g_ang_roll.update(sp.roll_deg, g_att.roll);
-        const float pitch_rate_sp = g_ang_pitch.update(sp.pitch_deg,
-                                                       g_att.pitch);
-
-        const float roll_cmd = g_rate_roll.update(roll_rate_sp,
-                                                  g_imu_sample.gx, dt_s, 0.5f);
-        const float pitch_cmd = g_rate_pitch.update(pitch_rate_sp,
-                                                    g_imu_sample.gy, dt_s, 0.5f);
-        /* Yaw is measured in the protocol's clockwise-positive convention.
-         * Raw gz here is positive-feedback — see frame.h and the closed-loop
-         * test that pins this. */
-        const float yaw_cmd = g_rate_yaw.update(
-            sp.yaw_rate_dps, pursuit_yaw_rate_cw(g_imu_sample.gz), dt_s, 0.3f);
-
-        /* --- throttle: altitude hold, or straight through -----------------
-         * A height reading older than ~200ms is not a height. The altitude
-         * loop degrades to passing the commanded throttle through rather than
-         * holding a number it can no longer measure — silently drifting into
-         * the floor on a stale reading is the failure to avoid.
-         */
+        /* --- control law: cascade, throttle limits, mixer (control_law.cpp) */
         const bool height_fresh =
             g_height_valid && (now_ms - g_last_height_ms) < 200;
-
-        float throttle;
-        if (sp.alt_hold) {
-            /* The laptop asks for a height; the aircraft decides whether that
-             * height is one it can actually measure. Without the barometer
-             * this clamps to the rangefinder's honest range, so a vision
-             * stack configured for a barometer it does not have cannot climb
-             * the aircraft out of its own sensing. */
-            const float target_m = pursuit_clamp_alt_setpoint(
-                sp.alt_sp_m, g_baro.present(),
-                ALT_CEILING_TOF_M, ALT_CEILING_BARO_M);
-            g_alt.set_pack_voltage(g_batt.instant_volts());
-            throttle = g_alt.update(target_m, g_height_m, height_fresh,
-                                    g_alt.hover_effective(), dt_s);
-        } else {
-            throttle = sp.alt_sp_m;   /* the field carries throttle directly */
-        }
-
-        if (g_state.state() == PURSUIT_STATE_LANDING) {
-            /* Descend under control rather than cutting: a dropped aircraft
-             * breaks props and, on this airframe, the camera flex. Below the
-             * hover baseline it sinks; not so far below that it falls. */
-            throttle = fminf(throttle, g_alt.hover_effective() * 0.80f);
-        }
-
-        /* ARMED is authorised-not-flying: hold idle until FLYING, so a
-         * spring-centred stick cannot spin motors to 50% on arm. */
-        throttle = pursuit_armed_idle_gate(g_state.state(), throttle,
-                                           MIN_SPIN_THROTTLE);
-
-        /* Battery limiting last, so it can override everything above. */
-        throttle *= g_batt.throttle_scale();
-        if (throttle > MAX_THROTTLE) throttle = MAX_THROTTLE;
-
-        MotorOutputs m = mix_quad_x(roll_cmd, pitch_cmd, yaw_cmd, throttle);
-        m = apply_idle_floor(m, MIN_SPIN_THROTTLE, true);
+        ControlInputs ci;
+        ci.state = g_state.state();
+        ci.sp = sp;
+        ci.roll_deg = g_att.roll;
+        ci.pitch_deg = g_att.pitch;
+        ci.gx_dps = g_imu_sample.gx;
+        ci.gy_dps = g_imu_sample.gy;
+        ci.gz_dps = g_imu_sample.gz;
+        ci.dt_s = dt_s;
+        ci.height_m = g_height_m;
+        ci.height_fresh = height_fresh;
+        ci.baro_present = g_baro.present();
+        ci.pack_volts = g_batt.instant_volts();
+        ci.batt_scale = g_batt.throttle_scale();
+        ci.imu_lost = g_imu_wd.lost();
+        const ControlOutputs co = g_law.step(ci, g_alt);
+        const float roll_cmd = co.roll_cmd;
+        const float pitch_cmd = co.pitch_cmd;
+        const float yaw_cmd = co.yaw_cmd;
+        const float throttle = co.throttle;
+        const MotorOutputs m = co.motors;
         motors_write(m);
+        if (g_landed.update(ci.state, height_fresh, g_height_m, dt_s)) g_state.disarm();
 
         /* Record AFTER the motors are driven, so a slow logger can never sit
          * between the control decision and the aircraft acting on it. */
@@ -843,7 +824,7 @@ void loop(void)
             r.vbat = bb_scale_volts(g_batt.instant_volts());
             /* Clamped at BOTH ends. The rangefinder could never report a
              * negative height, so the old one-sided clamp was safe; the
-             * barometer can — a slightly imperfect offset, or the aircraft
+             * barometer can: a slightly imperfect offset, or the aircraft
              * genuinely below where it armed. Converting a negative float to
              * unsigned is undefined, and in practice logs a 65-metre spike. */
             r.alt_mm = (uint16_t)(g_height_valid
@@ -854,14 +835,14 @@ void loop(void)
             /* Bits 4-5 carry WHICH sensor produced the height above. Without
              * it a log shows one altitude trace and no way to tell whether a
              * step in it was the aircraft moving or the fusion changing its
-             * mind — which is exactly the failure this whole path exists to
+             * mind, which is exactly the failure this whole path exists to
              * prevent, and therefore the one worth being able to see. */
             r.flags = (uint8_t)((sp.locked ? 1 : 0) |
                                 (sp.alt_hold ? 2 : 0) |
                                 (g_height_valid ? 4 : 0) |
                                 (g_alt.holding() ? 8 : 0) |
                                 ((uint8_t)g_altfuse.source() << 4));
-            /* The loop PERIOD — spikes here are stalls (WiFi, camera). */
+            /* The loop PERIOD: spikes here are stalls (WiFi, camera). */
             r.loop_us = (uint16_t)fminf(dt_s * 1e6f, 65535.0f);
             blackbox_push(r);
         }
@@ -870,12 +851,10 @@ void loop(void)
         /* Reset the integrators whenever the motors are off. Otherwise the
          * error accumulated while sitting disarmed on a bench is waiting to
          * be spent the instant it arms. */
-        g_rate_roll.reset();
-        g_rate_pitch.reset();
-        g_rate_yaw.reset();
+        g_law.reset();
         /* Re-seat the altitude setpoint at wherever the aircraft actually is,
          * so arming never commands a step change in height. The LEARNED hover
-         * throttle deliberately survives — it is a property of the airframe
+         * throttle deliberately survives: it is a property of the airframe
          * and battery, not of this arming. */
         g_alt.arm(g_height_valid ? g_height_m : 0.0f);
         /* One log per flight, not an afternoon of bench idling. */
@@ -888,8 +867,8 @@ void loop(void)
                           WiFi.softAPIP().toString().c_str());
             /* How far apart the two datums ended up. A steady value near zero
              * is a healthy barometer; a large or visibly moving one means
-             * prop wash is reaching the port, and the fix is mechanical —
-             * more foam — not a gain change. */
+             * prop wash is reaching the port, and the fix is mechanical:
+             * more foam, not a gain change. */
             if (g_altfuse.offset_learned()) {
                 Serial.printf("baro datum offset %.2fm at landing\n",
                               g_altfuse.offset());

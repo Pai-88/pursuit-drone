@@ -14,7 +14,7 @@ Static (calibrated) INT8 quantises activations too, and needs a representative
 calibration set. The honest position is that this project does not have one:
 the repository has two fixture images, and calibrating on those would tune the
 detector to a bus and a footballer. Dynamic quantisation quantises weights
-offline and activations at run time from their observed range — no calibration
+offline and activations at run time from their observed range: no calibration
 data, no risk of baking a wrong distribution in. It gives most of the memory
 saving and less of the speed-up. That is the right trade when the alternative
 is a number derived from an unrepresentative calibration set.
@@ -24,7 +24,7 @@ Why the speed-up may be small or negative
 Measured on an M-series Mac, and reported honestly rather than dressed up:
 CoreML on the Neural Engine already runs these graphs in fp16 at high
 throughput, so an INT8 CPU path is often SLOWER. INT8 wins where there is no
-NPU and memory bandwidth is the constraint — a Raspberry Pi, or the ESP32-S3
+NPU and memory bandwidth is the constraint: a Raspberry Pi, or the ESP32-S3
 if the detector were ever moved on-board. The interesting output of this script
 is therefore the accuracy column plus the honest statement about which
 execution provider each number came from.
@@ -38,7 +38,7 @@ Different per stage, because the stages have different jobs:
              has lost nothing; one that drops a person has lost everything.
   embedding  cosine similarity between the fp32 and INT8 embeddings of the
              same face. This is the one that matters most, because the whole
-             identity layer is thresholded on cosine similarity at 0.36 — a
+             identity layer is thresholded on cosine similarity at 0.36: a
              quantisation that moves embeddings by more than the margin
              between a match and a non-match would silently break the lock.
 """
@@ -103,7 +103,7 @@ def input_for(path: str, rng) -> tuple[dict, str]:
     raw = inp.shape
 
     # Dynamic dimensions cannot be filled with 1. A convolutional graph with a
-    # 1x1 spatial input collapses somewhere in the middle — YOLO11n fails at
+    # 1x1 spatial input collapses somewhere in the middle: YOLO11n fails at
     # /model.12/Concat with mismatched dimensions, because a feature map that
     # has been halved four times from 1 pixel is not a feature map. Batch and
     # channels take their natural values; spatial dims take the size these
@@ -157,7 +157,7 @@ def main() -> int:
     avail = ort.get_available_providers()
     has_coreml = "CoreMLExecutionProvider" in avail
     print(f"execution providers available: {', '.join(avail)}")
-    print(f"CoreML {'present' if has_coreml else 'ABSENT'} — "
+    print(f"CoreML {'present' if has_coreml else 'ABSENT'}: "
           f"fp32 numbers below use it where it loads, INT8 is CPU-only "
           f"(ORT has no INT8 CoreML path)\n")
 
@@ -183,7 +183,7 @@ def main() -> int:
         cpu = ["CPUExecutionProvider"]
         best = (["CoreMLExecutionProvider"] + cpu) if has_coreml else cpu
 
-        # CoreML rejects some graphs at run time rather than at load — SCRFD
+        # CoreML rejects some graphs at run time rather than at load: SCRFD
         # is one, with a rank mismatch between its static and inferred output
         # shapes. That is not a reason to lose the whole row: fall back to CPU
         # for the fp32 reference and say so.
@@ -193,7 +193,7 @@ def main() -> int:
         except Exception as exc:
             ep_note = " (CoreML refused this graph, CPU used)"
             print(f"    CoreML failed on this graph, falling back to CPU"
-                  f" — {str(exc).splitlines()[0][:90]}")
+                  f": {str(exc).splitlines()[0][:90]}")
             try:
                 ms32_best, out32 = bench(path, feed, cpu, args.runs)
             except Exception as exc2:
@@ -244,7 +244,7 @@ def main() -> int:
     if has_coreml:
         best_vs_int8 = sum(r["ms8"] for r in rows) / max(
             sum(r["ms32_best"] for r in rows), 1e-9)
-        print(f"vs CoreML fp32 INT8-on-CPU is {best_vs_int8:.2f}x the time — "
+        print(f"vs CoreML fp32 INT8-on-CPU is {best_vs_int8:.2f}x the time: "
               f"so on THIS machine")
         print(f"               quantisation is a memory win and a latency "
               f"LOSS, because the ANE")

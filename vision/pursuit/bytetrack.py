@@ -1,4 +1,4 @@
-"""ByteTrack — multi-object tracking by two-stage association.
+"""ByteTrack: multi-object tracking by two-stage association.
 
 Implemented here rather than pulled from a package because the package versions
 drag in torch, and because the drone needs one behaviour the stock
@@ -14,13 +14,32 @@ usually a real object that is partly occluded rather than noise.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
-from scipy.optimize import linear_sum_assignment
 
 from .config import TrackerConfig
-from .onnxbase import iou_matrix
+from .boxes import iou_matrix, linear_assignment
 
 TRACKED, LOST, REMOVED = 0, 1, 2
+
+# The frame rate the frame-count constants (track_buffer, the Kalman noise,
+# the lost-velocity decay, the re-acquire gate growth) were tuned at. Review
+# M5 (2026-11-18): the loop runs anywhere from 13 to 30
+# fps, so each of those is now applied per SECOND of real time, scaled so
+# that at 30 fps the behaviour is exactly what it was.
+NOMINAL_FPS = 30.0
+NOMINAL_DT = 1.0 / NOMINAL_FPS
+
+
+@dataclass
+class TrackerTiming:
+    """Seconds-based tracker timing. None => derive from TrackerConfig."""
+    track_buffer_s: float | None = None    # default track_buffer / 30
+    # Clamp on the measured frame interval fed to the Kalman filter, so a
+    # stalled capture cannot extrapolate a track across the frame.
+    min_dt: float = 1.0 / 240.0
+    max_dt: float = 0.5
 
 
 class KalmanBoxFilter:
@@ -32,11 +51,15 @@ class KalmanBoxFilter:
     command) a much quieter signal to work with.
     """
 
+    # Velocity is in px per SECOND (it was px per frame). Noise terms are the
+    # per-frame values at NOMINAL_FPS rescaled to dt, so a 30 fps run is
+    # numerically identical to the old filter, and a 13 fps run predicts the
+    # right distance per frame instead of 2.3x too little.
+
     def __init__(self):
-        ndim, dt = 4, 1.0
+        ndim = 4
+        self.ndim = ndim
         self.F = np.eye(2 * ndim, dtype=np.float32)
-        for i in range(ndim):
-            self.F[i, ndim + i] = dt
         self.H = np.eye(ndim, 2 * ndim, dtype=np.float32)
         # Process/measurement noise scale with the object's height: a person
         # filling the frame genuinely moves more pixels per frame than a
@@ -47,20 +70,29 @@ class KalmanBoxFilter:
     def initiate(self, meas: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         mean = np.concatenate([meas, np.zeros(4, dtype=np.float32)])
         h = meas[3]
+        v = NOMINAL_FPS          # px/frame -> px/s
         std = np.array([2 * self.std_pos * h, 2 * self.std_pos * h,
                         1e-2, 2 * self.std_pos * h,
-                        10 * self.std_vel * h, 10 * self.std_vel * h,
-                        1e-5, 10 * self.std_vel * h], dtype=np.float32)
+                        10 * self.std_vel * h * v, 10 * self.std_vel * h * v,
+                        1e-5 * v, 10 * self.std_vel * h * v], dtype=np.float32)
         return mean.astype(np.float32), np.diag(np.square(std)).astype(np.float32)
 
-    def predict(self, mean, cov):
+    def predict(self, mean, cov, dt: float = NOMINAL_DT):
         h = mean[3]
-        std = np.array([self.std_pos * h, self.std_pos * h, 1e-2, self.std_pos * h,
-                        self.std_vel * h, self.std_vel * h, 1e-5, self.std_vel * h],
+        v = NOMINAL_FPS
+        # Random-walk noise grows with sqrt(time): k = sqrt(dt / nominal dt).
+        k = float(np.sqrt(max(dt, 1e-6) / NOMINAL_DT))
+        std = np.array([self.std_pos * h * k, self.std_pos * h * k, 1e-2 * k,
+                        self.std_pos * h * k,
+                        self.std_vel * h * v * k, self.std_vel * h * v * k,
+                        1e-5 * v * k, self.std_vel * h * v * k],
                        dtype=np.float32)
         q = np.diag(np.square(std)).astype(np.float32)
-        mean = self.F @ mean
-        cov = self.F @ cov @ self.F.T + q
+        F = self.F.copy()
+        for i in range(self.ndim):
+            F[i, self.ndim + i] = dt
+        mean = F @ mean
+        cov = F @ cov @ F.T + q
         return mean, cov
 
     def update(self, mean, cov, meas):
@@ -108,6 +140,16 @@ class Track:
         self.hits = 1
         self.age = 0
         self.time_since_update = 0
+        # Seconds since the last detection matched this track, and the
+        # interval of the most recent predict step (for px/frame conversion).
+        self.time_since_update_s = 0.0
+        self.last_dt = NOMINAL_DT
+        # True when this track's box is a Kalman PREDICTION this frame (it is
+        # LOST: nothing was detected for it). The lock coasts on such a track
+        # instead of confirming identity on it. Set by
+        # mark_lost()/update(); a pipeline handing recent lost tracks to the
+        # lock relies on it.
+        self.predicted: bool = False
 
         # Slots the identity layer fills in; the tracker itself never reads
         # them, which keeps geometric tracking and re-ID cleanly separate.
@@ -116,9 +158,10 @@ class Track:
         self.is_target: bool = False
         # Who this track is, if a face was recognised against the gallery.
         # Distinct from is_target: the aircraft follows ONE person, but it is
-        # useful — on the HUD and in a demo — to name the others it can see.
+        # useful, on the HUD and in a demo, to name the others it can see.
         self.identity: str | None = None
         self.identity_score: float = 0.0
+        self.identity_t: float | None = None   # when a face last confirmed it
 
     @classmethod
     def reset_ids(cls) -> None:
@@ -139,14 +182,21 @@ class Track:
     # prediction further from the truth than simply freezing it would.
     LOST_VELOCITY_DECAY = 0.82
 
-    def predict(self) -> None:
+    @property
+    def velocity_px_s(self) -> tuple[float, float]:
+        return float(self.mean[4]), float(self.mean[5])
+
+    def predict(self, dt: float = NOMINAL_DT) -> None:
         mean = self.mean.copy()
         if self.state != TRACKED:
             mean[7] = 0.0        # a lost track should not keep growing
-            mean[4:7] *= self.LOST_VELOCITY_DECAY
-        self.mean, self.cov = self.kf.predict(mean, self.cov)
+            # 0.82 per frame at 30 fps, applied per second of real time.
+            mean[4:7] *= self.LOST_VELOCITY_DECAY ** (dt / NOMINAL_DT)
+        self.mean, self.cov = self.kf.predict(mean, self.cov, dt)
         self.age += 1
         self.time_since_update += 1
+        self.time_since_update_s += dt
+        self.last_dt = dt
 
     def update(self, det, frame_id: int) -> None:
         self.mean, self.cov = self.kf.update(self.mean, self.cov,
@@ -156,9 +206,12 @@ class Track:
         self.frame_id = frame_id
         self.hits += 1
         self.time_since_update = 0
+        self.time_since_update_s = 0.0
+        self.predicted = False
 
     def mark_lost(self) -> None:
         self.state = LOST
+        self.predicted = True
 
     def mark_removed(self) -> None:
         self.state = REMOVED
@@ -178,12 +231,12 @@ def _associate(tracks: list[Track], dets: list, thresh: float):
     iou = iou_matrix(t_boxes, d_boxes)
     cost = 1.0 - iou
 
-    rows, cols = linear_sum_assignment(cost)
+    rows, cols = linear_assignment(cost)
     matches, un_t, un_d = [], [], []
     matched_t, matched_d = set(), set()
 
     for r, c in zip(rows, cols):
-        # linear_sum_assignment returns a complete assignment; anything above
+        # linear_assignment returns a complete assignment; anything above
         # the gate is a forced pairing of two unrelated boxes, so reject it.
         if cost[r, c] <= thresh:
             matches.append((r, c))
@@ -199,7 +252,7 @@ def _reacquire(tracks: list[Track], dets: list, cfg: TrackerConfig):
     """Third pass: match long-lost tracks by proximity rather than overlap.
 
     IoU is the wrong tool once a track has been coasting for a while. It is
-    effectively binary — the moment the predicted box stops overlapping the
+    effectively binary: the moment the predicted box stops overlapping the
     real one it reads 0.0 and stays there, giving the optimiser no gradient to
     follow no matter how nearly right the prediction was.
 
@@ -232,14 +285,16 @@ def _reacquire(tracks: list[Track], dets: list, cfg: TrackerConfig):
     cost = dist / scale
 
     ratio = np.maximum(t_h[:, None] / d_h[None, :], d_h[None, :] / t_h[:, None])
+    # Growth is configured per frame at 30 fps; applied per second.
     gates = np.array([min(cfg.reacquire_gate_max,
                           cfg.reacquire_gate + cfg.reacquire_gate_growth
-                          * t.time_since_update) for t in tracks])
+                          * t.time_since_update_s * NOMINAL_FPS)
+                      for t in tracks])
 
     blocked = (cost > gates[:, None]) | (ratio > cfg.reacquire_height_ratio)
     cost = np.where(blocked, 1e6, cost)
 
-    rows, cols = linear_sum_assignment(cost)
+    rows, cols = linear_assignment(cost)
     matches, used = [], set()
     for r, c in zip(rows, cols):
         if cost[r, c] < 1e5:
@@ -249,22 +304,45 @@ def _reacquire(tracks: list[Track], dets: list, cfg: TrackerConfig):
 
 
 class ByteTracker:
-    def __init__(self, cfg: TrackerConfig):
+    def __init__(self, cfg: TrackerConfig, timing: TrackerTiming | None = None):
         self.cfg = cfg
+        self.timing = timing or TrackerTiming()
         self.kf = KalmanBoxFilter()
         self.tracks: list[Track] = []
         self.lost: list[Track] = []
         self.frame_id = 0
+        self.now: float | None = None
+
+    @property
+    def track_buffer_s(self) -> float:
+        tb = self.timing.track_buffer_s
+        return tb if tb is not None else self.cfg.track_buffer / NOMINAL_FPS
 
     def reset(self) -> None:
         self.tracks.clear()
         self.lost.clear()
         self.frame_id = 0
+        self.now = None
         Track.reset_ids()
 
-    def update(self, detections: list) -> list[Track]:
+    def update(self, detections: list, now: float | None = None) -> list[Track]:
+        """Advance one frame.
+
+        `now` is the frame's timestamp in seconds (capture time or
+        time.monotonic()). Pass it: every motion and timeout constant is
+        applied per second of it. When omitted the tracker assumes frames
+        arrive at exactly NOMINAL_FPS, which reproduces the old per-frame
+        behaviour (and keeps unit tests deterministic).
+        """
         cfg = self.cfg
         self.frame_id += 1
+        if now is None:
+            now = (self.now if self.now is not None else 0.0) + NOMINAL_DT
+            dt = NOMINAL_DT
+        else:
+            dt = NOMINAL_DT if self.now is None else float(now) - self.now
+        dt = min(max(dt, self.timing.min_dt), self.timing.max_dt)
+        self.now = float(now)
 
         dets = [d for d in detections if d.area >= cfg.min_box_area]
         high = [d for d in dets if d.score >= cfg.high_thresh]
@@ -273,7 +351,7 @@ class ByteTracker:
 
         pool = self.tracks + self.lost
         for t in pool:
-            t.predict()
+            t.predict(dt)
 
         # --- pass 1: confident detections against every track --------------
         matches, un_t, un_d_high = _associate(pool, high, cfg.match_thresh)
@@ -313,7 +391,9 @@ class ByteTracker:
                 continue
             if t.state == TRACKED:
                 t.mark_lost()
-            if self.frame_id - t.frame_id > cfg.track_buffer:
+            # Seconds, not frames. Small epsilon so the 30 fps case
+            # removes on the same frame as the old `> track_buffer`.
+            if t.time_since_update_s > self.track_buffer_s + 1e-6:
                 t.mark_removed()
             else:
                 still_lost.append(t)
@@ -330,6 +410,17 @@ class ByteTracker:
     def all_tracks(self) -> list[Track]:
         """Live tracks plus coasting ones, for the lock layer and the HUD."""
         return self.tracks + self.lost
+
+    def with_predicted(self, max_age_s: float | None = None) -> list[Track]:
+        """Live tracks plus LOST tracks younger than `max_age_s`, each lost
+        one flagged `predicted=True`. What the lock should be handed so one
+        missed detection coasts on the prediction instead of dropping the
+        target out of view."""
+        lost = [t for t in self.lost
+                if max_age_s is None or t.time_since_update_s <= max_age_s]
+        for t in lost:
+            t.predicted = True
+        return self.tracks + lost
 
     def by_id(self, track_id: int) -> Track | None:
         for t in self.all_tracks():

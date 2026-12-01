@@ -1,0 +1,78 @@
+PURSUIT-1 bare Matrix on a bench supply: pads with one motor, 96 kHz, 30 ns edges (design calculation, nothing measured)
+* Supply 3.70 V, CV, 1.2 m pair: 1 uH, 20 mOhm (est); 10 mOhm shunt, 10 mOhm fuse (est). Cannot sink is not modelled (linear), see RESULTS.
+* Bench capacitor cp, esr, 8 nH (est) at the pads through llink (7.5 nH = 10 mm laid together, 25 nH = 35 mm, est); Matrix own 20 uF, 3 mOhm, 1 nH (est, as carrier decks).
+* Load: iw during duty d, negative iw for braking. Iw 8.6 A at 6 A and d 0.70; 5.0 A at d 0.55 hover.
+.param vs=3.7 cp=1000u esr=10m llink=7.5n iw=8.6 d=0.70 fp=96k
+V1 a 0 {vs}
+R1 a b 40m
+L1 b c 1u
+Lc c k1 8n
+Rc k1 k2 {esr}
+Vc k2 k3 0
+Cc k3 0 {cp} ic={vs}
+Llk c pad {llink}
+Rlk c2 c2b 1k
+Vx c2 0 0
+Rx c2b 0 1k
+Lb pad e1 1n
+Rb e1 e2 3m
+Cb e2 0 20u ic={vs}
+I1 pad 0 PULSE(0 {iw} 20u 30n 30n {d/fp} {1/fp})
+.control
+set noaskquit
+foreach cfg 1 2 3 4 5 6 7 8
+if $cfg = 1
+ alterparam cp=1000u
+ alterparam esr=10m
+ alterparam llink=7.5n
+ alterparam iw=8.6
+ alterparam d=0.70
+ echo cfg1 polymer 1000u 10m 7.5nH drive 6 A
+end
+if $cfg = 2
+ alterparam iw=5.0
+ alterparam d=0.55
+ echo cfg2 same hover
+end
+if $cfg = 3
+ alterparam iw=8.6
+ alterparam d=0.70
+ alterparam esr=60m
+ echo cfg3 wet alu 60m drive 6 A
+end
+if $cfg = 4
+ alterparam esr=10m
+ alterparam llink=25n
+ echo cfg4 polymer 25nH lead
+end
+if $cfg = 5
+ alterparam cp=1n
+ alterparam esr=1
+ alterparam llink=7.5n
+ echo cfg5 no capacitor
+end
+if $cfg = 6
+ alterparam cp=1000u
+ alterparam esr=10m
+ alterparam iw=-8.6
+ echo cfg6 brake polymer 7.5nH
+end
+if $cfg = 7
+ alterparam esr=60m
+ echo cfg7 brake wet alu
+end
+if $cfg = 8
+ alterparam esr=10m
+ alterparam llink=25n
+ echo cfg8 brake polymer 25nH
+end
+mc_source
+tran 5n 400u 200u 3n uic
+meas tran icap rms i(vc) from=250u to=400u
+meas tran vmx max v(pad) from=250u to=400u
+meas tran vmn min v(pad) from=250u to=400u
+meas tran bmx max v(c) from=250u to=400u
+end
+quit 0
+.endc
+.end

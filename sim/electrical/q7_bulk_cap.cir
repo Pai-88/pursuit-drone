@@ -1,0 +1,192 @@
+PURSUIT-1 electrical 7: the 470 uF bulk capacitor against the cell-lead inductance (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* Circuit: net/battery_path.inc, net/esc_pwm.inc, net/rail_5v.inc and net/models.inc, shared unchanged with the
+* LTspice decks ltspice/q7_ac.net, q7_tran.net, q7_freq.net, q7_board.net, q7_drift.net, q7_polymer.net and
+* q7_polydrift.net.
+*
+* Asked:
+*   1. impedance the ESC sees at the battery pads, 100 Hz to 10 MHz, with and without the 470 uF, for a total
+*      loop inductance of 45 nH (pigtail and XT30 only), 100, 160 and 250 nH, the board's own capacitance at
+*      10, 20, 47 and 100 uF, and the capacitor's ESR at 0.05, 0.094 and 0.35 Ohm: the resonance and its peak
+*   2. a throttle step from the hover at the 3.30 V point (3.5843 V open circuit, q6) to the 70 % output limit,
+*      the ESC switching at 96 kHz: the ripple and the dip at the pads, the ripple current in the 470 uF, and the
+*      5 V pad, the MaixCAM input and the XIAO's VIN through the step
+*   3. the same step with the ESC at 48 and 24 kHz, with the board's own capacitance at 47 and 100 uF, and with
+*      the four motors' PWM clocks drifting through every alignment, as four separate ESC clocks do
+* Cases k (rbk 1e6 = no bulk capacitor; phase: in = all four in phase, quarter = a quarter period apart, drift =
+* clocks at 1, 1.007, 0.993 and 1.013 x fpwm from a quarter period apart):
+*    k  bulk ESR  phase    fpwm    board   step at
+*    1  none      in       96 kHz  20 uF   2 ms
+*    2  0.094     in       96 kHz  20 uF   2 ms
+*    3  0.094     quarter  96 kHz  20 uF   2 ms
+*    4  0.35      in       96 kHz  20 uF   2 ms
+*    5  none      quarter  96 kHz  20 uF   2 ms
+*    6  none      in       48 kHz  20 uF   2 ms
+*    7  0.094     in       48 kHz  20 uF   2 ms
+*    8  none      in       24 kHz  20 uF   2 ms
+*    9  0.094     in       24 kHz  20 uF   2 ms
+*   10  0.094     drift    96 kHz  20 uF   8 ms
+*   11  0.094     in       96 kHz  47 uF   2 ms
+*   12  0.094     in       96 kHz  100 uF  2 ms
+*   13  0.094     drift    96 kHz  100 uF  8 ms
+*   14  none      drift    96 kHz  20 uF   8 ms
+* Cases 15 to 21 replace the electrolytic with a bank of four SP-Cap polymer capacitors in parallel, on one pair of
+* leads to the pads (10 nH, est, as for the electrolytic's leads). Per part: Panasonic EEFCX0J221R 220 uF or EEFJX0J151RF
+* 150 uF, 6.3 V, ESR 15 mOhm maximum at 100 kHz and 20 C, 5.1 A rms at 100 kHz and 45 C (spec). Panasonic gives no ESL
+* for these 2-terminal parts: 1 nH (calc: its 3-terminal parts, 0.5 nH typical, are "50 % less"). Bank: C x 4, ESR / 4,
+* 10.25 nH. "ESR low" is 9 mOhm per part (est, 60 % of the maximum), which pushes more current into the bank.
+*    k  bank            ESR/part  phase    step at
+*   15  4 x 220 uF      15 mOhm   in       2 ms
+*   16  4 x 220 uF      15 mOhm   quarter  2 ms
+*   17  4 x 220 uF      15 mOhm   drift    8 ms
+*   18  4 x 150 uF      15 mOhm   in       2 ms
+*   19  4 x 150 uF      15 mOhm   drift    8 ms
+*   20  4 x 220 uF      9 mOhm    in       2 ms
+*   21  4 x 220 uF      9 mOhm    drift    8 ms
+* Windows: hover 1 to 2 ms and burst 10 to 12 ms for a step at 2 ms; hover 1 to 8 ms and burst 12 to 16 ms for a
+* step at 8 ms (long enough for the drifting clocks to pass through their alignments several times).
+*
+* Run from sim/electrical:  ngspice -b q7_bulk_cap.cir   (run_onboard.sh runs both programs)
+* Out: raw/ng/q7_*.raw (read by plots/lt_q7.m), "result:" lines in the log.
+* ------------------------------------------------------------------------------------------------
+.param ltrser=0 lbk=18n voc=3.5843 rfuse=2.5m lld=115n cbrd=20u cbk=470u rbk=0.094
+.param fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.44 ib=24 tstep=2m tramp=1m tlen=20m
+.param vref=5.00 fc5=20k dsel=0 t33=0
+.include net/models.inc
+.include net/battery_path.inc
+.include net/esc_pwm.inc
+.include net/rail_5v.inc
+* in flight: the XIAO's 3.3 V load, ESP32-S3 with Wi-Fi off 0.10 A (est) plus the VL53L5CX 0.13 A (spec, maximum
+* average); the MaixCAM 1.6 W (est)
+Vi33   i33n  0     0.23
+Vpm    pmn   0     1.6
+* 1 A test current for the impedance at the pads (AC only)
+Iac    pad   0     DC 0 AC 1
+* options in the netlist, so that every reset in the control block keeps them. Gear integration: trapezoidal
+* rings point to point on the 30 ns switching edges at a 50 ns step. reltol 0.003 (0.001 by default) lets the
+* cases without the bulk capacitor, whose pads swing through the regulator's cut-off, finish in ngspice; LTspice
+* uses the same settings
+.options method=gear reltol=0.003 numdgt=7 itl1=1000 itl6=200 gminsteps=50
+
+.control
+set noaskquit
+
+* ---- 1. impedance at the pads ----
+set appendwrite
+foreach l 1p 55n 115n 205n
+  foreach r 1e6 0.05 0.094 0.35
+    foreach c 10u 20u 47u 100u
+      alterparam lld = $l
+      alterparam rbk = $r
+      alterparam cbrd = $c
+      reset
+      ac dec 200 100 10meg
+      write raw/ng/q7_ac.raw v(pad)
+    end
+  end
+end
+unset appendwrite
+
+* ---- 2 and 3. throttle step, hover to the 70 % output limit ----
+alterparam lld = 115n
+foreach k 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+* defaults, then the case's own values
+  alterparam cbk = 470u
+  alterparam lbk = 18n
+  alterparam rbk = 0.094
+  alterparam stg = 0
+  alterparam fpwm = 96k
+  alterparam cbrd = 20u
+  alterparam fk1 = 1
+  alterparam fk2 = 1
+  alterparam fk3 = 1
+  alterparam tstep = 2m
+  set th0 = 1m
+  set th1 = 2m
+  set tb0 = 10m
+  set tb1 = 12m
+  set tend = 12m
+  if $k = 1
+    alterparam rbk = 1e6
+  end
+  if $k = 3
+    alterparam stg = 1
+  end
+  if $k = 4
+    alterparam rbk = 0.35
+  end
+  if $k = 5
+    alterparam rbk = 1e6
+    alterparam stg = 1
+  end
+  if $k = 6
+    alterparam rbk = 1e6
+    alterparam fpwm = 48k
+  end
+  if $k = 7
+    alterparam fpwm = 48k
+  end
+  if $k = 8
+    alterparam rbk = 1e6
+    alterparam fpwm = 24k
+  end
+  if $k = 9
+    alterparam fpwm = 24k
+  end
+  if $k = 11
+    alterparam cbrd = 47u
+  end
+  if $k = 12
+    alterparam cbrd = 100u
+  end
+  if $k = 13
+    alterparam cbrd = 100u
+  end
+  if $k = 14
+    alterparam rbk = 1e6
+  end
+  if $k >= 15
+    alterparam cbk = 880u
+    alterparam rbk = 3.75m
+    alterparam lbk = 10.25n
+  end
+  if $k = 16
+    alterparam stg = 1
+  end
+  if $k = 18 | $k = 19
+    alterparam cbk = 600u
+  end
+  if $k = 20 | $k = 21
+    alterparam rbk = 2.25m
+  end
+  if $k = 10 | $k = 13 | $k = 14 | $k = 17 | $k = 19 | $k = 21
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+    alterparam tstep = 8m
+    set th0 = 1m
+    set th1 = 8m
+    set tb0 = 12m
+    set tb1 = 16m
+    set tend = 16m
+  end
+  reset
+  save v(pad) i(Vibk) i(Vilead) v(v5) v(mx) v(xvin)
+  tran 20n $tend 0 50n
+  write raw/ng/q7_tran_k{$k}.raw v(pad) i(Vibk) i(Vilead) v(v5) v(mx) v(xvin)
+  meas tran padpp_h pp v(pad) from=$th0 to=$th1
+  meas tran padpp_b pp v(pad) from=$tb0 to=$tb1
+  meas tran padmin min v(pad) from=$th1 to=$tend
+  meas tran padmax max v(pad) from=$th0 to=$tend
+  meas tran icap_h rms i(Vibk) from=$th0 to=$th1
+  meas tran icap_b rms i(Vibk) from=$tb0 to=$tb1
+  meas tran ilead_h rms i(Vilead) from=$th0 to=$th1
+  meas tran v5min min v(v5) from=$th1 to=$tend
+  meas tran v5pp_b pp v(v5) from=$tb0 to=$tb1
+  meas tran mxmin min v(mx) from=$th1 to=$tend
+  meas tran xvmin min v(xvin) from=$th1 to=$tend
+  echo "result: case $k: pads ripple $&padpp_h V hover, $&padpp_b V burst, range $&padmin to $&padmax V; 470 uF rms $&icap_h A hover, $&icap_b A burst; lead rms $&ilead_h A hover; 5 V lowest $&v5min V, ripple $&v5pp_b V burst; MaixCAM lowest $&mxmin V; XIAO VIN lowest $&xvmin V"
+end
+.endc
+.end

@@ -1,0 +1,112 @@
+{
+ "P1_frame_r5": {
+  "source": "cad/concepts2/quatrefoil_r5/quatrefoil_r5_frame.stl",
+  "supports_on": {
+   "file": "cad/concepts2/quatrefoil_r5/print/P1_frame_r5.3mf",
+   "time": "1h 41m 17s",
+   "header_weight_g": 30.37,
+   "filament_mm": 10021.2,
+   "grams_1p24": 29.89,
+   "grams_by_feature": {
+    "Bottom surface": 0.07,
+    "Bridge": 0.44,
+    "Gap infill": 0.01,
+    "Inner wall": 2.4,
+    "Internal solid infill": 0.86,
+    "Outer wall": 17.27,
+    "Overhang wall": 0.21,
+    "Support": 7.59,
+    "Support interface": 0.51,
+    "Top surface": 0.44
+   },
+   "support_by_feature_g": 8.1,
+   "relative_e": true,
+   "bed_type": "Textured PEI Plate",
+   "bed": [
+    "0",
+    "55"
+   ],
+   "bed_55": true,
+   "cool_plate": false,
+   "nozzle": [
+    "0",
+    "140",
+    "200",
+    "220",
+    "250",
+    "75"
+   ],
+   "p1s_start": true,
+   "layer_height": "0.2",
+   "filament": [
+    "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+   ],
+   "enable_support": "1",
+   "slicer_used_g": [
+    "30.37"
+   ],
+   "warnings_slice_info": [],
+   "warnings_log": [],
+   "slicer_result": {
+    "error": "Success.",
+    "return_code": 0,
+    "warning_message": [
+     ""
+    ]
+   }
+  },
+  "supports_off": {
+   "file": "cad/concepts2/quatrefoil_r5/print/P1_frame_r5_nosupport.3mf",
+   "time": "56m 43s",
+   "header_weight_g": 22.14,
+   "filament_mm": 7305.5,
+   "grams_1p24": 21.79,
+   "grams_by_feature": {
+    "Bottom surface": 0.07,
+    "Bridge": 0.44,
+    "Gap infill": 0.01,
+    "Inner wall": 2.4,
+    "Internal solid infill": 0.86,
+    "Outer wall": 17.27,
+    "Overhang wall": 0.21,
+    "Top surface": 0.44
+   },
+   "support_by_feature_g": 0.0,
+   "relative_e": true,
+   "bed_type": "Textured PEI Plate",
+   "bed": [
+    "0",
+    "55"
+   ],
+   "bed_55": true,
+   "cool_plate": false,
+   "nozzle": [
+    "0",
+    "140",
+    "200",
+    "220",
+    "250",
+    "75"
+   ],
+   "p1s_start": true,
+   "layer_height": "0.2",
+   "filament": [
+    "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+   ],
+   "enable_support": "0",
+   "slicer_used_g": [
+    "22.14"
+   ],
+   "warnings_slice_info": [],
+   "warnings_log": [],
+   "slicer_result": {
+    "error": "Success.",
+    "return_code": 0,
+    "warning_message": [
+     "It seems object P1_frame_r5_frame.stl has floating regions. Please re-orient the object or enable support generation."
+    ]
+   }
+  },
+  "support_off_minus_g": 8.23
+ }
+}

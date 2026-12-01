@@ -61,7 +61,7 @@ def _open(cfg, source):
 def test_a_network_stream_is_never_mirrored(cfg, url):
     """The aircraft's own view. Mirroring it inverts every lateral command."""
     _cap, _label, live, mirror = _open(cfg, url)
-    assert live is True          # it IS live — that is not the question
+    assert live is True          # it IS live: that is not the question
     assert mirror is False
 
 
@@ -103,3 +103,12 @@ def test_a_configured_url_beats_the_webcam_default(cfg):
     _cap, label, _live, mirror = _open(cfg, None)
     assert label.startswith("http://")
     assert mirror is False
+
+
+@pytest.mark.parametrize("src", ["fpv:0", "fpv:1", "fpv:2"])
+def test_an_fpv_receiver_is_never_mirrored(cfg, src):
+    """A 5.8 GHz USB receiver is a local device index but the aircraft's view."""
+    cfg.source.flip = True
+    _cap, label, live, mirror = _open(cfg, src)
+    assert (live, mirror) == (True, False)
+    assert label.startswith("fpv receiver")

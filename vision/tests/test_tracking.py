@@ -18,6 +18,7 @@ from pursuit.bytetrack import ByteTracker, Track                 # noqa: E402
 from pursuit.config import (BodyConfig, FaceConfig, LockConfig,  # noqa: E402
                             TrackerConfig)
 from pursuit.detect import Detection                             # noqa: E402
+from pursuit.facequality import FaceQuality                      # noqa: E402
 from pursuit.gallery import Gallery, Identity                    # noqa: E402
 from pursuit.lock import LockState, TargetLock                   # noqa: E402
 from pursuit.onnxbase import iou_matrix, nms                     # noqa: E402
@@ -72,7 +73,7 @@ def test_two_people_keep_separate_ids():
 
 
 def test_track_survives_a_brief_occlusion():
-    """The whole point of `predicted_xyxy` — someone walks behind a doorframe
+    """The whole point of `predicted_xyxy`: someone walks behind a doorframe
     and the drone must keep pointing where they will emerge."""
     cfg = TrackerConfig()
     tr = ByteTracker(cfg)
@@ -118,7 +119,7 @@ def test_reacquire_rejects_an_implausible_size_jump():
 
     for _ in range(8):
         tr.update([])
-    # Same place, but four times the height — a different person, much closer.
+    # Same place, but four times the height: a different person, much closer.
     for _ in range(3):
         tracks = tr.update([det(430, 360, h=800)])
     assert tid not in {t.track_id for t in tracks}
@@ -155,6 +156,10 @@ class FakeFace:
         self.xyxy = np.array([0, 0, 40, 40], dtype=np.float32)
         self.score = 0.99
         self.w = self.h = 40.0
+        # The lock quality-gates every face. These identity
+        # tests are about matching logic, so the face is declared readable
+        # the way face.py would measure a sharp frontal 40px face.
+        self.quality = FaceQuality(40.0, 0.99, 5.0, 0.0, 0.0, True)
 
 
 def unit(seed, dim=512):
@@ -273,7 +278,7 @@ def test_wrong_face_overrides_a_matching_body(rig):
     assert lock.memory.ready
 
     # Same position, same clothing (identical frame, so the body descriptor
-    # matches perfectly) — but now the face is somebody else's.
+    # matches perfectly), but now the face is somebody else's.
     stranger = FakeFace(unit(99))
     for _ in range(6):
         tracks = tr.update([det(600, 360)])
@@ -300,7 +305,7 @@ def test_a_bad_angle_of_the_right_person_does_not_veto(rig):
 
     # A degraded view of the same person: well under the 0.36 match threshold
     # but far above the 0.15 veto floor. Body should carry the lock.
-    # Built to an exact cosine rather than by adding noise and hoping — a unit
+    # Built to an exact cosine rather than by adding noise and hoping: a unit
     # vector plus 0.9x noise still correlates at 0.73, nowhere near the gap.
     noisy = at_cosine(vec, 0.25, seed=7)
     assert 0.15 < float(vec @ noisy) < 0.36, "test vector is not in the gap"
@@ -327,8 +332,12 @@ def reid_rig(tmp_path, vec_for_box):
     target_vec = unit(1)
     gallery = Gallery(str(tmp_path))
     gallery.identities["alex"] = Identity("alex", target_vec[None, :])
-    lock = TargetLock(LockConfig(), FaceConfig(), BodyConfig(), gallery,
-                      "alex", reid=FakeReid(vec_for_box))
+    # Body-only re-acquisition is off by default (review item 9); these
+    # tests exercise the mechanism, kept for the day the device evaluation
+    # justifies it.
+    lock = TargetLock(LockConfig(reacquire_enabled=True), FaceConfig(),
+                      BodyConfig(), gallery, "alex",
+                      reid=FakeReid(vec_for_box))
     frame = np.full((720, 1280, 3), 60, dtype=np.uint8)
     return lock, frame, target_vec
 
@@ -352,7 +361,7 @@ def test_reacquires_by_appearance_after_a_total_loss(tmp_path):
         lock.update(frame, tr.update([]), {})
     assert lock.target_id is None
 
-    # Reappears elsewhere. No face readable — only the body.
+    # Reappears elsewhere. No face readable: only the body.
     sources = []
     for _ in range(cfg.reacquire_frames + 3):
         tracks = tr.update([det(900, 360)])
@@ -369,7 +378,7 @@ def test_reacquires_by_appearance_after_a_total_loss(tmp_path):
 
 def test_a_stranger_cannot_steal_the_reacquisition(tmp_path):
     """The re-acquire threshold is much stricter than the sustain threshold
-    precisely so this cannot happen — there is no face to confirm it."""
+    precisely so this cannot happen: there is no face to confirm it."""
     body = unit(21)
     stranger = unit(77)
 
@@ -421,7 +430,7 @@ def test_the_memento_expires(tmp_path):
 
 
 def test_reacquire_needs_consecutive_frames(tmp_path):
-    """One lucky frame must not be enough — there is no face to check it."""
+    """One lucky frame must not be enough: there is no face to check it."""
     body = unit(21)
     lock, frame, face_vec = reid_rig(tmp_path, lambda box: body)
     tr = ByteTracker(TrackerConfig())

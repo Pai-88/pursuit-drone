@@ -1,0 +1,36 @@
+{
+ "mesh": [
+  "m3_15k",
+  "m4_15k",
+  "m5_15k"
+ ],
+ "validation": {
+  "gws2.5x1": [
+   "v4_10k",
+   "m4_15k",
+   "v4_20k"
+  ],
+  "gws3x2": [
+   "x4_10k",
+   "x4_15k",
+   "x4_19k"
+  ]
+ },
+ "extra": [
+  "dir_ccw",
+  "dir_cw_stock",
+  "dir_cw_mirror",
+  "dir_ccw2",
+  "sf4_15k",
+  "n5_4_15k",
+  "b1_4_15k"
+ ],
+ "sweep": [
+  "g4_26k",
+  "g4_29k",
+  "g4_32k",
+  "g4_35k",
+  "g4_38k"
+ ],
+ "hover_thrust": 0.298
+}

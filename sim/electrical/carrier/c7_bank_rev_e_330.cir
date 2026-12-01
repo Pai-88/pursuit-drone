@@ -1,0 +1,52 @@
+PURSUIT-1 carrier c7 and c7b, release e power study: 4 x APXF6R3ARA331MF61G (330 uF, C133476) in the bank lands (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7_bank_rev_e_330.cir > out/rev_e_pwr/c7_bank_rev_e_330.log
+* Same F61 land, 3.9 A and 10 mOhm as C2161568 (spec, PXF catalog E1001Y); bank 1320 uF. Ripple at 24 A, 3.60 V (locked and
+* drifting), then the 30 ns braking edge by the part B method of c7b_bus_rev_e.cir (two packs, in phase, 4.35 V, 2 ns step).
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include net/carrier_path_rev_e.inc
+.include ../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+alterparam cp = 330u
+foreach k 1 2
+  if $k = 1
+    alterparam stg = 0
+    alterparam fk1 = 1
+    alterparam fk2 = 1
+    alterparam fk3 = 1
+  end
+  if $k = 2
+    alterparam stg = 1
+    alterparam fk1 = 1.007
+    alterparam fk2 = 0.993
+    alterparam fk3 = 1.013
+  end
+  reset
+  tran 50n 12m 0 50n
+  meas tran ppb pp v(pav) from=10m to=12m
+  meas tran vmin min v(pav) from=2m to=12m
+  meas tran irb rms i(Vibk) from=10m to=12m
+  echo "result330: case $k: bank group $&irb A rms, pad ripple $&ppb V, pad lowest $&vmin V"
+end
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam voc1 = 4.35
+alterparam voc2 = 4.35
+alterparam ib = -24
+alterparam tstep = 0.2m
+alterparam tramp = 0.2m
+reset
+tran 2n 1.2m 0 2n
+meas tran vbk max v(vbat) from=0.6m to=1.2m
+meas tran vav max v(pav) from=0.6m to=1.2m
+meas tran vpk max v(pad) from=0.6m to=1.2m
+echo "result330B: bank peak $&vbk V, pads 1 us peak $&vav V, pads raw peak (2 ns step) $&vpk V"
+.endc
+.end

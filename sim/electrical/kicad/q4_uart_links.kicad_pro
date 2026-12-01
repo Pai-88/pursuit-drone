@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "q4_uart_links.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "isolated_pin_label": "ignore"
+    }
+  },
+  "schematic": {
+    "page_layout_descr_file": "circuits.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "00d01da1-9954-51d9-88d9-50360bee65f8",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

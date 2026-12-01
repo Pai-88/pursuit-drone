@@ -1,0 +1,14 @@
+{
+  "schema": "ltspice-mcp/job",
+  "schema_version": 2,
+  "job_id": "sim_1795983558_cecd047e",
+  "kind": "simulation",
+  "netlist": "/Users/paing/Documents/pursuit_drone/hardware/carrier/studies/rev_e_fab/sim/rp0_cal.cir",
+  "simulator": "NGspiceSimulator",
+  "status": "completed",
+  "started_at": "2026-11-29T15:19:18.175884-05:00",
+  "completed_at": "2026-11-29T15:19:18.300321-05:00",
+  "raw_file": "/Users/paing/Documents/pursuit_drone/hardware/carrier/studies/rev_e_fab/sim/sim_1795983558_cecd047e.raw",
+  "log_file": "/Users/paing/Documents/pursuit_drone/hardware/carrier/studies/rev_e_fab/sim/sim_1795983558_cecd047e.log",
+  "error": null
+}

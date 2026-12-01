@@ -1,0 +1,15 @@
+* PURSUIT-1 carrier c6_load: pads and fuse current against load. k 1 to 6: two packs at 4.35, 3.70, 3.40 V, then one pack
+.param ltrser=1m rfuse=1.88m rsh=1e9 tsh=1m
+.param voc1={table(k,1,4.35,2,3.70,3,3.40,4,4.35,5,3.70,6,3.40)} voc2={voc1}
+.param r2c={if(k<=3,1u,1e9)}
+.include ../net/carrier_path.inc
+Iload  pad   0     0
+.options numdgt=7 plotwinsize=0
+.save V(pad) I(Vif1)
+.step param k list 1 2 3 4 5 6
+.dc Iload 0 30 0.1
+.meas dc vp87 FIND V(pad) AT=8.7
+.meas dc vp24 FIND V(pad) AT=24
+.meas dc if87 FIND I(Vif1) AT=8.7
+.meas dc if24 FIND I(Vif1) AT=24
+.end

@@ -1,0 +1,26 @@
+# Order in which waiting cases of one kind start (gate.py).
+# 3D: the pipeline-test hover first.
+pipetest_hover_m1
+# Wedge, required (lead's priorities, 22 Nov): main-mesh floor set, second mesh at h/D 0.25 and 1.0 (free air done)
+ax_d_floor_h200_r15
+ax_d_floor_h025_r1
+ax_d_floor_h100_r1
+# Wedge, idle fill only (tools/preemptible.txt): the transient check of the 0.25 D floor case (its two steady
+# meshes disagree), the open-rotor reference, ceiling and downwash second meshes
+ax_d_floor_h025_r15_tr
+ax_d_floor_h025_r1_tr
+ax_o_free_r15
+ax_o_floor_z050_r15
+ax_o_floor_z100_r15
+ax_o_floor_z025_r15
+ax_o_floor_z200_r15
+ax_dw_floor800_r06
+ax_d_ceil_c050_r1
+ax_d_ceil_c100_r1
+ax_dw_free_r06
+ax_o_free_r1
+ax_o_floor_z050_r1
+ax_o_floor_z100_r1
+ax_o_floor_z025_r1
+ax_o_floor_z200_r1
+# Not run (lead, 22 Nov: second mesh only at h/D 0.25, 1.0 and free air): ax_d_floor_h050_r1, ax_d_floor_h200_r1

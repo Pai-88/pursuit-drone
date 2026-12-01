@@ -1,0 +1,364 @@
+PURSUIT-1 carrier release e, item 4: UART ground bounce through the BAT- lead at 24 A (design calculation)
+* Run from sim/electrical/carrier: ngspice -b rev_e_c10_uart.cir
+* Burst to the one 24 A limit at a 3.60 V cell, 96 kHz, two packs, as c7, with the factory lead split into its two
+* conductors (net/rev_e_path_split.inc). Throttle steps at 0.5 ms over 0.5 ms; every reading is taken from 2.5 to 4 ms.
+* Each UART line is held low and held high on its own copy of the J3 wire, so the receiver's worst level is read
+* directly against its threshold. Fractions are the share of the 1.5 ms window a receiver spends past its threshold.
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70
+.param ih=8.7 ib=24 tstep=0.5m tramp=0.5m tlen=20m ksp=1e-6 ksn=1e-6 kpn=0.5 rgw=1e9 rmd=1e9
+.include net/rev_e_path_split.inc
+.include net/rev_e_esc_pwm.inc
+.include net/rev_e_uart.inc
+* indicator nodes: 1 while a receiver sits on the wrong side of its threshold (spec values in net/rev_e_uart.inc)
+Blk    lk    0     V = V(vbat) - V(pad)
+Rlk1   lk    0     1e6
+Botla  otla  0     V = u(V(xtla) - 0.825)
+Rotla  otla  0     1e6
+Botha  otha  0     V = u(2.475 - V(xtha))
+Rotha  otha  0     1e6
+Botlb  otlb  0     V = u(V(xtlb) - 0.825)
+Rotlb  otlb  0     1e6
+Bothb  othb  0     V = u(2.475 - V(xthb))
+Rothb  othb  0     1e6
+Bosrl  osrl  0     V = u(V(vsrl) - 0.99)
+Rosrl  osrl  0     1e6
+Bosrh  osrh  0     V = u(2.31 - V(vsrh))
+Rosrh  osrh  0     1e6
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+* case 1: release d: clocks locked, J3 wires away from the lead
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 1: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 2: clocks drifting, J3 wires away from the lead
+alterparam stg = 1
+alterparam fk1 = 1.007
+alterparam fk2 = 0.993
+alterparam fk3 = 1.013
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 2: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 3: clocks locked, J3 wires laid along BAT+ (est k 0.6 / 0.4)
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = 24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 3: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 4: clocks locked, J3 wires laid along BAT- (est k 0.4 / 0.6)
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = 24
+alterparam ksp = 0.4
+alterparam ksn = 0.6
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 4: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 5: clocks locked, braking 24 A
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = -24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 5: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 6: clocks locked, J3 pin 1 wired to a Matrix ground pad
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam kpn = 0.5
+alterparam rgw = 0.1013
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 6: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 7: clocks locked, lead pair bonded tight (est k 0.7, loop 9 nH)
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam kpn = 0.7
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 7: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 8: clocks locked, 220 uF polymer across the Matrix BAT pads (item 2 candidate)
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = 24
+alterparam ksp = 1e-06
+alterparam ksn = 1e-06
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 0.01
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 8: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+* case 9: clocks locked, braking 24 A, J3 wires laid along BAT+
+alterparam stg = 0
+alterparam fk1 = 1
+alterparam fk2 = 1
+alterparam fk3 = 1
+alterparam ib = -24
+alterparam ksp = 0.6
+alterparam ksn = 0.4
+alterparam kpn = 0.5
+alterparam rgw = 1000000000.0
+alterparam rmd = 1000000000.0
+reset
+tran 20n 4m 0 20n
+  meas tran gbmax max v(mgnd) from=2.5m to=4m
+  meas tran gbmin min v(mgnd) from=2.5m to=4m
+  meas tran lkmax max v(lk) from=2.5m to=4m
+  meas tran xla max v(xtla) from=2.5m to=4m
+  meas tran xlb max v(xtlb) from=2.5m to=4m
+  meas tran xlc max v(xtlc) from=2.5m to=4m
+  meas tran xld max v(xtld) from=2.5m to=4m
+  meas tran xha min v(xtha) from=2.5m to=4m
+  meas tran xhb min v(xthb) from=2.5m to=4m
+  meas tran xhc min v(xthc) from=2.5m to=4m
+  meas tran xhd min v(xthd) from=2.5m to=4m
+  meas tran srl max v(vsrl) from=2.5m to=4m
+  meas tran srh min v(vsrh) from=2.5m to=4m
+  meas tran fxla avg v(otla) from=2.5m to=4m
+  meas tran fxha avg v(otha) from=2.5m to=4m
+  meas tran fxlb avg v(otlb) from=2.5m to=4m
+  meas tran fxhb avg v(othb) from=2.5m to=4m
+  meas tran fsrl avg v(osrl) from=2.5m to=4m
+  meas tran fsrh avg v(osrh) from=2.5m to=4m
+  meas tran gwavg avg i(Vigw) from=2.5m to=4m
+  meas tran gwrms rms i(Vigw) from=2.5m to=4m
+  meas tran gwmax max i(Vigw) from=2.5m to=4m
+  meas tran gwmin min i(Vigw) from=2.5m to=4m
+  echo "result: uart case 9: gbmax $&gbmax gbmin $&gbmin lkmax $&lkmax xla $&xla xlb $&xlb xlc $&xlc xld $&xld xha $&xha xhb $&xhb xhc $&xhc xhd $&xhd srl $&srl srh $&srh fxla $&fxla fxha $&fxha fxlb $&fxlb fxhb $&fxhb fsrl $&fsrl fsrh $&fsrh gwavg $&gwavg gwrms $&gwrms gwmax $&gwmax gwmin $&gwmin"
+.endc
+.end

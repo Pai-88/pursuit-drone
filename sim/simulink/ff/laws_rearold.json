@@ -1,0 +1,44 @@
+{
+"old_I": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 1,
+"rmode": 0,
+"rear_need": 1.0
+},
+"old_N": {
+"law": "vff",
+"clamp": 12,
+"nocap": 0,
+"est": 1,
+"qp": 3,
+"tau": 0,
+"tau_dn": 0,
+"kp": 15,
+"kd": 15,
+"lead": 0,
+"kf": 0.4,
+"bias": -0.2,
+"rear": 0,
+"rmode": 0,
+"rear_need": 1.0
+},
+"oldc_I": {
+"law": "cur",
+"clamp": 12,
+"nocap": 0,
+"rear": 1,
+"rmode": 0,
+"rear_need": 1.0
+}
+}

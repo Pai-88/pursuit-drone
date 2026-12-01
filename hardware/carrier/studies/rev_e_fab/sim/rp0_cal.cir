@@ -1,0 +1,20 @@
+PURSUIT-1 carrier rev e study rp0: VDMOS fit for DOY150N02 against its datasheet maxima (design calculation)
+.param kpq=1059 rdq=0.3725m
+.include rp_models.inc
+Id  0  d  20
+M1  d  g  0  QN
+Vg  g  0  4.5
+.control
+set noaskquit
+dc Vg 2.0 5.0 0.05
+meas dc vd25 find v(d) at=2.5
+meas dc vd30 find v(d) at=3.0
+meas dc vd33 find v(d) at=3.3
+meas dc vd45 find v(d) at=4.5
+let r25 = vd25/20*1000
+let r30 = vd30/20*1000
+let r33 = vd33/20*1000
+let r45 = vd45/20*1000
+echo "result: rp0 mOhm at 20 A: vgs 2.5 $&r25, 3.0 $&r30, 3.3 $&r33, 4.5 $&r45"
+.endc
+.end

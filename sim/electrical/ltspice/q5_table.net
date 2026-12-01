@@ -1,0 +1,6 @@
+* PURSUIT-1 q5_table: the KiCad netlist of sheet 5, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q5_battery_path.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.dc V2 list 7 8.4 24
+.step V1 list 4.1 3.7 3.4
+.end

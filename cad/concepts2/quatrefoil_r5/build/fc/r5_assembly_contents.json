@@ -1,0 +1,30 @@
+{
+ "kept": [
+  "asm_matrix",
+  "asm_pack_front",
+  "asm_pack_rear",
+  "asm_xiao",
+  "asm_maixcam",
+  "asm_camera",
+  "asm_flow",
+  "asm_motor_1",
+  "asm_motor_2",
+  "asm_motor_3",
+  "asm_motor_4",
+  "asm_plug_J6",
+  "asm_plug_J5",
+  "asm_plug_J3",
+  "asm_elrs_coax",
+  "asm_elrs_wire",
+  "cap",
+  "adapter",
+  "tail_pin",
+  "xiao_retainer"
+ ],
+ "dropped": [
+  "asm_range",
+  "asm_range_lead"
+ ],
+ "carrier_bodies": 21,
+ "bodies": 52
+}

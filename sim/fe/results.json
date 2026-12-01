@@ -1,0 +1,3224 @@
+{
+ "study": "PURSUIT-1 printed frame v3.4 and canopy latch tab: linear static and modal finite-element analysis",
+ "date": "2026-11-21",
+ "status": "Prediction only. Nothing is built or measured.",
+ "tools": {
+  "gmsh": "4.15.0",
+  "calculix": "2.23 (SPOOLES, ARPACK), bundled with FreeCAD",
+  "pictures": "MATLAB R2026a, plot_fe.m"
+ },
+ "units": "mm, N, MPa, Hz, g",
+ "material": {
+  "E_MPa": 3000.0,
+  "poisson": 0.35,
+  "density_g_cm3": 1.24,
+  "note": "Assumed values for PLA, isotropic and linear elastic. A printed part is anisotropic (weaker and less stiff across layers and between lines); every result here carries that assumption."
+ },
+ "geometry": {
+  "frame_step": "cad/frame_b/out/frame_only.step",
+  "frame_step_sha256_16": "24f0fddf38c8c5a2",
+  "frame_version_checks_json": "3.4",
+  "frame_mass_g_cad": 23.56,
+  "canopy_step": "cad/frame_b/out/canopy.step",
+  "canopy_step_sha256_16": "0862a6fe0502f2f0",
+  "tip_gap_nominal_mm": 0.85,
+  "tip_gap_worst_case_mm": 0.307
+ },
+ "meshes": {
+  "main": {
+   "mesh": "main",
+   "size_mm": [
+    0.3,
+    1.2
+   ],
+   "nodes": 366420,
+   "corner_nodes": 61891,
+   "elements_C3D10": 181081,
+   "boundary_faces": 122890,
+   "volumes_in_step": 1,
+   "volume_mm3": 19006.7,
+   "mass_g": 23.568,
+   "mass_g_cad_checks_json": 23.56,
+   "min_element_volume_mm3": 1.5159840738949739e-06,
+   "quality_min": 0.0003,
+   "quality_p01": 0.002,
+   "quality_mean": 0.52,
+   "mean_edge_mm": 1.126,
+   "bbox_mm": [
+    [
+     -69.849,
+     -69.854,
+     -0.0
+    ],
+    [
+     69.855,
+     69.854,
+     20.5
+    ]
+   ]
+  },
+  "coarse": {
+   "mesh": "coarse",
+   "size_mm": [
+    0.5,
+    1.8
+   ],
+   "nodes": 220415,
+   "corner_nodes": 37509,
+   "elements_C3D10": 107717,
+   "boundary_faces": 75136,
+   "volumes_in_step": 1,
+   "volume_mm3": 19004.32,
+   "mass_g": 23.565,
+   "mass_g_cad_checks_json": 23.56,
+   "min_element_volume_mm3": 2.053617782311815e-06,
+   "quality_min": 0.0001,
+   "quality_p01": 0.001,
+   "quality_mean": 0.46,
+   "mean_edge_mm": 1.422,
+   "bbox_mm": [
+    [
+     -69.855,
+     -69.855,
+     -0.0
+    ],
+    [
+     69.855,
+     69.855,
+     20.5
+    ]
+   ]
+  }
+ },
+ "cases": {
+  "1_thrust": {
+   "load": "1.05 N in +z on each of the four motor seats (4.2 N in total); each seat (pod top face inside r 6.75 mm) is rigid with a reference node on the motor axis",
+   "main": {
+    "restraint": "saddle seats",
+    "applied_N": [
+     0.0,
+     0.0,
+     4.2
+    ],
+    "reaction_N": [
+     0.0,
+     -0.0,
+     -4.2
+    ],
+    "equilibrium_residual_N": 1.53e-09,
+    "max_displacement_mm": 0.8295,
+    "max_displacement_at_mm": [
+     -64.89,
+     -56.69,
+     14.7
+    ],
+    "hub1_uz_mm": 0.4201,
+    "hub_uz_mm_all": [
+     0.4201,
+     0.4195,
+     0.4251,
+     0.4073
+    ],
+    "hub1_tilt_deg": 0.8192,
+    "load_point_displacement_mm": 0.418,
+    "P99.9_von_mises_MPa": 3.93,
+    "P99.9_max_principal_MPa": 3.54,
+    "P99.9v_von_mises_MPa": 3.98,
+    "P99.9v_max_principal_MPa": 3.88,
+    "peak_node_von_mises_MPa": 7.5,
+    "peak_node_max_principal_MPa": 7.0,
+    "peak_node_at_mm": [
+     13.57,
+     -35.91,
+     6.05
+    ],
+    "peak_node_region": "cell end stops",
+    "peak_node_max_principal_at_mm": [
+     14.4,
+     -36.07,
+     5.91
+    ],
+    "peak_node_max_principal_region": "guard wall",
+    "where_above_P99.9": {
+     "guard wall": {
+      "share_pct": 55.9,
+      "nodes_per_arm_1_to_4": [
+       54,
+       50,
+       50,
+       51
+      ],
+      "max_MPa": 6.77
+     },
+     "cell end stops": {
+      "share_pct": 22.3,
+      "nodes_per_arm_1_to_4": [
+       20,
+       21,
+       21,
+       20
+      ],
+      "max_MPa": 7.51
+     },
+     "core plate": {
+      "share_pct": 12.5,
+      "nodes_per_arm_1_to_4": [
+       12,
+       14,
+       13,
+       7
+      ],
+      "max_MPa": 5.26
+     },
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 6.3,
+      "nodes_per_arm_1_to_4": [
+       4,
+       4,
+       7,
+       8
+      ],
+      "max_MPa": 7.21
+     },
+     "arm web and rib": {
+      "share_pct": 2.2,
+      "nodes_per_arm_1_to_4": [
+       2,
+       2,
+       2,
+       2
+      ],
+      "max_MPa": 4.56
+     },
+     "pod and spoke roots": {
+      "share_pct": 0.5,
+      "nodes_per_arm_1_to_4": [
+       0,
+       1,
+       0,
+       1
+      ],
+      "max_MPa": 4.19
+     },
+     "guard flange and web junction": {
+      "share_pct": 0.3,
+      "nodes_per_arm_1_to_4": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 4.12
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 4.56,
+     "cell end stops": 7.51,
+     "core plate": 5.26,
+     "guard flange and web junction": 4.12,
+     "guard lip": 1.11,
+     "guard wall": 6.77,
+     "pod and spoke roots": 4.19,
+     "saddles, latch arms, standoffs, cheeks": 7.21,
+     "spokes and keel": 3.76
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 4.66,
+     "cell end stops": 3.08,
+     "core plate": 4.71,
+     "guard flange and web junction": 4.17,
+     "guard lip": 1.09,
+     "guard wall": 7.0,
+     "pod and spoke roots": 6.39,
+     "saddles, latch arms, standoffs, cheeks": 3.85,
+     "spokes and keel": 4.55
+    },
+    "tip_gap_closing_mm_at_this_load_per_motor": [
+     0.0459,
+     0.0453,
+     0.0457,
+     0.0454
+    ],
+    "plot": {
+     "stress_panel": {
+      "view_az_el": [
+       225.0,
+       35.264
+      ],
+      "peak_shown": true,
+      "hot_nodes_shown": 65,
+      "hot_nodes_tested": 150,
+      "peak_at_mm": [
+       13.57,
+       -35.91,
+       6.05
+      ]
+     },
+     "displacement_panel": {
+      "view_az_el": [
+       225.0,
+       35.264
+      ],
+      "peak_shown": true,
+      "hot_nodes_shown": 141,
+      "hot_nodes_tested": 150,
+      "peak_at_mm": [
+       -64.89,
+       -56.69,
+       14.7
+      ]
+     },
+     "deformation_scale": 10,
+     "von_mises_colour_cap_MPa": 3.927453142179013
+    }
+   },
+   "one_motor_only": {
+    "restraint": "saddle seats",
+    "applied_N": [
+     0.0,
+     0.0,
+     1.05
+    ],
+    "reaction_N": [
+     0.0,
+     -0.0,
+     -1.05
+    ],
+    "equilibrium_residual_N": 9.59e-10,
+    "max_displacement_mm": 0.9044,
+    "max_displacement_at_mm": [
+     65.21,
+     56.18,
+     14.7
+    ],
+    "hub1_uz_mm": 0.4599,
+    "hub_uz_mm_all": [
+     0.4599,
+     -0.0548,
+     0.0024,
+     0.0127
+    ],
+    "hub1_tilt_deg": 0.9086,
+    "load_point_displacement_mm": 0.4599,
+    "P99.9_von_mises_MPa": 3.07,
+    "P99.9_max_principal_MPa": 2.46,
+    "P99.9v_von_mises_MPa": 3.4,
+    "P99.9v_max_principal_MPa": 3.07,
+    "peak_node_von_mises_MPa": 6.9,
+    "peak_node_max_principal_MPa": 5.2,
+    "peak_node_at_mm": [
+     21.16,
+     20.74,
+     3.8
+    ],
+    "peak_node_region": "guard wall",
+    "peak_node_max_principal_at_mm": [
+     23.5,
+     22.57,
+     0.0
+    ],
+    "peak_node_max_principal_region": "spokes and keel",
+    "where_above_P99.9": {
+     "core plate": {
+      "share_pct": 39.2,
+      "nodes_per_arm_1_to_4": [
+       144,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 4.72
+     },
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 30.2,
+      "nodes_per_arm_1_to_4": [
+       111,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 6.94
+     },
+     "guard wall": {
+      "share_pct": 15.8,
+      "nodes_per_arm_1_to_4": [
+       58,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 6.94
+     },
+     "guard flange and web junction": {
+      "share_pct": 5.4,
+      "nodes_per_arm_1_to_4": [
+       20,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 4.58
+     },
+     "cell end stops": {
+      "share_pct": 3.5,
+      "nodes_per_arm_1_to_4": [
+       13,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 4.48
+     },
+     "arm web and rib": {
+      "share_pct": 3.0,
+      "nodes_per_arm_1_to_4": [
+       11,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 4.87
+     },
+     "spokes and keel": {
+      "share_pct": 2.2,
+      "nodes_per_arm_1_to_4": [
+       8,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 4.33
+     },
+     "pod and spoke roots": {
+      "share_pct": 0.5,
+      "nodes_per_arm_1_to_4": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 3.1
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 4.87,
+     "cell end stops": 4.48,
+     "core plate": 4.72,
+     "guard flange and web junction": 4.58,
+     "guard lip": 0.72,
+     "guard wall": 6.94,
+     "pod and spoke roots": 3.1,
+     "saddles, latch arms, standoffs, cheeks": 6.94,
+     "spokes and keel": 4.33
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 4.97,
+     "cell end stops": 2.09,
+     "core plate": 5.12,
+     "guard flange and web junction": 4.63,
+     "guard lip": 0.7,
+     "guard wall": 4.2,
+     "pod and spoke roots": 3.41,
+     "saddles, latch arms, standoffs, cheeks": 1.94,
+     "spokes and keel": 5.21
+    },
+    "tip_gap_closing_mm_at_this_load_per_motor": [
+     0.0396,
+     0.0084,
+     0.0002,
+     0.0005
+    ]
+   },
+   "held_at_standoff_tops_instead": {
+    "restraint": "standoff tops",
+    "applied_N": [
+     0.0,
+     0.0,
+     4.2
+    ],
+    "reaction_N": [
+     0.0,
+     0.0,
+     -4.2
+    ],
+    "equilibrium_residual_N": 1.05e-09,
+    "max_displacement_mm": 0.6054,
+    "max_displacement_at_mm": [
+     -61.92,
+     -60.44,
+     14.7
+    ],
+    "hub1_uz_mm": 0.2922,
+    "hub_uz_mm_all": [
+     0.2922,
+     0.2914,
+     0.294,
+     0.2773
+    ],
+    "hub1_tilt_deg": 0.6617,
+    "load_point_displacement_mm": 0.2887,
+    "P99.9_von_mises_MPa": 4.34,
+    "P99.9_max_principal_MPa": 2.68,
+    "P99.9v_von_mises_MPa": 4.38,
+    "P99.9v_max_principal_MPa": 2.39,
+    "peak_node_von_mises_MPa": 9.2,
+    "peak_node_max_principal_MPa": 5.4,
+    "peak_node_at_mm": [
+     15.02,
+     -14.53,
+     3.8
+    ],
+    "peak_node_region": "saddles, latch arms, standoffs, cheeks",
+    "peak_node_max_principal_at_mm": [
+     38.42,
+     -47.33,
+     1.6
+    ],
+    "peak_node_max_principal_region": "pod and spoke roots",
+    "where_above_P99.9": {
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 70.6,
+      "nodes_per_arm_1_to_4": [
+       67,
+       65,
+       68,
+       59
+      ],
+      "max_MPa": 9.24
+     },
+     "guard wall": {
+      "share_pct": 26.2,
+      "nodes_per_arm_1_to_4": [
+       26,
+       24,
+       26,
+       20
+      ],
+      "max_MPa": 6.92
+     },
+     "cell end stops": {
+      "share_pct": 1.6,
+      "nodes_per_arm_1_to_4": [
+       2,
+       2,
+       0,
+       2
+      ],
+      "max_MPa": 4.92
+     },
+     "guard flange and web junction": {
+      "share_pct": 0.8,
+      "nodes_per_arm_1_to_4": [
+       1,
+       1,
+       1,
+       0
+      ],
+      "max_MPa": 4.74
+     },
+     "spokes and keel": {
+      "share_pct": 0.5,
+      "nodes_per_arm_1_to_4": [
+       1,
+       0,
+       1,
+       0
+      ],
+      "max_MPa": 4.44
+     },
+     "pod and spoke roots": {
+      "share_pct": 0.3,
+      "nodes_per_arm_1_to_4": [
+       0,
+       1,
+       0,
+       0
+      ],
+      "max_MPa": 5.28
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 2.39,
+     "cell end stops": 4.92,
+     "core plate": 2.11,
+     "guard flange and web junction": 4.74,
+     "guard lip": 0.71,
+     "guard wall": 6.92,
+     "pod and spoke roots": 5.28,
+     "saddles, latch arms, standoffs, cheeks": 9.24,
+     "spokes and keel": 4.44
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 2.48,
+     "cell end stops": 1.98,
+     "core plate": 2.44,
+     "guard flange and web junction": 4.78,
+     "guard lip": 0.69,
+     "guard wall": 4.57,
+     "pod and spoke roots": 5.45,
+     "saddles, latch arms, standoffs, cheeks": 1.85,
+     "spokes and keel": 5.32
+    },
+    "tip_gap_closing_mm_at_this_load_per_motor": [
+     0.0386,
+     0.0375,
+     0.0388,
+     0.0377
+    ]
+   }
+  },
+  "2_landing": {
+   "load": "10 N in +z as a uniform traction on the underside ring that foot 1 bears on (r 1.1 to 2.0 mm round the pin hole at x 21.2, y 21.2)",
+   "main": {
+    "restraint": "saddle seats",
+    "applied_N": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "reaction_N": [
+     0.0,
+     -0.0,
+     -10.0
+    ],
+    "equilibrium_residual_N": 1.56e-09,
+    "max_displacement_mm": 1.6278,
+    "max_displacement_at_mm": [
+     69.63,
+     43.89,
+     14.7
+    ],
+    "hub1_uz_mm": 0.8812,
+    "hub_uz_mm_all": [
+     0.8812,
+     -0.1461,
+     -0.0044,
+     0.0281
+    ],
+    "hub1_tilt_deg": 1.3622,
+    "load_point_displacement_mm": 0.3124,
+    "P99.9_von_mises_MPa": 7.9,
+    "P99.9_max_principal_MPa": 6.23,
+    "P99.9v_von_mises_MPa": 10.33,
+    "P99.9v_max_principal_MPa": 9.98,
+    "peak_node_von_mises_MPa": 22.2,
+    "peak_node_max_principal_MPa": 18.2,
+    "peak_node_at_mm": [
+     9.5,
+     20.15,
+     1.98
+    ],
+    "peak_node_region": "saddles, latch arms, standoffs, cheeks",
+    "peak_node_max_principal_at_mm": [
+     9.45,
+     19.63,
+     0.0
+    ],
+    "peak_node_max_principal_region": "core plate",
+    "where_above_P99.9": {
+     "core plate": {
+      "share_pct": 83.9,
+      "nodes_per_arm_1_to_4": [
+       308,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 16.41
+     },
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 8.4,
+      "nodes_per_arm_1_to_4": [
+       31,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 22.2
+     },
+     "guard wall": {
+      "share_pct": 2.7,
+      "nodes_per_arm_1_to_4": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 9.67
+     },
+     "cell end stops": {
+      "share_pct": 2.7,
+      "nodes_per_arm_1_to_4": [
+       10,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 10.77
+     },
+     "arm web and rib": {
+      "share_pct": 2.2,
+      "nodes_per_arm_1_to_4": [
+       8,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 14.13
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 14.13,
+     "cell end stops": 10.77,
+     "core plate": 16.41,
+     "guard flange and web junction": 7.66,
+     "guard lip": 1.77,
+     "guard wall": 9.67,
+     "pod and spoke roots": 3.36,
+     "saddles, latch arms, standoffs, cheeks": 22.2,
+     "spokes and keel": 2.69
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 14.49,
+     "cell end stops": 5.03,
+     "core plate": 18.23,
+     "guard flange and web junction": 7.63,
+     "guard lip": 1.79,
+     "guard wall": 9.87,
+     "pod and spoke roots": 4.98,
+     "saddles, latch arms, standoffs, cheeks": 5.22,
+     "spokes and keel": 2.53
+    },
+    "stiffness_N_per_mm": 32.0064,
+    "foot_uz_mm": 0.3124,
+    "quarter_hot_count": {
+     "nodes_counted": 366,
+     "von_mises_MPa": [
+      7.92,
+      1.95,
+      0.45,
+      1.98
+     ],
+     "max_principal_MPa": [
+      6.25,
+      1.46,
+      0.39,
+      1.42
+     ],
+     "meaning": "stress at the n-th hottest node inside each quarter of the frame (nearest motor), n = 0.1 % of all mesh nodes: the P99.9 node count of case 2 applied round each foot"
+    },
+    "load_centroid": [
+     21.162386669644597,
+     21.19542101675075,
+     0.0
+    ],
+    "load_area_mm2": 9.217040842985096,
+    "plot": {
+     "stress_panel": {
+      "view_az_el": [
+       135.0,
+       -35.264
+      ],
+      "peak_shown": false,
+      "hot_nodes_shown": 91,
+      "hot_nodes_tested": 150,
+      "peak_at_mm": [
+       9.5,
+       20.15,
+       1.98
+      ]
+     },
+     "displacement_panel": {
+      "view_az_el": [
+       135.0,
+       -35.264
+      ],
+      "peak_shown": true,
+      "hot_nodes_shown": 94,
+      "hot_nodes_tested": 150,
+      "peak_at_mm": [
+       69.63,
+       43.89,
+       14.7
+      ]
+     },
+     "deformation_scale": 5,
+     "von_mises_colour_cap_MPa": 7.902488804968507
+    }
+   },
+   "four_feet_at_once": {
+    "restraint": "saddle seats",
+    "applied_N": [
+     0.0,
+     0.0,
+     40.0
+    ],
+    "reaction_N": [
+     0.0,
+     -0.0,
+     -40.0
+    ],
+    "equilibrium_residual_N": 2.74e-09,
+    "max_displacement_mm": 1.4788,
+    "max_displacement_at_mm": [
+     -69.69,
+     -37.32,
+     14.7
+    ],
+    "hub1_uz_mm": 0.7626,
+    "hub_uz_mm_all": [
+     0.7626,
+     0.7636,
+     0.7661,
+     0.7397
+    ],
+    "hub1_tilt_deg": 1.2835,
+    "load_point_displacement_mm": 0.2944,
+    "P99.9_von_mises_MPa": 11.75,
+    "P99.9_max_principal_MPa": 11.41,
+    "P99.9v_von_mises_MPa": 13.34,
+    "P99.9v_max_principal_MPa": 13.47,
+    "peak_node_von_mises_MPa": 21.5,
+    "peak_node_max_principal_MPa": 18.0,
+    "peak_node_at_mm": [
+     -9.5,
+     -20.15,
+     1.98
+    ],
+    "peak_node_region": "saddles, latch arms, standoffs, cheeks",
+    "peak_node_max_principal_at_mm": [
+     -9.87,
+     -19.62,
+     0.0
+    ],
+    "peak_node_max_principal_region": "core plate",
+    "where_above_P99.9": {
+     "core plate": {
+      "share_pct": 57.5,
+      "nodes_per_arm_1_to_4": [
+       56,
+       62,
+       54,
+       39
+      ],
+      "max_MPa": 18.21
+     },
+     "guard wall": {
+      "share_pct": 16.6,
+      "nodes_per_arm_1_to_4": [
+       14,
+       17,
+       15,
+       15
+      ],
+      "max_MPa": 15.85
+     },
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 12.5,
+      "nodes_per_arm_1_to_4": [
+       11,
+       10,
+       11,
+       14
+      ],
+      "max_MPa": 21.46
+     },
+     "cell end stops": {
+      "share_pct": 12.0,
+      "nodes_per_arm_1_to_4": [
+       10,
+       13,
+       10,
+       11
+      ],
+      "max_MPa": 17.81
+     },
+     "arm web and rib": {
+      "share_pct": 1.4,
+      "nodes_per_arm_1_to_4": [
+       1,
+       1,
+       1,
+       2
+      ],
+      "max_MPa": 13.87
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 13.87,
+     "cell end stops": 17.81,
+     "core plate": 18.21,
+     "guard flange and web junction": 11.21,
+     "guard lip": 2.93,
+     "guard wall": 15.85,
+     "pod and spoke roots": 9.68,
+     "saddles, latch arms, standoffs, cheeks": 21.46,
+     "spokes and keel": 5.19
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 14.19,
+     "cell end stops": 7.61,
+     "core plate": 17.96,
+     "guard flange and web junction": 11.39,
+     "guard lip": 2.92,
+     "guard wall": 16.59,
+     "pod and spoke roots": 15.16,
+     "saddles, latch arms, standoffs, cheeks": 7.45,
+     "spokes and keel": 2.64
+    },
+    "stiffness_N_per_mm_per_foot": 33.9698,
+    "foot_uz_mm": 0.2944,
+    "load_per_foot_N": 10.0,
+    "foot_uz_mm_each": [
+     0.2951,
+     0.2982,
+     0.2949,
+     0.2894
+    ],
+    "quarter_hot_count": {
+     "nodes_counted": 366,
+     "von_mises_MPa": [
+      8.4,
+      8.43,
+      8.32,
+      8.15
+     ],
+     "max_principal_MPa": [
+      6.61,
+      6.67,
+      6.47,
+      6.52
+     ],
+     "meaning": "stress at the n-th hottest node inside each quarter of the frame (nearest motor), n = 0.1 % of all mesh nodes: the P99.9 node count of case 2 applied round each foot"
+    },
+    "load_area_mm2": 36.38776446126129
+   },
+   "four_feet_load": "10 N in +z on each of the four foot rings at once (40 N), a flat landing; saddle seats held"
+  },
+  "3_squeeze": {
+   "load": "10 N as a uniform traction on a 5 mm x 1.1 mm patch of the outer wall of guard 1 centred on the prop plane (z 11.6), pointing at the guard axis; azimuth measured from the outboard point on the diagonal. At azimuth 45 the patch covers the v3.4 seam boss (3.4 mm wide, 0.25 mm proud) and the wall either side of it",
+   "main": {
+    "restraint": "saddle seats",
+    "applied_N": [
+     -7.0711,
+     -7.0711,
+     -0.0
+    ],
+    "reaction_N": [
+     7.071068,
+     7.071068,
+     0.0
+    ],
+    "equilibrium_residual_N": 2.66e-07,
+    "max_displacement_mm": 3.8854,
+    "max_displacement_at_mm": [
+     62.29,
+     59.96,
+     14.84
+    ],
+    "hub1_uz_mm": 1.4113,
+    "hub_uz_mm_all": [
+     1.4113,
+     -0.2168,
+     0.0395,
+     0.045
+    ],
+    "hub1_tilt_deg": 3.7221,
+    "load_point_displacement_mm": 1.5439,
+    "P99.9_von_mises_MPa": 17.49,
+    "P99.9_max_principal_MPa": 14.97,
+    "P99.9v_von_mises_MPa": 14.8,
+    "P99.9v_max_principal_MPa": 14.19,
+    "peak_node_von_mises_MPa": 30.4,
+    "peak_node_max_principal_MPa": 49.6,
+    "peak_node_at_mm": [
+     35.61,
+     35.19,
+     1.6
+    ],
+    "peak_node_region": "pod and spoke roots",
+    "peak_node_max_principal_at_mm": [
+     65.58,
+     33.2,
+     4.02
+    ],
+    "peak_node_max_principal_region": "guard wall",
+    "where_above_P99.9": {
+     "guard lip": {
+      "share_pct": 48.8,
+      "nodes_per_arm_1_to_4": [
+       179,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 20.43
+     },
+     "pod and spoke roots": {
+      "share_pct": 19.6,
+      "nodes_per_arm_1_to_4": [
+       72,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 30.36
+     },
+     "guard wall": {
+      "share_pct": 16.1,
+      "nodes_per_arm_1_to_4": [
+       59,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 29.99
+     },
+     "spokes and keel": {
+      "share_pct": 10.4,
+      "nodes_per_arm_1_to_4": [
+       38,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 22.89
+     },
+     "guard flange and web junction": {
+      "share_pct": 3.3,
+      "nodes_per_arm_1_to_4": [
+       12,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 25.91
+     },
+     "cell end stops": {
+      "share_pct": 1.4,
+      "nodes_per_arm_1_to_4": [
+       5,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 27.33
+     },
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 0.5,
+      "nodes_per_arm_1_to_4": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 18.28
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 12.16,
+     "cell end stops": 27.33,
+     "core plate": 11.97,
+     "guard flange and web junction": 25.91,
+     "guard lip": 20.43,
+     "guard wall": 29.99,
+     "pod and spoke roots": 30.36,
+     "saddles, latch arms, standoffs, cheeks": 18.28,
+     "spokes and keel": 22.89
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 12.33,
+     "cell end stops": 13.98,
+     "core plate": 11.99,
+     "guard flange and web junction": 17.95,
+     "guard lip": 17.47,
+     "guard wall": 49.55,
+     "pod and spoke roots": 28.22,
+     "saddles, latch arms, standoffs, cheeks": 7.94,
+     "spokes and keel": 25.14
+    },
+    "stiffness_N_per_mm": 6.477,
+    "gap_closing_mm_per_N": 0.08739,
+    "gap_closing_at_azimuth_deg": -1.3,
+    "gap_closing_mm_per_N_earlier_measure": 0.15844,
+    "strike_force_N_nominal_gap": 9.73,
+    "strike_force_N_worst_gap": 3.51,
+    "P99.9_max_principal_MPa_at_strike": {
+     "nominal": 14.56,
+     "worst": 5.26
+    },
+    "azimuth_deg": 0.0,
+    "load_centroid": [
+     59.450984710028486,
+     59.41950014175576,
+     11.645351217096078
+    ],
+    "load_area_mm2": 4.574052349292209,
+    "plot": {
+     "stress_panel": {
+      "view_az_el": [
+       135.0,
+       35.264
+      ],
+      "peak_shown": true,
+      "hot_nodes_shown": 58,
+      "hot_nodes_tested": 150,
+      "peak_at_mm": [
+       35.61,
+       35.19,
+       1.6
+      ]
+     },
+     "displacement_panel": {
+      "view_az_el": [
+       135.0,
+       35.264
+      ],
+      "peak_shown": true,
+      "hot_nodes_shown": 150,
+      "hot_nodes_tested": 150,
+      "peak_at_mm": [
+       62.29,
+       59.96,
+       14.84
+      ]
+     },
+     "deformation_scale": 2,
+     "von_mises_colour_cap_MPa": 17.48771446338561
+    }
+   },
+   "held_at_standoff_tops_instead": {
+    "restraint": "standoff tops",
+    "applied_N": [
+     -7.0711,
+     -7.0711,
+     -0.0
+    ],
+    "reaction_N": [
+     7.071068,
+     7.071068,
+     0.0
+    ],
+    "equilibrium_residual_N": 2.66e-07,
+    "max_displacement_mm": 3.3843,
+    "max_displacement_at_mm": [
+     61.47,
+     60.84,
+     14.84
+    ],
+    "hub1_uz_mm": 1.1198,
+    "hub_uz_mm_all": [
+     1.1198,
+     -0.1063,
+     -0.0036,
+     0.0003
+    ],
+    "hub1_tilt_deg": 3.3136,
+    "load_point_displacement_mm": 1.4547,
+    "P99.9_von_mises_MPa": 17.55,
+    "P99.9_max_principal_MPa": 15.03,
+    "P99.9v_von_mises_MPa": 14.87,
+    "P99.9v_max_principal_MPa": 14.19,
+    "peak_node_von_mises_MPa": 31.1,
+    "peak_node_max_principal_MPa": 50.7,
+    "peak_node_at_mm": [
+     35.61,
+     35.19,
+     1.6
+    ],
+    "peak_node_region": "pod and spoke roots",
+    "peak_node_max_principal_at_mm": [
+     65.58,
+     33.2,
+     4.02
+    ],
+    "peak_node_max_principal_region": "guard wall",
+    "where_above_P99.9": {
+     "guard lip": {
+      "share_pct": 47.4,
+      "nodes_per_arm_1_to_4": [
+       174,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 20.43
+     },
+     "pod and spoke roots": {
+      "share_pct": 20.2,
+      "nodes_per_arm_1_to_4": [
+       74,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 31.14
+     },
+     "guard wall": {
+      "share_pct": 15.8,
+      "nodes_per_arm_1_to_4": [
+       58,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 30.69
+     },
+     "spokes and keel": {
+      "share_pct": 10.9,
+      "nodes_per_arm_1_to_4": [
+       40,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 23.19
+     },
+     "guard flange and web junction": {
+      "share_pct": 3.3,
+      "nodes_per_arm_1_to_4": [
+       12,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 26.17
+     },
+     "saddles, latch arms, standoffs, cheeks": {
+      "share_pct": 1.6,
+      "nodes_per_arm_1_to_4": [
+       6,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 23.23
+     },
+     "cell end stops": {
+      "share_pct": 0.8,
+      "nodes_per_arm_1_to_4": [
+       3,
+       0,
+       0,
+       0
+      ],
+      "max_MPa": 24.83
+     }
+    },
+    "max_von_mises_by_region_MPa": {
+     "arm web and rib": 11.55,
+     "cell end stops": 24.83,
+     "core plate": 6.9,
+     "guard flange and web junction": 26.17,
+     "guard lip": 20.43,
+     "guard wall": 30.69,
+     "pod and spoke roots": 31.14,
+     "saddles, latch arms, standoffs, cheeks": 23.23,
+     "spokes and keel": 23.19
+    },
+    "max_principal_by_region_MPa": {
+     "arm web and rib": 6.8,
+     "cell end stops": 13.23,
+     "core plate": 6.73,
+     "guard flange and web junction": 18.68,
+     "guard lip": 17.46,
+     "guard wall": 50.66,
+     "pod and spoke roots": 28.61,
+     "saddles, latch arms, standoffs, cheeks": 4.58,
+     "spokes and keel": 25.13
+    },
+    "stiffness_N_per_mm": 6.8744,
+    "gap_closing_mm_per_N": 0.08762,
+    "gap_closing_at_azimuth_deg": -1.3,
+    "gap_closing_mm_per_N_earlier_measure": 0.15077,
+    "strike_force_N_nominal_gap": 9.7,
+    "strike_force_N_worst_gap": 3.5,
+    "P99.9_max_principal_MPa_at_strike": {
+     "nominal": 14.58,
+     "worst": 5.26
+    },
+    "azimuth_deg": 0.0,
+    "load_centroid": [
+     59.450984710028486,
+     59.41950014175576,
+     11.645351217096078
+    ],
+    "load_area_mm2": 4.574052349292209
+   },
+   "azimuth_sweep": {
+    "squeeze": {
+     "azimuth_deg": 0.0,
+     "stiffness_N_per_mm": 6.477,
+     "gap_closing_mm_per_N": 0.08739,
+     "gap_closing_at_azimuth_deg": -1.3,
+     "strike_force_N_nominal_gap": 9.73,
+     "strike_force_N_worst_gap": 3.51,
+     "P99.9_max_principal_MPa": 14.97,
+     "P99.9_von_mises_MPa": 17.49,
+     "peak_node_von_mises_MPa": 30.4,
+     "peak_node_at_mm": [
+      35.61,
+      35.19,
+      1.6
+     ],
+     "peak_node_region": "pod and spoke roots",
+     "peak_node_max_principal_MPa": 49.6,
+     "peak_node_max_principal_region": "guard wall",
+     "load_centroid": [
+      59.450984710028486,
+      59.41950014175576,
+      11.645351217096078
+     ],
+     "load_area_mm2": 4.574052349292209,
+     "pod_and_spoke_roots_max_von_mises_MPa": 30.36
+    },
+    "squeeze_a30": {
+     "azimuth_deg": 30.0,
+     "stiffness_N_per_mm": 5.3325,
+     "gap_closing_mm_per_N": 0.0712,
+     "gap_closing_at_azimuth_deg": 25.3,
+     "strike_force_N_nominal_gap": 11.94,
+     "strike_force_N_worst_gap": 4.31,
+     "P99.9_max_principal_MPa": 16.5,
+     "P99.9_von_mises_MPa": 19.53,
+     "peak_node_von_mises_MPa": 44.2,
+     "peak_node_at_mm": [
+      33.91,
+      35.08,
+      1.6
+     ],
+     "peak_node_region": "pod and spoke roots",
+     "peak_node_max_principal_MPa": 44.9,
+     "peak_node_max_principal_region": "guard wall",
+     "load_centroid": [
+      47.24941983526608,
+      66.44118758072466,
+      11.68798316572115
+     ],
+     "load_area_mm2": 4.9128474192852085,
+     "pod_and_spoke_roots_max_von_mises_MPa": 44.2
+    },
+    "squeeze_a45": {
+     "azimuth_deg": 45.0,
+     "stiffness_N_per_mm": 4.8066,
+     "gap_closing_mm_per_N": 0.07887,
+     "gap_closing_at_azimuth_deg": -139.7,
+     "strike_force_N_nominal_gap": 10.78,
+     "strike_force_N_worst_gap": 3.89,
+     "P99.9_max_principal_MPa": 17.03,
+     "P99.9_von_mises_MPa": 19.91,
+     "peak_node_von_mises_MPa": 49.4,
+     "peak_node_at_mm": [
+      33.91,
+      35.08,
+      1.6
+     ],
+     "peak_node_region": "pod and spoke roots",
+     "peak_node_max_principal_MPa": 43.9,
+     "peak_node_max_principal_region": "spokes and keel",
+     "load_centroid": [
+      40.27518589997714,
+      67.43055661337802,
+      11.645480830312577
+     ],
+     "load_area_mm2": 6.360381344350526,
+     "pod_and_spoke_roots_max_von_mises_MPa": 49.42
+    },
+    "squeeze_a60": {
+     "azimuth_deg": 60.0,
+     "stiffness_N_per_mm": 4.5374,
+     "gap_closing_mm_per_N": 0.08946,
+     "gap_closing_at_azimuth_deg": -135.3,
+     "strike_force_N_nominal_gap": 9.5,
+     "strike_force_N_worst_gap": 3.43,
+     "P99.9_max_principal_MPa": 16.58,
+     "P99.9_von_mises_MPa": 19.39,
+     "peak_node_von_mises_MPa": 47.0,
+     "peak_node_at_mm": [
+      33.91,
+      35.08,
+      1.6
+     ],
+     "peak_node_region": "pod and spoke roots",
+     "peak_node_max_principal_MPa": 45.5,
+     "peak_node_max_principal_region": "spokes and keel",
+     "load_centroid": [
+      33.28893434111093,
+      66.42113946652995,
+      11.658458157774124
+     ],
+     "load_area_mm2": 5.360449522137215,
+     "pod_and_spoke_roots_max_von_mises_MPa": 47.0
+    },
+    "squeeze_a90": {
+     "azimuth_deg": 90.0,
+     "stiffness_N_per_mm": 4.9587,
+     "gap_closing_mm_per_N": 0.07775,
+     "gap_closing_at_azimuth_deg": -127.8,
+     "strike_force_N_nominal_gap": 10.93,
+     "strike_force_N_worst_gap": 3.95,
+     "P99.9_max_principal_MPa": 18.64,
+     "P99.9_von_mises_MPa": 19.98,
+     "peak_node_von_mises_MPa": 38.8,
+     "peak_node_at_mm": [
+      13.0,
+      36.7,
+      5.77
+     ],
+     "peak_node_region": "cell end stops",
+     "peak_node_max_principal_MPa": 46.4,
+     "peak_node_max_principal_region": "cell end stops",
+     "load_centroid": [
+      21.335446479633443,
+      59.591462736976695,
+      11.660824045436057
+     ],
+     "load_area_mm2": 4.530211296737399,
+     "pod_and_spoke_roots_max_von_mises_MPa": 29.41
+    },
+    "squeeze_a120": {
+     "azimuth_deg": 120.0,
+     "stiffness_N_per_mm": 9.9016,
+     "gap_closing_mm_per_N": 0.03346,
+     "gap_closing_at_azimuth_deg": -120.9,
+     "strike_force_N_nominal_gap": 25.4,
+     "strike_force_N_worst_gap": 9.17,
+     "P99.9_max_principal_MPa": 12.32,
+     "P99.9_von_mises_MPa": 13.48,
+     "peak_node_von_mises_MPa": 50.8,
+     "peak_node_at_mm": [
+      13.0,
+      36.7,
+      5.77
+     ],
+     "peak_node_region": "cell end stops",
+     "peak_node_max_principal_MPa": 62.1,
+     "peak_node_max_principal_region": "cell end stops",
+     "load_centroid": [
+      14.185548532977693,
+      47.32168691301239,
+      11.632321651409763
+     ],
+     "load_area_mm2": 5.091253624913922,
+     "pod_and_spoke_roots_max_von_mises_MPa": 17.43
+    },
+    "squeeze_a-45": {
+     "azimuth_deg": -45.0,
+     "stiffness_N_per_mm": 5.136,
+     "gap_closing_mm_per_N": 0.08981,
+     "gap_closing_at_azimuth_deg": 138.3,
+     "strike_force_N_nominal_gap": 9.46,
+     "strike_force_N_worst_gap": 3.42,
+     "P99.9_max_principal_MPa": 16.19,
+     "P99.9_von_mises_MPa": 19.58,
+     "peak_node_von_mises_MPa": 45.7,
+     "peak_node_at_mm": [
+      23.5,
+      22.57,
+      1.6
+     ],
+     "peak_node_region": "spokes and keel",
+     "peak_node_max_principal_MPa": 50.7,
+     "peak_node_max_principal_region": "spokes and keel",
+     "load_centroid": [
+      67.351074702899,
+      40.29740169529232,
+      11.647872729436598
+     ],
+     "load_area_mm2": 4.993306076783762,
+     "pod_and_spoke_roots_max_von_mises_MPa": 44.1
+    }
+   },
+   "weakest_azimuth": {
+    "azimuth_deg": -45.0,
+    "gap_closing_mm_per_N": 0.08981,
+    "strike_force_N_nominal_gap": 9.46,
+    "strike_force_N_worst_gap": 3.42
+   }
+  },
+  "4_modal": {
+   "bare_frame": {
+    "restraint": "none (free-free)",
+    "lumped_masses_g": {},
+    "elastic_modes_Hz_first5": [
+     63.29,
+     100.53,
+     156.85,
+     161.82,
+     171.17
+    ],
+    "elastic_modes_Hz_first8": [
+     63.29,
+     100.53,
+     156.85,
+     161.82,
+     171.17,
+     185.59,
+     191.79,
+     209.42
+    ],
+    "rigid_body_modes": 6,
+    "rigid_body_max_Hz": 0.0146,
+    "modes": [
+     {
+      "mode": 1,
+      "Hz": 63.28609,
+      "seat_uz_normalised": [
+       0.499,
+       -0.506,
+       0.504,
+       -0.502
+      ],
+      "saddle_uz_normalised": 0.0,
+      "max_at_mm": [
+       -65.5,
+       -55.7,
+       14.7
+      ]
+     },
+     {
+      "mode": 2,
+      "Hz": 100.5305,
+      "seat_uz_normalised": [
+       -0.147,
+       -0.12,
+       -0.126,
+       -0.144
+      ],
+      "saddle_uz_normalised": 0.332,
+      "max_at_mm": [
+       44.8,
+       69.5,
+       14.8
+      ]
+     },
+     {
+      "mode": 3,
+      "Hz": 156.8517,
+      "seat_uz_normalised": [
+       -0.068,
+       -0.079,
+       -0.054,
+       -0.069
+      ],
+      "saddle_uz_normalised": 0.261,
+      "max_at_mm": [
+       -68.8,
+       32.6,
+       14.7
+      ]
+     },
+     {
+      "mode": 4,
+      "Hz": 161.8195,
+      "seat_uz_normalised": [
+       -0.08,
+       -0.089,
+       0.087,
+       0.101
+      ],
+      "saddle_uz_normalised": -0.017,
+      "max_at_mm": [
+       -68.1,
+       -30.3,
+       14.7
+      ]
+     },
+     {
+      "mode": 5,
+      "Hz": 171.1688,
+      "seat_uz_normalised": [
+       -0.001,
+       -0.009,
+       -0.015,
+       -0.004
+      ],
+      "saddle_uz_normalised": -0.03,
+      "max_at_mm": [
+       -40.6,
+       -69.8,
+       14.8
+      ]
+     }
+    ],
+    "plot": null
+   },
+   "with_masses_cell_bonded": {
+    "restraint": "none (free-free)",
+    "lumped_masses_g": {
+     "cell_on_saddles": 47.0,
+     "motors_on_seats_rigid_each": 3.45,
+     "board_on_standoffs_smeared": 3.76,
+     "cell_coupling": "bonded to both saddle seats"
+    },
+    "elastic_modes_Hz_first5": [
+     74.7,
+     96.43,
+     122.77,
+     131.21,
+     132.39
+    ],
+    "elastic_modes_Hz_first8": [
+     74.7,
+     96.43,
+     122.77,
+     131.21,
+     132.39,
+     147.82,
+     148.15,
+     160.73
+    ],
+    "rigid_body_modes": 6,
+    "rigid_body_max_Hz": 0.01,
+    "modes": [
+     {
+      "mode": 1,
+      "Hz": 74.70334,
+      "seat_uz_normalised": [
+       -0.457,
+       0.448,
+       -0.46,
+       0.444
+      ],
+      "saddle_uz_normalised": 0.004,
+      "max_at_mm": [
+       -64.9,
+       -56.7,
+       14.7
+      ]
+     },
+     {
+      "mode": 2,
+      "Hz": 96.4297,
+      "seat_uz_normalised": [
+       0.327,
+       0.347,
+       0.323,
+       0.349
+      ],
+      "saddle_uz_normalised": -0.181,
+      "max_at_mm": [
+       -64.2,
+       57.7,
+       14.7
+      ]
+     },
+     {
+      "mode": 3,
+      "Hz": 122.7719,
+      "seat_uz_normalised": [
+       -0.205,
+       -0.204,
+       0.201,
+       0.216
+      ],
+      "saddle_uz_normalised": -0.001,
+      "max_at_mm": [
+       -68.3,
+       -42.7,
+       0.0
+      ]
+     },
+     {
+      "mode": 4,
+      "Hz": 131.211,
+      "seat_uz_normalised": [
+       -0.096,
+       -0.109,
+       -0.111,
+       -0.101
+      ],
+      "saddle_uz_normalised": 0.054,
+      "max_at_mm": [
+       -62.7,
+       -59.5,
+       14.7
+      ]
+     },
+     {
+      "mode": 5,
+      "Hz": 132.3906,
+      "seat_uz_normalised": [
+       0.123,
+       -0.085,
+       -0.11,
+       0.1
+      ],
+      "saddle_uz_normalised": -0.002,
+      "max_at_mm": [
+       55.0,
+       64.2,
+       0.0
+      ]
+     }
+    ],
+    "plot": {
+     "view_az_el": [
+      135.0,
+      35.264
+     ],
+     "deformation_scale": 7.0
+    }
+   },
+   "with_masses_cell_free_to_turn": {
+    "restraint": "none (free-free)",
+    "lumped_masses_g": {
+     "cell_on_saddles": 47.0,
+     "motors_on_seats_rigid_each": 3.45,
+     "board_on_standoffs_smeared": 3.76,
+     "cell_coupling": "frictionless contact on both saddle seats, one node pinned"
+    },
+    "elastic_modes_Hz_first5": [
+     48.86,
+     84.78,
+     121.13,
+     131.18,
+     132.14
+    ],
+    "elastic_modes_Hz_first8": [
+     48.86,
+     84.78,
+     121.13,
+     131.18,
+     132.14,
+     144.62,
+     146.04,
+     148.37
+    ],
+    "rigid_body_modes": 6,
+    "rigid_body_max_Hz": 0.0103,
+    "modes": [
+     {
+      "mode": 1,
+      "Hz": 48.85961,
+      "seat_uz_normalised": [
+       -0.501,
+       0.504,
+       -0.523,
+       0.522
+      ],
+      "saddle_uz_normalised": 0.0,
+      "max_at_mm": [
+       -66.1,
+       -54.6,
+       14.7
+      ]
+     },
+     {
+      "mode": 2,
+      "Hz": 84.78457,
+      "seat_uz_normalised": [
+       0.321,
+       0.316,
+       0.341,
+       0.348
+      ],
+      "saddle_uz_normalised": -0.172,
+      "max_at_mm": [
+       -56.4,
+       -65.0,
+       14.7
+      ]
+     },
+     {
+      "mode": 3,
+      "Hz": 121.1281,
+      "seat_uz_normalised": [
+       0.211,
+       0.216,
+       -0.153,
+       -0.161
+      ],
+      "saddle_uz_normalised": -0.017,
+      "max_at_mm": [
+       69.8,
+       39.1,
+       14.6
+      ]
+     },
+     {
+      "mode": 4,
+      "Hz": 131.1788,
+      "seat_uz_normalised": [
+       0.095,
+       0.112,
+       0.12,
+       0.106
+      ],
+      "saddle_uz_normalised": -0.057,
+      "max_at_mm": [
+       -64.2,
+       -57.7,
+       14.8
+      ]
+     },
+     {
+      "mode": 5,
+      "Hz": 132.1415,
+      "seat_uz_normalised": [
+       -0.131,
+       0.095,
+       0.1,
+       -0.092
+      ],
+      "saddle_uz_normalised": 0.002,
+      "max_at_mm": [
+       52.9,
+       65.4,
+       0.0
+      ]
+     }
+    ],
+    "plot": null
+   }
+  },
+  "5_tab": {
+   "mesh": "main",
+   "size_mm": [
+    0.1,
+    0.25
+   ],
+   "nodes": 48868,
+   "elements_C3D10": 26601,
+   "volume_mm3": 75.91605469888263,
+   "pieces_in_region": 1,
+   "bbox_mm": [
+    [
+     8.0,
+     14.0,
+     11.0
+    ],
+    [
+     10.2,
+     24.0,
+     25.5
+    ]
+   ],
+   "n_fixed": 2761,
+   "n_pushed": 159,
+   "push_mm": 0.45,
+   "pushed_strip": {
+    "x": 9.600000000000001,
+    "z": [
+     12.200000000000001,
+     12.8
+    ],
+    "y": [
+     17.4,
+     20.6
+    ]
+   },
+   "solve_s": 3.1,
+   "case": "canopy latch tab",
+   "deflection_mm": 0.45,
+   "snap_force_N_per_tab": 0.4419382,
+   "reaction_push_N": [
+    0.4419382,
+    5.047676e-13,
+    -5.330117e-13
+   ],
+   "reaction_fixed_N": [
+    -0.4419382,
+    -4.421314e-12,
+    -6.86545e-12
+   ],
+   "equilibrium_residual_N": 8.371175020851007e-12,
+   "P99_9_max_principal_MPa": 16.496444171746074,
+   "P99_max_principal_MPa": 11.19187493716464,
+   "peak_node_MPa": 29.88209328760084,
+   "peak_at_mm": [
+    10.2,
+    20.6,
+    12.8
+   ],
+   "P99_9_szz_across_layers_MPa": 16.04793270000055,
+   "P99_9_von_mises_MPa": 18.333066364349595,
+   "peak_von_mises_MPa": 47.599135808827455,
+   "max_displacement_mm": 0.462918771088733,
+   "stiffness_N_per_mm": 0.9820848888888889,
+   "plot": {
+    "stress_panel": {
+     "view_az_el": [
+      45.0,
+      35.264
+     ],
+     "peak_shown": true,
+     "hot_nodes_shown": 70,
+     "hot_nodes_tested": 150
+    },
+    "displacement_panel": {
+     "view_az_el": [
+      45.0,
+      35.264
+     ],
+     "peak_shown": false,
+     "hot_nodes_shown": 32,
+     "hot_nodes_tested": 150
+    },
+    "deformation_scale": 2,
+    "von_mises_colour_cap_MPa": 18.333066364349595
+   }
+  },
+  "5_tab_coarse": {
+   "nodes": 15753,
+   "snap_force_N_per_tab": 0.4518367,
+   "P99_9_max_principal_MPa": 16.98986135127177,
+   "peak_node_MPa": 26.274380872797302
+  }
+ },
+ "mesh_sensitivity": {
+  "meshes": {
+   "main": {
+    "nodes": 366420,
+    "elements": 181081,
+    "size_mm": [
+     0.3,
+     1.2
+    ]
+   },
+   "coarse": {
+    "nodes": 220415,
+    "elements": 107717,
+    "size_mm": [
+     0.5,
+     1.8
+    ]
+   }
+  },
+  "values": {
+   "thrust.hub1_uz_mm": {
+    "reference": 0.4201,
+    "coarse": 0.4126,
+    "change_pct_coarse_vs_reference": -1.8
+   },
+   "thrust.max_displacement_mm": {
+    "reference": 0.8295,
+    "coarse": 0.8145,
+    "change_pct_coarse_vs_reference": -1.8
+   },
+   "thrust.P99.9_von_mises_MPa": {
+    "reference": 3.9275,
+    "coarse": 3.7424,
+    "change_pct_coarse_vs_reference": -4.7
+   },
+   "thrust.P99.9v_von_mises_MPa": {
+    "reference": 3.9808,
+    "coarse": 3.7913,
+    "change_pct_coarse_vs_reference": -4.8
+   },
+   "thrust.peak_node_von_mises_MPa": {
+    "reference": 7.5095,
+    "coarse": 6.1885,
+    "change_pct_coarse_vs_reference": -17.6
+   },
+   "thrust.P99.9_max_principal_MPa": {
+    "reference": 3.545,
+    "coarse": 3.5141,
+    "change_pct_coarse_vs_reference": -0.9
+   },
+   "thrust.P99.9v_max_principal_MPa": {
+    "reference": 3.8777,
+    "coarse": 3.9111,
+    "change_pct_coarse_vs_reference": 0.9
+   },
+   "thrust.peak_node_max_principal_MPa": {
+    "reference": 7.0,
+    "coarse": 6.5619,
+    "change_pct_coarse_vs_reference": -6.3
+   },
+   "thrust.tip_gap_closing_mm_motor1": {
+    "reference": 0.0459,
+    "coarse": 0.0437,
+    "change_pct_coarse_vs_reference": -4.6
+   },
+   "thrust1.hub1_uz_mm": {
+    "reference": 0.4599,
+    "coarse": 0.4533,
+    "change_pct_coarse_vs_reference": -1.4
+   },
+   "thrust1.P99.9_von_mises_MPa": {
+    "reference": 3.0655,
+    "coarse": 3.0752,
+    "change_pct_coarse_vs_reference": 0.3
+   },
+   "thrust1.P99.9v_von_mises_MPa": {
+    "reference": 3.3975,
+    "coarse": 3.4897,
+    "change_pct_coarse_vs_reference": 2.7
+   },
+   "thrust1.peak_node_von_mises_MPa": {
+    "reference": 6.9411,
+    "coarse": 6.7627,
+    "change_pct_coarse_vs_reference": -2.6
+   },
+   "thrust1.P99.9_max_principal_MPa": {
+    "reference": 2.4596,
+    "coarse": 2.4705,
+    "change_pct_coarse_vs_reference": 0.4
+   },
+   "thrust1.P99.9v_max_principal_MPa": {
+    "reference": 3.0695,
+    "coarse": 3.026,
+    "change_pct_coarse_vs_reference": -1.4
+   },
+   "thrust1.peak_node_max_principal_MPa": {
+    "reference": 5.2066,
+    "coarse": 4.8242,
+    "change_pct_coarse_vs_reference": -7.3
+   },
+   "thrust1.tip_gap_closing_mm_motor1": {
+    "reference": 0.0396,
+    "coarse": 0.0366,
+    "change_pct_coarse_vs_reference": -7.5
+   },
+   "landing.load_point_displacement_mm": {
+    "reference": 0.3124,
+    "coarse": 0.3083,
+    "change_pct_coarse_vs_reference": -1.3
+   },
+   "landing.P99.9_von_mises_MPa": {
+    "reference": 7.9025,
+    "coarse": 7.4619,
+    "change_pct_coarse_vs_reference": -5.6
+   },
+   "landing.P99.9v_von_mises_MPa": {
+    "reference": 10.3267,
+    "coarse": 10.374,
+    "change_pct_coarse_vs_reference": 0.5
+   },
+   "landing.peak_node_von_mises_MPa": {
+    "reference": 22.1984,
+    "coarse": 16.4712,
+    "change_pct_coarse_vs_reference": -25.8
+   },
+   "landing.P99.9_max_principal_MPa": {
+    "reference": 6.2302,
+    "coarse": 5.9608,
+    "change_pct_coarse_vs_reference": -4.3
+   },
+   "landing.P99.9v_max_principal_MPa": {
+    "reference": 9.9838,
+    "coarse": 9.8009,
+    "change_pct_coarse_vs_reference": -1.8
+   },
+   "landing.peak_node_max_principal_MPa": {
+    "reference": 18.2261,
+    "coarse": 17.1965,
+    "change_pct_coarse_vs_reference": -5.6
+   },
+   "landing4.load_point_displacement_mm": {
+    "reference": 0.2944,
+    "coarse": 0.2906,
+    "change_pct_coarse_vs_reference": -1.3
+   },
+   "landing4.P99.9_von_mises_MPa": {
+    "reference": 11.7548,
+    "coarse": 11.2126,
+    "change_pct_coarse_vs_reference": -4.6
+   },
+   "landing4.P99.9v_von_mises_MPa": {
+    "reference": 13.3373,
+    "coarse": 12.7701,
+    "change_pct_coarse_vs_reference": -4.3
+   },
+   "landing4.peak_node_von_mises_MPa": {
+    "reference": 21.46,
+    "coarse": 18.1923,
+    "change_pct_coarse_vs_reference": -15.2
+   },
+   "landing4.P99.9_max_principal_MPa": {
+    "reference": 11.4092,
+    "coarse": 11.3773,
+    "change_pct_coarse_vs_reference": -0.3
+   },
+   "landing4.P99.9v_max_principal_MPa": {
+    "reference": 13.468,
+    "coarse": 13.5552,
+    "change_pct_coarse_vs_reference": 0.6
+   },
+   "landing4.peak_node_max_principal_MPa": {
+    "reference": 17.9584,
+    "coarse": 17.5094,
+    "change_pct_coarse_vs_reference": -2.5
+   },
+   "squeeze.stiffness_N_per_mm": {
+    "reference": 6.477,
+    "coarse": 6.7793,
+    "change_pct_coarse_vs_reference": 4.7
+   },
+   "squeeze.P99.9_von_mises_MPa": {
+    "reference": 17.4877,
+    "coarse": 16.9913,
+    "change_pct_coarse_vs_reference": -2.8
+   },
+   "squeeze.P99.9v_von_mises_MPa": {
+    "reference": 14.8023,
+    "coarse": 14.4365,
+    "change_pct_coarse_vs_reference": -2.5
+   },
+   "squeeze.peak_node_von_mises_MPa": {
+    "reference": 30.3627,
+    "coarse": 27.0572,
+    "change_pct_coarse_vs_reference": -10.9
+   },
+   "squeeze.P99.9_max_principal_MPa": {
+    "reference": 14.9651,
+    "coarse": 15.3966,
+    "change_pct_coarse_vs_reference": 2.9
+   },
+   "squeeze.P99.9v_max_principal_MPa": {
+    "reference": 14.1884,
+    "coarse": 14.1118,
+    "change_pct_coarse_vs_reference": -0.5
+   },
+   "squeeze.peak_node_max_principal_MPa": {
+    "reference": 49.5515,
+    "coarse": 40.1505,
+    "change_pct_coarse_vs_reference": -19.0
+   },
+   "squeeze.gap_closing_mm_per_N": {
+    "reference": 0.0874,
+    "coarse": 0.088,
+    "change_pct_coarse_vs_reference": 0.7
+   },
+   "modal_bare.mode1_Hz": {
+    "reference": 63.2861,
+    "coarse": 63.621,
+    "change_pct_coarse_vs_reference": 0.5
+   },
+   "modal_bare.mode2_Hz": {
+    "reference": 100.5305,
+    "coarse": 100.8968,
+    "change_pct_coarse_vs_reference": 0.4
+   },
+   "modal_bare.mode3_Hz": {
+    "reference": 156.8517,
+    "coarse": 157.988,
+    "change_pct_coarse_vs_reference": 0.7
+   },
+   "modal_bare.mode4_Hz": {
+    "reference": 161.8195,
+    "coarse": 163.0204,
+    "change_pct_coarse_vs_reference": 0.7
+   },
+   "modal_bare.mode5_Hz": {
+    "reference": 171.1688,
+    "coarse": 172.31,
+    "change_pct_coarse_vs_reference": 0.7
+   },
+   "modal_mass.mode1_Hz": {
+    "reference": 74.7033,
+    "coarse": 75.2898,
+    "change_pct_coarse_vs_reference": 0.8
+   },
+   "modal_mass.mode2_Hz": {
+    "reference": 96.4297,
+    "coarse": 97.441,
+    "change_pct_coarse_vs_reference": 1.0
+   },
+   "modal_mass.mode3_Hz": {
+    "reference": 122.7719,
+    "coarse": 124.0055,
+    "change_pct_coarse_vs_reference": 1.0
+   },
+   "modal_mass.mode4_Hz": {
+    "reference": 131.211,
+    "coarse": 132.4639,
+    "change_pct_coarse_vs_reference": 1.0
+   },
+   "modal_mass.mode5_Hz": {
+    "reference": 132.3906,
+    "coarse": 133.5639,
+    "change_pct_coarse_vs_reference": 0.9
+   },
+   "modal_mass_slip.mode1_Hz": {
+    "reference": 48.8596,
+    "coarse": 49.2855,
+    "change_pct_coarse_vs_reference": 0.9
+   },
+   "modal_mass_slip.mode2_Hz": {
+    "reference": 84.7846,
+    "coarse": 85.68,
+    "change_pct_coarse_vs_reference": 1.1
+   },
+   "modal_mass_slip.mode3_Hz": {
+    "reference": 121.1281,
+    "coarse": 122.3754,
+    "change_pct_coarse_vs_reference": 1.0
+   },
+   "modal_mass_slip.mode4_Hz": {
+    "reference": 131.1788,
+    "coarse": 132.4304,
+    "change_pct_coarse_vs_reference": 1.0
+   },
+   "modal_mass_slip.mode5_Hz": {
+    "reference": 132.1415,
+    "coarse": 133.3107,
+    "change_pct_coarse_vs_reference": 0.9
+   },
+   "legacy_modal.mode1_Hz": {
+    "reference": 85.709,
+    "coarse": 86.2157,
+    "change_pct_coarse_vs_reference": 0.6
+   },
+   "legacy_modal.mode2_Hz": {
+    "reference": 105.2214,
+    "coarse": 105.9647,
+    "change_pct_coarse_vs_reference": 0.7
+   },
+   "legacy_modal.mode3_Hz": {
+    "reference": 127.5144,
+    "coarse": 128.6071,
+    "change_pct_coarse_vs_reference": 0.9
+   },
+   "legacy_modal.mode4_Hz": {
+    "reference": 128.0534,
+    "coarse": 129.0249,
+    "change_pct_coarse_vs_reference": 0.8
+   },
+   "legacy_modal.mode5_Hz": {
+    "reference": 129.2555,
+    "coarse": 130.2867,
+    "change_pct_coarse_vs_reference": 0.8
+   },
+   "tab.snap_force_N": {
+    "reference": 0.4419,
+    "coarse": 0.4518,
+    "change_pct_coarse_vs_reference": 2.2
+   },
+   "tab.P99.9_max_principal_MPa": {
+    "reference": 16.4964,
+    "coarse": 16.9899,
+    "change_pct_coarse_vs_reference": 3.0
+   }
+  }
+ },
+ "earlier_run": {
+  "summary_file": "cad/frame_b/out/fe_v33_summary.json",
+  "summary": {
+   "elastic_modes_Hz_first5": [
+    81.6,
+    94.2,
+    109.7,
+    117.1,
+    117.8
+   ],
+   "thrust_hub_uz_mm_per_1.05N": 0.368,
+   "thrust_P99.9_MPa": 2.4,
+   "thrust_peak_node_MPa": 22.8,
+   "foot_uz_mm_per_10N": 0.119,
+   "foot_P99.9_MPa_per_10N": 3.8,
+   "foot_peak_node_MPa": 7.8,
+   "guard_impact_k_N_per_mm": 4.49,
+   "impact_P99.9_MPa_per_10N": 17.2,
+   "impact_peak_node_MPa_per_10N": 239.4,
+   "throat_gap_closing_mm_per_1N_at_prop_plane": 0.1922,
+   "throat_nodes": 986,
+   "n_nodes": 383160
+  },
+  "result_files_reread": {
+   "n_nodes": 383160,
+   "elastic_modes_Hz_first5": [
+    81.6,
+    94.2,
+    109.7,
+    117.1,
+    117.8
+   ],
+   "thrust_hub_uz_mm_per_1.05N": 0.368,
+   "thrust_P99.9_MPa": 2.4,
+   "thrust_peak_node_MPa": 22.8,
+   "thrust_P99.9_von_mises_MPa": 3.32,
+   "foot_uz_mm_per_10N": 0.119,
+   "foot_P99.9_MPa_per_10N": 3.8,
+   "foot_peak_node_MPa": 7.8,
+   "guard_impact_k_N_per_mm": 4.49,
+   "impact_P99.9_MPa_per_10N": 17.2,
+   "impact_peak_node_MPa_per_10N": 239.4,
+   "throat_gap_closing_mm_per_1N_at_prop_plane": 0.1922,
+   "throat_nodes": 986,
+   "mesh_mass_g": 22.17
+  },
+  "same_method_on_current_geometry": {
+   "thrust_hub_uz_mm_per_1.05N": 0.321,
+   "thrust_P99.9_MPa": 2.2,
+   "thrust_peak_node_MPa": 5.6,
+   "foot_uz_mm_per_10N": 0.103,
+   "foot_P99.9_MPa_per_10N": 3.7,
+   "foot_peak_node_MPa": 7.0,
+   "guard_impact_k_N_per_mm": 5.14,
+   "impact_P99.9_MPa_per_10N": 16.4,
+   "impact_peak_node_MPa_per_10N": 60.3,
+   "throat_gap_closing_mm_per_1N_at_prop_plane": 0.1673,
+   "throat_gap_closing_mm_per_1N_rigid_prop_disc": 0.0874,
+   "throat_nodes": 905,
+   "elastic_modes_Hz_first5": [
+    85.7,
+    105.2,
+    127.5,
+    128.1,
+    129.3
+   ],
+   "n_nodes": 366420
+  },
+  "method": "Read from the surviving scratch scripts of 2026-11-18 (not in the repo): four standoff tops tied in one fixed rigid body; 1.05 N on motor 1 only; 10 N as equal nodal forces on the foot ring; 10 N as equal nodal forces on the lip nose (z above 13) at the outboard point; stress = 99.9th percentile of the nodal maximum principal stress; gap closing = wall radial displacement less the hub translation (hub tilt not removed); modal with motor and prop 3.95 g per pod, cell, board and strap 52.6 g rigid on the four standoff tops (isotropic rotary inertia 2272 g mm2), XIAO 3 g, flow sensor 2 g and camera 3.6 g smeared; geometry v3.3 of 2026-11-18 18:46 (22.17 g), before the latch arms, cradle, tray holes and seam relief were added"
+ },
+ "earlier_tab_run": {
+  "summary_file": "cad/frame_b/out/fe_canopy_tab.json",
+  "summary": {
+   "deflection_mm": 0.45,
+   "P99.9_max_principal_MPa": 19.9,
+   "P99_MPa": 12.1,
+   "peak_node_MPa": 37.5,
+   "P99.9_szz_across_layers_MPa": 19.1,
+   "snap_force_N_per_tab": 0.66,
+   "nodes": 50542
+  }
+ },
+ "solver_record": {
+  "main_thrust": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 24.9,
+   "equilibrium_residual_N": 1.5337139043413572e-09,
+   "rigid_body_max_Hz": null
+  },
+  "main_thrust1": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 26.1,
+   "equilibrium_residual_N": 9.589332891929293e-10,
+   "rigid_body_max_Hz": null
+  },
+  "main_thrust_so": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 30.6,
+   "equilibrium_residual_N": 1.051437530762527e-09,
+   "rigid_body_max_Hz": null
+  },
+  "main_landing": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 36.9,
+   "equilibrium_residual_N": 1.5620238329225328e-09,
+   "rigid_body_max_Hz": null
+  },
+  "main_landing4": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 25.4,
+   "equilibrium_residual_N": 2.739922220710836e-09,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 25.5,
+   "equilibrium_residual_N": 2.6609734153268025e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_a30": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 25.4,
+   "equilibrium_residual_N": 5.220591318815575e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_a45": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 26.0,
+   "equilibrium_residual_N": 2.5015918124244116e-09,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_a60": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 25.2,
+   "equilibrium_residual_N": 5.220513696704663e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_a90": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 27.8,
+   "equilibrium_residual_N": 2.660624751130804e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_a120": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 26.6,
+   "equilibrium_residual_N": 5.220513363406731e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_a-45": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 25.7,
+   "equilibrium_residual_N": 4.5322992915865565e-09,
+   "rigid_body_max_Hz": null
+  },
+  "main_squeeze_so": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 47.5,
+   "equilibrium_residual_N": 2.661097581237786e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_modal_bare": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 224.3,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.01456569
+  },
+  "main_modal_mass": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 90.5,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.009957694
+  },
+  "main_modal_mass_slip": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 74.2,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.01028873
+  },
+  "main_legacy_thrust": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 29.0,
+   "equilibrium_residual_N": 8.568494311670458e-11,
+   "rigid_body_max_Hz": null
+  },
+  "main_legacy_foot": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 30.9,
+   "equilibrium_residual_N": 1.3364012513257384e-10,
+   "rigid_body_max_Hz": null
+  },
+  "main_legacy_impact": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 35.6,
+   "equilibrium_residual_N": 2.6606361955727064e-07,
+   "rigid_body_max_Hz": null
+  },
+  "main_legacy_modal": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 92.5,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.009904877
+  },
+  "coarse_thrust": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 22.3,
+   "equilibrium_residual_N": 1.9039589966463143e-09,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_thrust1": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 19.1,
+   "equilibrium_residual_N": 6.325449540294983e-10,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_thrust_so": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 14.0,
+   "equilibrium_residual_N": 1.4812765841309178e-09,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_landing": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 12.8,
+   "equilibrium_residual_N": 1.2855773228209457e-09,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_landing4": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 12.8,
+   "equilibrium_residual_N": 3.1862864027457436e-09,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_squeeze": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 17.1,
+   "equilibrium_residual_N": 2.6607032103369206e-07,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_squeeze_so": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 14.1,
+   "equilibrium_residual_N": 2.660676845785739e-07,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_modal_bare": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 39.5,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.01948226
+  },
+  "coarse_modal_mass": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 42.2,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.01301003
+  },
+  "coarse_modal_mass_slip": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 39.8,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.01338905
+  },
+  "coarse_legacy_thrust": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 13.7,
+   "equilibrium_residual_N": 1.0348582808784256e-09,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_legacy_foot": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 13.8,
+   "equilibrium_residual_N": 1.2344307515188565e-09,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_legacy_impact": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 13.5,
+   "equilibrium_residual_N": 2.6607755828749213e-07,
+   "rigid_body_max_Hz": null
+  },
+  "coarse_legacy_modal": {
+   "log_tail": [
+    " Frequency analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "  STEP      INC     ATT  ITRS     TOT TIME     STEP TIME      INC TIME",
+   "solve_s": 37.7,
+   "equilibrium_residual_N": null,
+   "rigid_body_max_Hz": 0.01292556
+  },
+  "tab": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 3.1,
+   "equilibrium_residual_N": 8.371175020851007e-12
+  },
+  "tab_coarse": {
+   "log_tail": [
+    " Static analysis was selected",
+    " Job finished"
+   ],
+   "sta_last": "     1          1     1     1  0.100000E+01  0.100000E+01  0.100000E+01",
+   "solve_s": 0.6,
+   "equilibrium_residual_N": 2.655660034818904e-12
+  }
+ },
+ "derived_limits": {
+  "method": {
+   "strike_force": "Squeeze force that brings a blade tip to the throat wall: tip gap / gap closing per N (case 3, rigid prop disc, static), at each azimuth of the sweep; range = weakest to strongest azimuth.",
+   "wall_contact_speed": "Energy balance with the aircraft as a rigid mass on the guard as a linear spring: 1/2 m v^2 = F^2 / (2 k), so the peak guard force is F = v sqrt(k m). The blade reaches the wall when F equals the strike force, v = F_strike / sqrt(k m), with k the squeeze stiffness at the load patch and m the all-up mass; the lowest speed over the azimuth sweep is quoted, for the worst-case and the nominal tip gap. Rigid wall, no rebound loss, no rotor or air damping.",
+   "flat_landing_speed": "Rigid floor, the four feet as four equal linear springs that take the whole kinetic energy: 1/2 m v^2 = 4 F^2 / (2 k), so each foot sees F = v sqrt(k m / 4), k the stiffness of one foot. The limit is the speed at which the stress, scaled linearly with the foot force, reaches the elastic limit taken as 25 MPa (est, the low end of 25 to 40 MPa across layers). 'one_foot' is the v3.3d method: case 2 (10 N on foot 1 alone), its stiffness and its P99.9 von Mises. 'four_feet' uses case 2b (10 N on every foot at once): the per-foot stiffness and, as the stress, the von Mises value at the n-th hottest node of the hottest quarter of the frame, n = 0.1 % of the mesh nodes (the P99.9 node count of case 2, counted round each foot). 'four_feet_whole_frame_P99.9' takes the plain P99.9 of case 2b instead, which shares the 0.1 % between four hot spots and so reaches nearer the single-node peaks. Drop height = v^2 / (2 g). Static equivalent: no strain-rate effect, no yield, no floor or foot compliance, and all the inertia reacts at the saddles (the motors' own inertia, outboard of the feet, is not applied)."
+  },
+  "now": {
+   "all_up_mass_g": 110.17,
+   "tip_gap_nominal_mm": 0.85,
+   "tip_gap_worst_case_mm": 0.307,
+   "elastic_limit_MPa": 25.0,
+   "per_azimuth": [
+    {
+     "azimuth_deg": -45.0,
+     "stiffness_N_per_mm": 5.136,
+     "gap_closing_mm_per_N": 0.08981,
+     "strike_force_N_nominal_gap": 9.46,
+     "strike_force_N_worst_gap": 3.42,
+     "contact_speed_m_s_nominal_gap": 0.398,
+     "contact_speed_m_s_worst_gap": 0.144
+    },
+    {
+     "azimuth_deg": 0.0,
+     "stiffness_N_per_mm": 6.477,
+     "gap_closing_mm_per_N": 0.08739,
+     "strike_force_N_nominal_gap": 9.73,
+     "strike_force_N_worst_gap": 3.51,
+     "contact_speed_m_s_nominal_gap": 0.364,
+     "contact_speed_m_s_worst_gap": 0.131
+    },
+    {
+     "azimuth_deg": 30.0,
+     "stiffness_N_per_mm": 5.3325,
+     "gap_closing_mm_per_N": 0.0712,
+     "strike_force_N_nominal_gap": 11.94,
+     "strike_force_N_worst_gap": 4.31,
+     "contact_speed_m_s_nominal_gap": 0.493,
+     "contact_speed_m_s_worst_gap": 0.178
+    },
+    {
+     "azimuth_deg": 45.0,
+     "stiffness_N_per_mm": 4.8066,
+     "gap_closing_mm_per_N": 0.07887,
+     "strike_force_N_nominal_gap": 10.78,
+     "strike_force_N_worst_gap": 3.89,
+     "contact_speed_m_s_nominal_gap": 0.468,
+     "contact_speed_m_s_worst_gap": 0.169
+    },
+    {
+     "azimuth_deg": 60.0,
+     "stiffness_N_per_mm": 4.5374,
+     "gap_closing_mm_per_N": 0.08946,
+     "strike_force_N_nominal_gap": 9.5,
+     "strike_force_N_worst_gap": 3.43,
+     "contact_speed_m_s_nominal_gap": 0.425,
+     "contact_speed_m_s_worst_gap": 0.153
+    },
+    {
+     "azimuth_deg": 90.0,
+     "stiffness_N_per_mm": 4.9587,
+     "gap_closing_mm_per_N": 0.07775,
+     "strike_force_N_nominal_gap": 10.93,
+     "strike_force_N_worst_gap": 3.95,
+     "contact_speed_m_s_nominal_gap": 0.468,
+     "contact_speed_m_s_worst_gap": 0.169
+    },
+    {
+     "azimuth_deg": 120.0,
+     "stiffness_N_per_mm": 9.9016,
+     "gap_closing_mm_per_N": 0.03346,
+     "strike_force_N_nominal_gap": 25.4,
+     "strike_force_N_worst_gap": 9.17,
+     "contact_speed_m_s_nominal_gap": 0.769,
+     "contact_speed_m_s_worst_gap": 0.278
+    }
+   ],
+   "strike_force_N": {
+    "nominal_gap": {
+     "weakest": 9.46,
+     "weakest_azimuth_deg": -45.0,
+     "strongest": 25.4,
+     "strongest_azimuth_deg": 120.0
+    },
+    "worst_gap": {
+     "weakest": 3.42,
+     "weakest_azimuth_deg": -45.0,
+     "strongest": 9.17,
+     "strongest_azimuth_deg": 120.0
+    }
+   },
+   "wall_contact_speed_m_s": {
+    "worst_gap": 0.131,
+    "worst_gap_azimuth_deg": 0.0,
+    "nominal_gap": 0.364,
+    "nominal_gap_azimuth_deg": 0.0
+   },
+   "flat_landing": {
+    "one_foot": {
+     "stress_measure": "P99.9_von_mises_MPa",
+     "stiffness_N_per_mm_per_foot": 32.0064,
+     "stress_MPa_per_N_per_foot": 0.79,
+     "foot_force_N_per_m_s": 29.69,
+     "foot_force_at_limit_N": 31.6,
+     "speed_m_s": 1.066,
+     "drop_height_mm": 57.9,
+     "stress_MPa_at_range_loss_touchdown": {
+      "1.42_m_s": 33.3,
+      "1.47_m_s": 34.5
+     }
+    },
+    "four_feet": {
+     "stress_measure": "von Mises at the 0.1 % node count, hottest quarter",
+     "stiffness_N_per_mm_per_foot": 33.9698,
+     "stress_MPa_per_N_per_foot": 0.843,
+     "foot_force_N_per_m_s": 30.59,
+     "foot_force_at_limit_N": 29.7,
+     "speed_m_s": 0.97,
+     "drop_height_mm": 47.9,
+     "stress_MPa_at_range_loss_touchdown": {
+      "1.42_m_s": 36.6,
+      "1.47_m_s": 37.9
+     }
+    },
+    "four_feet_whole_frame_P99.9": {
+     "stress_measure": "P99.9_von_mises_MPa",
+     "stiffness_N_per_mm_per_foot": 33.9698,
+     "stress_MPa_per_N_per_foot": 1.175,
+     "foot_force_N_per_m_s": 30.59,
+     "foot_force_at_limit_N": 21.3,
+     "speed_m_s": 0.696,
+     "drop_height_mm": 24.7,
+     "stress_MPa_at_range_loss_touchdown": {
+      "1.42_m_s": 51.0,
+      "1.47_m_s": 52.8
+     }
+    }
+   }
+  },
+  "v3.3d": {
+   "all_up_mass_g": 109.4,
+   "tip_gap_nominal_mm": 0.8,
+   "tip_gap_worst_case_mm": 0.31,
+   "elastic_limit_MPa": 25.0,
+   "per_azimuth": [
+    {
+     "azimuth_deg": -45.0,
+     "stiffness_N_per_mm": 4.0759,
+     "gap_closing_mm_per_N": 0.08527,
+     "strike_force_N_nominal_gap": 9.38,
+     "strike_force_N_worst_gap": 3.64,
+     "contact_speed_m_s_nominal_gap": 0.444,
+     "contact_speed_m_s_worst_gap": 0.172
+    },
+    {
+     "azimuth_deg": 0.0,
+     "stiffness_N_per_mm": 5.4701,
+     "gap_closing_mm_per_N": 0.09439,
+     "strike_force_N_nominal_gap": 8.48,
+     "strike_force_N_worst_gap": 3.28,
+     "contact_speed_m_s_nominal_gap": 0.347,
+     "contact_speed_m_s_worst_gap": 0.134
+    },
+    {
+     "azimuth_deg": 30.0,
+     "stiffness_N_per_mm": 4.8899,
+     "gap_closing_mm_per_N": 0.07435,
+     "strike_force_N_nominal_gap": 10.76,
+     "strike_force_N_worst_gap": 4.17,
+     "contact_speed_m_s_nominal_gap": 0.465,
+     "contact_speed_m_s_worst_gap": 0.18
+    },
+    {
+     "azimuth_deg": 45.0,
+     "stiffness_N_per_mm": 4.3849,
+     "gap_closing_mm_per_N": 0.08708,
+     "strike_force_N_nominal_gap": 9.19,
+     "strike_force_N_worst_gap": 3.56,
+     "contact_speed_m_s_nominal_gap": 0.42,
+     "contact_speed_m_s_worst_gap": 0.163
+    },
+    {
+     "azimuth_deg": 60.0,
+     "stiffness_N_per_mm": 4.02,
+     "gap_closing_mm_per_N": 0.10003,
+     "strike_force_N_nominal_gap": 8.0,
+     "strike_force_N_worst_gap": 3.1,
+     "contact_speed_m_s_nominal_gap": 0.381,
+     "contact_speed_m_s_worst_gap": 0.148
+    },
+    {
+     "azimuth_deg": 90.0,
+     "stiffness_N_per_mm": 3.9713,
+     "gap_closing_mm_per_N": 0.08947,
+     "strike_force_N_nominal_gap": 8.94,
+     "strike_force_N_worst_gap": 3.47,
+     "contact_speed_m_s_nominal_gap": 0.429,
+     "contact_speed_m_s_worst_gap": 0.166
+    },
+    {
+     "azimuth_deg": 120.0,
+     "stiffness_N_per_mm": 5.7972,
+     "gap_closing_mm_per_N": 0.04363,
+     "strike_force_N_nominal_gap": 18.34,
+     "strike_force_N_worst_gap": 7.11,
+     "contact_speed_m_s_nominal_gap": 0.728,
+     "contact_speed_m_s_worst_gap": 0.282
+    }
+   ],
+   "strike_force_N": {
+    "nominal_gap": {
+     "weakest": 8.0,
+     "weakest_azimuth_deg": 60.0,
+     "strongest": 18.34,
+     "strongest_azimuth_deg": 120.0
+    },
+    "worst_gap": {
+     "weakest": 3.1,
+     "weakest_azimuth_deg": 60.0,
+     "strongest": 7.11,
+     "strongest_azimuth_deg": 120.0
+    }
+   },
+   "wall_contact_speed_m_s": {
+    "worst_gap": 0.134,
+    "worst_gap_azimuth_deg": 0.0,
+    "nominal_gap": 0.347,
+    "nominal_gap_azimuth_deg": 0.0
+   },
+   "flat_landing": {
+    "one_foot": {
+     "stress_measure": "P99.9_von_mises_MPa",
+     "stiffness_N_per_mm_per_foot": 27.0004,
+     "stress_MPa_per_N_per_foot": 0.946,
+     "foot_force_N_per_m_s": 27.17,
+     "foot_force_at_limit_N": 26.4,
+     "speed_m_s": 0.972,
+     "drop_height_mm": 48.2,
+     "stress_MPa_at_range_loss_touchdown": {
+      "1.42_m_s": 36.5,
+      "1.47_m_s": 37.8
+     }
+    }
+   }
+  }
+ },
+ "previous_version": {
+  "file": "sim/fe/results_v33d.json",
+  "frame_version_before": "3.3d",
+  "frame_version_now": "3.4",
+  "values": {
+   "main mesh nodes": {
+    "v3.3d": 372558,
+    "now": 366420,
+    "change_pct": -1.6
+   },
+   "coarse mesh nodes": {
+    "v3.3d": 211542,
+    "now": 220415,
+    "change_pct": 4.2
+   },
+   "frame mass in the main mesh, g": {
+    "v3.3d": 22.76,
+    "now": 23.568,
+    "change_pct": 3.6
+   },
+   "frame mass in CAD, g": {
+    "v3.3d": 22.75,
+    "now": 23.56,
+    "change_pct": 3.6
+   },
+   "tip gap nominal, mm": {
+    "v3.3d": 0.8,
+    "now": 0.85,
+    "change_pct": 6.2
+   },
+   "tip gap worst case, mm": {
+    "v3.3d": 0.31,
+    "now": 0.307,
+    "change_pct": -1.0
+   },
+   "thrust: hub 1 uz, mm": {
+    "v3.3d": 0.6209,
+    "now": 0.4201,
+    "change_pct": -32.3
+   },
+   "thrust: max displacement, mm": {
+    "v3.3d": 1.2621,
+    "now": 0.8295,
+    "change_pct": -34.3
+   },
+   "thrust: P99.9 von Mises, MPa": {
+    "v3.3d": 5.09,
+    "now": 3.93,
+    "change_pct": -22.8
+   },
+   "thrust: P99.9 max principal, MPa": {
+    "v3.3d": 4.85,
+    "now": 3.54,
+    "change_pct": -27.0
+   },
+   "thrust: peak node von Mises, MPa": {
+    "v3.3d": 25.2,
+    "now": 7.5,
+    "change_pct": -70.2
+   },
+   "thrust: tip gap closing per motor, mm": {
+    "v3.3d": [
+     0.0527,
+     0.0526,
+     0.0532,
+     0.0534
+    ],
+    "now": [
+     0.0459,
+     0.0453,
+     0.0457,
+     0.0454
+    ],
+    "change_pct": [
+     -12.9,
+     -13.9,
+     -14.1,
+     -15.0
+    ]
+   },
+   "thrust, one motor: hub 1 uz, mm": {
+    "v3.3d": 0.5723,
+    "now": 0.4599,
+    "change_pct": -19.6
+   },
+   "thrust, one motor: P99.9 von Mises, MPa": {
+    "v3.3d": 3.85,
+    "now": 3.07,
+    "change_pct": -20.3
+   },
+   "thrust, one motor: peak node von Mises, MPa": {
+    "v3.3d": 12.2,
+    "now": 6.9,
+    "change_pct": -43.4
+   },
+   "thrust, standoff tops held: hub 1 uz, mm": {
+    "v3.3d": 0.3545,
+    "now": 0.2922,
+    "change_pct": -17.6
+   },
+   "thrust, standoff tops held: P99.9 von Mises, MPa": {
+    "v3.3d": 5.45,
+    "now": 4.34,
+    "change_pct": -20.4
+   },
+   "landing: foot uz per 10 N, mm": {
+    "v3.3d": 0.3704,
+    "now": 0.3124,
+    "change_pct": -15.7
+   },
+   "landing: stiffness, N/mm": {
+    "v3.3d": 27.0,
+    "now": 32.006,
+    "change_pct": 18.5
+   },
+   "landing: P99.9 von Mises per 10 N, MPa": {
+    "v3.3d": 9.46,
+    "now": 7.9,
+    "change_pct": -16.5
+   },
+   "landing: P99.9 max principal per 10 N, MPa": {
+    "v3.3d": 7.07,
+    "now": 6.23,
+    "change_pct": -11.9
+   },
+   "landing: peak node von Mises per 10 N, MPa": {
+    "v3.3d": 24.1,
+    "now": 22.2,
+    "change_pct": -7.9
+   },
+   "squeeze az 0: stiffness, N/mm": {
+    "v3.3d": 5.4701,
+    "now": 6.477,
+    "change_pct": 18.4
+   },
+   "squeeze az 0: gap closing, mm/N": {
+    "v3.3d": 0.09439,
+    "now": 0.08739,
+    "change_pct": -7.4
+   },
+   "squeeze az 0: P99.9 von Mises per 10 N, MPa": {
+    "v3.3d": 18.76,
+    "now": 17.49,
+    "change_pct": -6.8
+   },
+   "squeeze az 0: P99.9 max principal per 10 N, MPa": {
+    "v3.3d": 15.9,
+    "now": 14.97,
+    "change_pct": -5.8
+   },
+   "squeeze az 0: peak node von Mises per 10 N, MPa": {
+    "v3.3d": 101.2,
+    "now": 30.4,
+    "change_pct": -70.0
+   },
+   "squeeze az 0: pod and spoke roots, highest von Mises per 10 N, MPa": {
+    "v3.3d": 101.21,
+    "now": 30.36,
+    "change_pct": -70.0
+   },
+   "thrust, one motor: pod and spoke roots, highest von Mises, MPa": {
+    "v3.3d": 12.21,
+    "now": 3.1,
+    "change_pct": -74.6
+   },
+   "squeeze az 0, standoff tops held: stiffness, N/mm": {
+    "v3.3d": 6.0046,
+    "now": 6.8744,
+    "change_pct": 14.5
+   },
+   "squeeze: weakest azimuth for the tip gap, deg": {
+    "v3.3d": 60.0,
+    "now": -45.0,
+    "change_pct": null
+   },
+   "squeeze: largest gap closing, mm/N": {
+    "v3.3d": 0.10003,
+    "now": 0.08981,
+    "change_pct": -10.2
+   },
+   "modes, bare frame, Hz": {
+    "v3.3d": [
+     58.73,
+     97.74,
+     134.35,
+     143.28,
+     144.6
+    ],
+    "now": [
+     63.29,
+     100.53,
+     156.85,
+     161.82,
+     171.17
+    ],
+    "change_pct": [
+     7.8,
+     2.9,
+     16.7,
+     12.9,
+     18.4
+    ]
+   },
+   "modes, cell bonded, Hz": {
+    "v3.3d": [
+     71.0,
+     78.62,
+     105.71,
+     113.38,
+     119.65
+    ],
+    "now": [
+     74.7,
+     96.43,
+     122.77,
+     131.21,
+     132.39
+    ],
+    "change_pct": [
+     5.2,
+     22.7,
+     16.1,
+     15.7,
+     10.6
+    ]
+   },
+   "modes, cell free to turn, Hz": {
+    "v3.3d": [
+     45.86,
+     73.52,
+     104.78,
+     111.19,
+     119.56
+    ],
+    "now": [
+     48.86,
+     84.78,
+     121.13,
+     131.18,
+     132.14
+    ],
+    "change_pct": [
+     6.5,
+     15.3,
+     15.6,
+     18.0,
+     10.5
+    ]
+   },
+   "eighth elastic mode, cell bonded, Hz": {
+    "v3.3d": 158.94,
+    "now": 160.73,
+    "change_pct": 1.1
+   },
+   "tab: snap force per tab, N": {
+    "v3.3d": 0.64096,
+    "now": 0.44194,
+    "change_pct": -31.1
+   },
+   "tab: P99.9 max principal, MPa": {
+    "v3.3d": 20.096,
+    "now": 16.496,
+    "change_pct": -17.9
+   },
+   "tab: across-layer P99.9, MPa": {
+    "v3.3d": 19.461,
+    "now": 16.048,
+    "change_pct": -17.5
+   },
+   "tab: peak node, MPa": {
+    "v3.3d": 37.25,
+    "now": 29.882,
+    "change_pct": -19.8
+   },
+   "tab mesh nodes": {
+    "v3.3d": 51532,
+    "now": 48868,
+    "change_pct": -5.2
+   },
+   "squeeze az 30: stiffness, N/mm": {
+    "v3.3d": 4.8899,
+    "now": 5.3325,
+    "change_pct": 9.1
+   },
+   "squeeze az 30: gap closing, mm/N": {
+    "v3.3d": 0.07435,
+    "now": 0.0712,
+    "change_pct": -4.2
+   },
+   "squeeze az 45: stiffness, N/mm": {
+    "v3.3d": 4.3849,
+    "now": 4.8066,
+    "change_pct": 9.6
+   },
+   "squeeze az 45: gap closing, mm/N": {
+    "v3.3d": 0.08708,
+    "now": 0.07887,
+    "change_pct": -9.4
+   },
+   "squeeze az 60: stiffness, N/mm": {
+    "v3.3d": 4.02,
+    "now": 4.5374,
+    "change_pct": 12.9
+   },
+   "squeeze az 60: gap closing, mm/N": {
+    "v3.3d": 0.10003,
+    "now": 0.08946,
+    "change_pct": -10.6
+   },
+   "squeeze az 90: stiffness, N/mm": {
+    "v3.3d": 3.9713,
+    "now": 4.9587,
+    "change_pct": 24.9
+   },
+   "squeeze az 90: gap closing, mm/N": {
+    "v3.3d": 0.08947,
+    "now": 0.07775,
+    "change_pct": -13.1
+   },
+   "squeeze az 120: stiffness, N/mm": {
+    "v3.3d": 5.7972,
+    "now": 9.9016,
+    "change_pct": 70.8
+   },
+   "squeeze az 120: gap closing, mm/N": {
+    "v3.3d": 0.04363,
+    "now": 0.03346,
+    "change_pct": -23.3
+   },
+   "squeeze az -45: stiffness, N/mm": {
+    "v3.3d": 4.0759,
+    "now": 5.136,
+    "change_pct": 26.0
+   },
+   "squeeze az -45: gap closing, mm/N": {
+    "v3.3d": 0.08527,
+    "now": 0.08981,
+    "change_pct": 5.3
+   }
+  }
+ }
+}

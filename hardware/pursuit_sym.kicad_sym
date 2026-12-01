@@ -31,6 +31,104 @@
     )
   )
   (symbol 
+    "AON7407_PFET"
+    (pin_names (offset 0.762))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 10.62 0) (effects (font (size 1.524 1.524)) (justify left)))
+    (property 
+      "Value"
+      "AON7407_PFET"
+      (at 0 -10.62 0)
+      (effects (font (size 1.524 1.524)) (justify left))
+    )
+    (symbol 
+      "AON7407_PFET_0_1"
+      (rectangle 
+        (start -12.70 7.62)
+        (end 12.70 -7.62)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    )
+    (symbol 
+      "AON7407_PFET_1_1"
+      (pin 
+        passive
+        line
+        (at -16.51 5.08 0)
+        (length 3.81)
+        (name "D" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at -16.51 2.54 0)
+        (length 3.81)
+        (name "D" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at -16.51 0.00 0)
+        (length 3.81)
+        (name "D" (effects (font (size 1.27 1.27))))
+        (number "7" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at -16.51 -2.54 0)
+        (length 3.81)
+        (name "D" (effects (font (size 1.27 1.27))))
+        (number "8" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at -16.51 -5.08 0)
+        (length 3.81)
+        (name "D (EP)" (effects (font (size 1.27 1.27))))
+        (number "9" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at 16.51 5.08 180)
+        (length 3.81)
+        (name "S" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at 16.51 2.54 180)
+        (length 3.81)
+        (name "S" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at 16.51 0.00 180)
+        (length 3.81)
+        (name "S" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at 16.51 -2.54 180)
+        (length 3.81)
+        (name "G" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.016 1.016))))
+      )
+    )
+  )
+  (symbol 
     "GND"
     (power)
     (pin_names (offset 0))
@@ -211,6 +309,75 @@
         (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
         (stroke (width 0) (type default))
         (fill (type none))
+      )
+    )
+  )
+  (symbol 
+    "TPS61023"
+    (pin_names (offset 0.762))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 8.08 0) (effects (font (size 1.524 1.524)) (justify left)))
+    (property "Value" "TPS61023" (at 0 -8.08 0) (effects (font (size 1.524 1.524)) (justify left)))
+    (symbol 
+      "TPS61023_0_1"
+      (rectangle 
+        (start -12.70 5.08)
+        (end 12.70 -5.08)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    )
+    (symbol 
+      "TPS61023_1_1"
+      (pin 
+        power_in
+        line
+        (at -16.51 2.54 0)
+        (length 3.81)
+        (name "VIN" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        input
+        line
+        (at -16.51 0.00 0)
+        (length 3.81)
+        (name "EN" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        power_in
+        line
+        (at -16.51 -2.54 0)
+        (length 3.81)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        passive
+        line
+        (at 16.51 2.54 180)
+        (length 3.81)
+        (name "SW" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        power_out
+        line
+        (at 16.51 0.00 180)
+        (length 3.81)
+        (name "VOUT" (effects (font (size 1.27 1.27))))
+        (number "6" (effects (font (size 1.016 1.016))))
+      )
+      (pin 
+        input
+        line
+        (at 16.51 -2.54 180)
+        (length 3.81)
+        (name "FB" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.016 1.016))))
       )
     )
   )

@@ -1,0 +1,181 @@
+{
+ "piece_r5_1": {
+  "facets": 4214,
+  "watertight": true,
+  "volume_mm3": 247.6535,
+  "centre": [
+   40.319,
+   40.319,
+   0.885
+  ]
+ },
+ "piece_r5_2": {
+  "facets": 4182,
+  "watertight": true,
+  "volume_mm3": 247.6542,
+  "centre": [
+   -40.319,
+   40.319,
+   0.885
+  ]
+ },
+ "piece_r5_3": {
+  "facets": 4164,
+  "watertight": true,
+  "volume_mm3": 247.6566,
+  "centre": [
+   -40.319,
+   -40.319,
+   0.885
+  ]
+ },
+ "piece_r5_4": {
+  "facets": 4190,
+  "watertight": true,
+  "volume_mm3": 247.6548,
+  "centre": [
+   40.319,
+   -40.319,
+   0.885
+  ]
+ },
+ "piece_r3_1": {
+  "facets": 2256,
+  "watertight": true,
+  "volume_mm3": 244.0992,
+  "centre": [
+   40.319,
+   40.319,
+   0.885
+  ]
+ },
+ "piece_r3_2": {
+  "facets": 2256,
+  "watertight": true,
+  "volume_mm3": 244.0992,
+  "centre": [
+   -40.319,
+   40.319,
+   0.885
+  ]
+ },
+ "piece_r3_3": {
+  "facets": 2256,
+  "watertight": true,
+  "volume_mm3": 244.0992,
+  "centre": [
+   -40.319,
+   -40.319,
+   0.885
+  ]
+ },
+ "piece_r3_4": {
+  "facets": 2256,
+  "watertight": true,
+  "volume_mm3": 244.0992,
+  "centre": [
+   40.319,
+   -40.319,
+   0.885
+  ]
+ },
+ "frame": {
+  "base": "cad/concepts2/quatrefoil_r3/quatrefoil_r3_frame.stl",
+  "out": "cad/concepts2/quatrefoil_r5/quatrefoil_r5_frame.stl",
+  "tool": "OpenSCAD 2026.09.18, --backend=Manifold",
+  "rc": 0,
+  "msgs": [],
+  "base_facets": 103456,
+  "facets": 130854,
+  "watertight": true,
+  "is_volume": true,
+  "shells": 1,
+  "base_volume_mm3": 18580.546,
+  "volume_mm3": 18596.838,
+  "added_mm3": 16.292,
+  "centre": [
+   -0.0663,
+   0.0333,
+   10.1183
+  ],
+  "base_centre": [
+   -0.0664,
+   0.0334,
+   10.1264
+  ],
+  "bbox": [
+   [
+    -85.149,
+    -69.303,
+    -0.0
+   ],
+   [
+    76.211,
+    69.304,
+    23.413
+   ]
+  ],
+  "base_bbox": [
+   [
+    -85.149,
+    -69.303,
+    0.0
+   ],
+   [
+    76.211,
+    69.304,
+    23.413
+   ]
+  ]
+ },
+ "cfd": {
+  "base": "cad/concepts2/quatrefoil_r3/quatrefoil_r3_assembled_cfd_fixed.stl",
+  "out": "cad/concepts2/quatrefoil_r5/quatrefoil_r5_assembled_cfd.stl",
+  "tool": "OpenSCAD 2026.09.18, --backend=Manifold",
+  "rc": 0,
+  "msgs": [],
+  "base_facets": 149940,
+  "facets": 168520,
+  "watertight": true,
+  "is_volume": true,
+  "shells": 1,
+  "base_volume_mm3": 76521.174,
+  "volume_mm3": 76537.41,
+  "added_mm3": 16.236,
+  "centre": [
+   0.5166,
+   0.7147,
+   11.3913
+  ],
+  "base_centre": [
+   0.5167,
+   0.7149,
+   11.3935
+  ],
+  "bbox": [
+   [
+    -85.149,
+    -69.303,
+    -0.0
+   ],
+   [
+    76.211,
+    69.304,
+    23.5
+   ]
+  ],
+  "base_bbox": [
+   [
+    -85.149,
+    -69.303,
+    0.0
+   ],
+   [
+    76.211,
+    69.304,
+    23.5
+   ]
+  ]
+ },
+ "added_by_pieces_mm3": 14.2223
+}

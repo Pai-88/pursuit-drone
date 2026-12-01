@@ -10,7 +10,7 @@ Four rules, in priority order. They are short because a safety interlock you
 cannot recite from memory is one you cannot trust:
 
 1. **No deadman, no motors.** The arm bit is set only while the pilot is
-   actively holding the control. Not a toggle — a toggle means a laptop left
+   actively holding the control. Not a toggle: a toggle means a laptop left
    running in another room is still authorising flight.
 
 2. **Touching the sticks takes control.** Any deflection past a threshold
@@ -21,7 +21,7 @@ cannot recite from memory is one you cannot trust:
 3. **Vision only ever commands in FOLLOW.** In the other modes its output is
    computed (so the HUD still shows what it would do) and discarded.
 
-4. **Mode changes are explicit** — a button press, or rule 2. Nothing else
+4. **Mode changes are explicit**: a button press, or rule 2. Nothing else
    moves the aircraft between modes on its own.
 
 Rule 2 is deliberately all-or-nothing rather than per-axis. Blending pilot yaw
@@ -37,7 +37,7 @@ from enum import Enum
 
 from .config import ControlConfig
 from .protocol import (FLAG_ALT_HOLD, FLAG_ARMED, FLAG_FAILSAFE, FLAG_LOCKED,
-                       Command)
+                       LIGHT_PILOT, LIGHT_SEARCHING, LIGHT_UNSURE, Command)
 
 
 class FlightMode(Enum):
@@ -50,7 +50,7 @@ def _clamp(x: float, lo: float, hi: float) -> float:
     """Bound a value, treating a non-finite input as zero.
 
     The NaN case is not theoretical padding. `x < lo` and `x > hi` are both
-    false for NaN, so a plain two-sided clamp returns it unchanged — a stuck
+    false for NaN, so a plain two-sided clamp returns it unchanged: a stuck
     HID axis or a bad read would carry NaN all the way to the packer, which
     then refuses the packet and stops the whole command stream. Zero is the
     right answer for an axis whose value is unknowable: neutral.
@@ -65,8 +65,18 @@ class Arbiter:
 
     def __init__(self, cfg: ControlConfig,
                  override_threshold: float = 0.18,
-                 start_mode: FlightMode = FlightMode.MANUAL):
+                 start_mode: FlightMode = FlightMode.MANUAL,
+                 allow_follow: bool = True,
+                 follow_needs_flying: bool = False):
         self.cfg = cfg
+        # Review item 1 (UX-01): FOLLOW only once the companion reports the
+        # aircraft FLYING, so selecting it can never be what starts a
+        # take-off. run.py sets this whenever it transmits.
+        self.follow_needs_flying = bool(follow_needs_flying)
+        self.flying = False
+        # False on a bench source (run.py --bench-source): the picture is not
+        # the aircraft's, so vision must never command (review item 11).
+        self.allow_follow = bool(allow_follow)
         # How far a stick must move during FOLLOW to count as "the pilot has
         # taken over". Comfortably outside the deadzone and any drift, well
         # inside a deliberate input.
@@ -90,6 +100,10 @@ class Arbiter:
 
     # ----------------------------------------------------------------- mode --
     def request_mode(self, mode: FlightMode) -> None:
+        if mode is FlightMode.FOLLOW and (
+                not self.allow_follow or
+                (self.follow_needs_flying and not self.flying)):
+            return
         self.mode = mode
 
     def _pilot_is_flying(self, pilot) -> bool:
@@ -103,13 +117,30 @@ class Arbiter:
                    ) > self.override_threshold
 
     # --------------------------------------------------------------- update --
-    def update(self, pilot, vision: Command | None, dt: float) -> Command:
+    def _seed(self, measured_alt: float | None) -> None:
+        """Setpoint = the measured height, inside the limits (GS-07)."""
+        if measured_alt is None or not math.isfinite(float(measured_alt)):
+            return
+        ceiling = min(self.cfg.alt_max, self.cfg.alt_ceiling_m)
+        self.alt_sp = min(max(float(measured_alt),
+                              min(self.cfg.alt_min, ceiling)), ceiling)
+
+    def update(self, pilot, vision: Command | None, dt: float,
+               measured_alt: float | None = None,
+               flying: bool | None = None) -> Command:
         cfg = self.cfg
         self.seq += 1
+        if flying is not None:
+            self.flying = bool(flying)
         dt = _clamp(dt, 1e-3, 0.25)
 
+        before = self.mode
         if pilot.mode_request is not None:
-            self.mode = pilot.mode_request
+            self.request_mode(pilot.mode_request)
+        if self.mode is not before:
+            # A mode entry starts from where the aircraft is, not from a
+            # setpoint left over from another mode (review item 42).
+            self._seed(measured_alt)
 
         # --- rule 1: deadman ---------------------------------------------
         # Checked before anything else and independently of mode, so no
@@ -121,7 +152,8 @@ class Arbiter:
             return Command(seq=self.seq, t_ms=self._t_ms(),
                            roll=0.0, pitch=0.0, yaw_rate=0.0,
                            alt_sp=cfg.alt_default,
-                           flags=FLAG_ALT_HOLD | FLAG_FAILSAFE)
+                           flags=FLAG_ALT_HOLD | FLAG_FAILSAFE,
+                           light=LIGHT_SEARCHING)
 
         # --- rule 2: the pilot touching the sticks wins -------------------
         if self.mode is FlightMode.FOLLOW and self._pilot_is_flying(pilot):
@@ -141,14 +173,16 @@ class Arbiter:
                 return Command(seq=self.seq, t_ms=self._t_ms(),
                                roll=0.0, pitch=0.0, yaw_rate=0.0,
                                alt_sp=self.alt_sp,
-                               flags=FLAG_ARMED | FLAG_ALT_HOLD | FLAG_FAILSAFE)
+                               flags=FLAG_ARMED | FLAG_ALT_HOLD | FLAG_FAILSAFE,
+                               light=LIGHT_UNSURE)
             self.alt_sp = vision.alt_sp
             # Re-stamp seq/arm so the arbiter remains the single author of
             # what goes on the wire; the vision loop keeps its own counter.
             return Command(seq=self.seq, t_ms=self._t_ms(),
                            roll=vision.roll, pitch=vision.pitch,
                            yaw_rate=vision.yaw_rate, alt_sp=vision.alt_sp,
-                           flags=vision.flags | FLAG_ARMED)
+                           flags=vision.flags | FLAG_ARMED,
+                           light=vision.light, light_rgb=vision.light_rgb)
 
         # --- manual and assist --------------------------------------------
         roll = _clamp(pilot.roll, -1.0, 1.0) * cfg.roll_max
@@ -160,27 +194,33 @@ class Arbiter:
             # Throttle stick becomes a climb RATE, centre means hold. That is
             # what makes assisted flight easy: let go and it stays put.
             rate = _clamp(pilot.throttle, -1.0, 1.0) * cfg.alt_max_rate
+            ceiling = min(cfg.alt_max, cfg.alt_ceiling_m)
             self.alt_sp = _clamp(self.alt_sp + rate * dt,
-                                 cfg.alt_min, cfg.alt_max)
+                                 min(cfg.alt_min, ceiling), ceiling)
             alt_sp = self.alt_sp
             flags |= FLAG_ALT_HOLD
         else:
             # MANUAL: the stick is throttle and the field carries throttle
-            # 0..1 rather than metres — hence no ALT_HOLD flag.
+            # 0..1 rather than metres: hence no ALT_HOLD flag.
             #
             # Only the UPPER half of the stick throttles. A gamepad stick is
             # spring-centred, so mapping the full travel ((t+1)/2) makes the
-            # resting position 50% throttle — squeeze the deadman and the
+            # resting position 50% throttle: squeeze the deadman and the
             # motors leap to half power on a bench. Bottom-half-dead costs
             # resolution and buys the property that a neutral stick is a
             # stopped aircraft. The firmware's ARMED idle gate is the second
             # layer of the same defence.
             alt_sp = _clamp(max(0.0, pilot.throttle), 0.0, 1.0)
+            # Track the measured height, so MANUAL -> ASSIST holds where the
+            # aircraft is (it used to jump to alt_default, 0.8 m).
             self.alt_sp = cfg.alt_default
+            self._seed(measured_alt)
 
+        # Status light: an operator is steering, the drone is not following
+        # anyone, whatever vision currently sees.
         return Command(seq=self.seq, t_ms=self._t_ms(),
                        roll=roll, pitch=pitch, yaw_rate=yaw,
-                       alt_sp=alt_sp, flags=flags)
+                       alt_sp=alt_sp, flags=flags, light=LIGHT_PILOT)
 
     # ----------------------------------------------------------------- info --
     @property

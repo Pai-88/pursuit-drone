@@ -1,0 +1,20 @@
+lcsc         mpn                     lib        live stock  status
+------------------------------------------------------------------------------
+C133476      APXF6R3ARA331MF61G      Extended          753  OK
+C39833125    JFC2410-2200TS          Extended         1468  OK
+C55218898    PM2.54-1x7PLT-H8.5-R    Extended          606  OK
+C51940130    XY-SM04B-SRSS-TB        Extended        16231  OK
+C21190       0603WAF1001T5E          Basic        35148284  OK
+C22975       0603WAF2001T5E          Basic         8130973  OK
+C15127       AO3401A                 Basic          793370  OK
+C7420354     MMBT3906                Preferred      488476  OK
+C25130       0402WGF6800TCE          Preferred      277561  OK
+C25890       0402WGF3301TCE          Basic         1270007  OK
+C7420328     B5817W                  Preferred      417622  OK
+C1603        CL10B221KB8NNNC         Basic         1360452  OK
+------------------------------------------------------------------------------
+12 checked | 0 BLOCKED | 0 warnings
+
+Labels corrected by hand: the script prints JLC's base type, Extended, for C7420354, C25130 and C7420328. JLC's live library field reads
+Preferred for all three (stock check, 30 November 2026, 02:52 UTC), so they carry no feeder fee. Four Extended feeders: C133476, C39833125,
+C55218898 and C51940130.

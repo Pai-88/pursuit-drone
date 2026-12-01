@@ -1,0 +1,263 @@
+{
+ "case": "v_hover_m1",
+ "iteration": "1500",
+ "condition": "hover",
+ "walls": {},
+ "disk_thrust_N_per_rotor": 0.32,
+ "wall_temperature": "room + 30 K on every wall of the aircraft (spec); incoming air at room; floor and room walls adiabatic",
+ "air": {
+  "rho": 1.2,
+  "nu": 1.5e-05,
+  "cp": 1005.0,
+  "Pr": 0.71,
+  "Prt": 0.85
+ },
+ "method": "passive temperature on the converged RANS flow (k-omega SST, Spalding wall function), solved over the last 300 iterations; h = q / 30 K",
+ "face_by_face": "field hFilm on the wall patches of the last time folder of the case (W/(m2 K))",
+ "patches": [
+  {
+   "patch": "ducts_duct1",
+   "part": "ducts",
+   "groups": "frame ducts duct1",
+   "area_mm2": 5995.5253999999995,
+   "heat_W_at_30K": 32.168907,
+   "h_W_per_m2K": 178.84953
+  },
+  {
+   "patch": "ducts_duct2",
+   "part": "ducts",
+   "groups": "frame ducts duct2",
+   "area_mm2": 5995.7628,
+   "heat_W_at_30K": 32.2289467,
+   "h_W_per_m2K": 179.176238
+  },
+  {
+   "patch": "ducts_duct3",
+   "part": "ducts",
+   "groups": "frame ducts duct3",
+   "area_mm2": 6046.029030000001,
+   "heat_W_at_30K": 32.3979923,
+   "h_W_per_m2K": 178.618573
+  },
+  {
+   "patch": "ducts_duct4",
+   "part": "ducts",
+   "groups": "frame ducts duct4",
+   "area_mm2": 6056.59507,
+   "heat_W_at_30K": 32.6170496,
+   "h_W_per_m2K": 179.512577
+  },
+  {
+   "patch": "frame_core",
+   "part": "frame",
+   "groups": "frame core",
+   "area_mm2": 7305.25069,
+   "heat_W_at_30K": 28.0721792,
+   "h_W_per_m2K": 128.091334
+  },
+  {
+   "patch": "frame_spokes1",
+   "part": "frame",
+   "groups": "frame spokes1 spokes",
+   "area_mm2": 1013.1027700000001,
+   "heat_W_at_30K": 5.293891829999999,
+   "h_W_per_m2K": 174.180809
+  },
+  {
+   "patch": "frame_spokes2",
+   "part": "frame",
+   "groups": "frame spokes2 spokes",
+   "area_mm2": 1013.3048000000001,
+   "heat_W_at_30K": 5.2858040100000006,
+   "h_W_per_m2K": 173.880028
+  },
+  {
+   "patch": "frame_spokes3",
+   "part": "frame",
+   "groups": "frame spokes3 spokes",
+   "area_mm2": 1012.93517,
+   "heat_W_at_30K": 5.28923607,
+   "h_W_per_m2K": 174.05642
+  },
+  {
+   "patch": "frame_spokes4",
+   "part": "frame",
+   "groups": "frame spokes4 spokes",
+   "area_mm2": 1013.4886000000001,
+   "heat_W_at_30K": 5.29635873,
+   "h_W_per_m2K": 174.195635
+  },
+  {
+   "patch": "feet",
+   "part": "feet",
+   "groups": "feet",
+   "area_mm2": 1229.94759,
+   "heat_W_at_30K": 3.58191592,
+   "h_W_per_m2K": 97.0750282
+  },
+  {
+   "patch": "canopy",
+   "part": "canopy",
+   "groups": "canopy",
+   "area_mm2": 5712.65999,
+   "heat_W_at_30K": 13.6592848,
+   "h_W_per_m2K": 79.7018365
+  },
+  {
+   "patch": "cell",
+   "part": "cell",
+   "groups": "canopy",
+   "area_mm2": 561.814019,
+   "heat_W_at_30K": 1.640081,
+   "h_W_per_m2K": 97.308655
+  },
+  {
+   "patch": "vision",
+   "part": "vision",
+   "groups": "vision",
+   "area_mm2": 4070.00281,
+   "heat_W_at_30K": 13.2586681,
+   "h_W_per_m2K": 108.588525
+  },
+  {
+   "patch": "camera",
+   "part": "camera",
+   "groups": "camera",
+   "area_mm2": 3032.1545100000003,
+   "heat_W_at_30K": 11.0678807,
+   "h_W_per_m2K": 121.672348
+  },
+  {
+   "patch": "motors",
+   "part": "motors",
+   "groups": "motors",
+   "area_mm2": 2385.7714,
+   "heat_W_at_30K": 7.32592053,
+   "h_W_per_m2K": 102.35572
+  },
+  {
+   "patch": "boards",
+   "part": "boards",
+   "groups": "boards",
+   "area_mm2": 3741.5084899999997,
+   "heat_W_at_30K": 8.86764534,
+   "h_W_per_m2K": 79.0024073
+  }
+ ],
+ "groups": [
+  {
+   "group": "boards",
+   "area_mm2": 3741.5084899999997,
+   "h_area_weighted_W_per_m2K": 79.0024073,
+   "note": "flight board (AIO) in the channel under the cell, XIAO and flow sensor under the plate"
+  },
+  {
+   "group": "camera",
+   "area_mm2": 3032.1545100000003,
+   "h_area_weighted_W_per_m2K": 121.672348,
+   "note": "camera adapter, GC4653 module and the front range sensor"
+  },
+  {
+   "group": "canopy",
+   "area_mm2": 6274.4740090000005,
+   "h_area_weighted_W_per_m2K": 81.27834433939816,
+   "note": "canopy outer surface (the shell filled to its envelope)"
+  },
+  {
+   "group": "cell",
+   "area_mm2": 561.814019,
+   "h_area_weighted_W_per_m2K": 97.308655,
+   "note": "18650 cell with holder caps, where it shows outside the canopy envelope"
+  },
+  {
+   "group": "core",
+   "area_mm2": 7305.25069,
+   "h_area_weighted_W_per_m2K": 128.091334,
+   "note": ""
+  },
+  {
+   "group": "duct1",
+   "area_mm2": 5995.5253999999995,
+   "h_area_weighted_W_per_m2K": 178.84953000000002,
+   "note": ""
+  },
+  {
+   "group": "duct2",
+   "area_mm2": 5995.7628,
+   "h_area_weighted_W_per_m2K": 179.17623800000004,
+   "note": ""
+  },
+  {
+   "group": "duct3",
+   "area_mm2": 6046.029030000001,
+   "h_area_weighted_W_per_m2K": 178.618573,
+   "note": ""
+  },
+  {
+   "group": "duct4",
+   "area_mm2": 6056.59507,
+   "h_area_weighted_W_per_m2K": 179.51257700000002,
+   "note": ""
+  },
+  {
+   "group": "ducts",
+   "area_mm2": 24093.9123,
+   "h_area_weighted_W_per_m2K": 179.03954887616064,
+   "note": "guard rings (lip ducts), one patch per rotor"
+  },
+  {
+   "group": "feet",
+   "area_mm2": 1229.94759,
+   "h_area_weighted_W_per_m2K": 97.0750282,
+   "note": "the four feet with their foam pads"
+  },
+  {
+   "group": "frame",
+   "area_mm2": 35451.994329999994,
+   "h_area_weighted_W_per_m2K": 167.97396857871288,
+   "note": "frame: core plate and keel, spokes and motor pods"
+  },
+  {
+   "group": "motors",
+   "area_mm2": 2385.7714,
+   "h_area_weighted_W_per_m2K": 102.35572,
+   "note": "motor bells and hubs"
+  },
+  {
+   "group": "spokes",
+   "area_mm2": 4052.83134,
+   "h_area_weighted_W_per_m2K": 174.07822519943005,
+   "note": ""
+  },
+  {
+   "group": "spokes1",
+   "area_mm2": 1013.1027700000001,
+   "h_area_weighted_W_per_m2K": 174.180809,
+   "note": ""
+  },
+  {
+   "group": "spokes2",
+   "area_mm2": 1013.3048000000001,
+   "h_area_weighted_W_per_m2K": 173.880028,
+   "note": ""
+  },
+  {
+   "group": "spokes3",
+   "area_mm2": 1012.93517,
+   "h_area_weighted_W_per_m2K": 174.05642,
+   "note": ""
+  },
+  {
+   "group": "spokes4",
+   "area_mm2": 1013.4886000000001,
+   "h_area_weighted_W_per_m2K": 174.195635,
+   "note": ""
+  },
+  {
+   "group": "vision",
+   "area_mm2": 4070.00281,
+   "h_area_weighted_W_per_m2K": 108.588525,
+   "note": "tail fin, vision tray and MaixCAM Lite"
+  }
+ ]
+}

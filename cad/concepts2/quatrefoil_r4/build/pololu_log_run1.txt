@@ -1,0 +1,13 @@
+copied 43 s 8.1
+solids built, tray lumps 1 field mm3 [324.547, 359.796] s 8.2
+tilt 0 pairs [('module_parts', 'field_45x45', 0.004), ('module_parts', 'field_45x45_with_tolerance', 0.2942)] s 20.6
+tilt 5 pairs [('module_parts', 'field_45x45', 0.004), ('module_parts', 'field_45x45_with_tolerance', 0.2942)] s 22.2
+tilt 10 pairs [('module_parts', 'field_45x45', 0.004), ('module_parts', 'field_45x45_with_tolerance', 0.2942)] s 22.2
+tilt 15 pairs [('module_parts', 'field_45x45', 0.004), ('module_parts', 'field_45x45_with_tolerance', 0.2942)] s 21.7
+tilt 20 pairs [('module_parts', 'field_45x45', 0.004), ('module_parts', 'field_45x45_with_tolerance', 0.2942)] s 19.0
+full assembly [] s 24.1
+install sweep []
+results written 139.9
+image top True
+image front True
+DONE docs [('Deployment Tool r24h11', False), ('Deployment Tool r24h12', True)] active Deployment Tool r24h12 s 141.8

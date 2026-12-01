@@ -1,0 +1,471 @@
+{
+ "source": {
+  "code": "ml/train_face_embed.py Embedder",
+  "weights": "ml/runs/face_embed.pt",
+  "history": "ml/runs/history.json"
+ },
+ "input": [
+  3,
+  62,
+  47
+ ],
+ "input_note": "LFW photos at resize 0.5: 62 x 47 px colour, pixel values 0 to 1 (history.json dataset)",
+ "rows": [
+  {
+   "name": "features.0.0",
+   "type": "Conv2d",
+   "what": "Conv 3 x 3, 3 to 32, padding 1",
+   "input": [
+    3,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    62,
+    47
+   ],
+   "params": 896,
+   "buffers": 0
+  },
+  {
+   "name": "features.0.1",
+   "type": "BatchNorm2d",
+   "what": "batch norm, 32",
+   "input": [
+    32,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    62,
+    47
+   ],
+   "params": 64,
+   "buffers": 65
+  },
+  {
+   "name": "features.0.2",
+   "type": "ReLU",
+   "what": "ReLU",
+   "input": [
+    32,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    62,
+    47
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.0.3",
+   "type": "Conv2d",
+   "what": "Conv 3 x 3, 32 to 32, padding 1",
+   "input": [
+    32,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    62,
+    47
+   ],
+   "params": 9248,
+   "buffers": 0
+  },
+  {
+   "name": "features.0.4",
+   "type": "BatchNorm2d",
+   "what": "batch norm, 32",
+   "input": [
+    32,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    62,
+    47
+   ],
+   "params": 64,
+   "buffers": 65
+  },
+  {
+   "name": "features.0.5",
+   "type": "ReLU",
+   "what": "ReLU",
+   "input": [
+    32,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    62,
+    47
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.0.6",
+   "type": "MaxPool2d",
+   "what": "max pool 2",
+   "input": [
+    32,
+    62,
+    47
+   ],
+   "output": [
+    32,
+    31,
+    23
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.1.0",
+   "type": "Conv2d",
+   "what": "Conv 3 x 3, 32 to 64, padding 1",
+   "input": [
+    32,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    31,
+    23
+   ],
+   "params": 18496,
+   "buffers": 0
+  },
+  {
+   "name": "features.1.1",
+   "type": "BatchNorm2d",
+   "what": "batch norm, 64",
+   "input": [
+    64,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    31,
+    23
+   ],
+   "params": 128,
+   "buffers": 129
+  },
+  {
+   "name": "features.1.2",
+   "type": "ReLU",
+   "what": "ReLU",
+   "input": [
+    64,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    31,
+    23
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.1.3",
+   "type": "Conv2d",
+   "what": "Conv 3 x 3, 64 to 64, padding 1",
+   "input": [
+    64,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    31,
+    23
+   ],
+   "params": 36928,
+   "buffers": 0
+  },
+  {
+   "name": "features.1.4",
+   "type": "BatchNorm2d",
+   "what": "batch norm, 64",
+   "input": [
+    64,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    31,
+    23
+   ],
+   "params": 128,
+   "buffers": 129
+  },
+  {
+   "name": "features.1.5",
+   "type": "ReLU",
+   "what": "ReLU",
+   "input": [
+    64,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    31,
+    23
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.1.6",
+   "type": "MaxPool2d",
+   "what": "max pool 2",
+   "input": [
+    64,
+    31,
+    23
+   ],
+   "output": [
+    64,
+    15,
+    11
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.2.0",
+   "type": "Conv2d",
+   "what": "Conv 3 x 3, 64 to 128, padding 1",
+   "input": [
+    64,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    15,
+    11
+   ],
+   "params": 73856,
+   "buffers": 0
+  },
+  {
+   "name": "features.2.1",
+   "type": "BatchNorm2d",
+   "what": "batch norm, 128",
+   "input": [
+    128,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    15,
+    11
+   ],
+   "params": 256,
+   "buffers": 257
+  },
+  {
+   "name": "features.2.2",
+   "type": "ReLU",
+   "what": "ReLU",
+   "input": [
+    128,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    15,
+    11
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.2.3",
+   "type": "Conv2d",
+   "what": "Conv 3 x 3, 128 to 128, padding 1",
+   "input": [
+    128,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    15,
+    11
+   ],
+   "params": 147584,
+   "buffers": 0
+  },
+  {
+   "name": "features.2.4",
+   "type": "BatchNorm2d",
+   "what": "batch norm, 128",
+   "input": [
+    128,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    15,
+    11
+   ],
+   "params": 256,
+   "buffers": 257
+  },
+  {
+   "name": "features.2.5",
+   "type": "ReLU",
+   "what": "ReLU",
+   "input": [
+    128,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    15,
+    11
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "features.2.6",
+   "type": "MaxPool2d",
+   "what": "max pool 2",
+   "input": [
+    128,
+    15,
+    11
+   ],
+   "output": [
+    128,
+    7,
+    5
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "pool",
+   "type": "AdaptiveAvgPool2d",
+   "what": "global average pool",
+   "input": [
+    128,
+    7,
+    5
+   ],
+   "output": [
+    128,
+    1,
+    1
+   ],
+   "params": 0,
+   "buffers": 0
+  },
+  {
+   "name": "fc",
+   "type": "Linear",
+   "what": "linear, 128 to 128",
+   "input": [
+    128
+   ],
+   "output": [
+    128
+   ],
+   "params": 16512,
+   "buffers": 0
+  },
+  {
+   "name": "head",
+   "type": "Linear",
+   "what": "linear, 128 to 127",
+   "input": [
+    128
+   ],
+   "output": [
+    127
+   ],
+   "params": 16383,
+   "buffers": 0
+  }
+ ],
+ "blocks": [
+  {
+   "block": 1,
+   "params": 10272,
+   "output": [
+    32,
+    31,
+    23
+   ]
+  },
+  {
+   "block": 2,
+   "params": 55680,
+   "output": [
+    64,
+    15,
+    11
+   ]
+  },
+  {
+   "block": 3,
+   "params": 221952,
+   "output": [
+    128,
+    7,
+    5
+   ]
+  }
+ ],
+ "embedding": {
+  "values": 128,
+  "norm": 1.0,
+  "op": "torch.nn.functional.normalize(fc(h), dim=1) in Embedder.embed"
+ },
+ "classifier": {
+  "classes": 127,
+  "params": 16383,
+  "loss": "cross-entropy over training identities, label smoothing 0.1"
+ },
+ "params_total": 320799,
+ "params_without_classifier": 304416,
+ "bytes_fp32": 1283196,
+ "mb_fp32_history": 1.283,
+ "buffers": 902,
+ "state_dict_values": 321701,
+ "checkpoint_bytes": 1301941,
+ "train_identities": 127,
+ "training": {
+  "epochs": 40,
+  "batch": 128,
+  "lr": 0.003,
+  "seed": 0,
+  "device": "mps",
+  "seconds": 69.1,
+  "augment": "horizontal flip"
+ }
+}

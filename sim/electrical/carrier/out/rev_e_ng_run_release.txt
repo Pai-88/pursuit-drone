@@ -1,0 +1,6 @@
+ngspice c6_fuse: 57 results
+ngspice c7_bank: 8 results
+ngspice c7b_bus: 16 results
+ngspice c8_rail: 7 results
+ngspice c9_i2c: 4 results
+./run_carrier.sh --ng  78.85s user 6.37s system 42% cpu 3:21.67 total

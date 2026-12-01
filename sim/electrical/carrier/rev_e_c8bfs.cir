@@ -1,0 +1,163 @@
+PURSUIT-1 carrier release e, item 3: standalone back-feed check of the feeds (design calculation)
+* 5V_IN: a 4.90 V source behind 7.2 mOhm that can sink, or with the aircraft off the rail's loads as 10 Ohm (est).
+* The MaixCAM's own USB (0.2 Ohm, est) joins at 0.5 ms; the MaixCAM draws 1.6 W throughout. 0 C.
+.param ra=10k rb=47k on=1 vusb=5.25
+.include ../net/models.inc
+.include net/rev_e_models.inc
+* ---- d34 ----
+Vs_d34  vs_d34  0  {4.90*on}
+Rs_d34  vs_d34  r_d34  {7.2m + (1 - on)*1e9}
+Rl_d34  r_d34  0  10
+Rca_d34  r_d34  fa_d34  25m
+Dfd_d34 fa_d34 fk_d34 D1N5817_MAX
+Rcb_d34  fk_d34  mx_d34  147m
+Cmx_d34  mx_d34  0  10u
+Bmx_d34  mx_d34  0  I = 1.6/max(V(mx_d34), 2.5)*min(1, V(mx_d34)/2.5)
+Bus_d34  0  mx_d34  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_d34))
+* ---- mbr ----
+Vs_mbr  vs_mbr  0  {4.90*on}
+Rs_mbr  vs_mbr  r_mbr  {7.2m + (1 - on)*1e9}
+Rl_mbr  r_mbr  0  10
+Rca_mbr  r_mbr  fa_mbr  25m
+Dfm_mbr fa_mbr fk_mbr DMBR120VL_MAX
+Rcb_mbr  fk_mbr  mx_mbr  147m
+Cmx_mbr  mx_mbr  0  10u
+Bmx_mbr  mx_mbr  0  I = 1.6/max(V(mx_mbr), 2.5)*min(1, V(mx_mbr)/2.5)
+Bus_mbr  0  mx_mbr  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_mbr))
+* ---- pfet ----
+Vs_pfet  vs_pfet  0  {4.90*on}
+Rs_pfet  vs_pfet  r_pfet  {7.2m + (1 - on)*1e9}
+Rl_pfet  r_pfet  0  10
+Rca_pfet  r_pfet  fa_pfet  25m
+Mfp_pfet fa_pfet g1_pfet fk_pfet AO3401A_W
+Q11_pfet b1_pfet b1_pfet fa_pfet Q3906
+Q12_pfet g1_pfet b1_pfet fk_pfet Q3906 {0.46}
+R10_pfet b1_pfet 0 {ra}
+R11_pfet g1_pfet 0 {rb}
+Rcb_pfet  fk_pfet  mx_pfet  147m
+Cmx_pfet  mx_pfet  0  10u
+Bmx_pfet  mx_pfet  0  I = 1.6/max(V(mx_pfet), 2.5)*min(1, V(mx_pfet)/2.5)
+Bus_pfet  0  mx_pfet  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_pfet))
+* ---- pfetm ----
+Vs_pfetm  vs_pfetm  0  {4.90*on}
+Rs_pfetm  vs_pfetm  r_pfetm  {7.2m + (1 - on)*1e9}
+Rl_pfetm  r_pfetm  0  10
+Rca_pfetm  r_pfetm  fa_pfetm  25m
+Mfp_pfetm fa_pfetm g1_pfetm fk_pfetm AO3401A_W
+Q11_pfetm b1_pfetm b1_pfetm fa_pfetm Q3906
+Q12_pfetm g1_pfetm b1_pfetm fk_pfetm Q3906 {1}
+R10_pfetm b1_pfetm 0 {ra}
+R11_pfetm g1_pfetm 0 {rb}
+Rcb_pfetm  fk_pfetm  mx_pfetm  147m
+Cmx_pfetm  mx_pfetm  0  10u
+Bmx_pfetm  mx_pfetm  0  I = 1.6/max(V(mx_pfetm), 2.5)*min(1, V(mx_pfetm)/2.5)
+Bus_pfetm  0  mx_pfetm  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_pfetm))
+* ---- lm ----
+Vs_lm  vs_lm  0  {4.90*on}
+Rs_lm  vs_lm  r_lm  {7.2m + (1 - on)*1e9}
+Rl_lm  r_lm  0  10
+Rca_lm  r_lm  fa_lm  25m
+Elm_lm lmc_lm 0 fa_lm fk_lm 1
+Rlmc_lm lmc_lm lmf_lm 1k
+Clmc_lm lmf_lm 0 1n
+Slmv_lm fa_lm lmm_lm fa_lm 0 SWLM66V
+Slm_lm lmm_lm fk_lm lmf_lm 0 SWLM66
+Dlm_lm fa_lm fk_lm DLM66_BODY
+.model SWLM66V SW(Ron=1m Roff=1e9 Vt=1.45 Vh=0.05)
+Rcb_lm  fk_lm  mx_lm  147m
+Cmx_lm  mx_lm  0  10u
+Bmx_lm  mx_lm  0  I = 1.6/max(V(mx_lm), 2.5)*min(1, V(mx_lm)/2.5)
+Bus_lm  0  mx_lm  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_lm))
+.temp 0
+.options numdgt=7
+.control
+set noaskquit
+alterparam on = 0
+alterparam vusb = 5.25
+reset
+tran 1u 1.5m 0 1u
+let rv_d34 = (v(fa_d34) - v(r_d34))/25m
+meas tran rev_d34 max rv_d34 from=0.5m to=1.5m
+meas tran end_d34 avg rv_d34 from=1.3m to=1.5m
+meas tran v5_d34 avg v(r_d34) from=1.3m to=1.5m
+echo "result: bfs d34 case 1: into 5V_IN highest $&rev_d34 A, settled $&end_d34 A, 5V_IN $&v5_d34 V"
+let rv_mbr = (v(fa_mbr) - v(r_mbr))/25m
+meas tran rev_mbr max rv_mbr from=0.5m to=1.5m
+meas tran end_mbr avg rv_mbr from=1.3m to=1.5m
+meas tran v5_mbr avg v(r_mbr) from=1.3m to=1.5m
+echo "result: bfs mbr case 1: into 5V_IN highest $&rev_mbr A, settled $&end_mbr A, 5V_IN $&v5_mbr V"
+let rv_pfet = (v(fa_pfet) - v(r_pfet))/25m
+meas tran rev_pfet max rv_pfet from=0.5m to=1.5m
+meas tran end_pfet avg rv_pfet from=1.3m to=1.5m
+meas tran v5_pfet avg v(r_pfet) from=1.3m to=1.5m
+echo "result: bfs pfet case 1: into 5V_IN highest $&rev_pfet A, settled $&end_pfet A, 5V_IN $&v5_pfet V"
+let rv_pfetm = (v(fa_pfetm) - v(r_pfetm))/25m
+meas tran rev_pfetm max rv_pfetm from=0.5m to=1.5m
+meas tran end_pfetm avg rv_pfetm from=1.3m to=1.5m
+meas tran v5_pfetm avg v(r_pfetm) from=1.3m to=1.5m
+echo "result: bfs pfetm case 1: into 5V_IN highest $&rev_pfetm A, settled $&end_pfetm A, 5V_IN $&v5_pfetm V"
+let rv_lm = (v(fa_lm) - v(r_lm))/25m
+meas tran rev_lm max rv_lm from=0.5m to=1.5m
+meas tran end_lm avg rv_lm from=1.3m to=1.5m
+meas tran v5_lm avg v(r_lm) from=1.3m to=1.5m
+echo "result: bfs lm case 1: into 5V_IN highest $&rev_lm A, settled $&end_lm A, 5V_IN $&v5_lm V"
+alterparam on = 1
+alterparam vusb = 5.25
+reset
+tran 1u 1.5m 0 1u
+let rv_d34 = (v(fa_d34) - v(r_d34))/25m
+meas tran rev_d34 max rv_d34 from=0.5m to=1.5m
+meas tran end_d34 avg rv_d34 from=1.3m to=1.5m
+meas tran v5_d34 avg v(r_d34) from=1.3m to=1.5m
+echo "result: bfs d34 case 2: into 5V_IN highest $&rev_d34 A, settled $&end_d34 A, 5V_IN $&v5_d34 V"
+let rv_mbr = (v(fa_mbr) - v(r_mbr))/25m
+meas tran rev_mbr max rv_mbr from=0.5m to=1.5m
+meas tran end_mbr avg rv_mbr from=1.3m to=1.5m
+meas tran v5_mbr avg v(r_mbr) from=1.3m to=1.5m
+echo "result: bfs mbr case 2: into 5V_IN highest $&rev_mbr A, settled $&end_mbr A, 5V_IN $&v5_mbr V"
+let rv_pfet = (v(fa_pfet) - v(r_pfet))/25m
+meas tran rev_pfet max rv_pfet from=0.5m to=1.5m
+meas tran end_pfet avg rv_pfet from=1.3m to=1.5m
+meas tran v5_pfet avg v(r_pfet) from=1.3m to=1.5m
+echo "result: bfs pfet case 2: into 5V_IN highest $&rev_pfet A, settled $&end_pfet A, 5V_IN $&v5_pfet V"
+let rv_pfetm = (v(fa_pfetm) - v(r_pfetm))/25m
+meas tran rev_pfetm max rv_pfetm from=0.5m to=1.5m
+meas tran end_pfetm avg rv_pfetm from=1.3m to=1.5m
+meas tran v5_pfetm avg v(r_pfetm) from=1.3m to=1.5m
+echo "result: bfs pfetm case 2: into 5V_IN highest $&rev_pfetm A, settled $&end_pfetm A, 5V_IN $&v5_pfetm V"
+let rv_lm = (v(fa_lm) - v(r_lm))/25m
+meas tran rev_lm max rv_lm from=0.5m to=1.5m
+meas tran end_lm avg rv_lm from=1.3m to=1.5m
+meas tran v5_lm avg v(r_lm) from=1.3m to=1.5m
+echo "result: bfs lm case 2: into 5V_IN highest $&rev_lm A, settled $&end_lm A, 5V_IN $&v5_lm V"
+alterparam on = 1
+alterparam vusb = 5.0
+reset
+tran 1u 1.5m 0 1u
+let rv_d34 = (v(fa_d34) - v(r_d34))/25m
+meas tran rev_d34 max rv_d34 from=0.5m to=1.5m
+meas tran end_d34 avg rv_d34 from=1.3m to=1.5m
+meas tran v5_d34 avg v(r_d34) from=1.3m to=1.5m
+echo "result: bfs d34 case 3: into 5V_IN highest $&rev_d34 A, settled $&end_d34 A, 5V_IN $&v5_d34 V"
+let rv_mbr = (v(fa_mbr) - v(r_mbr))/25m
+meas tran rev_mbr max rv_mbr from=0.5m to=1.5m
+meas tran end_mbr avg rv_mbr from=1.3m to=1.5m
+meas tran v5_mbr avg v(r_mbr) from=1.3m to=1.5m
+echo "result: bfs mbr case 3: into 5V_IN highest $&rev_mbr A, settled $&end_mbr A, 5V_IN $&v5_mbr V"
+let rv_pfet = (v(fa_pfet) - v(r_pfet))/25m
+meas tran rev_pfet max rv_pfet from=0.5m to=1.5m
+meas tran end_pfet avg rv_pfet from=1.3m to=1.5m
+meas tran v5_pfet avg v(r_pfet) from=1.3m to=1.5m
+echo "result: bfs pfet case 3: into 5V_IN highest $&rev_pfet A, settled $&end_pfet A, 5V_IN $&v5_pfet V"
+let rv_pfetm = (v(fa_pfetm) - v(r_pfetm))/25m
+meas tran rev_pfetm max rv_pfetm from=0.5m to=1.5m
+meas tran end_pfetm avg rv_pfetm from=1.3m to=1.5m
+meas tran v5_pfetm avg v(r_pfetm) from=1.3m to=1.5m
+echo "result: bfs pfetm case 3: into 5V_IN highest $&rev_pfetm A, settled $&end_pfetm A, 5V_IN $&v5_pfetm V"
+let rv_lm = (v(fa_lm) - v(r_lm))/25m
+meas tran rev_lm max rv_lm from=0.5m to=1.5m
+meas tran end_lm avg rv_lm from=1.3m to=1.5m
+meas tran v5_lm avg v(r_lm) from=1.3m to=1.5m
+echo "result: bfs lm case 3: into 5V_IN highest $&rev_lm A, settled $&end_lm A, 5V_IN $&v5_lm V"
+.endc
+.end

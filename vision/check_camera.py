@@ -22,7 +22,7 @@ def main() -> int:
     try:
         import cv2
     except ImportError:
-        print("opencv is missing — run:  .venv/bin/python -m pip install -r requirements.txt")
+        print("opencv is missing: run:  .venv/bin/python -m pip install -r requirements.txt")
         return 1
 
     print("opening the camera...")
@@ -46,19 +46,19 @@ def main() -> int:
         cap.release()
         print("\nSTILL BLOCKED.\n")
         print("Try, in this order:")
-        print("  1. Make sure you ran this from Terminal.app, not from an editor")
-        print("     or an AI assistant — the permission attaches to whichever app")
+        print("  1. Run this from Terminal.app, not from inside an editor or")
+        print("     another tool: the permission attaches to whichever app")
         print("     launched python.")
         print("  2. Reset the camera permission and run this again:")
         print("       tccutil reset Camera")
         print("  3. If Terminal now appears under System Settings ->")
         print("     Privacy & Security -> Camera, switch it on and rerun.")
-        print("  4. Quit and reopen Terminal — the permission is read at launch.")
+        print("  4. Quit and reopen Terminal: the permission is read at launch.")
         return 1
 
     h, w = frame.shape[:2]
     fps = cap.get(cv2.CAP_PROP_FPS)
-    print(f"CAMERA OK — {w}x{h} @ {fps:.0f}fps")
+    print(f"CAMERA OK: {w}x{h} @ {fps:.0f}fps")
 
     out = "camera_test.jpg"
     cv2.imwrite(out, frame)

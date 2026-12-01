@@ -1,0 +1,28 @@
+PURSUIT-1 rev D power path, LTspice-native cross-check of the ngspice result
+* ---------------------------------------------------------------------------
+* Mid-discharge pack (3.70 V rest), boost modelled as a constant-power load.
+* Cross-checks sim/revd_middischarge.cir, which was run under ngspice 46 while
+* LTspice could not be run. Behavioural sources can converge differently
+* between solvers, so the decisive numbers get a second opinion.
+*
+* ngspice gave, Vbat at hover duty 0.69:
+*   Rtot 0.40 -> 1.71022    0.35 -> 1.89464    0.30 -> 2.08599    0.10 -> 3.02674
+* ---------------------------------------------------------------------------
+.param Rtot=0.35
+
+Voc    oc 0 3.70
+Rpath  oc vbat {Rtot}
+Vduty  duty 0 0
+
+* four 8520s, averaged: I = duty * Vbat / Rm, Rm = 1.45 (worst_case.cir figure)
+Bmot   vbat 0 I=4*V(duty)*V(vbat)/1.45
+
+* LN2220 boost input: constant power 2.94 W, clamped off the V->0 singularity
+Bboost vbat 0 I=2.94/max(V(vbat),0.8)
+
+.dc Vduty 0.05 0.95 0.005
+.step param Rtot list 0.40 0.35 0.30 0.25 0.20 0.15 0.12 0.10 0.08 0.06
+
+.meas dc vhover FIND V(vbat) WHEN V(duty)=0.69
+
+.end

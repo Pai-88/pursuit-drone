@@ -2,6 +2,8 @@
 
 #include <cmath>
 
+#include "config.h"
+
 namespace {
 
 float clampf(float v, float lo, float hi)
@@ -21,7 +23,7 @@ constexpr float LEARN_RATE_MS = 0.15f;
 AltHoldConfig default_alt_hold_config()
 {
     AltHoldConfig c;
-    /* Modest gains because the baseline does the heavy lifting — the PID only
+    /* Modest gains because the baseline does the heavy lifting: the PID only
      * ever supplies the difference from hover. */
     c.kp = 0.35f;
     c.ki = 0.08f;
@@ -88,7 +90,7 @@ float pursuit_clamp_alt_setpoint(float requested_m, bool baro_present,
 AltitudeHold::AltitudeHold()
     : c_(default_alt_hold_config()),
       hover_(0.69f), integral_(0.0f), sp_m_(0.0f),
-      prev_height_(0.0f), climb_ms_(0.0f), primed_(false), holding_(false)
+      prev_height_(0.0f), climb_ms_(0.0f), since_s_(0.0f), primed_(false), holding_(false)
 {
 }
 
@@ -105,10 +107,16 @@ void AltitudeHold::arm(float current_height_m)
     integral_ = 0.0f;
     climb_ms_ = 0.0f;
     prev_height_ = sp_m_;
+    since_s_ = 0.0f;
     primed_ = false;
     holding_ = false;
     /* hover_ deliberately survives: it is a property of this airframe and
      * this battery, not of this particular arming. */
+}
+
+void AltitudeHold::seed_integral(float i)
+{
+    integral_ = clampf(i, -c_.i_limit, c_.i_limit);
 }
 
 void AltitudeHold::reset_learning()
@@ -118,9 +126,18 @@ void AltitudeHold::reset_learning()
 
 void AltitudeHold::set_pack_voltage(float volts)
 {
-    /* 3.0..4.35 V is the plausible 1S window; anything else (0 at boot, a
-     * broken divider, NaN) leaves compensation OFF rather than trusting it. */
-    if (std::isfinite(volts) && volts > 3.0f && volts < 4.35f) {
+    /* Anything the battery monitor would itself reject (0 at boot, a broken
+     * divider, NaN) or anything above a full LiHV cell leaves compensation
+     * OFF rather than trusting it.
+     *
+     * The lower bound used to be 3.0 V. On rev D a loaded pack legitimately
+     * reads below that during a burst late in the flight, and crossing 3.0 V
+     * switched the compensation off in one step: the hover baseline fell from
+     * x1.23 to x1.00, a ~19 % throttle drop at exactly the moment the pack was
+     * weakest. Below 2.96 V the 1.25 clamp already holds the scale constant,
+     * so taking the bound down to the monitor's own sanity floor keeps the
+     * baseline continuous all the way down. */
+    if (std::isfinite(volts) && volts > VBAT_SANE_MIN_V && volts < 4.40f) {
         vscale_ = clampf(3.70f / volts, 0.85f, 1.25f);
     } else {
         vscale_ = 1.0f;
@@ -134,7 +151,7 @@ float AltitudeHold::update(float target_m, float height_m, bool have_height,
 
     if (!have_height || !std::isfinite(height_m)) {
         /* No usable height. Hand control back rather than holding an
-         * altitude the aircraft cannot measure — a loop flying on a stale
+         * altitude the aircraft cannot measure: a loop flying on a stale
          * number drifts silently into the floor or the ceiling. */
         holding_ = false;
         integral_ = 0.0f;
@@ -155,13 +172,24 @@ float AltitudeHold::update(float target_m, float height_m, bool have_height,
      * smoothed. This is the D term's input, and it is on the MEASUREMENT for
      * the same reason as the rate loop: a setpoint step must not produce a
      * derivative spike. */
-    if (primed_) {
-        const float raw = (height_m - prev_height_) / dt_s;
-        climb_ms_ += 0.25f * (raw - climb_ms_);
-    } else {
+    /* The loop runs at 1 kHz but the height arrives at the rangefinder rate
+     * (30 Hz) and is HELD in between. Differentiating every pass gave 0 m/s on
+     * 32 passes and a (step / 1 ms) spike on the 33rd: tens of m/s into the D
+     * term, throttle slammed between 0.15 and 0.90 at 30 Hz in the software-in-the-loop sim.
+     * The rate is now taken across the interval between DIFFERENT samples. A
+     * value held for 100 ms counts as a sample of zero climb, so a perfectly
+     * steady reading still decays the estimate. */
+    since_s_ += dt_s;
+    if (!primed_) {
         primed_ = true;
+        prev_height_ = height_m;
+        since_s_ = 0.0f;
+    } else if (height_m != prev_height_ || since_s_ >= 0.1f) {
+        const float raw = (height_m - prev_height_) / since_s_;
+        climb_ms_ += 0.25f * (raw - climb_ms_);
+        prev_height_ = height_m;
+        since_s_ = 0.0f;
     }
-    prev_height_ = height_m;
 
     const float error = sp_m_ - height_m;
 

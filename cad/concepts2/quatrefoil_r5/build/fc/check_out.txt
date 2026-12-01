@@ -1,0 +1,4 @@
+18:46:23 check: r3 {'valid': True, 'closed': True, 'solids': 1, 'shells': 1, 'faces': 498, 'edges': 1521, 'volume_brep': 19234.943} | r5 {'valid': True, 'closed': True, 'solids': 1, 'shells': 1, 'faces': 546, 'edges': 1689, 'volume_brep': 19084.502}
+18:47:30 check: r5 minus r3 done s 71.1
+18:48:33 check: r3 minus r5 done s 134.1
+18:48:35 check: added {'solids': 37, 'volume_mm3': 22350.524, 'by_place': {'hub root': 8, 'duct root': 5, 'OTHER': 24}, 'per_hub': {1: 9, 2: 9, 3: 10, 4: 9}, 'zmax': 23.55} | removed {'solids': 3, 'volume_mm3': 22339.315235, 'largest': [{'volume_mm3': 22344.743907, 'bbox': [-85.43, -73.35, -0.0, 77.76, 71.42, 23.55]}, {'volume_mm3': -2.714336, 'bbox': [-39.56, 36.55, 0.0, -37.76, 38.35, 1.6]}, {'volume_mm3': -2.714336, 'bbox': [-44.06, -39.56, 0.0, -42.26, -37.76, 1.6]}]}

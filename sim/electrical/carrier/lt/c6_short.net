@@ -1,0 +1,20 @@
+* PURSUIT-1 carrier c6_short: a short at the Matrix pads. k 1 to 8: two packs then one, 4.35 then 3.40 V, 1 then 20 mOhm
+.param ltrser=1m rfuse=1.88m tsh=1m
+.param voc1={table(k,1,4.35,2,4.35,3,3.40,4,3.40,5,4.35,6,4.35,7,3.40,8,3.40)} voc2={voc1}
+.param rsh={table(k,1,1m,2,20m,3,1m,4,20m,5,1m,6,20m,7,1m,8,20m)}
+.param r2c={if(k<=4,1u,1e9)}
+.include ../net/carrier_path.inc
+Vshc   shc   0     PULSE(0 1 {tsh} 1u 1u 10 20)
+Ssh    pad   sh    shc   0   SWSHORT
+Rsh    sh    0     {rsh}
+.model SWSHORT SW(Ron=1u Roff=1e12 Vt=0.5 Vh=0.1)
+.include ../net/fuse_lt.inc
+.options numdgt=7 plotwinsize=0 method=gear
+.save V(pad) I(Vif1) V(d20) V(d25)
+.step param k list 1 2 3 4 5 6 7 8
+.tran 0 1.5 0 20u
+.meas tran i01 FIND I(Vif1) AT=1.1m
+.meas tran ipk MAX I(Vif1)
+.meas tran t20 WHEN V(d20)=1
+.meas tran t25 WHEN V(d25)=1
+.end

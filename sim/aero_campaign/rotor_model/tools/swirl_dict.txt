@@ -1,0 +1,16 @@
+FoamFile { version 2.0; format ascii; class dictionary; object swirlPost; }
+// Post-process of a solved rotor_model case, run in the case folder:
+//   postProcess -dict ../../tools/swirl_dict.txt -fields '(U)' -latestTime
+// mean tangential velocity (anticlockwise about +z positive) and mean axial velocity in the slabs one cell layer
+// above (r1_up) and below (r1_dn) the loaded layer.
+functions
+{
+    rotorPos { type exprField; libs (fieldFunctionObjects); field rotorPos; expression "pos()"; }
+    ut { type exprField; libs (fieldFunctionObjects); field ut; readFields (U);
+         expression "((vector(0, 0, 1) ^ 'rotorPos') & U)/max(mag(vector(0, 0, 1) ^ 'rotorPos'), 1e-12)"; }
+    uz { type exprField; libs (fieldFunctionObjects); field uz; readFields (U); expression "U & vector(0, 0, 1)"; }
+    slab_up { type volFieldValue; libs (fieldFunctionObjects); fields (ut uz); operation volAverage;
+              regionType cellZone; name r1_up; writeFields false; log true; }
+    slab_dn { type volFieldValue; libs (fieldFunctionObjects); fields (ut uz); operation volAverage;
+              regionType cellZone; name r1_dn; writeFields false; log true; }
+}

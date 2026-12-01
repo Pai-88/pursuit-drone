@@ -1,4 +1,4 @@
-# PURSUIT-1 — one entry point for every check.
+# PURSUIT-1: one entry point for every check.
 #
 # `make` on its own runs everything that does not need hardware or model
 # weights, which is the thing a reviewer wants and the thing CI runs.
@@ -6,24 +6,26 @@
 PY      ?= vision/.venv/bin/python
 PIO     ?= pio
 
-# The board toolchain needs TWO interpreters and mixing them up wastes an hour:
-#   KPY  KiCad's bundled 3.9 — anything that imports pcbnew
-#   SPY  a system 3.12+      — gen_sch.py and the pure-python gates (f-strings
+# The PCB toolchain (rev A to E.1, docs/pcb/) needs two interpreters, and mixing them up wastes an hour:
+#   KPY  KiCad's bundled 3.9: anything that imports pcbnew
+#   SPY  a system 3.12+:     gen_sch.py and the pure-python gates (f-strings
 #                              KiCad's 3.9 cannot parse)
 KPY     ?= /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
 SPY     ?= /opt/homebrew/Cellar/platformio/6.1.19_2/libexec/bin/python3
 CLI     ?= /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 HWDIR   ?= $(HOME)/hw/scripts
 
-.PHONY: help all test vision sim firmware target e2e sweep verify quant \
-        protocol hygiene docker demo clean board board-gates
+.PHONY: help all test counts vision sim firmware target companion e2e sweep verify \
+        quant protocol hygiene docker demo clean board board-gates
 
 help:
 	@echo "make            everything that needs no hardware and no weights"
+	@echo "make counts     run the host suites and print their test counts"
 	@echo "make vision     Python suite for the off-board stack"
 	@echo "make sim        closed-loop flight model + its tests"
 	@echo "make firmware   host tests for the flight-critical logic"
-	@echo "make target     build for the ESP32-S3"
+	@echo "make target     build the PCB-airframe firmware for the ESP32-S3"
+	@echo "make companion  build the XIAO companion image"
 	@echo "make e2e        whole chain under packet loss and corruption"
 	@echo "make sweep      transport-delay stability sweep (writes the plot)"
 	@echo "make verify     face-verification ROC (needs an enrolled gallery)"
@@ -33,10 +35,10 @@ help:
 	@echo "make docker     build and run the reproducible container"
 	@echo "make demo       run the pipeline on the webcam (needs weights)"
 	@echo ""
-	@echo "make board      regenerate the PCB and run EVERY order gate"
+	@echo "make board      regenerate the rev E.1 PCB and run every order gate"
 	@echo "make board-gates  the gates only, without regenerating"
 
-all: hygiene protocol vision sim firmware target
+all: hygiene protocol vision sim firmware target companion
 	@echo ""
 	@echo "================= ALL GREEN ================="
 
@@ -45,7 +47,7 @@ all: hygiene protocol vision sim firmware target
 # of it has been got wrong at least once:
 #
 #   * the two interpreters (see KPY/SPY above)
-#   * zone fill MUST happen out of process — the in-process ZONE_FILLER
+#   * zone fill MUST happen out of process: the in-process ZONE_FILLER
 #     segfaults headless, so gen_pcb.py deliberately saves with zones unfilled
 #     and `kicad-cli pcb drc --refill-zones --save-board` is what fills them
 #   * NEVER PIPE A GATE. `kicad-cli ... --exit-code-violations | tail -3`
@@ -110,6 +112,32 @@ target:
 	@echo "--- ESP32-S3 build ---"
 	cd firmware && $(PIO) run -e xiao
 
+companion:
+	@echo "--- XIAO companion build ---"
+	cd firmware && $(PIO) run -e companion
+
+# ---------------------------------------------------------------- counts ---
+# The one place a test count comes from. Documents say "see make counts"
+# instead of typing a number that goes stale. Each suite writes to a file and
+# its exit code is kept (never piped: a pipe reports the last command's code).
+COUNTS_DIR ?= /tmp/pursuit_counts
+
+counts:
+	@mkdir -p $(COUNTS_DIR)
+	@echo "--- host test counts, from this run ---"
+	@fail=0; \
+	( cd firmware && $(PIO) test -e native ) > $(COUNTS_DIR)/firmware.txt 2>&1 || fail=1; \
+	$(PY) -m pytest vision/tests -q -p no:cacheprovider > $(COUNTS_DIR)/vision.txt 2>&1 || fail=1; \
+	$(PY) -m pytest sim/flight -q -p no:cacheprovider > $(COUNTS_DIR)/sim.txt 2>&1 || fail=1; \
+	fw=$$(grep -E '[0-9]+ test cases' $(COUNTS_DIR)/firmware.txt | tail -n 1 | sed -E 's/^[= ]*//; s/ in [0-9:.]+.*$$//'); \
+	vi=$$(grep -E '[0-9]+ (passed|failed)' $(COUNTS_DIR)/vision.txt | tail -n 1 | sed -E 's/^[= ]*//; s/ in [0-9.]+s.*$$//'); \
+	si=$$(grep -E '[0-9]+ (passed|failed)' $(COUNTS_DIR)/sim.txt | tail -n 1 | sed -E 's/^[= ]*//; s/ in [0-9.]+s.*$$//'); \
+	printf "firmware native   %s\n" "$${fw:-no summary, see $(COUNTS_DIR)/firmware.txt}"; \
+	printf "vision            %s\n" "$${vi:-no summary, see $(COUNTS_DIR)/vision.txt}"; \
+	printf "sim/flight        %s\n" "$${si:-no summary, see $(COUNTS_DIR)/sim.txt}"; \
+	if [ $$fail -ne 0 ]; then echo "FAIL: a suite failed, logs in $(COUNTS_DIR)"; fi; \
+	exit $$fail
+
 e2e:
 	@echo "--- end-to-end, 10% loss + 5% corruption ---"
 	$(PY) vision/tools/e2e_loop.py
@@ -131,14 +159,14 @@ protocol:
 	    >/dev/null; then \
 	  echo "ok  header matches protocol.py"; \
 	else \
-	  echo "STALE — pursuit_link.h does not match protocol.py"; exit 1; \
+	  echo "STALE: pursuit_link.h does not match protocol.py"; exit 1; \
 	fi
 
 hygiene:
 	@echo "--- nothing that should never be public ---"
 	@fail=0; \
-	if git ls-files | grep -qE '\.npz$$'; then \
-	  echo "FAIL a face embedding is tracked"; fail=1; fi; \
+	if git ls-files | grep -E '\.npz$$' | grep -qvE '^ml/runs/'; then \
+	  echo "FAIL a face embedding is tracked (ml/runs/ is exempt, as in CI)"; fail=1; fi; \
 	if git ls-files | grep -qE 'firmware/include/secrets\.h$$'; then \
 	  echo "FAIL secrets.h is tracked"; fail=1; fi; \
 	if git ls-files | grep -qE '\.onnx$$'; then \

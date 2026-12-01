@@ -1,0 +1,126 @@
+PURSUIT-1 electrical 5: battery path, cell to the board's battery pads (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* P30B cell -> 2 nickel tabs -> 20 AWG cell leads -> XT30 pair -> 18 AWG pigtail -> AIO battery pads
+*
+* Asked: voltage at the board and power lost in each element at 7 A (hover), 8.4 A and 24 A (four
+* motors at the 70 % output limit) for open-circuit voltages of 4.1, 3.7 and 3.4 V; a 7 A to 24 A
+* step for 0.5 s; the open-circuit voltage at which a 7 A hover first reads 3.30 V (throttle cap)
+* and 3.15 V (landing) at the board.
+*
+* Run:  ngspice -b q5_battery_path.cir   (from sim/electrical; run_all.sh turns out/*.dat into CSV)
+*
+* Sources
+*   Molicel INR-18650-P30B product data sheet, version 1.0: typical impedance AC 8 mOhm (30 % SOC),
+*     DC 17 mOhm (50 % SOC); the AC frequency and the DC pulse are not stated on the sheet.
+*     https://www.molicel.com/wp-content/uploads/Product-Data-Sheet-of-INR-18650-P30B-80111-2.pdf
+*   Nickel 200, Special Metals SMC-061, Table 3: resistivity 0.096 uOhm m at 20 C
+*     https://www.specialmetals.com/documents/technical-bulletins/nickel-200.pdf
+*   Copper wire at 20 C: 20 AWG 33.31 mOhm/m, 18 AWG 20.95 mOhm/m
+*     https://en.wikipedia.org/wiki/American_wire_gauge
+*   XT30 contact resistance: 1.2 mOhm or less per contact (XT30U, reseller manual naming Amass);
+*     0.65 mOhm (Amass XT30UPB-F30.G.Y, distributor parameter table). 1.2 mOhm is used.
+*     https://www.rotorama.com/assets/docs/b44c1efac18d74bc06d6cbcc02bbcd47/45426-1/manual-xt30u-en.pdf
+*     https://www.lcsc.com/product-detail/C108769.html
+*   Parts list (docs/BOM.csv): tabs of two layers of 0.15 x 7 mm strip; pigtail 70 mm of 18 AWG;
+*     cell leads 20 AWG, 50 mm or less (docs/BUILD.md section 4).
+*
+* Element values
+*   R0    8 mOhm      cell, ohmic part = the AC figure
+*   R1    9 mOhm      cell, slow part = DC figure less AC figure, in parallel with C1
+*   C1    22.2 F      R1 C1 = 0.2 s, assumed: the sheet gives no time constant
+*   Rtab  1.371 mOhm  two tabs, each 0.096e-6 x 0.015 / (2 x 7e-3 x 0.15e-3) = 0.686 mOhm
+*                     (one layer of 8 x 0.2 mm: 0.900 mOhm each, 1.800 mOhm for both)
+*   Rlead 3.331 mOhm  20 AWG, 50 mm out and 50 mm back
+*   Rxt   2.400 mOhm  two contacts of one mated XT30 pair
+*   Rpig  2.933 mOhm  18 AWG, 70 mm out and 70 mm back
+* Not modelled: weld and solder joints, rise of cell resistance with age, cold and low charge, fall of
+* open-circuit voltage during the step (24 A for 0.5 s is 3.3 mAh of 3000), board input capacitance.
+* ------------------------------------------------------------------------------------------------
+
+Voc   oc    0     3.70
+R0    oc    c1    8m
+R1    c1    cell  9m
+C1    c1    cell  22.2
+Rtab  cell  t1    1.371m
+Rlead t1    x1    3.331m
+Rxt   x1    x2    2.400m
+Rpig  x2    board 2.933m
+* load: V(idc) amperes, plus a 17 A step for 0.5 s when V(sel) = 1
+Vdc   idc   0     7
+Vsel  sel   0     0
+Vstp  istp  0     PULSE(0 17 0.1 1m 1m 0.499 5)
+Bload board 0     I = V(idc) + V(sel) * V(istp)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ---- board voltage against load current, 0 to 30 A, three open-circuit voltages ----
+alter Voc = 4.1
+dc Vdc 0 30 0.25
+wrdata out/q5_load_oc41.dat v(board) v(cell)
+alter Voc = 3.7
+dc Vdc 0 30 0.25
+wrdata out/q5_load_oc37.dat v(board) v(cell)
+alter Voc = 3.4
+dc Vdc 0 30 0.25
+wrdata out/q5_load_oc34.dat v(board) v(cell)
+
+* ---- table: voltage at the board and loss in each element ----
+echo "voc_v,i_a,vboard_v,drop_v,p_cell_w,p_tabs_w,p_leads_w,p_xt30_w,p_pigtail_w,p_total_w" > out/q5_table.csv
+foreach v 4.1 3.7 3.4
+  alter Voc = $v
+  foreach i 7 8.4 24
+    alter Vdc = $i
+    op
+    let drop = v(oc) - v(board)
+    let pcell = (v(oc) - v(cell)) * $i
+    let ptab = (v(cell) - v(t1)) * $i
+    let plead = (v(t1) - v(x1)) * $i
+    let pxt = (v(x1) - v(x2)) * $i
+    let ppig = (v(x2) - v(board)) * $i
+    let ptot = drop * $i
+    echo "$v,$i,$&v(board),$&drop,$&pcell,$&ptab,$&plead,$&pxt,$&ppig,$&ptot" >> out/q5_table.csv
+  end
+end
+
+* ---- open-circuit voltage at which the board reads 3.30 V and 3.15 V ----
+echo "i_a,voc_at_3v30_v,voc_at_3v15_v" > out/q5_thresholds.csv
+foreach i 7 8.4 24
+  alter Vdc = $i
+  dc Voc 3.0 4.3 0.0005
+  meas dc v330 when v(board)=3.30
+  meas dc v315 when v(board)=3.15
+  echo "$i,$&v330,$&v315" >> out/q5_thresholds.csv
+end
+
+* ---- step from 7 A to 24 A for 0.5 s ----
+alter Vdc = 7
+alter Vsel = 1
+alter Voc = 4.1
+tran 1m 1.0 0 1m
+wrdata out/q5_step_oc41.dat v(board) v(istp)
+alter Voc = 3.7
+tran 1m 1.0 0 1m
+wrdata out/q5_step_oc37.dat v(board) v(istp)
+meas tran vb_before find v(board) at=0.09
+meas tran vb_start find v(board) at=0.102
+meas tran vb_end find v(board) at=0.599
+meas tran t330 when v(board)=3.30 fall=1
+meas tran t315 when v(board)=3.15 fall=1
+echo "result: step at 3.7 V open circuit: board $&vb_before V before, $&vb_start V at 1 ms after the edge, $&vb_end V at the end of 0.5 s"
+alter Voc = 3.4
+tran 1m 1.0 0 1m
+wrdata out/q5_step_oc34.dat v(board) v(istp)
+alter Vsel = 0
+
+* ---- headline numbers ----
+alter Voc = 3.7
+alter Vdc = 7
+op
+let rtot = (v(oc) - v(board)) / 7 * 1e3
+echo "result: path resistance, cell included: $&rtot mOhm; board at 7 A, 3.7 V open circuit: $&v(board) V"
+.endc
+.end

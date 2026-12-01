@@ -1,0 +1,4 @@
+reference,I_A,T_room_C,Q_end_mAh,T_published_C,T_sim_best_C,T_sim_nominal_C,T_sim_worst_C
+"data sheet, 30 A curve end, 80 C cut-off",30,23,2422,80,77.0462140039135,83.0432426907741,89.3176461182934
+"Batemo, 22.8 A continuous limit, 80 C",22.8,25,2700,80,69.4846281359972,73.8725281106888,78.3221184200647
+"tester, 30 A to 2.5 V, about 78 C",30,23,2700,78,80.0497907069228,86.1429282204102,92.4481652882762

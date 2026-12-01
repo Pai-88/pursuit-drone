@@ -1,0 +1,3 @@
+BASELINE (old body geometry). Fields at 1500 written by all ranks and reconstructed from processor* on 23 Nov 00:03 (U p k omega nut phi).
+The MPI abort came after End, during finalise; see the campaign notes. v_hover_m1.runlog deliberately stays FAIL so the old-geometry queues stay closed.
+theta and hFilm in processor*/1500 are invalid (D = nut only) and were not reconstructed.

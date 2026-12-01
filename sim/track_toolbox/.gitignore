@@ -1,0 +1,2 @@
+# Monte Carlo output and compiled MEX stay on disk (repository rule: results never go into git).
+out/

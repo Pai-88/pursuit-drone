@@ -1,0 +1,6 @@
+* PURSUIT-1 q1_din: the KiCad netlist of sheet 1, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q1_led_supply.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(din)
+.dc V3 list 3.234 3.300 3.366
+.end

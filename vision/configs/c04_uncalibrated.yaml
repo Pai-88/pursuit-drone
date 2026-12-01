@@ -1,0 +1,35 @@
+# BetaFPV C04 camera profile: NOMINAL, NOT MEASURED.
+# Use:  run.py --camera configs/c04_uncalibrated.yaml
+#
+# calibrated: false is deliberate and load-bearing. With this profile the
+# controller tracks in YAW ONLY: it refuses to pitch toward the target and
+# holds altitude, because range from box size scales directly with the focal
+# length below, and that focal length is a guess. Replace this file with the
+# output of tools/calibrate_camera.py (checkerboard, ~20 views, cv2.fisheye,
+# plus the measured uptilt) before flying a follow.
+#
+# Where the numbers come from:
+#   * Lens: micro FPV cameras of this class quote a FOV of roughly 160 degrees,
+#     which is a DIAGONAL figure; the published C04 number was not re-checked
+#     when this file was written (no internet in that session). An equidistant
+#     fisheye (OpenCV fisheye model with D = 0, r = f * theta) with
+#     f = 293.3 px at 640x480 gives 125 deg horizontal, 94 deg vertical and
+#     156 deg diagonal on a 4:3 sensor, consistent with "roughly 120+ deg
+#     horizontal, fisheye-like".
+#   * Resolution: 640x480 nominal. Analog capture dongles deliver 640x480,
+#     720x480 or 720x576; CameraModel.for_frame rescales x and y separately,
+#     so a different capture size is handled, but calibrate at the size you fly.
+#   * Tilt: 18 deg up, the middle of the 15-20 deg the frame is built with.
+#     Measure it (calibrate_camera.py --tilt-from-floor): a few degrees of
+#     error here bias the altitude loop by range * tan(error).
+name: BetaFPV C04 (nominal, uncalibrated)
+model: fisheye
+width: 640
+height: 480
+K:
+  - [293.3, 0.0, 320.0]
+  - [0.0, 293.3, 240.0]
+  - [0.0, 0.0, 1.0]
+D: [0.0, 0.0, 0.0, 0.0]
+tilt_deg: 18.0
+calibrated: false

@@ -1,0 +1,20 @@
+* PURSUIT-1 carrier c7_bank_rev_e_330: 4 x APXF6R3ARA331MF61G (330 uF) in the bank lands, 3.60 V, 24 A. k 1: two packs in phase, k 2: drifting. cp 220u repeats release d as a check
+.param ltrser=1m voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib=24 tstep=2m tramp=1m tlen=20m
+.param stg={table(k,1,0,2,1)}
+.param fk1={table(k,1,1,2,1.007)}
+.param fk2={table(k,1,1,2,0.993)}
+.param fk3={table(k,1,1,2,1.013)}
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include ../net/carrier_path_rev_e.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat) I(Vibk)
+.step param k 1 2 1
+.step param cp list 220u 330u
+.tran 0 12m 0 50n
+.meas tran ppb PP V(pav) FROM=10m TO=12m
+.meas tran vmin MIN V(pav) FROM=2m TO=12m
+.meas tran irb RMS I(Vibk) FROM=10m TO=12m
+.end

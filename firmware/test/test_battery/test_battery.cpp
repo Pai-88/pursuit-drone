@@ -89,6 +89,22 @@ static void test_the_floor_is_below_the_critical_threshold(void)
     TEST_ASSERT_TRUE(VBAT_SANE_MIN_V < VBAT_CRITICAL_V);
 }
 
+/* REV D keeps the MCU alive down to a 2.0 V pack, so 2.0-2.5 V is a real
+ * reading there and must reach the limiter. On rev A/C the XIAO could not be
+ * running at 2.2 V, so the same number is the ADC lying. */
+static void test_a_2v2_reading_is_believed_only_where_it_is_possible(void)
+{
+    Battery b;
+    b.reset(3.30f);
+    feed(b, 2.20f, 50);
+#if PURSUIT_BOARD_REV >= 4
+    TEST_ASSERT_EQUAL_UINT32(0, b.glitches());
+    TEST_ASSERT_TRUE(b.instant_volts() < 2.5f);
+#else
+    TEST_ASSERT_EQUAL_UINT32(50, b.glitches());
+#endif
+}
+
 int main(int, char **)
 {
     UNITY_BEGIN();
@@ -98,5 +114,6 @@ int main(int, char **)
     RUN_TEST(test_glitches_do_not_disturb_a_good_signal);
     RUN_TEST(test_a_nan_is_counted_as_a_glitch_too);
     RUN_TEST(test_the_floor_is_below_the_critical_threshold);
+    RUN_TEST(test_a_2v2_reading_is_believed_only_where_it_is_possible);
     return UNITY_END();
 }

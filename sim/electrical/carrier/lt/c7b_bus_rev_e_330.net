@@ -1,0 +1,15 @@
+* PURSUIT-1 carrier c7b_bus_rev_e_330: the 30 ns braking edge with 4 x 330 uF, part B method (two packs, in phase, 4.35 V, 2 ns step). cp 220u repeats release d
+.param ltrser=1m voc1=4.35 voc2=4.35 r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib=-24 tstep=0.2m tramp=0.2m tlen=20m stg=0 fk1=1 fk2=1 fk3=1
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include ../net/carrier_path_rev_e.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat)
+.step param cp list 220u 330u
+.tran 0 1.2m 0 2n
+.meas tran vbk MAX V(vbat) FROM=0.6m TO=1.2m
+.meas tran vav MAX V(pav) FROM=0.6m TO=1.2m
+.meas tran vpk MAX V(pad) FROM=0.6m TO=1.2m
+.end

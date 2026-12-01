@@ -1,0 +1,27 @@
+* PURSUIT-1 carrier release e, item 3: back-feed with the MaixCAM on its own USB, candidate A
+.param fc5=10k dsel=1 t33=0
+.include ../../net/models.inc
+.include ../net/rev_e_models.inc
+.include ../net/rev_e_rail.inc
+.include ../net/rev_e_feed_mbr.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     0.305
+Vpm    pmn   0     1.6
+* the MaixCAM's own USB, joined at 0.5 ms
+Bus    0     mx    I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx))
+* current from the feed back into the 5 V rail (positive = back-feed), through the 25 mOhm copper
+Bbk    bk    0     V = (V(fa) - V(vi5))/25m
+Rbk    bk    0     1e6
+.param vpad={table(k,1,0,2,3.30,3,3.30,4,3.30)} vref={table(k,1,4.90,2,4.90,3,4.90,4,5.10)} vusb={table(k,1,5.25,2,5.25,3,5.00,4,5.15)}
+.options numdgt=7 plotwinsize=0
+.temp 0
+.save V(bk) V(v5) V(mx)
+.step param k list 1 2 3 4
+.tran 0 4m 0 1u
+.meas tran bkpre AVG V(bk) FROM=0.3m TO=0.5m
+.meas tran bkmax MAX V(bk) FROM=0.5m TO=4m
+.meas tran bkend AVG V(bk) FROM=3.5m TO=4m
+.meas tran v5end AVG V(v5) FROM=3.5m TO=4m
+.meas tran v5max MAX V(v5) FROM=0.5m TO=4m
+.meas tran mxend AVG V(mx) FROM=3.5m TO=4m
+.end

@@ -7,7 +7,7 @@
  * being guesswork.
  *
  * **Not the microSD.** The Sense expansion board wires its card to D8/D9/D10
- * for SCK/MISO/MOSI — which on THIS board are M4_PWM, IMU_INT and LED_CTRL.
+ * for SCK/MISO/MOSI, which on THIS board are M4_PWM, IMU_INT and LED_CTRL.
  * Logging to SD would clock motor four's gate at SPI rate. So records go to a
  * PSRAM ring buffer and are downloaded over WiFi after landing; 8MB holds
  * roughly a full pack at 500Hz, which is exactly the window that matters.
@@ -20,7 +20,7 @@
  *     stalls the attitude loop to preserve a record has inverted its own
  *     priorities.
  *   * All memory is claimed once at boot. If PSRAM is absent, logging is
- *     simply off — the aircraft still flies.
+ *     simply off: the aircraft still flies.
  */
 #ifndef PURSUIT_BLACKBOX_H
 #define PURSUIT_BLACKBOX_H
@@ -62,7 +62,7 @@ struct __attribute__((packed)) BlackboxHeader {
  * PSRAM, which is not fatal. */
 bool blackbox_begin(uint32_t sample_hz = 500, uint32_t seconds = 420);
 
-/* Called from the control loop. Must stay cheap — this is the one function
+/* Called from the control loop. Must stay cheap: this is the one function
  * that runs at loop rate. */
 void blackbox_push(const BlackboxRecord &r);
 

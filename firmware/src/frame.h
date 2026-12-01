@@ -1,4 +1,4 @@
-/* Body frame conventions — read this before touching any sign.
+/* Body frame conventions: read this before touching any sign.
  *
  * The body frame this firmware's maths actually implements is FLU:
  *
@@ -27,7 +27,7 @@
  * the sign back.
  *
  * Whether the PHYSICAL sensor delivers FLU depends on how the ICM-42688-P is
- * mounted on the PCB — see the IMU_ORIENT_* macros in config.h and the bench
+ * mounted on the PCB: see the IMU_ORIENT_* macros in config.h and the bench
  * 'o' test, which is the ground truth before any flight.
  */
 #ifndef PURSUIT_FRAME_H
@@ -47,7 +47,7 @@ static inline float pursuit_yaw_rate_cw(float gz_flu)
  *
  * ARMED means "authorised, not yet flying". Passing the commanded throttle
  * straight through in ARMED lets a spring-centred stick (which rests at half
- * travel) spin the motors to 50% the instant the deadman is squeezed — on a
+ * travel) spin the motors to 50% the instant the deadman is squeezed: on a
  * bench, at half throttle, with the aircraft unrestrained. Until the state
  * machine declares FLYING, the motors hold the idle floor and nothing more.
  */

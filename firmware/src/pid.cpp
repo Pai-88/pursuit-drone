@@ -68,7 +68,7 @@ float RatePid::update(float setpoint_dps, float measured_dps, float dt_s,
         derivative = d_filtered_;
     } else {
         /* First sample after a reset has no previous measurement, so the
-         * derivative would be the entire rate divided by dt — a huge kick at
+         * derivative would be the entire rate divided by dt: a huge kick at
          * exactly the moment of arming. */
         primed_ = true;
     }
@@ -80,7 +80,7 @@ float RatePid::update(float setpoint_dps, float measured_dps, float dt_s,
     /* --- integral, with conditional integration --------------------------
      * Accumulate first, then decide whether to keep it. If the unsaturated
      * output is already beyond the limit and the error would push it further
-     * that way, the integrator is storing authority that does not exist —
+     * that way, the integrator is storing authority that does not exist,
      * and will spend it as overshoot once the aircraft catches up.
      */
     const float candidate = integral_ + g_.ki * error * dt_s;
@@ -126,7 +126,7 @@ PidGains default_roll_rate_gains()
 
 PidGains default_pitch_rate_gains()
 {
-    /* Same as roll — the airframe is symmetric in X, and the battery sits on
+    /* Same as roll: the airframe is symmetric in X, and the battery sits on
      * the centreline, so there is no reason for the axes to differ. */
     return default_roll_rate_gains();
 }
@@ -134,7 +134,7 @@ PidGains default_pitch_rate_gains()
 PidGains default_yaw_rate_gains()
 {
     /* Yaw authority on a brushed quad comes only from motor torque
-     * differences, which is weak, so P is higher and D is zero — there is
+     * differences, which is weak, so P is higher and D is zero: there is
      * nothing fast enough on this axis for D to damp, and it would only
      * amplify noise. */
     return PidGains{0.0045f, 0.030f, 0.0f, 0.30f, 0.0f};

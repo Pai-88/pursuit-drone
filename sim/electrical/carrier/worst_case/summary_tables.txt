@@ -1,0 +1,444 @@
+draws, no cap 75 with 22u 17
+
+[all] none n=75
+  mxmin min 4.319 med 4.694 max 4.993  at L047
+  mxfmin min 4.335 med 4.708 max 4.999  at L047
+  flmin min 4.395 med 4.752 max 5.056  at L012
+  flfmin min 4.465 med 4.791 max 5.104  at L012
+  uart_away min 0.513 med 0.672 max 0.750  at L022
+  uart_along min 0.419 med 0.613 max 0.715  at L022
+  xvmin min 3.512 med 3.945 max 4.278  at L012
+  padmin min 0.677 med 2.894 max 3.722  at L008
+  vimax max 5.560 med 5.206  at L008
+  vifmax max 5.499 med 5.159  at L008
+  mxmax max 5.304 med 5.038  at L008
+  mxfmax max 5.293 med 5.015  at L054
+  flmax max 5.548 med 5.197  at L008
+  flfmax max 5.490 med 5.149  at L008
+  xpmax max 5.105 med 4.782  at L008
+  xvmax max 4.669 med 4.312  at L054
+  v5max max 5.410 med 5.107  at L008
+  padmax max 6.103 med 4.600  at L012
+  mgmax max 0.705 med 0.268  at L008
+  MaixCAM min < 4.40: 3/75 = 4 %
+  MaixCAM 1us avg min < 4.40: 3/75 = 4 %
+  MaixCAM min < 2.5 (70418 board only): 0/75 = 0 %
+  flow instant < 4.5: 4/75 = 5 %
+  flow 1us avg < 4.5: 2/75 = 3 %
+  UART away < 0: 0/75 = 0 %
+  UART away < 0.40: 0/75 = 0 %
+  UART along < 0: 0/75 = 0 %
+  5V_IN max > 5.5: 2/75 = 3 %
+  5V_IN 1us max > 5.5: 0/75 = 0 %
+  MaixCAM max > 5.5: 0/75 = 0 %
+  MaixCAM 1us max > 5.5: 0/75 = 0 %
+  flow max > 5.5: 2/75 = 3 %
+  flow 1us max > 5.5: 0/75 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/75 = 0 %
+  XIAO VIN max > 5.5: 0/75 = 0 %
+
+[all] 22u n=17
+  mxmin min 4.371 med 4.655 max 4.972  at L047_22u
+  mxfmin min 4.377 med 4.661 max 4.981  at L047_22u
+  flmin min 4.410 med 4.691 max 5.028  at L012_22u
+  flfmin min 4.478 med 4.735 max 5.044  at L012_22u
+  uart_away min 0.583 med 0.677 max 0.741  at L008_22u
+  uart_along min 0.503 med 0.628 max 0.708  at L008_22u
+  xvmin min 3.530 med 3.866 max 4.172  at L012_22u
+  padmin min 0.675 med 2.771 max 3.351  at L008_22u
+  vimax max 5.546 med 5.183  at L008_22u
+  vifmax max 5.485 med 5.123  at L008_22u
+  mxmax max 5.267 med 4.999  at L008_22u
+  mxfmax max 5.258 med 4.992  at L008_22u
+  flmax max 5.534 med 5.170  at L008_22u
+  flfmax max 5.476 med 5.114  at L008_22u
+  xpmax max 5.092 med 4.749  at L008_22u
+  xvmax max 4.586 med 4.237  at L008_22u
+  v5max max 5.393 med 5.075  at L008_22u
+  padmax max 6.102 med 4.385  at L012_22u
+  mgmax max 0.704 med 0.298  at L008_22u
+  MaixCAM min < 4.40: 2/17 = 12 %
+  MaixCAM 1us avg min < 4.40: 2/17 = 12 %
+  MaixCAM min < 2.5 (70418 board only): 0/17 = 0 %
+  flow instant < 4.5: 4/17 = 24 %
+  flow 1us avg < 4.5: 2/17 = 12 %
+  UART away < 0: 0/17 = 0 %
+  UART away < 0.40: 0/17 = 0 %
+  UART along < 0: 0/17 = 0 %
+  5V_IN max > 5.5: 1/17 = 6 %
+  5V_IN 1us max > 5.5: 0/17 = 0 %
+  MaixCAM max > 5.5: 0/17 = 0 %
+  MaixCAM 1us max > 5.5: 0/17 = 0 %
+  flow max > 5.5: 1/17 = 6 %
+  flow 1us max > 5.5: 0/17 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/17 = 0 %
+  XIAO VIN max > 5.5: 0/17 = 0 %
+
+[set point 4.90 to 5.10] none n=29
+  mxmin min 4.544 med 4.707 max 4.905  at L027
+  mxfmin min 4.576 med 4.721 max 4.912  at L027
+  flmin min 4.571 med 4.774 max 4.944  at L021
+  flfmin min 4.638 med 4.810 max 4.995  at L021
+  uart_away min 0.555 med 0.671 max 0.725  at L052
+  uart_along min 0.472 med 0.607 max 0.684  at L052
+  xvmin min 3.737 med 3.963 max 4.180  at L021
+  padmin min 1.329 med 2.761 max 3.643  at L014
+  vimax max 5.471 med 5.219  at L050
+  vifmax max 5.402 med 5.176  at L050
+  mxmax max 5.304 med 5.039  at L050
+  mxfmax max 5.283 med 5.025  at L050
+  flmax max 5.458 med 5.210  at L050
+  flfmax max 5.393 med 5.168  at L050
+  xpmax max 5.086 med 4.786  at L050
+  xvmax max 4.643 med 4.327  at L050
+  v5max max 5.400 med 5.120  at L050
+  padmax max 5.646 med 4.587  at L010
+  mgmax max 0.572 med 0.297  at L010
+  MaixCAM min < 4.40: 0/29 = 0 %
+  MaixCAM 1us avg min < 4.40: 0/29 = 0 %
+  MaixCAM min < 2.5 (70418 board only): 0/29 = 0 %
+  flow instant < 4.5: 0/29 = 0 %
+  flow 1us avg < 4.5: 0/29 = 0 %
+  UART away < 0: 0/29 = 0 %
+  UART away < 0.40: 0/29 = 0 %
+  UART along < 0: 0/29 = 0 %
+  5V_IN max > 5.5: 0/29 = 0 %
+  5V_IN 1us max > 5.5: 0/29 = 0 %
+  MaixCAM max > 5.5: 0/29 = 0 %
+  MaixCAM 1us max > 5.5: 0/29 = 0 %
+  flow max > 5.5: 0/29 = 0 %
+  flow 1us max > 5.5: 0/29 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/29 = 0 %
+  XIAO VIN max > 5.5: 0/29 = 0 %
+
+[set point 4.90 to 5.10] 22u n=6
+  mxmin min 4.655 med 4.733 max 4.836  at L010_22u
+  mxfmin min 4.661 med 4.743 max 4.840  at L010_22u
+  flmin min 4.691 med 4.768 max 4.895  at L010_22u
+  flfmin min 4.735 med 4.811 max 4.922  at L010_22u
+  uart_away min 0.619 med 0.671 max 0.695  at L005_22u
+  uart_along min 0.544 med 0.615 max 0.634  at L005_22u
+  xvmin min 3.865 med 3.892 max 3.967  at L006_22u
+  padmin min 1.867 med 2.442 max 2.866  at L010_22u
+  vimax max 5.317 med 5.210  at L006_22u
+  vifmax max 5.278 med 5.172  at L006_22u
+  mxmax max 5.154 med 5.028  at L006_22u
+  mxfmax max 5.150 med 5.023  at L006_22u
+  flmax max 5.309 med 5.200  at L006_22u
+  flfmax max 5.270 med 5.164  at L006_22u
+  xpmax max 4.870 med 4.763  at L006_22u
+  xvmax max 4.373 med 4.272  at L006_22u
+  v5max max 5.236 med 5.126  at L006_22u
+  padmax max 5.647 med 4.294  at L010_22u
+  mgmax max 0.572 med 0.322  at L010_22u
+  MaixCAM min < 4.40: 0/6 = 0 %
+  MaixCAM 1us avg min < 4.40: 0/6 = 0 %
+  MaixCAM min < 2.5 (70418 board only): 0/6 = 0 %
+  flow instant < 4.5: 0/6 = 0 %
+  flow 1us avg < 4.5: 0/6 = 0 %
+  UART away < 0: 0/6 = 0 %
+  UART away < 0.40: 0/6 = 0 %
+  UART along < 0: 0/6 = 0 %
+  5V_IN max > 5.5: 0/6 = 0 %
+  5V_IN 1us max > 5.5: 0/6 = 0 %
+  MaixCAM max > 5.5: 0/6 = 0 %
+  MaixCAM 1us max > 5.5: 0/6 = 0 %
+  flow max > 5.5: 0/6 = 0 %
+  flow 1us max > 5.5: 0/6 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/6 = 0 %
+  XIAO VIN max > 5.5: 0/6 = 0 %
+
+[set point >= 4.90, lead <= 10 nH] none n=20
+  mxmin min 4.544 med 4.813 max 4.971  at L027
+  mxfmin min 4.576 med 4.822 max 4.993  at L027
+  flmin min 4.571 med 4.885 max 5.056  at L021
+  flfmin min 4.638 med 4.923 max 5.104  at L021
+  uart_away min 0.652 med 0.697 max 0.746  at L063
+  uart_along min 0.571 med 0.635 max 0.715  at L063
+  xvmin min 3.737 med 4.027 max 4.258  at L021
+  padmin min 1.867 med 2.990 max 3.722  at L010
+  vimax max 5.471 med 5.242  at L050
+  vifmax max 5.410 med 5.203  at L054
+  mxmax max 5.304 med 5.076  at L050
+  mxfmax max 5.293 med 5.069  at L054
+  flmax max 5.458 med 5.231  at L050
+  flfmax max 5.403 med 5.195  at L054
+  xpmax max 5.086 med 4.843  at L050
+  xvmax max 4.669 med 4.343  at L054
+  v5max max 5.400 med 5.181  at L050
+  padmax max 5.646 med 4.496  at L010
+  mgmax max 0.572 med 0.206  at L010
+  MaixCAM min < 4.40: 0/20 = 0 %
+  MaixCAM 1us avg min < 4.40: 0/20 = 0 %
+  MaixCAM min < 2.5 (70418 board only): 0/20 = 0 %
+  flow instant < 4.5: 0/20 = 0 %
+  flow 1us avg < 4.5: 0/20 = 0 %
+  UART away < 0: 0/20 = 0 %
+  UART away < 0.40: 0/20 = 0 %
+  UART along < 0: 0/20 = 0 %
+  5V_IN max > 5.5: 0/20 = 0 %
+  5V_IN 1us max > 5.5: 0/20 = 0 %
+  MaixCAM max > 5.5: 0/20 = 0 %
+  MaixCAM 1us max > 5.5: 0/20 = 0 %
+  flow max > 5.5: 0/20 = 0 %
+  flow 1us max > 5.5: 0/20 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/20 = 0 %
+  XIAO VIN max > 5.5: 0/20 = 0 %
+
+[set point >= 4.90, lead <= 10 nH] 22u n=2
+  mxmin min 4.655 med 4.695 max 4.735  at L010_22u
+  mxfmin min 4.661 med 4.702 max 4.743  at L010_22u
+  flmin min 4.691 med 4.724 max 4.757  at L010_22u
+  flfmin min 4.735 med 4.776 max 4.817  at L010_22u
+  uart_away min 0.693 med 0.694 max 0.695  at L001_22u
+  uart_along min 0.628 med 0.631 max 0.634  at L010_22u
+  xvmin min 3.866 med 3.879 max 3.892  at L001_22u
+  padmin min 1.867 med 2.108 max 2.348  at L010_22u
+  vimax max 5.211 med 5.197  at L001_22u
+  vifmax max 5.163 med 5.143  at L001_22u
+  mxmax max 5.032 med 5.015  at L001_22u
+  mxfmax max 5.025 med 5.008  at L001_22u
+  flmax max 5.199 med 5.184  at L001_22u
+  flfmax max 5.155 med 5.135  at L001_22u
+  xpmax max 4.774 med 4.761  at L010_22u
+  xvmax max 4.307 med 4.271  at L010_22u
+  v5max max 5.123 med 5.113  at L001_22u
+  padmax max 5.647 med 5.016  at L010_22u
+  mgmax max 0.572 med 0.439  at L010_22u
+  MaixCAM min < 4.40: 0/2 = 0 %
+  MaixCAM 1us avg min < 4.40: 0/2 = 0 %
+  MaixCAM min < 2.5 (70418 board only): 0/2 = 0 %
+  flow instant < 4.5: 0/2 = 0 %
+  flow 1us avg < 4.5: 0/2 = 0 %
+  UART away < 0: 0/2 = 0 %
+  UART away < 0.40: 0/2 = 0 %
+  UART along < 0: 0/2 = 0 %
+  5V_IN max > 5.5: 0/2 = 0 %
+  5V_IN 1us max > 5.5: 0/2 = 0 %
+  MaixCAM max > 5.5: 0/2 = 0 %
+  MaixCAM 1us max > 5.5: 0/2 = 0 %
+  flow max > 5.5: 0/2 = 0 %
+  flow 1us max > 5.5: 0/2 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/2 = 0 %
+  XIAO VIN max > 5.5: 0/2 = 0 %
+
+[lead <= 10 nH] none n=39
+  mxmin min 4.319 med 4.604 max 4.971  at L047
+  mxfmin min 4.335 med 4.617 max 4.993  at L047
+  flmin min 4.395 med 4.705 max 5.056  at L012
+  flfmin min 4.465 med 4.751 max 5.104  at L012
+  uart_away min 0.623 med 0.711 max 0.750  at L012
+  uart_along min 0.534 med 0.656 max 0.715  at L012
+  xvmin min 3.512 med 3.852 max 4.258  at L012
+  padmin min 1.737 med 3.086 max 3.722  at L013
+  vimax max 5.471 med 5.120  at L050
+  vifmax max 5.410 med 5.076  at L054
+  mxmax max 5.304 med 4.963  at L050
+  mxfmax max 5.293 med 4.937  at L054
+  flmax max 5.458 med 5.108  at L050
+  flfmax max 5.403 med 5.068  at L054
+  xpmax max 5.086 med 4.712  at L050
+  xvmax max 4.669 med 4.256  at L054
+  v5max max 5.400 med 5.051  at L050
+  padmax max 6.103 med 4.437  at L012
+  mgmax max 0.572 med 0.203  at L010
+  MaixCAM min < 4.40: 2/39 = 5 %
+  MaixCAM 1us avg min < 4.40: 2/39 = 5 %
+  MaixCAM min < 2.5 (70418 board only): 0/39 = 0 %
+  flow instant < 4.5: 2/39 = 5 %
+  flow 1us avg < 4.5: 2/39 = 5 %
+  UART away < 0: 0/39 = 0 %
+  UART away < 0.40: 0/39 = 0 %
+  UART along < 0: 0/39 = 0 %
+  5V_IN max > 5.5: 0/39 = 0 %
+  5V_IN 1us max > 5.5: 0/39 = 0 %
+  MaixCAM max > 5.5: 0/39 = 0 %
+  MaixCAM 1us max > 5.5: 0/39 = 0 %
+  flow max > 5.5: 0/39 = 0 %
+  flow 1us max > 5.5: 0/39 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/39 = 0 %
+  XIAO VIN max > 5.5: 0/39 = 0 %
+
+[lead <= 10 nH] 22u n=9
+  mxmin min 4.371 med 4.529 max 4.735  at L047_22u
+  mxfmin min 4.377 med 4.534 max 4.743  at L047_22u
+  flmin min 4.410 med 4.630 max 4.772  at L012_22u
+  flfmin min 4.478 med 4.647 max 4.817  at L012_22u
+  uart_away min 0.623 med 0.704 max 0.741  at L012_22u
+  uart_along min 0.534 med 0.645 max 0.708  at L012_22u
+  xvmin min 3.530 med 3.777 max 3.967  at L012_22u
+  padmin min 1.867 med 3.082 max 3.351  at L010_22u
+  vimax max 5.211 med 5.085  at L001_22u
+  vifmax max 5.163 med 5.052  at L001_22u
+  mxmax max 5.032 med 4.888  at L001_22u
+  mxfmax max 5.025 med 4.881  at L001_22u
+  flmax max 5.199 med 5.074  at L001_22u
+  flfmax max 5.155 med 5.044  at L001_22u
+  xpmax max 4.774 med 4.658  at L010_22u
+  xvmax max 4.307 med 4.218  at L010_22u
+  v5max max 5.123 med 5.017  at L001_22u
+  padmax max 6.102 med 4.438  at L012_22u
+  mgmax max 0.572 med 0.247  at L010_22u
+  MaixCAM min < 4.40: 2/9 = 22 %
+  MaixCAM 1us avg min < 4.40: 2/9 = 22 %
+  MaixCAM min < 2.5 (70418 board only): 0/9 = 0 %
+  flow instant < 4.5: 2/9 = 22 %
+  flow 1us avg < 4.5: 2/9 = 22 %
+  UART away < 0: 0/9 = 0 %
+  UART away < 0.40: 0/9 = 0 %
+  UART along < 0: 0/9 = 0 %
+  5V_IN max > 5.5: 0/9 = 0 %
+  5V_IN 1us max > 5.5: 0/9 = 0 %
+  MaixCAM max > 5.5: 0/9 = 0 %
+  MaixCAM 1us max > 5.5: 0/9 = 0 %
+  flow max > 5.5: 0/9 = 0 %
+  flow 1us max > 5.5: 0/9 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/9 = 0 %
+  XIAO VIN max > 5.5: 0/9 = 0 %
+
+[24 A-ish, ib >= 20] none n=26
+  mxmin min 4.327 med 4.625 max 4.928  at L041
+  mxfmin min 4.366 med 4.640 max 4.931  at L012
+  flmin min 4.395 med 4.708 max 4.944  at L012
+  flfmin min 4.465 med 4.756 max 4.994  at L012
+  uart_away min 0.513 med 0.666 max 0.723  at L022
+  uart_along min 0.419 med 0.591 max 0.684  at L022
+  xvmin min 3.512 med 3.890 max 4.196  at L012
+  padmin min 0.677 med 2.699 max 3.643  at L008
+  vimax max 5.560 med 5.201  at L008
+  vifmax max 5.499 med 5.156  at L008
+  mxmax max 5.304 med 5.034  at L008
+  mxfmax max 5.293 med 5.010  at L054
+  flmax max 5.548 med 5.190  at L008
+  flfmax max 5.490 med 5.148  at L008
+  xpmax max 5.105 med 4.784  at L008
+  xvmax max 4.669 med 4.323  at L054
+  v5max max 5.410 med 5.107  at L008
+  padmax max 6.103 med 4.801  at L012
+  mgmax max 0.705 med 0.304  at L008
+  MaixCAM min < 4.40: 2/26 = 8 %
+  MaixCAM 1us avg min < 4.40: 2/26 = 8 %
+  MaixCAM min < 2.5 (70418 board only): 0/26 = 0 %
+  flow instant < 4.5: 3/26 = 12 %
+  flow 1us avg < 4.5: 1/26 = 4 %
+  UART away < 0: 0/26 = 0 %
+  UART away < 0.40: 0/26 = 0 %
+  UART along < 0: 0/26 = 0 %
+  5V_IN max > 5.5: 2/26 = 8 %
+  5V_IN 1us max > 5.5: 0/26 = 0 %
+  MaixCAM max > 5.5: 0/26 = 0 %
+  MaixCAM 1us max > 5.5: 0/26 = 0 %
+  flow max > 5.5: 2/26 = 8 %
+  flow 1us max > 5.5: 0/26 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/26 = 0 %
+  XIAO VIN max > 5.5: 0/26 = 0 %
+
+[24 A-ish, ib >= 20] 22u n=7
+  mxmin min 4.386 med 4.485 max 4.836  at L012_22u
+  mxfmin min 4.394 med 4.496 max 4.840  at L012_22u
+  flmin min 4.410 med 4.533 max 4.895  at L012_22u
+  flfmin min 4.478 med 4.585 max 4.922  at L012_22u
+  uart_away min 0.583 med 0.623 max 0.695  at L008_22u
+  uart_along min 0.503 med 0.534 max 0.635  at L008_22u
+  xvmin min 3.530 med 3.777 max 3.992  at L012_22u
+  padmin min 0.675 med 2.536 max 3.082  at L008_22u
+  vimax max 5.546 med 5.183  at L008_22u
+  vifmax max 5.485 med 5.123  at L008_22u
+  mxmax max 5.267 med 4.999  at L008_22u
+  mxfmax max 5.258 med 4.992  at L008_22u
+  flmax max 5.534 med 5.170  at L008_22u
+  flfmax max 5.476 med 5.114  at L008_22u
+  xpmax max 5.092 med 4.753  at L008_22u
+  xvmax max 4.586 med 4.254  at L008_22u
+  v5max max 5.393 med 5.103  at L008_22u
+  padmax max 6.102 med 5.224  at L012_22u
+  mgmax max 0.704 med 0.411  at L008_22u
+  MaixCAM min < 4.40: 1/7 = 14 %
+  MaixCAM 1us avg min < 4.40: 1/7 = 14 %
+  MaixCAM min < 2.5 (70418 board only): 0/7 = 0 %
+  flow instant < 4.5: 3/7 = 43 %
+  flow 1us avg < 4.5: 1/7 = 14 %
+  UART away < 0: 0/7 = 0 %
+  UART away < 0.40: 0/7 = 0 %
+  UART along < 0: 0/7 = 0 %
+  5V_IN max > 5.5: 1/7 = 14 %
+  5V_IN 1us max > 5.5: 0/7 = 0 %
+  MaixCAM max > 5.5: 0/7 = 0 %
+  MaixCAM 1us max > 5.5: 0/7 = 0 %
+  flow max > 5.5: 1/7 = 14 %
+  flow 1us max > 5.5: 0/7 = 0 %
+  5 V pad to Matrix gnd > 5.5: 0/7 = 0 %
+  XIAO VIN max > 5.5: 0/7 = 0 %
+
+drivers mxmin: R2 0.99 vref +151 mV/sd, fc5 +43 mV/sd, cout5 +30 mV/sd, cmx +29 mV/sd, lself -20 mV/sd, drifting +14 mV/sd, braking -10 mV/sd, ib -9 mV/sd
+  with 22u: R2 1.00 vref +81 mV/sd, tedge -39 mV/sd, fc5 +35 mV/sd, rcb -32 mV/sd, braking -32 mV/sd, cmx +28 mV/sd
+
+drivers flfmin: R2 0.99 vref +147 mV/sd, fc5 +44 mV/sd, cout5 +27 mV/sd, lself -22 mV/sd, drifting +19 mV/sd, ib -14 mV/sd, braking -9 mV/sd, aq3 +6 mV/sd
+  with 22u: R2 1.00 vref +76 mV/sd, tedge -42 mV/sd, fc5 +33 mV/sd, rlw +32 mV/sd, rcb -31 mV/sd, braking -27 mV/sd
+
+drivers uart_away: R2 0.97 lself -37 mV/sd, ib -30 mV/sd, drifting +26 mV/sd, rbk +3 mV/sd, rcb -3 mV/sd, ph +2 mV/sd, esrm -2 mV/sd, cout5 -1 mV/sd
+  with 22u: R2 1.00 ib -34 mV/sd, lself -19 mV/sd, drifting +16 mV/sd, rlw +16 mV/sd, rbk +12 mV/sd, esrm +9 mV/sd
+
+drivers mxmax: R2 0.99 vref +140 mV/sd, fc5 -43 mV/sd, cout5 -31 mV/sd, cmx -22 mV/sd, lself +15 mV/sd, rcb -11 mV/sd, aq3 -11 mV/sd, tj -9 mV/sd
+  with 22u: R2 1.00 vref +69 mV/sd, lmx +41 mV/sd, aq3 -28 mV/sd, voc -27 mV/sd, drifting -24 mV/sd, cmx +23 mV/sd
+
+drivers vimax: R2 0.99 vref +139 mV/sd, fc5 -44 mV/sd, cout5 -30 mV/sd, lself +30 mV/sd, drifting -29 mV/sd, ib +23 mV/sd, rbk -9 mV/sd, rlw +7 mV/sd
+  with 22u: R2 1.00 vref +71 mV/sd, lmx +55 mV/sd, drifting -53 mV/sd, cmx +39 mV/sd, ib +32 mV/sd, voc -27 mV/sd
+
+22u pairs 17: gain min 0.011 med 0.037 max 0.116; fixes 1 breaks 0; max-pin change med -0.035 worst -0.014
+  Cmx 4.7-10u n=7 gain med 0.048 fail none 0.29 22u 0.14
+  Cmx 10.0-20u n=8 gain med 0.030 fail none 0.12 22u 0.12
+  Cmx 20.0-31u n=2 gain med 0.016 fail none 0.00 22u 0.00
+  set 4.75-4.85: n 18, fail 4.40 none 3, 22u 2; >5.5 at MaixCAM 0, at 5V_IN 0
+  set 4.85-4.95: n 15, fail 4.40 none 0, 22u 0; >5.5 at MaixCAM 0, at 5V_IN 0
+  set 4.95-5.05: n 16, fail 4.40 none 0, 22u 0; >5.5 at MaixCAM 0, at 5V_IN 0
+  set 5.05-5.15: n 13, fail 4.40 none 0, 22u 0; >5.5 at MaixCAM 0, at 5V_IN 1
+
+corners and other points
+N_locked                           mx 4.424/5.096 1us 4.452/5.065 fl 4.475/5.363 flf 4.564/5.283 vi max 5.377 uart 0.508/0.405 padmin 1.84
+N_braking                          mx 4.440/5.087 1us 4.466/5.060 fl 4.382/5.301 flf 4.476/5.222 vi max 5.315 uart 0.496/0.393 padmin 2.66
+N_7n_braking                       mx 4.453/5.030 1us 4.473/5.010 fl 4.557/5.246 flf 4.608/5.160 vi max 5.262 uart 0.642/0.547 padmin 2.73
+C490_7.5n_4.7u_locked              mx 4.409/5.072 1us 4.442/5.037 fl 4.529/5.277 flf 4.609/5.217 vi max 5.291 uart 0.648/0.584 padmin 1.98
+C490_7.5n_4.7u_braking             mx 4.376/5.003 1us 4.407/4.972 fl 4.524/5.211 flf 4.585/5.130 vi max 5.226 uart 0.644/0.580 padmin 2.50
+C490_7.5n_10u_locked               mx 4.462/5.024 1us 4.477/5.015 fl 4.537/5.276 flf 4.617/5.215 vi max 5.289 uart 0.650/0.585 padmin 1.98
+C490_7.5n_10u_braking              mx 4.430/4.957 1us 4.444/4.941 fl 4.529/5.203 flf 4.588/5.125 vi max 5.218 uart 0.644/0.581 padmin 2.50
+C490_7.5n_30u_locked               mx 4.526/4.972 1us 4.531/4.971 fl 4.565/5.243 flf 4.644/5.180 vi max 5.256 uart 0.650/0.586 padmin 1.98
+C490_7.5n_30u_braking              mx 4.487/4.888 1us 4.490/4.883 fl 4.548/5.177 flf 4.608/5.099 vi max 5.192 uart 0.644/0.581 padmin 2.50
+C490_15n_4.7u_locked               mx 4.271/5.136 1us 4.320/5.084 fl 4.433/5.423 flf 4.531/5.336 vi max 5.437 uart 0.490/0.398 padmin 1.62
+C490_15n_4.7u_braking              mx 4.197/5.099 1us 4.253/5.055 fl 4.375/5.300 flf 4.475/5.207 vi max 5.315 uart 0.488/0.392 padmin 2.40
+C490_15n_10u_locked                mx 4.370/5.047 1us 4.395/5.024 fl 4.440/5.411 flf 4.541/5.324 vi max 5.425 uart 0.500/0.403 padmin 1.62
+C490_15n_10u_braking               mx 4.354/5.016 1us 4.372/4.992 fl 4.373/5.293 flf 4.472/5.201 vi max 5.308 uart 0.489/0.392 padmin 2.40
+C490_15n_30u_locked                mx 4.477/4.965 1us 4.485/4.958 fl 4.470/5.373 flf 4.571/5.286 vi max 5.387 uart 0.501/0.402 padmin 1.62
+C490_15n_30u_braking               mx 4.461/4.910 1us 4.464/4.901 fl 4.395/5.260 flf 4.498/5.169 vi max 5.276 uart 0.490/0.393 padmin 2.40
+D490_7.5n_4.7u_locked_co10         mx 4.242/5.261 1us 4.269/5.226 fl 4.369/5.444 flf 4.437/5.396 vi max 5.457 uart 0.647/0.584 padmin 1.98
+D490_7.5n_4.7u_braking_co10        mx 4.215/5.163 1us 4.239/5.136 fl 4.376/5.359 flf 4.424/5.288 vi max 5.373 uart 0.643/0.580 padmin 2.50
+D490_7.5n_10u_locked_co10          mx 4.300/5.192 1us 4.314/5.178 fl 4.390/5.424 flf 4.459/5.375 vi max 5.437 uart 0.648/0.584 padmin 1.98
+D490_7.5n_10u_braking_co10         mx 4.277/5.102 1us 4.290/5.089 fl 4.398/5.331 flf 4.446/5.262 vi max 5.346 uart 0.644/0.580 padmin 2.50
+H525_7.5n_4.7u_locked              mx 4.828/5.473 1us 4.874/5.430 fl 4.931/5.573 flf 5.013/5.515 vi max 5.587 uart 0.650/0.587 padmin 1.82
+H525_7.5n_4.7u_braking             mx 4.807/5.413 1us 4.852/5.376 fl 4.918/5.520 flf 4.979/5.443 vi max 5.535 uart 0.642/0.579 padmin 2.34
+H525_7.5n_30u_locked               mx 5.007/5.368 1us 5.014/5.367 fl 4.951/5.554 flf 5.033/5.494 vi max 5.568 uart 0.651/0.586 padmin 1.82
+H525_7.5n_30u_braking              mx 4.951/5.295 1us 4.954/5.288 fl 4.923/5.491 flf 4.985/5.417 vi max 5.506 uart 0.644/0.580 padmin 2.34
+HD525_7.5n_4.7u_locked_co10        mx 4.764/5.612 1us 4.798/5.573 fl 4.809/5.701 flf 4.875/5.656 vi max 5.714 uart 0.647/0.583 padmin 1.82
+HD525_7.5n_4.7u_braking_co10       mx 4.724/5.530 1us 4.754/5.498 fl 4.810/5.631 flf 4.857/5.564 vi max 5.646 uart 0.641/0.579 padmin 2.34
+H525_nominal_locked                mx 4.869/5.359 1us 4.891/5.340 fl 4.906/5.543 flf 4.994/5.488 vi max 5.558 uart 0.636/0.544 padmin 3.07
+H525_nominal_braking               mx 4.861/5.334 1us 4.883/5.314 fl 4.954/5.546 flf 5.005/5.460 vi max 5.562 uart 0.642/0.547 padmin 3.48
+V_4n                               mx 4.197/5.099 1us 4.253/5.055 fl 4.375/5.300 flf 4.475/5.207 vi max 5.315 uart 0.488/0.392 padmin 2.36
+V_1n                               mx 4.197/5.099 1us 4.253/5.055 fl 4.375/5.300 flf 4.475/5.207 vi max 5.315 uart 0.488/0.392 padmin 2.42
+C490_7.5n_4.7u_locked_22u          mx 4.479/5.007 1us 4.489/5.006 fl 4.544/5.269 flf 4.623/5.207 vi max 5.283 uart 0.650/0.586 padmin 1.98
+C490_7.5n_4.7u_braking_22u         mx 4.450/4.933 1us 4.459/4.921 fl 4.531/5.197 flf 4.590/5.119 vi max 5.212 uart 0.644/0.581 padmin 2.50
+C490_7.5n_10u_locked_22u           mx 4.501/4.994 1us 4.508/4.992 fl 4.550/5.259 flf 4.629/5.196 vi max 5.273 uart 0.650/0.586 padmin 1.98
+C490_7.5n_10u_braking_22u          mx 4.468/4.912 1us 4.472/4.904 fl 4.536/5.189 flf 4.596/5.111 vi max 5.204 uart 0.644/0.581 padmin 2.50
+C490_7.5n_30u_locked_22u           mx 4.544/4.952 1us 4.548/4.952 fl 4.577/5.226 flf 4.655/5.164 vi max 5.240 uart 0.651/0.586 padmin 1.98
+C490_7.5n_30u_braking_22u          mx 4.503/4.870 1us 4.504/4.866 fl 4.556/5.165 flf 4.617/5.087 vi max 5.181 uart 0.644/0.581 padmin 2.50
+C490_15n_4.7u_locked_22u           mx 4.413/5.018 1us 4.429/5.002 fl 4.448/5.400 flf 4.547/5.313 vi max 5.414 uart 0.500/0.403 padmin 1.62
+C490_15n_4.7u_braking_22u          mx 4.402/4.975 1us 4.409/4.958 fl 4.376/5.284 flf 4.477/5.193 vi max 5.300 uart 0.489/0.393 padmin 2.40
+C490_15n_10u_locked_22u            mx 4.444/4.995 1us 4.456/4.984 fl 4.455/5.390 flf 4.555/5.303 vi max 5.404 uart 0.501/0.403 padmin 1.62
+C490_15n_10u_braking_22u           mx 4.430/4.947 1us 4.434/4.935 fl 4.383/5.275 flf 4.485/5.183 vi max 5.290 uart 0.490/0.393 padmin 2.40
+C490_15n_30u_locked_22u            mx 4.500/4.944 1us 4.506/4.938 fl 4.482/5.359 flf 4.583/5.271 vi max 5.373 uart 0.501/0.402 padmin 1.62
+C490_15n_30u_braking_22u           mx 4.482/4.886 1us 4.483/4.880 fl 4.405/5.246 flf 4.509/5.154 vi max 5.261 uart 0.490/0.393 padmin 2.40
+D490_7.5n_4.7u_locked_co10_22u     mx 4.332/5.154 1us 4.341/5.147 fl 4.410/5.400 flf 4.478/5.350 vi max 5.413 uart 0.648/0.584 padmin 1.98
+D490_7.5n_4.7u_braking_co10_22u    mx 4.303/5.066 1us 4.312/5.056 fl 4.410/5.309 flf 4.456/5.240 vi max 5.324 uart 0.644/0.580 padmin 2.50
+D490_7.5n_10u_locked_co10_22u      mx 4.360/5.125 1us 4.367/5.120 fl 4.426/5.378 flf 4.495/5.328 vi max 5.392 uart 0.648/0.584 padmin 1.98
+D490_7.5n_10u_braking_co10_22u     mx 4.329/5.036 1us 4.336/5.029 fl 4.424/5.286 flf 4.470/5.217 vi max 5.300 uart 0.644/0.580 padmin 2.50
+HD525_7.5n_4.7u_locked_co10_22u    mx 4.828/5.523 1us 4.841/5.512 fl 4.837/5.680 flf 4.902/5.632 vi max 5.693 uart 0.649/0.584 padmin 1.82
+HD525_7.5n_4.7u_braking_co10_22u   mx 4.807/5.445 1us 4.818/5.433 fl 4.829/5.594 flf 4.871/5.528 vi max 5.609 uart 0.643/0.580 padmin 2.34

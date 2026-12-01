@@ -1,0 +1,731 @@
+{
+  "netlist": "pursuit1_wiring.net",
+  "definition": "A joint is one conductor end soldered to a pad, pin or lead by hand.",
+  "assumptions": [
+    "The carrier's own parts are placed and soldered by the board maker. Their copper, and the contacts inside each pad, plug and socket, are not hand joints.",
+    "A lead too short to reach its pad needs an extension: one more joint per splice. If the Matrix's factory battery lead is too thin or too short it is replaced: 2 more joints, and the 10 mm rule still holds. If the range module's LPn floats, one more wire ties it high: 1 more joint (PCB_SPEC section 11).",
+    "MaixCAM input capacitance (carrier bring-up section 9): the 22 uF (spec) capacitor at the MaixCAM end of the J6 lead is 2 more joints. The boost module fallback is about 4 more (est) and the owner's decision.",
+    "The motor leads plug into the Matrix sockets (route A of decision D2). If the motor-contact check fails, each is soldered to the back of its socket pin: 12 more joints, 37 in all."
+  ],
+  "stages": [
+    {
+      "stage": "flight board battery lead",
+      "joints": [
+        {
+          "stage": "flight board battery lead",
+          "conductor": "battery lead, red",
+          "to": "carrier pad WP3 (BAT+)",
+          "far_end": "U1 pad BAT+",
+          "wire": "Matrix factory battery lead, plug cut off",
+          "note": "MATRIX BATTERY LEAD 10 MM MAX, WIRES LAID TOGETHER. PLUG CUT OFF. Hard rule (spec): covers the flow sensor pin, the MaixCAM pin and the UART margin. BAT+ sits on a wide pour: large chisel tip, pre-tin pad and wire",
+          "net": "/VBAT",
+          "pins": [
+            "WP3.1L",
+            "U1.BAT+"
+          ],
+          "conditional": false,
+          "n": 1
+        },
+        {
+          "stage": "flight board battery lead",
+          "conductor": "battery lead, black",
+          "to": "carrier pad WP4 (BAT-)",
+          "far_end": "U1 pad BAT-",
+          "wire": "Matrix factory battery lead, plug cut off",
+          "note": "the same 10 mm rule, laid against the BAT+ wire. The only ground between carrier and Matrix",
+          "net": "GND",
+          "pins": [
+            "WP4.1L",
+            "U1.BAT-"
+          ],
+          "conditional": false,
+          "n": 2
+        }
+      ],
+      "subtotal": 2,
+      "conditional": false
+    },
+    {
+      "stage": "5 V link",
+      "joints": [
+        {
+          "stage": "5 V link",
+          "conductor": "5 V link",
+          "to": "U1 pad 5V",
+          "far_end": "carrier pad WP7",
+          "wire": "28 AWG silicone",
+          "note": "",
+          "net": "/5V_IN",
+          "pins": [
+            "U1.5V",
+            "WP7.1L"
+          ],
+          "conditional": false,
+          "n": 3
+        },
+        {
+          "stage": "5 V link",
+          "conductor": "5 V link",
+          "to": "carrier pad WP7 (5V_IN)",
+          "far_end": "U1 pad 5V",
+          "wire": "28 AWG silicone",
+          "note": "",
+          "net": "/5V_IN",
+          "pins": [
+            "WP7.1L",
+            "U1.5V"
+          ],
+          "conditional": false,
+          "n": 4
+        }
+      ],
+      "subtotal": 2,
+      "conditional": false
+    },
+    {
+      "stage": "flight board UART",
+      "joints": [
+        {
+          "stage": "flight board UART",
+          "conductor": "J3 lead wire 3",
+          "to": "U1 pad TX",
+          "far_end": "J3 contact 3",
+          "wire": "JST-SH lead, as bought",
+          "note": "wires 1 and 2 cut at the Matrix end",
+          "net": "/FC_TX",
+          "pins": [
+            "U1.TX",
+            "J3.3L"
+          ],
+          "conditional": false,
+          "n": 5
+        },
+        {
+          "stage": "flight board UART",
+          "conductor": "J3 lead wire 4",
+          "to": "U1 pad RX",
+          "far_end": "J3 contact 4",
+          "wire": "JST-SH lead, as bought",
+          "note": "",
+          "net": "/FC_RX",
+          "pins": [
+            "U1.RX",
+            "J3.4L"
+          ],
+          "conditional": false,
+          "n": 6
+        }
+      ],
+      "subtotal": 2,
+      "conditional": false
+    },
+    {
+      "stage": "packs",
+      "joints": [
+        {
+          "stage": "packs",
+          "conductor": "pack 1 pigtail, red",
+          "to": "carrier pad WP1 (P1+)",
+          "far_end": "J1 A30 +",
+          "wire": "A30-F pigtail, 20 AWG, as bought",
+          "note": "trim to about 30 mm (spec)",
+          "net": "Net-(BT1-Pad+)",
+          "pins": [
+            "WP1.1L",
+            "J1.1"
+          ],
+          "conditional": false,
+          "n": 7
+        },
+        {
+          "stage": "packs",
+          "conductor": "pack 1 pigtail, black",
+          "to": "carrier pad WP2 (P1-)",
+          "far_end": "J1 A30 -",
+          "wire": "A30-F pigtail, 20 AWG, as bought",
+          "note": "",
+          "net": "GND",
+          "pins": [
+            "WP2.1L",
+            "J1.2"
+          ],
+          "conditional": false,
+          "n": 8
+        },
+        {
+          "stage": "packs",
+          "conductor": "pack 2 pigtail, red",
+          "to": "carrier pad WP6 (P2+)",
+          "far_end": "J2 A30 +",
+          "wire": "A30-F pigtail, 20 AWG, as bought",
+          "note": "trim to about 30 mm (spec)",
+          "net": "Net-(BT2-Pad+)",
+          "pins": [
+            "WP6.1L",
+            "J2.1"
+          ],
+          "conditional": false,
+          "n": 9
+        },
+        {
+          "stage": "packs",
+          "conductor": "pack 2 pigtail, black",
+          "to": "carrier pad WP5 (P2-)",
+          "far_end": "J2 A30 -",
+          "wire": "A30-F pigtail, 20 AWG, as bought",
+          "note": "",
+          "net": "GND",
+          "pins": [
+            "WP5.1L",
+            "J2.2"
+          ],
+          "conditional": false,
+          "n": 10
+        }
+      ],
+      "subtotal": 4,
+      "conditional": false
+    },
+    {
+      "stage": "flow sensor",
+      "joints": [
+        {
+          "stage": "flow sensor",
+          "conductor": "J5 lead wire 2",
+          "to": "U3 pad 5V",
+          "far_end": "J5 contact 2",
+          "wire": "JST-SH lead, as bought",
+          "note": "wire 4 cut",
+          "net": "/5V_IN",
+          "pins": [
+            "U3.5V",
+            "J5.2L"
+          ],
+          "conditional": false,
+          "n": 11
+        },
+        {
+          "stage": "flow sensor",
+          "conductor": "J5 lead wire 1",
+          "to": "U3 pad GND",
+          "far_end": "J5 contact 1",
+          "wire": "JST-SH lead, as bought",
+          "note": "",
+          "net": "GND",
+          "pins": [
+            "U3.GND",
+            "J5.1L"
+          ],
+          "conditional": false,
+          "n": 12
+        },
+        {
+          "stage": "flow sensor",
+          "conductor": "J5 lead wire 3",
+          "to": "U3 pad TX",
+          "far_end": "J5 contact 3",
+          "wire": "JST-SH lead, as bought",
+          "note": "meter the sensor's idle TX first: 3.45 V or less (spec)",
+          "net": "/FLOW_TX",
+          "pins": [
+            "U3.TX",
+            "J5.3L"
+          ],
+          "conditional": false,
+          "n": 13
+        }
+      ],
+      "subtotal": 3,
+      "conditional": false
+    },
+    {
+      "stage": "vision computer",
+      "joints": [
+        {
+          "stage": "vision computer",
+          "conductor": "J6 lead wire 2",
+          "to": "U4 pad 5V",
+          "far_end": "J6 contact 2",
+          "wire": "JST-SH lead, as bought",
+          "note": "",
+          "net": "/5V_CAM",
+          "pins": [
+            "U4.5V",
+            "J6.2L"
+          ],
+          "conditional": false,
+          "n": 14
+        },
+        {
+          "stage": "vision computer",
+          "conductor": "J6 lead wire 1",
+          "to": "U4 pad GND",
+          "far_end": "J6 contact 1",
+          "wire": "JST-SH lead, as bought",
+          "note": "",
+          "net": "GND",
+          "pins": [
+            "U4.GND",
+            "J6.1L"
+          ],
+          "conditional": false,
+          "n": 15
+        },
+        {
+          "stage": "vision computer",
+          "conductor": "J6 lead wire 3",
+          "to": "U4 pad A18",
+          "far_end": "J6 contact 3",
+          "wire": "JST-SH lead, as bought",
+          "note": "MaixCAM A18",
+          "net": "/CAM_RX",
+          "pins": [
+            "U4.RX",
+            "J6.3L"
+          ],
+          "conditional": false,
+          "n": 16
+        },
+        {
+          "stage": "vision computer",
+          "conductor": "J6 lead wire 4",
+          "to": "U4 pad A19",
+          "far_end": "J6 contact 4",
+          "wire": "JST-SH lead, as bought",
+          "note": "MaixCAM A19",
+          "net": "/CAM_TX",
+          "pins": [
+            "U4.TX",
+            "J6.4L"
+          ],
+          "conditional": false,
+          "n": 17
+        }
+      ],
+      "subtotal": 4,
+      "conditional": false
+    },
+    {
+      "stage": "front range sensor",
+      "joints": [
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, GND",
+          "to": "carrier pad WP11 (GND)",
+          "far_end": "U5 pad GND",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "80 mm or less (spec). Solder the range wires first",
+          "net": "GND",
+          "pins": [
+            "WP11.1L",
+            "U5.GND"
+          ],
+          "conditional": false,
+          "n": 18
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, 3V3",
+          "to": "carrier pad WP12 (3V3)",
+          "far_end": "U5 pad VIN",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "",
+          "net": "/3V3",
+          "pins": [
+            "WP12.1L",
+            "U5.VIN"
+          ],
+          "conditional": false,
+          "n": 19
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, SDA",
+          "to": "carrier pad WP13 (SDA)",
+          "far_end": "U5 pad SDA",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "",
+          "net": "/SDA",
+          "pins": [
+            "WP13.1L",
+            "U5.SDA"
+          ],
+          "conditional": false,
+          "n": 20
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, SCL",
+          "to": "carrier pad WP14 (SCL)",
+          "far_end": "U5 pad SCL",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "",
+          "net": "/SCL",
+          "pins": [
+            "WP14.1L",
+            "U5.SCL"
+          ],
+          "conditional": false,
+          "n": 21
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, GND",
+          "to": "U5 pad GND",
+          "far_end": "carrier pad WP11",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "80 mm or less (spec). Solder the range wires first",
+          "net": "GND",
+          "pins": [
+            "U5.GND",
+            "WP11.1L"
+          ],
+          "conditional": false,
+          "n": 22
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, 3V3",
+          "to": "U5 pad VIN",
+          "far_end": "carrier pad WP12",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "",
+          "net": "/3V3",
+          "pins": [
+            "U5.VIN",
+            "WP12.1L"
+          ],
+          "conditional": false,
+          "n": 23
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, SDA",
+          "to": "U5 pad SDA",
+          "far_end": "carrier pad WP13",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "",
+          "net": "/SDA",
+          "pins": [
+            "U5.SDA",
+            "WP13.1L"
+          ],
+          "conditional": false,
+          "n": 24
+        },
+        {
+          "stage": "front range sensor",
+          "conductor": "range wire, SCL",
+          "to": "U5 pad SCL",
+          "far_end": "carrier pad WP14",
+          "wire": "28 AWG silicone, one colour each",
+          "note": "",
+          "net": "/SCL",
+          "pins": [
+            "U5.SCL",
+            "WP14.1L"
+          ],
+          "conditional": false,
+          "n": 25
+        }
+      ],
+      "subtotal": 8,
+      "conditional": false
+    },
+    {
+      "stage": "motor leads",
+      "joints": [
+        {
+          "stage": "motor leads",
+          "conductor": "M1 lead A",
+          "to": "U1 M1 A: motor socket",
+          "far_end": "M1 lead A",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M1 A)",
+          "pins": [
+            "U1.M1A",
+            "M1.A"
+          ],
+          "conditional": true,
+          "n": "m1"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M1 lead B",
+          "to": "U1 M1 B: motor socket",
+          "far_end": "M1 lead B",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M1 B)",
+          "pins": [
+            "U1.M1B",
+            "M1.B"
+          ],
+          "conditional": true,
+          "n": "m2"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M1 lead C",
+          "to": "U1 M1 C: motor socket",
+          "far_end": "M1 lead C",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M1 C)",
+          "pins": [
+            "U1.M1C",
+            "M1.C"
+          ],
+          "conditional": true,
+          "n": "m3"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M2 lead A",
+          "to": "U1 M2 A: motor socket",
+          "far_end": "M2 lead A",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M2 A)",
+          "pins": [
+            "U1.M2A",
+            "M2.A"
+          ],
+          "conditional": true,
+          "n": "m4"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M2 lead B",
+          "to": "U1 M2 B: motor socket",
+          "far_end": "M2 lead B",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M2 B)",
+          "pins": [
+            "U1.M2B",
+            "M2.B"
+          ],
+          "conditional": true,
+          "n": "m5"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M2 lead C",
+          "to": "U1 M2 C: motor socket",
+          "far_end": "M2 lead C",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M2 C)",
+          "pins": [
+            "U1.M2C",
+            "M2.C"
+          ],
+          "conditional": true,
+          "n": "m6"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M3 lead A",
+          "to": "U1 M3 A: motor socket",
+          "far_end": "M3 lead A",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M3 A)",
+          "pins": [
+            "U1.M3A",
+            "M3.A"
+          ],
+          "conditional": true,
+          "n": "m7"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M3 lead B",
+          "to": "U1 M3 B: motor socket",
+          "far_end": "M3 lead B",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M3 B)",
+          "pins": [
+            "U1.M3B",
+            "M3.B"
+          ],
+          "conditional": true,
+          "n": "m8"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M3 lead C",
+          "to": "U1 M3 C: motor socket",
+          "far_end": "M3 lead C",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M3 C)",
+          "pins": [
+            "U1.M3C",
+            "M3.C"
+          ],
+          "conditional": true,
+          "n": "m9"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M4 lead A",
+          "to": "U1 M4 A: motor socket",
+          "far_end": "M4 lead A",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M4 A)",
+          "pins": [
+            "U1.M4A",
+            "M4.A"
+          ],
+          "conditional": true,
+          "n": "m10"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M4 lead B",
+          "to": "U1 M4 B: motor socket",
+          "far_end": "M4 lead B",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M4 B)",
+          "pins": [
+            "U1.M4B",
+            "M4.B"
+          ],
+          "conditional": true,
+          "n": "m11"
+        },
+        {
+          "stage": "motor leads",
+          "conductor": "M4 lead C",
+          "to": "U1 M4 C: motor socket",
+          "far_end": "M4 lead C",
+          "wire": "motor lead, as supplied",
+          "note": "plugged into its Matrix socket",
+          "net": "Net-(U1-M4 C)",
+          "pins": [
+            "U1.M4C",
+            "M4.C"
+          ],
+          "conditional": true,
+          "n": "m12"
+        }
+      ],
+      "subtotal": 12,
+      "conditional": true
+    }
+  ],
+  "total": 25,
+  "motor_joints_if_rule_stands": 12,
+  "total_if_rule_stands": 37,
+  "not_hand_soldered": {
+    "matings": [
+      {
+        "what": "XIAO in X1 and X2",
+        "note": "14 header pins in the carrier sockets, USB-C toward the plugs. Meter 5VX to D6: no tone"
+      },
+      {
+        "what": "J3, J5, J6 leads",
+        "note": "JST-SH plugs into the carrier sockets. Read the silk before mating: the three sockets are the same part"
+      },
+      {
+        "what": "A30 pairs J1, J2",
+        "note": "pack leads into the A30-F pigtails. Meter every lead before first connection: there is no reverse-polarity protection"
+      },
+      {
+        "what": "camera FFC",
+        "note": "GC4653 camera into the MaixCAM's camera connector (22-pin, 0.5 mm (spec)), 150 mm cable if the stock one does not reach"
+      },
+      {
+        "what": "MaixCAM USB",
+        "note": "packs on: never into a PC or a charger, except through a VBUS-cut cable. The ideal diode blocks current into the rail, not out of it"
+      }
+    ],
+    "supplied_on_the_board": [
+      {
+        "pins": [
+          "AE1.1",
+          "U1.ELRS"
+        ],
+        "what": "ELRS antenna: on the flight board as supplied; seat and secure it"
+      },
+      {
+        "pins": [
+          "AE2.1",
+          "U2.ANT"
+        ],
+        "what": "Wi-Fi antenna: U.FL plug on the XIAO, supplied with it; seat and secure it"
+      }
+    ],
+    "made_by_the_supplier": [
+      "J1.1",
+      "J1.1P",
+      "J1.2",
+      "J1.2P",
+      "J2.1",
+      "J2.1P",
+      "J2.2",
+      "J2.2P"
+    ]
+  },
+  "parts": {
+    "AE1": "ELRS antenna",
+    "AE2": "Wi-Fi antenna",
+    "BT1": "GNB 1050 mAh 1S LiHV",
+    "BT2": "GNB 1050 mAh 1S LiHV",
+    "C1": "330 uF",
+    "C2": "330 uF",
+    "C3": "330 uF",
+    "C4": "330 uF",
+    "C5": "220 pF",
+    "D1": "B5817W",
+    "F1": "20 A",
+    "F2": "20 A",
+    "F4": "BRIDGED",
+    "J1": "A30 pair",
+    "J2": "A30 pair",
+    "J3": "FC",
+    "J5": "FLOW",
+    "J6": "MAIX",
+    "JP2": "open",
+    "M1": "RCinpower GTS V3 1003 18000KV",
+    "M2": "RCinpower GTS V3 1003 18000KV",
+    "M3": "RCinpower GTS V3 1003 18000KV",
+    "M4": "RCinpower GTS V3 1003 18000KV",
+    "Q10": "AO3401A",
+    "Q11": "MMBT3906",
+    "Q12": "MMBT3906",
+    "R1": "1 kOhm",
+    "R10": "680 Ohm",
+    "R11": "3.3 kOhm",
+    "R2": "1 kOhm",
+    "R5": "1 kOhm",
+    "R6": "1 kOhm",
+    "R7": "1 kOhm",
+    "R8": "2 kOhm",
+    "R9": "2 kOhm",
+    "U1": "BetaFPV Matrix 1S G4 4IN1",
+    "U2": "Seeed XIAO ESP32-S3",
+    "U3": "MATEK 3901-L0X flow and range",
+    "U4": "MaixCAM Lite, GC4653",
+    "U5": "Pololu 3417, VL53L5CX",
+    "WP1": "P1+",
+    "WP11": "GND",
+    "WP12": "3V3",
+    "WP13": "SDA",
+    "WP14": "SCL",
+    "WP2": "P1-",
+    "WP3": "BAT+",
+    "WP4": "BAT-",
+    "WP5": "P2-",
+    "WP6": "P2+",
+    "WP7": "5V_IN",
+    "X1": "1 x 7 socket",
+    "X2": "1 x 7 socket"
+  }
+}

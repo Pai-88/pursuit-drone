@@ -1,0 +1,27 @@
+PURSUIT-1 carrier c8: the 5 V feeds through the carrier at a 3.30 V cell (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c8_rail.cir
+* Worst transient of circuit 8: 10 kHz loop, both diodes at maximum, 0 C, XIAO burst 0.305 to 0.545 A with a 150 mA range sensor, MaixCAM 1.2 to 2.0 W
+.param vpad=3.30 vref=5.00 fc5=10k dsel=1 t33=0
+.include ../net/models.inc
+.include net/carrier_rail.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     PULSE(0.305 0.545 1m 10u 10u 2m 100)
+Vpm    pmn   0     PULSE(1.2 2.0 6m 10u 10u 5m 100)
+.options numdgt=7 itl1=1000 itl6=200 gminsteps=50
+.temp 0
+.control
+set noaskquit
+foreach vr 4.75 4.90 4.95 4.97 5.00 5.05 5.10
+  alterparam vref = $vr
+  reset
+  tran 1u 14m 0 1u
+  meas tran v5min min v(v5) from=0.5m to=14m
+  meas tran mxmin min v(mx) from=0.5m to=14m
+  meas tran xvmin min v(xvin) from=0.5m to=14m
+  meas tran flmin min v(fl) from=0.5m to=14m
+  meas tran mxend find v(mx) at=10.9m
+  meas tran tfmin min v(tof) from=0.5m to=14m
+  echo "result: set point $vr V: 5 V pad lowest $&v5min V; MaixCAM lowest $&mxmin V, settled $&mxend V; XIAO VIN lowest $&xvmin V; flow lowest $&flmin V; range sensor lowest $&tfmin V"
+end
+.endc
+.end

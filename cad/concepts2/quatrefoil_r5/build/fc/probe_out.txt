@@ -1,0 +1,57 @@
+read s 6.3 solids 1 faces 498 edges 1521 valid True
+F (76, 'vpl', [-17.72, 26.57, 0.0, -17.04, 26.93, 3.6], 2.78)
+F (77, 'zpl3.600', [-17.72, 26.57, 3.6, -15.83, 29.23, 3.6], 2.0)
+F (78, 'vpl', [-16.51, 28.87, 0.0, -15.83, 29.23, 3.6], 2.78)
+F (79, 'cyl26.250', [-66.56, 14.06, 0.0, -14.06, 66.56, 12.6], 2055.98)
+F (80, 'cyl0.750', [-41.06, 44.06, 1.6, -39.56, 45.56, 2.6], 4.71)
+F (81, 'zpl2.600', [-41.06, 44.06, 2.6, -39.56, 45.56, 2.6], 1.77)
+F (82, 'cyl0.750', [-41.06, 35.06, 1.6, -39.56, 36.56, 2.6], 4.71)
+F (83, 'zpl2.600', [-41.06, 35.06, 2.6, -39.56, 36.56, 2.6], 1.77)
+F (84, 'cyl0.900', [-39.56, 42.26, 0.0, -37.76, 44.06, 1.6], 9.05)
+F (85, 'cyl0.900', [-39.56, 36.55, 0.0, -37.76, 38.35, 1.6], 9.05)
+F (86, 'cyl0.900', [-44.51, 39.41, 0.0, -42.71, 41.21, 1.6], 9.05)
+F (87, 'cyl1.750', [-42.06, 38.56, 0.0, -38.56, 42.06, 1.6], 17.59)
+F (88, 'BSplineSurface', [-39.11, 46.86, 0.0, -32.81, 66.21, 3.8], 162.42)
+F (89, 'vpl', [-39.11, 46.86, 1.6, -37.91, 47.18, 3.8], 2.4)
+F (90, 'zpl1.600', [-47.36, 33.26, 1.6, -33.26, 47.36, 1.6], 135.09)
+F (91, 'cyl7.050', [-47.36, 38.84, 0.0, -38.84, 47.36, 1.6], 22.34)
+F (92, 'cyl7.050', [-38.13, 35.59, 0.0, -33.26, 47.01, 1.6], 22.38)
+F (93, 'BSplineSurface', [-66.21, 32.81, 0.0, -46.86, 39.11, 3.8], 162.42)
+F (94, 'vpl', [-47.18, 37.91, 1.6, -46.86, 39.11, 3.8], 2.4)
+F (95, 'cyl7.050', [-47.01, 33.26, 0.0, -35.59, 38.13, 1.6], 22.38)
+F (96, 'BSplineSurface', [-35.83, 21.02, 0.0, -21.02, 35.83, 5.2], 215.44)
+F (97, 'vpl', [-35.83, 34.95, 1.6, -34.95, 35.83, 5.2], 3.81)
+F (374, 'cyl27.020', [-65.06, 13.29, 0.0, -13.29, 61.72, 12.6], 1225.56)
+F (375, 'cyl58.842', [-23.82, 60.44, 0.0, -20.24, 61.72, 13.07], 49.51)
+F (473, 'cyl58.243', [-28.06, 61.21, 0.0, -20.03, 64.45, 12.74], 110.28)
+F (474, 'cyl27.073', [-67.37, 33.08, 0.0, -28.06, 67.38, 12.72], 795.32)
+edges on BSpline faces near hub 2:
+E 316 ['BSplineSurface', 'cyl26.250'] len 8.433 r [26.25, 26.25, 26.25] z [0.0, 2.93, 0.0] curve BSplineCurve
+E 321 ['BSplineSurface', 'cyl26.250'] len 8.433 r [26.25, 26.25, 26.25] z [0.0, 2.93, 0.0] curve BSplineCurve
+E 323 ['BSplineSurface', 'cyl26.250'] len 11.187 r [26.25, 26.25, 26.25] z [-0.0, 5.137, 0.0] curve BSplineCurve
+E 343 ['BSplineSurface', 'zpl-0.000'] len 19.207 r [7.05, 16.648, 26.25] z [0.0, 0.0, 0.0] curve Line
+E 344 ['BSplineSurface', 'cyl7.050'] len 1.608 r [7.05, 7.05, 7.05] z [1.6, 0.929, 0.0] curve BSplineCurve
+E 345 ['BSplineSurface', 'zpl1.600'] len 0.083 r [6.967, 7.008, 7.05] z [1.6, 1.6, 1.6] curve BSplineCurve
+E 346 ['BSplineSurface', 'vpl'] len 5.218 r [6.967, 6.95, 6.967] z [1.6, 3.8, 1.6] curve BSplineCurve
+E 347 ['BSplineSurface', 'zpl1.600'] len 0.083 r [7.05, 7.008, 6.967] z [1.6, 1.6, 1.6] curve BSplineCurve
+E 348 ['BSplineSurface', 'cyl7.050'] len 1.608 r [7.05, 7.05, 7.05] z [0.0, 0.929, 1.6] curve BSplineCurve
+E 349 ['BSplineSurface', 'zpl-0.000'] len 19.207 r [7.05, 16.648, 26.25] z [0.0, 0.0, 0.0] curve Line
+E 352 ['BSplineSurface', 'zpl1.600'] len 0.083 r [7.05, 7.008, 6.967] z [1.6, 1.6, 1.6] curve BSplineCurve
+E 354 ['BSplineSurface', 'zpl1.600'] len 0.083 r [6.967, 7.008, 7.05] z [1.6, 1.6, 1.6] curve BSplineCurve
+E 356 ['BSplineSurface', 'zpl1.600'] len 0.088 r [7.05, 7.006, 6.963] z [1.6, 1.6, 1.6] curve BSplineCurve
+E 358 ['BSplineSurface', 'zpl1.600'] len 0.088 r [6.963, 7.006, 7.05] z [1.6, 1.6, 1.6] curve BSplineCurve
+E 361 ['BSplineSurface', 'cyl7.050'] len 1.608 r [7.05, 7.05, 7.05] z [0.0, 0.929, 1.6] curve BSplineCurve
+E 362 ['BSplineSurface', 'cyl7.050'] len 1.602 r [7.05, 7.05, 7.05] z [1.6, 0.794, 0.0] curve BSplineCurve
+E 364 ['BSplineSurface', 'zpl-0.000'] len 19.207 r [7.05, 16.648, 26.25] z [0.0, 0.0, 0.0] curve Line
+E 365 ['BSplineSurface', 'cyl7.050'] len 1.608 r [7.05, 7.05, 7.05] z [1.6, 0.929, 0.0] curve BSplineCurve
+E 366 ['BSplineSurface', 'vpl'] len 5.218 r [6.967, 6.95, 6.967] z [1.6, 3.8, 1.6] curve BSplineCurve
+E 367 ['BSplineSurface', 'zpl-0.000'] len 19.207 r [7.05, 16.648, 26.25] z [0.0, 0.0, 0.0] curve Line
+E 369 ['BSplineSurface', 'cyl7.050'] len 1.602 r [7.05, 7.05, 7.05] z [0.0, 0.794, 1.6] curve BSplineCurve
+E 370 ['BSplineSurface', 'zpl-0.000'] len 19.207 r [7.05, 16.648, 26.25] z [0.0, 0.0, 0.0] curve Line
+E 371 ['BSplineSurface', 'vpl'] len 7.984 r [6.963, 6.95, 6.963] z [1.6, 5.2, 1.6] curve BSplineCurve
+E 372 ['BSplineSurface', 'zpl-0.000'] len 19.207 r [7.05, 16.648, 26.25] z [0.0, 0.0, 0.0] curve Line
+s 42.4
+FreeCAD 1.1.3, Libs: 1.1.3R20260725 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

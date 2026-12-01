@@ -1,0 +1,25 @@
+* PURSUIT-1 carrier c7b_bus_rev_e part B: the 30 ns edge at a 2 ns largest step, braking step at 0.2 ms, read 0.6 to 1.2 ms. k 1 to 18: cfg = 1 + floor((k-1)/3) as in ../c7b_bus_rev_e.cir; within each three: two packs 4.35 V, one fuse open 4.35 V, two packs 4.20 V, all in phase
+.param ltrser=1m rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib=-24 tstep=0.2m tramp=0.2m tlen=20m stg=0 fk1=1 fk2=1 fk3=1
+.param cfg={floor((k-1)/3)+1}
+.param c={mod(k-1,3)+1}
+.param voc1={if(c==3,4.20,4.35)}
+.param voc2={voc1}
+.param r2c={if(c==2,1e9,1u)}
+.param np=4
+.param nm={table(cfg,1,0,2,2,3,0,4,0,5,0,6,0)}
+.param nx={table(cfg,1,0,2,0,3,2,4,0,5,0,6,0)}
+.param nd={table(cfg,1,0,2,0,3,0,4,0,5,1,6,1)}
+.param llink={table(cfg,1,15n,2,15n,3,15n,4,10n,5,15n,6,10n)}
+.include ../net/carrier_path_rev_e.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat)
+.step param k 1 18 1
+.tran 0 1.2m 0 2n
+.meas tran vbk MAX V(vbat) FROM=0.6m TO=1.2m
+.meas tran vav MAX V(pav) FROM=0.6m TO=1.2m
+.meas tran vpk MAX V(pad) FROM=0.6m TO=1.2m
+.meas tran vmn MIN V(pad) FROM=0.6m TO=1.2m
+.end

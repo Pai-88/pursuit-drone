@@ -1,0 +1,34 @@
+PURSUIT-1 carrier release e, item 4: FC_TX edges at the XIAO pin for each receive filter (design calculation)
+* Run from sim/electrical/carrier: ngspice -b rev_e_c10_edge.cir
+* Matrix TX (40 Ohm, est) sends one 8.68 us low bit at 115200 baud through the J3 wire (as net/rev_e_uart.inc) into
+* the four receive branches. Delay is from the driver edge to the XIAO thresholds 0.825 V (falling) and 2.475 V (rising).
+.param ltrser=0
+VtxE   e0    0     PWL(0 3.3 1u 3.3 1.002u 0 9.681u 0 9.683u 3.3 30u 3.3)
+RdE    e0    e1    40
+LwE    e1    e2    80n
+RwE    e2    j3e   21.3m
+CwE    j3e   0     5p
+R1Ea   j3e   xea   1k
+CEa    xea   0     7p
+R1Eb   j3e   xeb   1k
+CEb    xeb   0     227p
+R1Ec   j3e   xec   1k
+CEc    xec   0     337p
+R1Ed   j3e   xed   2.2k
+CEd    xed   0     227p
+.control
+set noaskquit
+tran 2n 30u 0 2n
+foreach b xea xeb xec xed
+  meas tran tf when v($b)=0.825 fall=1
+  meas tran tr when v($b)=2.475 rise=1
+  meas tran t90f when v($b)=2.97 fall=1
+  meas tran t10f when v($b)=0.33 fall=1
+  let df = (tf - 1.001u)*1e9
+  let dr = (tr - 9.682u)*1e9
+  let ef = (t10f - t90f)*1e9
+  let pw = (tr - tf)*1e9
+  echo "result: edge $b: fall delay $&df ns, rise delay $&dr ns, 90-10 fall $&ef ns, low width seen $&pw ns of 8680"
+end
+.endc
+.end

@@ -1,0 +1,59 @@
+PURSUIT-1 carrier release e, item 3: power-up of the MaixCAM feed candidates (design calculation)
+* Run from sim/electrical/carrier: ngspice -b rev_e_c8pu.cir
+* 5V_IN ramps from 0 at 0.1 ms to 4.90 V at 1.1 ms (est soft start of the Matrix regulator). Behind the feed:
+* 147 mOhm (as net/rev_e_rail.inc), 10 uF and the 1.6 W MaixCAM, which falls away like a resistor below 2.5 V.
+.param ra=10k rb=47k aq3=2.2
+.include ../net/models.inc
+.include net/rev_e_models.inc
+* ---- d34 ----
+Vin_d34  vin_d34  0  PWL(0 0 0.1m 0 1.1m 4.90)
+Rca_d34  vin_d34  fa_d34  25m
+Dfd_d34 fa_d34 fk_d34 D1N5817_MAX
+Rcb_d34  fk_d34  mx_d34  147m
+Cmx_d34  mx_d34  0  10u
+Bmx_d34  mx_d34  0  I = 1.6/max(V(mx_d34), 2.5)*min(1, V(mx_d34)/2.5)
+* ---- pfet ----
+Vin_pfet  vin_pfet  0  PWL(0 0 0.1m 0 1.1m 4.90)
+Rca_pfet  vin_pfet  fa_pfet  25m
+Mfp_pfet fa_pfet g1_pfet fk_pfet AO3401A_W
+Q11_pfet b1_pfet b1_pfet fa_pfet Q3906
+Q12_pfet g1_pfet b1_pfet fk_pfet Q3906 {aq3}
+R10_pfet b1_pfet 0 {ra}
+R11_pfet g1_pfet 0 {rb}
+Rcb_pfet  fk_pfet  mx_pfet  147m
+Cmx_pfet  mx_pfet  0  10u
+Bmx_pfet  mx_pfet  0  I = 1.6/max(V(mx_pfet), 2.5)*min(1, V(mx_pfet)/2.5)
+* ---- lm ----
+Vin_lm  vin_lm  0  PWL(0 0 0.1m 0 1.1m 4.90)
+Rca_lm  vin_lm  fa_lm  25m
+Elm_lm lmc_lm 0 fa_lm fk_lm 1
+Rlmc_lm lmc_lm lmf_lm 1k
+Clmc_lm lmf_lm 0 1n
+Slmv_lm fa_lm lmm_lm fa_lm 0 SWLM66V
+Slm_lm lmm_lm fk_lm lmf_lm 0 SWLM66
+Dlm_lm fa_lm fk_lm DLM66_BODY
+.model SWLM66V SW(Ron=1m Roff=1e9 Vt=1.45 Vh=0.05)
+Rcb_lm  fk_lm  mx_lm  147m
+Cmx_lm  mx_lm  0  10u
+Bmx_lm  mx_lm  0  I = 1.6/max(V(mx_lm), 2.5)*min(1, V(mx_lm)/2.5)
+.options numdgt=7
+.control
+set noaskquit
+tran 0.5u 3m 0 0.5u
+let dd_d34 = v(fa_d34) - v(fk_d34)
+meas tran pk_d34 max dd_d34 from=0.2m to=3m
+meas tran end_d34 find dd_d34 at=3m
+meas tran mx_d34 find v(mx_d34) at=3m
+echo "result: powerup d34: highest feed drop $&pk_d34 V, settled $&end_d34 V, MaixCAM $&mx_d34 V"
+let dd_pfet = v(fa_pfet) - v(fk_pfet)
+meas tran pk_pfet max dd_pfet from=0.2m to=3m
+meas tran end_pfet find dd_pfet at=3m
+meas tran mx_pfet find v(mx_pfet) at=3m
+echo "result: powerup pfet: highest feed drop $&pk_pfet V, settled $&end_pfet V, MaixCAM $&mx_pfet V"
+let dd_lm = v(fa_lm) - v(fk_lm)
+meas tran pk_lm max dd_lm from=0.2m to=3m
+meas tran end_lm find dd_lm at=3m
+meas tran mx_lm find v(mx_lm) at=3m
+echo "result: powerup lm: highest feed drop $&pk_lm V, settled $&end_lm V, MaixCAM $&mx_lm V"
+.endc
+.end

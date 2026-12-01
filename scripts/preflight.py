@@ -28,7 +28,15 @@ BOARD = os.path.join(HW, "pursuit.kicad_pcb")
 fails, warns = [], []
 
 # degrees JLCPCB's footprint sits round from KiCad's, by designator family
-CPL_FRAME_OFFSET = {"Q": 180.0}
+CPL_FRAME_OFFSET = {
+    # REV D: explicit refs take precedence over the family key (see lookup).
+    # Derived 2026-09-30 from JLCPCB's own footprints (gen_jlcpcb.JLC_ROTATION
+    # has the derivation): DFN-8 and SOT-23-6 are KiCad's rotated +90, so
+    # 270 brings them back; SOD-123 matches. Kept independent of that table
+    # on purpose. The "Q" family entry is the AO3400A's, not Q5's.
+    # 2026-11-17: U3 TPS61023DRLR (C919459) SOT-563, JLC's footprint is
+    # KiCad's rotated 180 (pin 1 at +0.75,+0.5 vs -0.7125,-0.5).
+    "Q5": 270.0, "Q": 180.0, "U3": 180.0}
 
 
 def bad(msg):
@@ -127,7 +135,7 @@ def main():
         # that dropping the correction from the generator fails this gate: the
         # AO3400A (Q*) sits 180 deg round in JLCPCB's SOT-23 (2026-09-21, from
         # JLCPCB's footprint for C20917 and from their placement preview).
-        want = (orot + CPL_FRAME_OFFSET.get(ref.rstrip("0123456789"), 0.0)) % 360
+        want = (orot + CPL_FRAME_OFFSET.get(ref, CPL_FRAME_OFFSET.get(ref.rstrip("0123456789"), 0.0))) % 360
         if abs((float(r["Rotation"]) - want + 180) % 360 - 180) > 0.01:
             bad(f"CPL {ref}: rotation {r['Rotation']} != {want} "
                 f"(board {orot} + JLCPCB frame offset)")
@@ -252,7 +260,7 @@ def main():
     # dialog offers no confirmation of which file you picked.
     csvs = {n for n in os.listdir(GB) if n.lower().endswith(".csv")}
     allowed = {"JLCPCB_BOM.csv", "JLCPCB_CPL.csv", "ORIENTATION_CHECK.csv",
-               "BOM.csv"}
+               "BOM.csv", "BOM_MPN.csv", "PICK_PLACE.csv"}
     # board_probe_points.png left this list in rev B. It was a hand-annotated
     # bring-up screenshot -- no generator produced it, so it could only ever
     # go stale, and it duly did. Rev B puts TP1/TP2/TP3 on the board with
@@ -312,7 +320,12 @@ def main():
         want_layer = pcbnew.B_SilkS if fp.IsFlipped() else pcbnew.F_SilkS
         face = "belly" if fp.IsFlipped() else "top"
         pads = {p.GetNumber(): p.GetPosition() for p in fp.Pads()}
-        p1, p2 = pads.get("1"), pads.get("2")
+        # The "+" terminal is whichever pad carries the pack-positive net,
+        # NOT pad 1 by assumption: the rev D XT30 footprint's "+" is pad 2.
+        pins = design.COMPONENTS[ref]["pins"]
+        plus = next((n for n, net in pins.items() if net in ("VBAT", "VBAT_RAW")), None)
+        minus = next((n for n, net in pins.items() if net == "GND"), None)
+        p1, p2 = pads.get(plus), pads.get(minus)
         if p1 is None or p2 is None:
             warn(f"{ref}: not a 2-pad part, skipping")
             continue
@@ -333,10 +346,10 @@ def main():
                 break
         if found:
             ok(f"{ref}: '{found[0]}' on the {face} silk, {found[1]:.1f}mm from "
-               f"pad 1 and nearer pad 1 than pad 2")
+               f"the + pad ({plus}) and nearer it than the - pad ({minus})")
         else:
-            bad(f"{ref}: no '+' text on {face} silk within 6mm of pad 1 and on "
-                f"the pad-1 side")
+            bad(f"{ref}: no '+' text on {face} silk within 6mm of the + pad "
+                f"({plus}) and on its side")
 
     print("\n" + "=" * 62)
     print(f"PREFLIGHT: {len(fails)} failure(s), {len(warns)} warning(s) -> "

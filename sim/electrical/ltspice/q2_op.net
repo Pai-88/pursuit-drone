@@ -1,0 +1,5 @@
+* PURSUIT-1 q2_op: the KiCad netlist of sheet 2, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q2_led_data_edge.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.op
+.end

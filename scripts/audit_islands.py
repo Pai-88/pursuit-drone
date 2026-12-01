@@ -64,7 +64,7 @@ def main():
         # D2 blocker (one 0.4mm barrel carrying a motor's freewheel
         # current) from a deliberately bridged pocket. Named exceptions
         # only, so this cannot drift silently.
-        ALLOWED = {("GND", "J4.2")}          # waist pocket, 0.8mm bridge + 2 vias
+        ALLOWED = set()   # rev C had ("GND","J4.2"): the waist pocket. Gone in rev D.
         main = max(range(n), key=lambda k: held[k][0]) if n else None
         offenders = []
         for k, (area, inside) in enumerate(held):

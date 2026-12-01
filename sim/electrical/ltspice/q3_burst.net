@@ -1,0 +1,12 @@
+* PURSUIT-1 q3_burst: the KiCad netlist of sheet 3, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q3_xiao_supply.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(pinB) V(vinB) V(pinC) V(vinC) V(ictl)
+.temp 0
+.tran 5u 6m 0 5u
+.step V2 list 0.10 0.35
+.step V3 list 0 1
+.step param rs list 1u 0.3
+.meas tran pinc_min min V(pinC) from=1m to=3m
+.meas tran vinc_min min V(vinC) from=1m to=3m
+.end

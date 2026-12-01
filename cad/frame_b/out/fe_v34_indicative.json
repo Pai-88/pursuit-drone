@@ -1,0 +1,343 @@
+{
+ "what": "FE of the v3.4 frame and canopy against v3.3d. Prediction only; nothing is built or measured.",
+ "tab_case": {
+  "how": "sim/fe/tab_case.py, outputs in sim/fe/work/tab*_post.json. As committed the script stops with UnboundLocalError (the plot block assigns a local P, which shadows the params dict P read at the top of main()); it was run with only that local renamed in memory (P to Pdef, three places), file and physics unchanged.",
+  "results": {
+   "tab_main": {
+    "v3.3d": {
+     "nodes": 51532,
+     "snap_force_N_per_tab": 0.641,
+     "P99_9_max_principal_MPa": 20.096,
+     "P99_9_szz_across_layers_MPa": 19.461,
+     "P99_9_von_mises_MPa": 22.378,
+     "peak_node_MPa": 37.25,
+     "peak_at_mm": [
+      10.2,
+      20.6,
+      12.8
+     ]
+    },
+    "v3.4": {
+     "nodes": 48370,
+     "snap_force_N_per_tab": 0.442,
+     "P99_9_max_principal_MPa": 16.627,
+     "P99_9_szz_across_layers_MPa": 16.051,
+     "P99_9_von_mises_MPa": 18.627,
+     "peak_node_MPa": 30.168,
+     "peak_at_mm": [
+      10.2,
+      20.6,
+      12.8
+     ]
+    }
+   },
+   "tab_coarse": {
+    "v3.3d": {
+     "nodes": 15791,
+     "snap_force_N_per_tab": 0.659,
+     "P99_9_max_principal_MPa": 20.905,
+     "P99_9_szz_across_layers_MPa": 20.511,
+     "P99_9_von_mises_MPa": 27.831,
+     "peak_node_MPa": 32.204,
+     "peak_at_mm": [
+      10.2,
+      17.4,
+      12.98
+     ]
+    },
+    "v3.4": {
+     "nodes": 15870,
+     "snap_force_N_per_tab": 0.452,
+     "P99_9_max_principal_MPa": 17.035,
+     "P99_9_szz_across_layers_MPa": 17.002,
+     "P99_9_von_mises_MPa": 22.423,
+     "peak_node_MPa": 26.185,
+     "peak_at_mm": [
+      10.2,
+      17.4,
+      12.98
+     ]
+    }
+   }
+  }
+ },
+ "frame_cases": {
+  "status": "NOT rerun in sim/fe. Indicative rerun only, on the coarse mesh, outputs outside the repository.",
+  "why": [
+   "fe_common.R_CELL = batt_w / 2 (9.3) is the radius the saddle-seat restraint selector looks for; the v3.4 saddles are cut at rc + saddle_pad_t (10.3), so every saddle-held case would have no restraint.",
+   "On the v3.4 main mesh (0.3 to 1.15 mm, 390758 nodes) CalculiX stopped with a segmentation fault (rc -11) on the first case; the coarse mesh (0.5 to 1.8 mm) runs."
+  ],
+  "how": "the sim/fe scripts unchanged on disk, run with the work folder moved out of the repository and R_CELL set to 10.3 at run time; cases thrust, thrust1, thrust_so, landing, squeeze (azimuth 0), squeeze_so, modal_bare, modal_mass, modal_mass_slip; compared with the v3.3d coarse results in sim/fe/work (same mesh sizes). Coarse against main on v3.3d: displacements and frequencies within 4 %, P99.9 within 4 %, single-node peaks up to 48 %.",
+  "cases": {
+   "thrust": {
+    "v3.3d": {
+     "P99.9_von_mises_MPa": 5.07,
+     "P99.9_max_principal_MPa": 4.9,
+     "peak_node_von_mises_MPa": 13.0,
+     "peak_at_mm": [
+      -34.37,
+      34.93,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 13.0,
+     "max_displacement_mm": 1.245,
+     "hub1_uz_mm": 0.613,
+     "tip_gap_closing_mm_per_motor": [
+      0.0505,
+      0.0504,
+      0.0506,
+      0.0498
+     ]
+    },
+    "v3.4": {
+     "P99.9_von_mises_MPa": 3.75,
+     "P99.9_max_principal_MPa": 3.51,
+     "peak_node_von_mises_MPa": 6.2,
+     "peak_at_mm": [
+      -21.09,
+      -20.67,
+      3.8
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": null,
+     "max_displacement_mm": 0.814,
+     "hub1_uz_mm": 0.413,
+     "tip_gap_closing_mm_per_motor": [
+      0.0437,
+      0.0427,
+      0.0435,
+      0.0432
+     ]
+    }
+   },
+   "thrust1": {
+    "v3.3d": {
+     "P99.9_von_mises_MPa": 3.79,
+     "P99.9_max_principal_MPa": 3.07,
+     "peak_node_von_mises_MPa": 12.3,
+     "peak_at_mm": [
+      34.37,
+      34.93,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 12.3,
+     "max_displacement_mm": 1.139,
+     "hub1_uz_mm": 0.565,
+     "tip_gap_closing_mm_per_motor": [
+      0.0507,
+      0.0001,
+      0.0001,
+      0.0002
+     ]
+    },
+    "v3.4": {
+     "P99.9_von_mises_MPa": 3.07,
+     "P99.9_max_principal_MPa": 2.47,
+     "peak_node_von_mises_MPa": 6.8,
+     "peak_at_mm": [
+      21.09,
+      20.67,
+      3.8
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": null,
+     "max_displacement_mm": 0.891,
+     "hub1_uz_mm": 0.454,
+     "tip_gap_closing_mm_per_motor": [
+      0.0368,
+      0.0086,
+      0.0002,
+      0.0005
+     ]
+    }
+   },
+   "thrust_so": {
+    "v3.3d": {
+     "P99.9_von_mises_MPa": 5.42,
+     "P99.9_max_principal_MPa": 3.51,
+     "peak_node_von_mises_MPa": 12.8,
+     "peak_at_mm": [
+      -34.37,
+      34.93,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 12.8,
+     "max_displacement_mm": 0.753,
+     "hub1_uz_mm": 0.35,
+     "tip_gap_closing_mm_per_motor": [
+      0.0489,
+      0.049,
+      0.0491,
+      0.0487
+     ]
+    },
+    "v3.4": {
+     "P99.9_von_mises_MPa": 4.39,
+     "P99.9_max_principal_MPa": 2.76,
+     "peak_node_von_mises_MPa": 8.6,
+     "peak_at_mm": [
+      15.04,
+      -14.62,
+      3.8
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": null,
+     "max_displacement_mm": 0.596,
+     "hub1_uz_mm": 0.288,
+     "tip_gap_closing_mm_per_motor": [
+      0.0357,
+      0.0341,
+      0.0356,
+      0.0352
+     ]
+    }
+   },
+   "landing": {
+    "v3.3d": {
+     "P99.9_von_mises_MPa": 9.08,
+     "P99.9_max_principal_MPa": 6.92,
+     "peak_node_von_mises_MPa": 18.8,
+     "peak_at_mm": [
+      10.07,
+      18.71,
+      1.6
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": null,
+     "max_displacement_mm": 2.206,
+     "hub1_uz_mm": 1.131,
+     "stiffness_N_per_mm": 26.31
+    },
+    "v3.4": {
+     "P99.9_von_mises_MPa": 7.46,
+     "P99.9_max_principal_MPa": 5.96,
+     "peak_node_von_mises_MPa": 16.4,
+     "peak_at_mm": [
+      8.98,
+      20.5,
+      2.11
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": null,
+     "max_displacement_mm": 1.614,
+     "hub1_uz_mm": 0.874,
+     "stiffness_N_per_mm": 32.43
+    }
+   },
+   "squeeze": {
+    "v3.3d": {
+     "P99.9_von_mises_MPa": 18.68,
+     "P99.9_max_principal_MPa": 16.47,
+     "peak_node_von_mises_MPa": 101.2,
+     "peak_at_mm": [
+      34.37,
+      34.93,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 101.2,
+     "max_displacement_mm": 4.755,
+     "hub1_uz_mm": 1.813,
+     "stiffness_N_per_mm": 5.65,
+     "gap_closing_mm_per_N": 0.0941
+    },
+    "v3.4": {
+     "P99.9_von_mises_MPa": 17.01,
+     "P99.9_max_principal_MPa": 15.37,
+     "peak_node_von_mises_MPa": 27.0,
+     "peak_at_mm": [
+      35.08,
+      33.91,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 27.0,
+     "max_displacement_mm": 3.666,
+     "hub1_uz_mm": 1.343,
+     "stiffness_N_per_mm": 6.79,
+     "gap_closing_mm_per_N": 0.0876
+    }
+   },
+   "squeeze_so": {
+    "v3.3d": {
+     "P99.9_von_mises_MPa": 18.79,
+     "P99.9_max_principal_MPa": 16.46,
+     "peak_node_von_mises_MPa": 100.4,
+     "peak_at_mm": [
+      34.37,
+      34.93,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 100.4,
+     "max_displacement_mm": 3.86,
+     "hub1_uz_mm": 1.307,
+     "stiffness_N_per_mm": 6.19,
+     "gap_closing_mm_per_N": 0.0942
+    },
+    "v3.4": {
+     "P99.9_von_mises_MPa": 17.15,
+     "P99.9_max_principal_MPa": 15.41,
+     "peak_node_von_mises_MPa": 27.5,
+     "peak_at_mm": [
+      35.08,
+      33.91,
+      0.0
+     ],
+     "pod_and_spoke_roots_max_von_mises_MPa_in_top_0.1pct": 27.5,
+     "max_displacement_mm": 3.188,
+     "hub1_uz_mm": 1.065,
+     "stiffness_N_per_mm": 7.2,
+     "gap_closing_mm_per_N": 0.0879
+    }
+   },
+   "modal_bare": {
+    "v3.3d": [
+     59.1,
+     98.2,
+     135.1,
+     144.3,
+     145.7
+    ],
+    "v3.4": [
+     63.6,
+     100.9,
+     158.0,
+     163.0,
+     172.2
+    ]
+   },
+   "modal_mass": {
+    "v3.3d": [
+     71.5,
+     79.2,
+     106.6,
+     114.3,
+     120.7
+    ],
+    "v3.4": [
+     75.3,
+     97.4,
+     123.9,
+     132.5,
+     133.5
+    ]
+   },
+   "modal_mass_slip": {
+    "v3.3d": [
+     46.3,
+     74.1,
+     105.6,
+     112.1,
+     120.6
+    ],
+    "v3.4": [
+     49.2,
+     85.7,
+     122.3,
+     132.5,
+     133.2
+    ]
+   }
+  }
+ },
+ "tip_stack_term": {
+  "used_mm": 0.053,
+  "source": "v3.3d main mesh, case 1_thrust",
+  "v3.4_coarse_closing_mm_per_motor_max": 0.0437,
+  "v3.3d_coarse_closing_mm_per_motor_max": 0.0506,
+  "note": "the v3.4 closing is lower, so 0.053 in the stack is conservative"
+ }
+}

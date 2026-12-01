@@ -277,8 +277,8 @@ class Sheet:
     def render(self, paper="A2"):
         o = ['(kicad_sch (version 20231120) (generator "pursuit_gen") '
              f'(uuid "{uid("root")}") (paper "{paper}")',
-             '  (title_block (title "PURSUIT-1 — person-following PCB-frame '
-             'micro quadcopter") (company "Designed by Pai") (rev "A") '
+             '  (title_block (title "PURSUIT-1 controller board") '
+             '(company "Designed by Paing") (rev "E.1") '
              '(comment 1 "Generated from scripts/design.py — that file is the '
              'authoritative netlist") (comment 2 "Verified by scripts/check_sch.py '
              '(schematic netlist vs design.py) and the PCB netlist diff"))',
@@ -393,6 +393,7 @@ def build():
     CN7 = lambda: load_lib_symbol("Connector_Generic", "Conn_01x07")
     CN4 = lambda: load_lib_symbol("Connector_Generic", "Conn_01x04")
     TP = lambda: load_lib_symbol("Connector", "TestPoint")
+    IND = lambda: load_lib_symbol("Device", "L")
 
     # =================================================== MOTOR DRIVE x4 ===
     # One block per stage, identical geometry, so the four read as a set.
@@ -461,46 +462,69 @@ def build():
         sh.junc((X + 120, gnd))
 
     # ================================================== POWER INPUT ======
-    sh.box(15, 18, 185, 128, "POWER INPUT  —  1S LiPo")
+    # REV D: pack -> XT30 (J1) -> VBAT_RAW -> Q5 (P-FET, reverse protection)
+    # -> VBAT. J4 (module BAT wires) and J5 (pigtail) no longer exist: the
+    # module is fed 5V by the boost block (below right). docs/pcb/REVD_POWER.md.
+    sh.box(15, 18, 185, 128, "POWER INPUT  —  1S LiPo, reverse-protected")
     VB, GB = 46.0, 108.0                      # VBAT rail y, GND return y
 
-    sh.add("J1", CN2(), 40, VB, angle=0, mirror="y", value=val_of("J1"),
+    sh.add("J1", CN2(), 40, VB + 14, angle=180, value=val_of("J1"),
            footprint=fp_of("J1"), rprop=(-9, -5), vprop=(-9, 5))
-    j1a, j1b = sh.pin("J1", 1), sh.pin("J1", 2)
-    sh.wire(j1a, (70, j1a[1]))
-    sh.wire(j1b, (58, j1b[1]), (58, GB))
-    sh.text("JST-PH  (CHECK PACK POLARITY)", 22, 34, 1.4)
+    j1m, j1p = sh.pin("J1", 1), sh.pin("J1", 2)         # 1 = GND, 2 = +
+    sh.wire(j1p, (62, j1p[1]), (62, VB), (78, VB))
+    sh.wire(j1m, (56, j1m[1]), (56, GB))
+    sh.label("VBAT_RAW", (66, VB), "left")
+    sh.text("XT30 on the BELLY. Pad 2 is +.", 22, 34, 1.4)
+    sh.text("(CHECK PACK POLARITY)", 22, 39, 1.4)
 
-    sh.add("J5", CN2(), 40, VB + 30, angle=0, mirror="y", value=val_of("J5"),
-           footprint=fp_of("J5"), rprop=(-9, -5), vprop=(-9, 5))
-    j5a, j5b = sh.pin("J5", 1), sh.pin("J5", 2)
-    sh.wire(j5a, (70, j5a[1]), (70, VB))
-    sh.wire(j5b, (64, j5b[1]), (64, GB))
-    sh.junc((70, VB), (64, GB))
-    sh.text("20AWG pigtail pads", 22, VB + 24, 1.4)
+    # Q5 drawn as a 9-pin box so the schematic partition matches the DFN-8+EP
+    # footprint pad for pad (check_sch compares nets AND pad partition).
+    q5 = box_symbol("AON7407_PFET",
+                    [("5", "D", "passive"), ("6", "D", "passive"),
+                     ("7", "D", "passive"), ("8", "D", "passive"),
+                     ("9", "D (EP)", "passive")],
+                    [("1", "S", "passive"), ("2", "S", "passive"),
+                     ("3", "S", "passive"), ("4", "G", "passive")], width=25.4)
+    sh.add("Q5", q5, 104, VB + 12, value=val_of("Q5"), footprint=fp_of("Q5"),
+           rprop=(0, -14), vprop=(0, 14))
+    dx = sh.pin("Q5", "5")[0] - 6
+    for n in ("5", "6", "7", "8", "9"):
+        pp = sh.pin("Q5", n)
+        sh.wire(pp, (dx, pp[1]))
+        sh.junc((dx, pp[1]))
+    sh.wire((dx, sh.pin("Q5", "9")[1]), (dx, sh.pin("Q5", "5")[1]), (dx, VB), (78, VB))
+    sh.junc((78, VB))
+    sx = sh.pin("Q5", "1")[0] + 6
+    for n in ("1", "2", "3"):
+        pp = sh.pin("Q5", n)
+        sh.wire(pp, (sx, pp[1]))
+        sh.junc((sx, pp[1]))
+    sh.wire((sx, sh.pin("Q5", "3")[1]), (sx, sh.pin("Q5", "1")[1]), (sx, VB), (165, VB))
+    sh.junc((sx, VB))
+    gp = sh.pin("Q5", "4")
+    sh.add("R15", R(), gp[0] + 14, gp[1] + 16, angle=0, value=val_of("R15"),
+           footprint=fp_of("R15"))
+    r15a, r15b = sh.pin("R15", 1), sh.pin("R15", 2)
+    sh.wire(gp, (r15a[0], gp[1]), r15a)
+    sh.label("PFET_GATE", (gp[0] + 8, gp[1]), "left")
+    sh.wire(r15b, (r15b[0], GB))
+    sh.junc((r15b[0], GB))
+    sh.text("drain on the pack side, gate to GND: body diode", 92, 84, 1.3)
+    sh.text("conducts pack->load; a reversed pack sees Vgs=0.", 92, 89, 1.3)
 
-    sh.add("C1", CP(), 100, VB + 22, angle=0, value=val_of("C1"),
+    sh.add("C1", CP(), 150, VB + 22, angle=0, value=val_of("C1"),
            footprint=fp_of("C1"))
     c1a, c1b = sh.pin("C1", 1), sh.pin("C1", 2)
     sh.wire(c1a, (c1a[0], VB))
     sh.wire(c1b, (c1b[0], GB))
     sh.junc((c1a[0], VB), (c1b[0], GB))
 
-    sh.add("J4", CN2(), 150, VB + 14, angle=0, mirror="y", value=val_of("J4"),
-           footprint=fp_of("J4"), rprop=(-9, -5), vprop=(-9, 5))
-    j4a, j4b = sh.pin("J4", 1), sh.pin("J4", 2)
-    sh.wire(j4a, (140, j4a[1]), (140, VB))
-    sh.wire(j4b, (134, j4b[1]), (134, GB))
-    sh.junc((140, VB), (134, GB))
-    sh.text("wires to XIAO BAT pads", 128, VB + 26, 1.4)
-
-    sh.wire((70, VB), (165, VB))
-    sh.label("VBAT", (86, VB), "left")
+    sh.label("VBAT", (140, VB), "left")
     sh.vbat((165, VB), angle=0)
     sh.wire((152.4, VB), (152.4, VB - 10.16))
     sh.flag((152.4, VB - 10.16))
     sh.junc((152.4, VB))
-    sh.wire((58, GB), (134, GB))
+    sh.wire((56, GB), (150, GB))
     sh.gnd((96, GB))
     sh.junc((96, GB))
     sh.wire((111.76, GB), (111.76, GB + 10.16))
@@ -508,7 +532,7 @@ def build():
     sh.junc((111.76, GB))
 
     # ================================================ FLIGHT CONTROLLER ==
-    sh.box(195, 18, 370, 112, "FLIGHT CONTROLLER")
+    sh.box(195, 18, 370, 112, "CONTROLLER")
     u1 = box_symbol("XIAO_ESP32S3_Sense",
                     [("1", "D0/GPIO1", "output"), ("2", "D1/GPIO2", "output"),
                      ("3", "D2/GPIO3", "input"), ("4", "D3/GPIO4", "output"),
@@ -530,7 +554,9 @@ def build():
         sh.wire(p, (225, p[1]))
         sh.label(net, (225, p[1]), "right")
     sh.nc(sh.pin("U1", 7))
-    sh.nc(sh.pin("U1", 8))
+    p8 = sh.pin("U1", 8)                       # 5V in, from the rev D boost
+    sh.wire(p8, (330, p8[1]))
+    sh.label("+5V", (330, p8[1]), "left")
     sh.nc(sh.pin("U1", 14))
 
     p = sh.pin("U1", 9)                        # GND
@@ -540,6 +566,15 @@ def build():
     sh.wire(p, (p[0] + 26, p[1]), (p[0] + 26, 40))
     sh.v3((p[0] + 26, 40))
     sh.label("+3V3", (p[0] + 26, 46), "left")
+    # 3V3 rail bulk, PADS ONLY (dnf): lives with the rail it hangs on.
+    for ref, x in (("C6", 344), ("C7", 358)):
+        sh.add(ref, C(), x, 92, angle=0, value=val_of(ref), footprint=fp_of(ref))
+        a, b = sh.pin(ref, 1), sh.pin(ref, 2)
+        sh.wire(a, (x, 82))
+        sh.v3((x, 82))
+        sh.wire(b, (x, 102))
+        sh.gnd((x, 102))
+    sh.text("C6/C7 DO NOT FIT (pads only)", 322, 108, 1.2)
     for n, net in ((11, "LED_CTRL"), (12, "IMU_INT"), (13, "M4_PWM")):
         p = sh.pin("U1", n)
         sh.wire(p, (330, p[1]))
@@ -663,8 +698,8 @@ def build():
 
     # ================================================ ALTITUDE SENSOR ====
     sh.box(15, 236, 185, 300, "ALTITUDE SENSOR")
-    sh.add("J2", CN7(), 110, 268, angle=0, mirror="y", value=val_of("J2"),
-           footprint=fp_of("J2"), rprop=(-13, -13), vprop=(-13, 13))
+    sh.add("J2", CN4(), 110, 268, angle=0, mirror="y", value=val_of("J2"),
+           footprint=fp_of("J2"), rprop=(-13, -9), vprop=(-13, 9))
     j2 = design.COMPONENTS["J2"]["pins"]
     for n in sorted(j2, key=int):
         p = sh.pin("J2", n)
@@ -679,8 +714,10 @@ def build():
             sh.v3((p[0] + 18, p[1]), angle=270)
         else:
             sh.label(net, (p[0] + 18, p[1]), "left")
-    sh.text("Pololu VL53L1X carrier #3415, belly-down on a right-angle header",
-            20, 293, 1.4)
+    sh.text("Pololu VL53L1X carrier #3415, belly-down. REV D: 4-pin header on",
+            20, 291, 1.4)
+    sh.text("carrier positions 2-5 (VIN GND SDA SCL); VDD/XSHUT/GPIO1 unused.",
+            20, 296, 1.4)
 
     # ================================================ ORIENTATION LEDS ===
     sh.box(15, 310, 185, 368, "ORIENTATION LEDS")
@@ -702,17 +739,67 @@ def build():
         sh.text(note, 132, y + 2, 1.4)
 
     # ==================================================== 3V3 RAIL ======
-    sh.box(195, 278, 370, 368, "3V3 RAIL BULK  —  DO NOT FIT")
-    for ref, x in (("C6", 240), ("C7", 275)):
-        sh.add(ref, C(), x, 312, angle=0, value=val_of(ref), footprint=fp_of(ref))
-        a, b = sh.pin(ref, 1), sh.pin(ref, 2)
-        sh.wire(a, (x, 300))
-        sh.v3((x, 300))
-        sh.wire(b, (x, 326))
-        sh.gnd((x, 326))
-    sh.text("Pads only. The XIAO's 3V3 comes from an SGM6029C buck whose", 200, 345, 1.3)
-    sh.text("datasheet specifies 5-10uF EFFECTIVE Cout; the module already", 200, 350, 1.3)
-    sh.text("carries 9.4uF. Fit only if bring-up shows the rail sagging.", 200, 355, 1.3)
+    # ================================================ REV E BOOST ========
+    # TPS61023 synchronous boost: VBAT -> 4.56V for the XIAO's 5V pin (U1.8).
+    # Runs down to 0.5V in once started (UVLO 1.8V), so the flight controller
+    # never browns out on motor sag. VREF 0.595V; 4.56V = 0.595*(1 + 100k/15k),
+    # below USB on purpose. Synchronous: no external Schottky (rev D's D5).
+    sh.box(195, 278, 370, 368, "REV E BOOST  —  5V rail for the module")
+    BT, BG = 292.0, 356.0                     # top rail y, GND y
+    sh.vbat((208, BT), angle=0)
+    sh.label("VBAT", (212, BT), "right")
+    sh.wire((208, BT), (300, BT))
+    sh.add("C14", C(), 222, BT + 14, angle=0, value=val_of("C14"), footprint=fp_of("C14"))
+    a, b = sh.pin("C14", 1), sh.pin("C14", 2)
+    sh.wire(a, (222, BT)); sh.junc((222, BT))
+    sh.wire(b, (222, BG)); sh.junc((222, BG))
+
+    u3 = box_symbol("TPS61023",
+                    [("3", "VIN", "power_in"), ("2", "EN", "input"),
+                     ("4", "GND", "power_in")],
+                    [("5", "SW", "passive"), ("6", "VOUT", "power_out"),
+                     ("1", "FB", "input")], width=25.4)
+    sh.add("U3", u3, 262, 322, value=val_of("U3"), footprint=fp_of("U3"),
+           rprop=(0, -12), vprop=(0, 12))
+    vin, en, gnd3 = sh.pin("U3", "3"), sh.pin("U3", "2"), sh.pin("U3", "4")
+    sw, vout, fb = sh.pin("U3", "5"), sh.pin("U3", "6"), sh.pin("U3", "1")
+    sh.wire(vin, (240, vin[1]), (240, BT)); sh.junc((240, BT))
+    sh.wire(en, (244, en[1]), (244, vin[1])); sh.junc((244, vin[1]))
+    sh.wire(gnd3, (236, gnd3[1]), (236, BG)); sh.junc((236, BG))
+
+    # inductor from the VIN rail to SW
+    sh.add("L1", IND(), 300, BT + 12, angle=0, value=val_of("L1"), footprint=fp_of("L1"))
+    l1a, l1b = sh.pin("L1", 1), sh.pin("L1", 2)
+    sh.wire(l1b, (300, BT)); sh.junc((300, BT))
+    sh.wire(l1a, (300, sw[1]), sw)
+    sh.junc((300, sw[1]))
+    sh.label("BOOST_SW", (288, sw[1]), "left")
+
+    # VOUT -> +5V, output cap and feedback divider
+    sh.wire(vout, (340, vout[1]))
+    sh.junc((340, vout[1]))
+    sh.label("+5V", (330, vout[1]), "right", above=False)
+    sh.add("C15", C(), 340, vout[1] + 16, angle=0, value=val_of("C15"), footprint=fp_of("C15"))
+    c15a, c15b = sh.pin("C15", 1), sh.pin("C15", 2)
+    sh.wire((340, vout[1]), c15a)
+    sh.wire(c15b, (340, BG)); sh.junc((340, BG))
+    sh.add("R16", R(), 356, vout[1] + 12, angle=0, value=val_of("R16"), footprint=fp_of("R16"))
+    sh.add("R17", R(), 356, vout[1] + 30, angle=0, value=val_of("R17"), footprint=fp_of("R17"))
+    r16a, r16b = sh.pin("R16", 1), sh.pin("R16", 2)
+    r17a, r17b = sh.pin("R17", 1), sh.pin("R17", 2)
+    sh.wire((340, vout[1]), (356, vout[1]), r16a)
+    sh.junc((356, vout[1]))
+    sh.wire(r16b, r17a)
+    fbx = r16b[0]; fby = (r16b[1] + r17a[1]) / 2
+    sh.junc((fbx, fby))
+    sh.wire((fbx, fby), (fbx - 8, fby), (fbx - 8, fb[1]), fb)
+    sh.label("BOOST_FB", (fbx - 8, fby - 6), "left")
+    sh.wire(r17b, (356, BG)); sh.junc((356, BG))
+    sh.wire((222, BG), (356, BG))
+    sh.gnd((262, BG))
+    sh.junc((262, BG))
+    sh.text("Cin/Cout tight to the pins; VIN->L->SW and VOUT->Cout loops short.", 200, 362, 1.3)
+    sh.text("BRING-UP: XIAO socket EMPTY, meter +5V (4.4 to 4.7V) first.", 200, 366, 1.3)
     return sh
 
 

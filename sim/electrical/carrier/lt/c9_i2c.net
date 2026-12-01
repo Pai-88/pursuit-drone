@@ -1,0 +1,19 @@
+* PURSUIT-1 carrier c9_i2c: I2C through the routed carrier copper and soldered range pads, 90 mm lead, drive strength 0
+.param ltrser=1m rpx=2000 rrc=1e9 rpr=1e9 ron=141 isat=0.01 tdr=2n
+.param rbs=63.5m lbs=17.1n cbs=1.3p rbd=114.2m lbd=31.0n cbd=2.3p
+.param rpm={table(k,1,1e9,2,10e3,3,4.7e3,4,2.2e3)}
+.include ../net/carrier_i2c.inc
+Vcscl  cscl  0     PULSE(0 1 1.2u {tdr} {tdr} {1.3u-tdr} 2.5u)
+Vcsda  csda  0     PWL(0 0 1.5u 0 1.502u 1 4.0u 1 4.002u 0 6.5u 0 6.502u 1 9.0u 1 9.002u 0)
+Vcack  cack  0     PWL(0 0 11.5u 0 11.502u 1 14.0u 1 14.002u 0)
+.options numdgt=7 plotwinsize=0
+.save V(sclf) V(sclm) V(sdaf) V(sdam) V(cscl)
+.step param k list 1 2 3 4
+.tran 0 15u 0 0.1n
+.meas tran trf TRIG V(sclf) VAL=0.99 TD=5.0u RISE=1 TARG V(sclf) VAL=2.31 TD=5.0u RISE=1
+.meas tran tfd TRIG V(sdaf) VAL=0.99 TD=1.0u RISE=1 TARG V(sdaf) VAL=2.31 TD=1.0u RISE=1
+.meas tran vminf MIN V(sclf) FROM=3.6u TO=4.4u
+.meas tran vmins MIN V(sdaf) FROM=6.4u TO=7.0u
+.meas tran vsclo FIND V(sclf) AT=4.6u
+.meas tran volf FIND V(sdaf) AT=13u
+.end

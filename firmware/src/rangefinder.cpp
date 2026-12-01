@@ -17,7 +17,7 @@ float project_range_to_height(float range_m, float roll_deg, float pitch_deg,
     if (!std::isfinite(roll_deg) || !std::isfinite(pitch_deg)) return -1.0f;
 
     /* Total tilt from vertical. cos of the combined tilt is the product of
-     * the two cosines — this is the projection of the body -Z axis onto the
+     * the two cosines: this is the projection of the body -Z axis onto the
      * world vertical, not an approximation. */
     const float cr = cosf(roll_deg * DEG2RAD);
     const float cp = cosf(pitch_deg * DEG2RAD);
@@ -36,7 +36,7 @@ float project_range_to_height(float range_m, float roll_deg, float pitch_deg,
 
 /* The VL53L1X in long-distance mode is specified to 4m in the dark and much
  * less in sunlight. Anything beyond this is "no floor found" rather than a
- * real height — over a stairwell it genuinely is. Below MIN_RANGE_M the
+ * real height: over a stairwell it genuinely is. Below MIN_RANGE_M the
  * sensor is inside its own minimum and the number is noise. Past
  * MAX_TILT_DEG the beam points at furniture, not the floor. */
 static constexpr float MAX_RANGE_M = 3.5f;
@@ -81,7 +81,7 @@ RangeSample Rangefinder::update(float roll_deg, float pitch_deg)
     if (!ready_) return s;
 
     if (!g_sensor.dataReady()) {
-        /* Not an error — the sensor runs at 30Hz and the loop at 1kHz, so
+        /* Not an error: the sensor runs at 30Hz and the loop at 1kHz, so
          * most calls legitimately have nothing new. */
         s.height_m = last_height_m_;
         return s;

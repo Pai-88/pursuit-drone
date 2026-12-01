@@ -1,0 +1,17 @@
+* PURSUIT-1 q2_tran: the KiCad netlist of sheet 2, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q2_led_data_edge.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(din) V(src) V(amp)
+.tran 0.1n 3.3u 0 0.2n
+.step param cin list 5p 10p 15p 20p 30p 50p 75p 100p 150p 200p
+.step V1 list 3.300 3.234
+.step V2 list 0 1
+.meas tran t10r when V(din)=0.1*V(amp)*100e3/(100e3+363.02) rise=1
+.meas tran t90r when V(din)=0.9*V(amp)*100e3/(100e3+363.02) rise=1
+.meas tran t90f when V(din)=0.9*V(amp)*100e3/(100e3+363.02) fall=1
+.meas tran t10f when V(din)=0.1*V(amp)*100e3/(100e3+363.02) fall=1
+.meas tran trn when V(din)=2.9897 rise=1
+.meas tran tfn when V(din)=1.2813 fall=1
+.meas tran trc when V(din)=3.2172 rise=1
+.meas tran tfc when V(din)=1.3788 fall=1
+.end

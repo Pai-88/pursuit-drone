@@ -1,0 +1,71 @@
+{
+ "P1_frame": {
+  "parts": [
+   "frame"
+  ],
+  "time": "1h 41m 22s",
+  "grams": 29.87,
+  "support_g": 8.1,
+  "bed_type": "Textured PEI Plate",
+  "bed_55": true,
+  "nozzle": [
+   "0",
+   "140",
+   "200",
+   "220"
+  ],
+  "p1s_start": true,
+  "part_g_in_slice": 21.67,
+  "bed": [
+   "0",
+   "55"
+  ]
+ },
+ "P2_cap": {
+  "parts": [
+   "cap"
+  ],
+  "time": "1h 35m 17s",
+  "grams": 18.75,
+  "support_g": 13.39,
+  "bed_type": "Textured PEI Plate",
+  "bed_55": true,
+  "nozzle": [
+   "0",
+   "140",
+   "200",
+   "220"
+  ],
+  "p1s_start": true,
+  "part_g_in_slice": 5.27,
+  "bed": [
+   "0",
+   "55"
+  ]
+ },
+ "P3_tray_small": {
+  "parts": [
+   "tray",
+   "camera_adapter",
+   "xiao_retainer",
+   "tail_pin"
+  ],
+  "time": "56m 25s",
+  "grams": 9.85,
+  "support_g": 3.91,
+  "bed_type": "Textured PEI Plate",
+  "bed_55": true,
+  "nozzle": [
+   "0",
+   "140",
+   "200",
+   "220"
+  ],
+  "p1s_start": true,
+  "part_g_in_slice": 5.85,
+  "bed": [
+   "0",
+   "55"
+  ]
+ }
+}

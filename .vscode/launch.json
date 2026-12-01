@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "vision: follow (webcam)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/vision/run.py", "cwd": "${workspaceFolder}/vision",
+      "args": ["--source", "0"], "python": "${workspaceFolder}/vision/.venv/bin/python" },
+    { "name": "vision: follow (FPV receiver)", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/vision/run.py", "cwd": "${workspaceFolder}/vision",
+      "args": ["--source", "fpv:1"], "python": "${workspaceFolder}/vision/.venv/bin/python" },
+    { "name": "SIL: scenario tests (debug)", "type": "debugpy", "request": "launch", "module": "pytest",
+      "cwd": "${workspaceFolder}/sim/sil", "args": ["-q", "-s", "test_sil.py"],
+      "python": "${workspaceFolder}/vision/.venv/bin/python" }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+ "run": 3,
+ "date": "2026-11-29",
+ "docs_before": [],
+ "tray_r3": {
+  "volume_mm3": 4578.661,
+  "com": [
+   12.917,
+   2.773,
+   4.672
+  ]
+ },
+ "frame_r3_volume_mm3": 18570.963,
+ "cap_r3_volume_mm3": 4630.62,
+ "tray_r4_lumps": 1,
+ "m2_pilot": {
+  "axis_y": -16.4992,
+  "axis_z": 5.8854,
+  "x0": 67.2,
+  "x1": 71.35,
+  "dia": 1.6
+ },
+ "field_volume_mm3": [
+  324.547,
+  359.796
+ ],
+ "tray_r4": {
+  "volume_mm3": 4671.635,
+  "com": [
+   14.036,
+   2.43,
+   4.636
+  ],
+  "mass_g_pla_1p24": 5.793
+ },
+ "bbox_module_pcb": [
+  71.25,
+  -19.039,
+  3.345,
+  72.266,
+  -1.259,
+  16.045
+ ],
+ "bbox_module_sensor": [
+  72.266,
+  -11.7,
+  5.2,
+  73.766,
+  -8.7,
+  11.6
+ ],
+ "bbox_module_parts": [
+  72.266,
+  -18.139,
+  3.345,
+  73.866,
+  -2.159,
+  13.745
+ ],
+ "bbox_m2_screw": [
+  67.27,
+  -18.399,
+  3.985,
+  74.266,
+  -14.599,
+  7.785
+ ],
+ "bbox_field_45x45": [
+  73.786,
+  -14.274,
+  2.626,
+  80.0,
+  -6.126,
+  14.174
+ ],
+ "bbox_tray_r4": [
+  -78.1,
+  -58.0,
+  0.0,
+  73.85,
+  58.7,
+  21.85
+ ],
+ "lead_mm_fusion": {
+  "GND": 67.74,
+  "VIN": 68.54,
+  "SDA": 69.13,
+  "SCL": 71.75
+ },
+ "lead_mm_calc": {
+  "GND": 67.74,
+  "VIN": 68.54,
+  "SDA": 69.13,
+  "SCL": 71.75
+ },
+ "prev_doc": null,
+ "interference": {
+  "tilt_0": [],
+  "tilt_5": [],
+  "tilt_10": [],
+  "tilt_15": [],
+  "tilt_20": [],
+  "full_assembly_tilt_10": []
+ },
+ "excluded_by_rule": {
+  "tilt_0": [
+   [
+    "module_pcb",
+    "check_board_max_edges",
+    215.2141,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "module_pcb",
+    "check_board_at_hook_entry",
+    207.4722,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_max_edges",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_at_hook_entry",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ]
+  ],
+  "tilt_5": [
+   [
+    "module_pcb",
+    "check_board_max_edges",
+    215.2141,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "module_pcb",
+    "check_board_at_hook_entry",
+    207.4722,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_max_edges",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_at_hook_entry",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ]
+  ],
+  "tilt_10": [
+   [
+    "module_pcb",
+    "check_board_max_edges",
+    215.2141,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "module_pcb",
+    "check_board_at_hook_entry",
+    207.4722,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_max_edges",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_at_hook_entry",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ]
+  ],
+  "tilt_15": [
+   [
+    "module_pcb",
+    "check_board_max_edges",
+    215.2141,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "module_pcb",
+    "check_board_at_hook_entry",
+    207.4722,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_max_edges",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_at_hook_entry",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ]
+  ],
+  "tilt_20": [
+   [
+    "module_pcb",
+    "check_board_max_edges",
+    215.2141,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "module_pcb",
+    "check_board_at_hook_entry",
+    207.4722,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_max_edges",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "m2_screw",
+    "check_board_at_hook_entry",
+    1.992,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_GND",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_VIN",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SDA",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_max_edges",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ],
+   [
+    "wire_SCL",
+    "check_board_at_hook_entry",
+    0.2873,
+    "board-limit solid stands in for the board"
+   ]
+  ]
+ },
+ "full_assembly_bodies": 52,
+ "install_sweep_vs_frame_mm3": [],
+ "exports": {
+  "tray_r4": true,
+  "tray_r4_drawing": true,
+  "frame": true,
+  "cap": true,
+  "camera_adapter": true,
+  "tail_pin": true,
+  "xiao_retainer": true
+ },
+ "mass_g_pla_1p24": {
+  "frame": 23.028,
+  "cap": 5.742,
+  "camera_adapter": 0.315,
+  "tail_pin": 0.059,
+  "xiao_retainer": 0.148,
+  "tray_r4": 5.793
+ },
+ "f3d": true
+}

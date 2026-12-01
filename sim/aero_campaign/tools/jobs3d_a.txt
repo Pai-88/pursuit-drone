@@ -1,0 +1,2 @@
+until grep -q -E "MESHED|FAIL" v_hover_m1.runlog 2>/dev/null; do sleep 30; done; grep -q MESHED v_hover_m1.runlog && sed -i '' 's/numberOfSubdomains 4;/numberOfSubdomains 3;/' v_hover_m1/system/decomposeParDict && tools/run3d_v3.sh v_hover_m1 solve > v_hover_m1.solvelog 2>&1; tail -1 v_hover_m1.solvelog
+tools/run3d_v3.sh iso_guard_m1 all > iso_guard_m1.runlog 2>&1; tail -1 iso_guard_m1.runlog

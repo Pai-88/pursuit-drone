@@ -110,8 +110,8 @@ def main() -> int:
     print(f"\n{frames} frames in {elapsed:.1f}s ({frames/elapsed:.1f} fps)")
     print(f"lock      LOCKED on {locked}/{frames} frames "
           f"({100*locked/frames:.0f}%)")
-    print(f"link tx   {s.sent} sent (x{cfg.link.redundancy} redundancy)")
-    print(f"drone rx  {drone.accepted} accepted, {drone.stale} stale copies, "
+    print(f"link tx   {s.sent} sent")
+    print(f"drone rx  {drone.accepted} accepted, {drone.stale} stale, "
           f"{drone.bad_crc} corrupt rejected, {drone.dropped} lost in transit")
     print(f"telemetry {s.received} received, rtt {s.rtt_ms:.1f}ms")
     print(f"lead      {lead_before*1000:.0f}ms guess -> "
@@ -123,8 +123,6 @@ def main() -> int:
         failures.append("lock held under 50%")
     if drone.accepted < 20:
         failures.append("too few commands accepted")
-    if drone.stale < drone.accepted:
-        failures.append("redundant copies not reaching the drone")
     if drone.bad_crc == 0:
         failures.append("corruption injected but nothing rejected")
     if not (0.0 < s.rtt_ms < 500.0):
@@ -138,7 +136,7 @@ def main() -> int:
     if failures:
         print("\nE2E FAIL: " + "; ".join(failures))
         return 1
-    print("\nE2E PASS — full chain healthy under 10% loss + 5% corruption")
+    print("\nE2E PASS: full chain healthy under 10% loss + 5% corruption")
     return 0
 
 

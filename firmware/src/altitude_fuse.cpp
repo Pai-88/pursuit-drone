@@ -91,8 +91,8 @@ void AltitudeFuse::push_tof(float height_m, bool valid, float dt_s)
         tof_age_s_ = 0.0f;
 
         /* Learn the datum difference, but ONLY where the rangefinder is
-         * genuinely trustworthy. Learning it at 3.4 m — where the VL53L1X is
-         * already returning long, noisy readings — poisons the very number
+         * genuinely trustworthy. Learning it at 3.4 m, where the VL53L1X is
+         * already returning long, noisy readings, poisons the very number
          * the barometer depends on above the handover. */
         if (baro_primed_ && baro_settled_s_ >= cfg_.baro_settle_s
             && height_m <= cfg_.tof_trust_m) {

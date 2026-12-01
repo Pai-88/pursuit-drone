@@ -2,7 +2,7 @@
 
 Everything else in the suite is unit-level and runs on synthetic boxes. This
 file is the one that would catch a pipeline that is individually correct
-everywhere and useless as a whole — a letterbox inverse that shifts every box
+everywhere and useless as a whole: a letterbox inverse that shifts every box
 by ten pixels, a face crop that never aligns, a lock that acquires on whoever
 is nearest rather than whoever is enrolled.
 
@@ -78,7 +78,7 @@ def test_umeyama_recovers_a_known_transform():
 
 
 def test_detector_boxes_land_on_the_subject(detector):
-    """A broken letterbox inverse still produces plausible-looking boxes —
+    """A broken letterbox inverse still produces plausible-looking boxes:
     just in the wrong place. Pin them against known content."""
     im = img("zidane.jpg")
     people = detector(im)
@@ -93,7 +93,7 @@ def test_detector_boxes_land_on_the_subject(detector):
         assert p.h > h * 0.5, "box far too short to be either subject"
 
     # Deliberately no aspect-ratio assertion. One subject here has his arms
-    # stretched wide, giving a box 993px across and 511px tall — a person is
+    # stretched wide, giving a box 993px across and 511px tall: a person is
     # only reliably "taller than wide" if they keep their arms down. This is
     # the concrete reason the controller derives distance from box HEIGHT and
     # never from width or area.
@@ -121,7 +121,7 @@ def test_faces_are_found_and_aligned(analyzer):
         assert f.kps.shape == (5, 2)
         crop = align_face(img("zidane.jpg"), f.kps, 112)
         assert crop.shape == (112, 112, 3)
-        assert crop.std() > 10, "aligned crop is flat — alignment missed"
+        assert crop.std() > 10, "aligned crop is flat: alignment missed"
 
 
 def test_embeddings_separate_two_people(analyzer):
@@ -136,7 +136,7 @@ def test_embeddings_separate_two_people(analyzer):
 
     between = float(a @ b)
     assert between < Config().face.match_thres, \
-        f"two different people scored {between:.3f} — would follow the wrong one"
+        f"two different people scored {between:.3f}: would follow the wrong one"
 
 
 @pytest.mark.parametrize("scale,blur,gain,floor", [
@@ -146,7 +146,7 @@ def test_embeddings_separate_two_people(analyzer):
     (1.0, 5, 1.25, 0.70),     # motion blur, bright
 ])
 def test_identity_survives_flight_conditions(analyzer, scale, blur, gain, floor):
-    """A drone never sees the enrolment photo again — it sees small, blurred,
+    """A drone never sees the enrolment photo again: it sees small, blurred,
     badly-lit versions. The margin has to survive that, not just a still."""
     im = img("zidane.jpg")
     ref = analyzer.detect_and_embed(im)
@@ -186,7 +186,7 @@ def test_roi_detection_finds_the_same_faces(detector, analyzer):
 
 def test_roi_detection_preserves_identity_separation(analyzer):
     """The ROI crop shifts boxes and landmarks slightly, so embeddings are not
-    identical to the full-frame ones. What has to survive is the SEPARATION —
+    identical to the full-frame ones. What has to survive is the SEPARATION:
     the same person must still clear the match threshold and a stranger must
     still fall under the veto floor."""
     im = img("zidane.jpg")
@@ -264,7 +264,7 @@ def test_reid_beats_the_histogram_on_similar_clothing(reid, detector, cfg):
     """The reason the learned model was added, stated as a measurement.
 
     Four people in similar dark clothing. The colour histogram scores one
-    pair at 0.655 — above its own 0.55 threshold, so it would confirm the
+    pair at 0.655: above its own 0.55 threshold, so it would confirm the
     wrong person as the target. The learned descriptor keeps every different
     pair below its threshold.
     """

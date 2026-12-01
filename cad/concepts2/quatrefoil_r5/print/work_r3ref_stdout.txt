@@ -1,0 +1,110 @@
+{
+ "source": "cad/concepts2/quatrefoil_r3/quatrefoil_r3_frame.stl",
+ "supports_on": {
+  "file": "cad/concepts2/quatrefoil_r5/print/P1_frame_r3ref.3mf",
+  "time": "1h 41m 22s",
+  "header_weight_g": 30.35,
+  "filament_mm": 10013.9,
+  "grams_1p24": 29.87,
+  "grams_by_feature": {
+   "Bottom surface": 0.07,
+   "Bridge": 0.44,
+   "Gap infill": 0.01,
+   "Inner wall": 2.39,
+   "Internal solid infill": 0.85,
+   "Outer wall": 17.27,
+   "Overhang wall": 0.21,
+   "Support": 7.59,
+   "Support interface": 0.51,
+   "Top surface": 0.44
+  },
+  "support_by_feature_g": 8.1,
+  "relative_e": true,
+  "bed_type": "Textured PEI Plate",
+  "bed": [
+   "0",
+   "55"
+  ],
+  "bed_55": true,
+  "cool_plate": false,
+  "nozzle": [
+   "0",
+   "140",
+   "200",
+   "220",
+   "250",
+   "75"
+  ],
+  "p1s_start": true,
+  "layer_height": "0.2",
+  "filament": [
+   "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+  ],
+  "enable_support": "1",
+  "slicer_used_g": [
+   "30.35"
+  ],
+  "warnings_slice_info": [],
+  "warnings_log": [],
+  "slicer_result": {
+   "error": "Success.",
+   "return_code": 0,
+   "warning_message": [
+    ""
+   ]
+  }
+ },
+ "supports_off": {
+  "file": "cad/concepts2/quatrefoil_r5/print/P1_frame_r3ref_nosupport.3mf",
+  "time": "56m 48s",
+  "header_weight_g": 22.12,
+  "filament_mm": 7298.2,
+  "grams_1p24": 21.77,
+  "grams_by_feature": {
+   "Bottom surface": 0.07,
+   "Bridge": 0.44,
+   "Gap infill": 0.01,
+   "Inner wall": 2.39,
+   "Internal solid infill": 0.85,
+   "Outer wall": 17.27,
+   "Overhang wall": 0.21,
+   "Top surface": 0.44
+  },
+  "support_by_feature_g": 0.0,
+  "relative_e": true,
+  "bed_type": "Textured PEI Plate",
+  "bed": [
+   "0",
+   "55"
+  ],
+  "bed_55": true,
+  "cool_plate": false,
+  "nozzle": [
+   "0",
+   "140",
+   "200",
+   "220",
+   "250",
+   "75"
+  ],
+  "p1s_start": true,
+  "layer_height": "0.2",
+  "filament": [
+   "Bambu PLA Basic @BBL P1S 0.4 nozzle"
+  ],
+  "enable_support": "0",
+  "slicer_used_g": [
+   "22.12"
+  ],
+  "warnings_slice_info": [],
+  "warnings_log": [],
+  "slicer_result": {
+   "error": "Success.",
+   "return_code": 0,
+   "warning_message": [
+    "It seems object P1_frame_r3ref_frame.stl has floating regions. Please re-orient the object or enable support generation."
+   ]
+  }
+ },
+ "support_off_minus_g": 8.23
+}

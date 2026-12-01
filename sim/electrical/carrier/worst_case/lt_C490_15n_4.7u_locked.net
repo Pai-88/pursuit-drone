@@ -1,0 +1,61 @@
+* PURSUIT-1 c14 worst case, C490_15n_4.7u_locked (design calculation)
+.param ltrser=1m r2c=1u rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 kpn=0.5 rgw=1e9 rmd=1e9 tstep=0.1m tramp=0.1m tlen=20m
+.param stg=0 fk1=1 fk2=1 fk3=1 ib=24 voc1=3.3 voc2=3.3 tedge=3e-08 lself=1.5e-08 rlw=0.0016 cbk=0.001056 rbk=0.005
+.param vref=4.9 fc5=10000 cout5=2.2e-05 esr5=0.005 dsel=1 t33=0 aq3=2.2 vos=3.9m ra=680 rb=3.3k rca=3.82m rcb=0.16 lw5=15n lmx=8e-08 cmx=4.7e-06 esrm=0.005 cadd=1e-15 kc=1.4
+.include ../../net/models.inc
+.include wc_models.inc
+.include wc_path.inc
+.include ../net/rev_e_esc_pwm_te.inc
+.include wc_rail.inc
+.include ../net/rev_e_feed_bounce.inc
+.include wc_uart.inc
+Epadr padr mgnd pad mgnd 1
+Vi33 i33n 0 PULSE(0.305 0.545 0.60000m 10u 10u 0.30000m 100)
+Vpm pmn 0 PULSE(1.2 2.5 0.60000m 10u 10u 0.30000m 100)
+Bmx mx 0 I = V(pmn)/max(V(mx), 2.5)*min(1, V(mx)/2.5)
+Bmg mg 0 V = V(mgnd)
+Rmg mg 0 1e6
+Bv5m v5m 0 V = V(v5) - V(mgnd)
+Rv5m v5m 0 1e6
+Bpdm padm 0 V = V(pad) - V(mgnd)
+Rpdm padm 0 1e6
+Emf mfb 0 mx 0 1
+Rmf mfb mxf 1k
+Cmf mxf 0 1n
+Eff ffb 0 fl 0 1
+Rff ffb flf 1k
+Cff flf 0 1n
+Evf vfb 0 vi5 0 1
+Rvf vfb vif 1k
+Cvf vif 0 1n
+.options numdgt=7 reltol=0.001 abstol=1e-9 vntol=1e-5 plotwinsize=0 cshunt=1e-14 gmin=1e-11
+.temp 85
+.save V(fl) V(flf) V(mg) V(mx) V(mxf) V(padm) V(v5m) V(vi5) V(vif) V(xha) V(xhb) V(xla) V(xlb) V(xpin) V(xvin)
+.tran 0 1.2m 0.3m 2n
+.meas tran mxmin MIN V(mx) FROM=0.1m TO=0.900m
+.meas tran mxmax MAX V(mx) FROM=0.1m TO=0.900m
+.meas tran mxfmin MIN V(mxf) FROM=0.1m TO=0.900m
+.meas tran mxfmax MAX V(mxf) FROM=0.1m TO=0.900m
+.meas tran vimin MIN V(vi5) FROM=0.1m TO=0.900m
+.meas tran vimax MAX V(vi5) FROM=0.1m TO=0.900m
+.meas tran vifmin MIN V(vif) FROM=0.1m TO=0.900m
+.meas tran vifmax MAX V(vif) FROM=0.1m TO=0.900m
+.meas tran flmin MIN V(fl) FROM=0.1m TO=0.900m
+.meas tran flmax MAX V(fl) FROM=0.1m TO=0.900m
+.meas tran flfmin MIN V(flf) FROM=0.1m TO=0.900m
+.meas tran flfmax MAX V(flf) FROM=0.1m TO=0.900m
+.meas tran xvmin MIN V(xvin) FROM=0.1m TO=0.900m
+.meas tran xvmax MAX V(xvin) FROM=0.1m TO=0.900m
+.meas tran xpmin MIN V(xpin) FROM=0.1m TO=0.900m
+.meas tran xpmax MAX V(xpin) FROM=0.1m TO=0.900m
+.meas tran mgmin MIN V(mg) FROM=0.1m TO=0.900m
+.meas tran mgmax MAX V(mg) FROM=0.1m TO=0.900m
+.meas tran v5min MIN V(v5m) FROM=0.1m TO=0.900m
+.meas tran v5max MAX V(v5m) FROM=0.1m TO=0.900m
+.meas tran padmin MIN V(padm) FROM=0.1m TO=0.900m
+.meas tran padmax MAX V(padm) FROM=0.1m TO=0.900m
+.meas tran ula MAX V(xla) FROM=0.1m TO=0.900m
+.meas tran uha MIN V(xha) FROM=0.1m TO=0.900m
+.meas tran ulb MAX V(xlb) FROM=0.1m TO=0.900m
+.meas tran uhb MIN V(xhb) FROM=0.1m TO=0.900m
+.end

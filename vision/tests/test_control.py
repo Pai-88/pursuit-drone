@@ -1,6 +1,6 @@
 """Controller behaviour, especially the signs and the limits.
 
-A sign error here is not a subtle bug — it is a drone that accelerates away
+A sign error here is not a subtle bug: it is a drone that accelerates away
 from the person it is supposed to follow. These tests pin every axis's
 direction against the convention written in control.py's docstring.
 """
@@ -36,10 +36,10 @@ def box_at(cx, cy, h_frac=0.45, aspect=0.4):
     return locked(cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2)
 
 
-def settle(ctl, lock, n=40, dt=1 / 30):
+def settle(ctl, lock, n=40, dt=1 / 30, **kw):
     cmd = None
     for _ in range(n):
-        cmd = ctl.update(lock, W, H, dt)
+        cmd = ctl.update(lock, W, H, dt, **kw)
     return cmd
 
 
@@ -80,10 +80,16 @@ def test_target_too_small_pitches_forward():
     assert cmd.pitch > 1.0
 
 
-def test_target_too_large_pitches_back():
-    ctl = FollowController(ControlConfig())
-    cmd = settle(ctl, box_at(W / 2, H / 2, h_frac=0.80))
-    assert cmd.pitch < -1.0
+def test_target_too_large_pitches_back_only_with_the_rear_clear():
+    """Review item 17: with nothing known behind, a subject who comes close
+    gives a hold, never a blind reverse; with the rear reported clear the
+    law backs away as before."""
+    blind = settle(FollowController(ControlConfig()),
+                   box_at(W / 2, H / 2, h_frac=0.80))
+    assert blind.pitch >= 0.0
+    clear = settle(FollowController(ControlConfig()),
+                   box_at(W / 2, H / 2, h_frac=0.80), rear_clear=True)
+    assert clear.pitch < -1.0
 
 
 def test_target_high_in_frame_climbs():
@@ -91,7 +97,7 @@ def test_target_high_in_frame_climbs():
     fixed object appear lower, so a target sitting high means climb."""
     ctl = FollowController(ControlConfig())
     start = ctl.alt_sp
-    # Small and high, so the box clears the top edge — a full-height box up
+    # Small and high, so the box clears the top edge: a full-height box up
     # here would be clipped, and the guard would correctly freeze altitude.
     cmd = settle(ctl, box_at(W / 2, H * 0.15, h_frac=0.20))
     assert cmd.alt_sp > start
@@ -101,7 +107,7 @@ def test_target_high_in_frame_climbs():
 def test_target_low_in_frame_descends():
     ctl = FollowController(ControlConfig())
     start = ctl.alt_sp
-    # Small and low, so the box stays clear of the bottom edge — otherwise the
+    # Small and low, so the box stays clear of the bottom edge: otherwise the
     # clipped-box guard (correctly) refuses to act on the centroid at all.
     cmd = settle(ctl, box_at(W / 2, H * 0.85, h_frac=0.20))
     assert cmd.alt_sp < start
@@ -109,7 +115,7 @@ def test_target_low_in_frame_descends():
 
 
 def test_clipped_box_freezes_altitude():
-    """A box running off the bottom has a centroid biased upward — its legs
+    """A box running off the bottom has a centroid biased upward: its legs
     are missing. Acting on it descends, which clips more of the subject, which
     descends further. The guard has to break that loop."""
     ctl = FollowController(ControlConfig())
@@ -134,13 +140,24 @@ def test_clipped_at_the_top_also_freezes():
 
 
 def test_clipping_does_not_disable_yaw_or_pitch():
-    """Only the vertical axis is unreliable — the horizontal centroid and the
+    """Only the vertical axis is unreliable: the horizontal centroid and the
     box height are still perfectly good, so following must continue."""
     ctl = FollowController(ControlConfig())
     clipped = locked(W * 0.75, H * 0.15, W * 0.98, H + 200)
     cmd = settle(ctl, clipped)
     assert not ctl.vertical_valid
     assert abs(cmd.yaw_rate) > 5.0, "stopped steering because of a clipped box"
+
+
+def test_clipped_box_never_closes_in():
+    """A box cut off at the bottom reads short, so the range loop would think the subject is far and
+    fly at them, clipping more. While clipped the aircraft may back off but never approach."""
+    ctl = FollowController(ControlConfig())
+    # Only head and shoulders visible above the bottom edge: a short box that, unclipped, would mean 'far away'.
+    clipped = locked(W / 2 - 40, H * 0.86, W / 2 + 40, H + 15)
+    for _ in range(120):
+        cmd = ctl.update(clipped, W, H, 1 / 30)
+        assert cmd.pitch <= 0.0, "approached a vertically clipped subject"
 
 
 # --------------------------------------------------------------------- limits --
@@ -187,8 +204,7 @@ def test_no_derivative_spike_on_first_frame():
 # ------------------------------------------------------------------ failsafe --
 
 def test_not_commanding_relaxes_to_neutral():
-    cfg = ControlConfig(search_enabled=False)
-    ctl = FollowController(cfg)
+    ctl = FollowController(ControlConfig())
     settle(ctl, box_at(W * 0.9, H * 0.5))
     assert abs(ctl.yaw.output) > 5.0
 
@@ -200,33 +216,50 @@ def test_not_commanding_relaxes_to_neutral():
     assert cmd.flags & FLAG_FAILSAFE
 
 
-# ---------------------------------------------------------------- searching --
+# ------------------------------------------------- lost: HOLD, no sweep --
 
-def test_search_sweeps_toward_where_they_went():
-    cfg = ControlConfig()
-    ctl = FollowController(cfg)
-    settle(ctl, box_at(W * 0.9, H * 0.5))        # last seen to the RIGHT
-
-    lost = LockResult(LockState.LOST, commanding=False)
-    for _ in range(30):
-        cmd = ctl.update(lost, W, H, 1 / 30)
-    assert cmd.yaw_rate > 0, "searched away from where the subject went"
-    assert abs(cmd.yaw_rate) == pytest.approx(cfg.search_yaw_rate, abs=1e-6)
-    # Pitch must NOT search — flying forward toward a subject you cannot see
-    # is how you meet a wall.
-    assert cmd.pitch == pytest.approx(0.0, abs=1e-6)
-
-
-def test_search_follows_the_other_direction_too():
+def test_lost_after_a_lock_holds_with_zero_yaw_at_once():
+    """No search sweep. The companion reads ARM+FAILSAFE as HOLD (level, no
+    yaw) and lands after failsafe_land_s, so a sweep yaw never reached the
+    airframe. The command says what the aircraft will do: nothing."""
     ctl = FollowController(ControlConfig())
-    settle(ctl, box_at(W * 0.1, H * 0.5))        # last seen to the LEFT
+    settle(ctl, box_at(W * 0.9, H * 0.5))        # last seen to the RIGHT
+    assert abs(ctl.yaw.output) > 5.0
     lost = LockResult(LockState.LOST, commanding=False)
-    for _ in range(30):
+    cmd = ctl.update(lost, W, H, 1 / 30)
+    assert cmd.flags & FLAG_FAILSAFE
+    assert cmd.yaw_rate == 0.0 and cmd.pitch == 0.0
+    for _ in range(90):
         cmd = ctl.update(lost, W, H, 1 / 30)
-    assert cmd.yaw_rate < 0
+        assert cmd.yaw_rate == 0.0
 
 
-def test_never_locked_never_searches():
+def test_no_search_config_remains():
+    for name in ("search_enabled", "search_yaw_rate", "search_timeout_s"):
+        assert not hasattr(ControlConfig(), name), name
+
+
+def test_lost_records_zero_yaw_in_the_smith_history():
+    """The Smith predictor subtracts the yaw still owed on commands sent.
+    While lost the aircraft does no yaw, so none may be recorded."""
+    ctl = FollowController(ControlConfig())
+    t = 100.0
+    for _ in range(30):
+        t += 1 / 30
+        ctl.update(box_at(W * 0.9, H * 0.5), W, H, 1 / 30, t_frame=t)
+    assert any(w != 0.0 for (_, w) in ctl._cmd_hist)
+    lost = LockResult(LockState.LOST, commanding=False)
+    import time as _time
+    t_mark = _time.monotonic()          # the history is on the live clock
+    for _ in range(30):
+        t += 1 / 30
+        ctl.update(lost, W, H, 1 / 30, t_frame=t)
+    rates = [w for (ts, w) in ctl._cmd_hist if ts >= t_mark]
+    assert rates and all(w == 0.0 for w in rates)
+    assert ctl._cmd_hist[-1][1] == 0.0
+
+
+def test_never_locked_never_turns():
     """A drone that has not yet seen its target must sit still, not spin
     around hunting for whoever happens to be nearby."""
     ctl = FollowController(ControlConfig())
@@ -234,28 +267,6 @@ def test_never_locked_never_searches():
     for _ in range(60):
         cmd = ctl.update(searching, W, H, 1 / 30)
     assert cmd.yaw_rate == pytest.approx(0.0, abs=1e-6)
-
-
-def test_search_gives_up_after_the_timeout(monkeypatch):
-    """An unbounded sweep is just a slow spin."""
-    import pursuit.control as control_mod
-    cfg = ControlConfig(search_timeout_s=1.0)
-    ctl = FollowController(cfg)
-    settle(ctl, box_at(W * 0.9, H * 0.5))
-
-    now = [1000.0]
-    monkeypatch.setattr(control_mod.time, "monotonic", lambda: now[0])
-
-    lost = LockResult(LockState.LOST, commanding=False)
-    for _ in range(10):
-        cmd = ctl.update(lost, W, H, 1 / 30)
-    assert abs(cmd.yaw_rate) > 1.0, "did not start searching"
-
-    now[0] += cfg.search_timeout_s + 0.5
-    for _ in range(120):
-        cmd = ctl.update(lost, W, H, 1 / 30)
-    assert cmd.yaw_rate == pytest.approx(0.0, abs=1e-6), \
-        "kept spinning past the search timeout"
 
 
 def test_altitude_is_held_not_dropped_when_target_lost():
@@ -302,10 +313,10 @@ def test_pitching_forward_does_not_command_a_climb():
     """The coupling bug this whole feature exists for.
 
     Camera bolted to the airframe: nose-down tilt makes a fixed subject appear
-    HIGHER in frame, the altitude loop reads "target too high" and climbs — so
+    HIGHER in frame, the altitude loop reads "target too high" and climbs: so
     every forward chase became a climb, and every deceleration a descent.
     """
-    cfg = ControlConfig()
+    cfg = ControlConfig(aim_elev_deg=None)      # the legacy lens-derived aim
     cam = CameraConfig()
     focal = cam.focal_px(W)
 
@@ -340,7 +351,7 @@ def test_roll_does_not_command_a_spurious_yaw():
 
     # Subject on the vertical centreline but well below the optical axis. The
     # offset is measured from the PRINCIPAL POINT, which is what roll rotates
-    # about — measuring it from the aim point instead silently produces a
+    # about: measuring it from the aim point instead silently produces a
     # different geometry from the one the correction implements.
     roll = 20.0
     dv = 200.0
@@ -382,14 +393,14 @@ def _walk_across(ctrl, v_px_per_frame=16.7, n=25):
 
     The subject is placed so that it crosses the frame centre exactly on the
     final frame. At that instant the positional error is zero, so whatever yaw
-    is still commanded is the lead term and nothing else — which is the only
+    is still commanded is the lead term and nothing else, which is the only
     way to isolate lead without pinning the box.
 
     An earlier version of this test did pin the box at centre while handing the
     controller a track that CLAIMED 16.7 px/frame of motion. That state cannot
     occur: ByteTrack's velocity is derived from the box actually moving. The
     target Kalman filter measures the pixels rather than believing the claim,
-    and correctly reported no motion — which read as a regression and was
+    and correctly reported no motion, which read as a regression and was
     really the fixture being unphysical.
     """
     out = None
@@ -406,7 +417,7 @@ def _walk_across(ctrl, v_px_per_frame=16.7, n=25):
 
 def test_lead_aims_ahead_of_a_moving_subject():
     # 16.7 px/frame is a person walking 1.5 m/s at 3 m through a 65-degree lens
-    # at 30fps — the case the feature exists for. Anything much slower is
+    # at 30fps: the case the feature exists for. Anything much slower is
     # swallowed by the deadband, which is correct: a 20 px aim offset on a
     # 1280 px frame is not worth moving an aircraft for.
     lead = _walk_across(FollowController(ControlConfig()))
@@ -471,7 +482,7 @@ def test_metric_standoff_holds_a_real_distance():
     ctl = FollowController(cfg, cam, subject_height_m=1.75)
     focal = cam.focal_px(W)
 
-    # Box height that corresponds to exactly 3m — should command ~nothing.
+    # Box height that corresponds to exactly 3m: should command ~nothing.
     at_range = (1.75 * focal) / 3.0
     lock = locked(W / 2 - 60, H / 2 - at_range / 2,
                   W / 2 + 60, H / 2 + at_range / 2)
@@ -500,7 +511,7 @@ def test_every_emitted_command_is_transmittable():
     """Whatever the controller produces must survive packing.
 
     The packer rejects non-finite values, so this asserts the control maths
-    cannot produce a NaN — via a zero-size box, a degenerate dt, or otherwise.
+    cannot produce a NaN: via a zero-size box, a degenerate dt, or otherwise.
     """
     ctl = FollowController(ControlConfig())
     cases = [
@@ -525,7 +536,7 @@ def _reverify_ctl(**over):
 
 
 def _lock_at(cx, cy, source, h_frac=0.45, aspect=0.4):
-    """box_at() with a choosable source — its own is hard-coded to face."""
+    """box_at() with a choosable source: its own is hard-coded to face."""
     bh = h_frac * H
     bw = bh * aspect
     return locked(cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2,
@@ -564,7 +575,7 @@ def test_a_fresh_face_confirmation_ends_the_excursion():
 
 def test_reverify_gives_up_rather_than_pressing_closer_forever():
     """If the face never becomes readable (turned away, masked), backing off
-    beats hovering at 2m indefinitely — and the clock restarts, so the next
+    beats hovering at 2m indefinitely, and the clock restarts, so the next
     attempt happens rather than never."""
     cfg, ctl = _reverify_ctl()
     body = _lock_at(W / 2, H / 2, "body")

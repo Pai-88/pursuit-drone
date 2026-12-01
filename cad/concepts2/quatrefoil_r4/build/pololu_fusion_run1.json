@@ -1,0 +1,143 @@
+{
+ "tray_r3": {
+  "volume_mm3": 4578.661,
+  "com": [
+   12.917,
+   2.773,
+   4.672
+  ]
+ },
+ "frame_r3_volume_mm3": 18570.963,
+ "cap_r3_volume_mm3": 4630.62,
+ "tray_r4_lumps": 1,
+ "field_volume_mm3": [
+  324.547,
+  359.796
+ ],
+ "tray_r4": {
+  "volume_mm3": 4671.635,
+  "com": [
+   14.036,
+   2.43,
+   4.636
+  ]
+ },
+ "bbox_module_pcb": [
+  71.25,
+  -19.039,
+  3.345,
+  72.266,
+  -1.259,
+  16.045
+ ],
+ "bbox_module_sensor": [
+  72.266,
+  -11.7,
+  5.2,
+  73.766,
+  -8.7,
+  11.6
+ ],
+ "bbox_module_parts": [
+  72.266,
+  -18.139,
+  3.345,
+  73.866,
+  -2.159,
+  13.745
+ ],
+ "bbox_m2_screw": [
+  67.27,
+  -18.399,
+  3.985,
+  74.266,
+  -14.599,
+  7.785
+ ],
+ "bbox_field_45x45": [
+  73.786,
+  -14.274,
+  2.626,
+  80.0,
+  -6.126,
+  14.174
+ ],
+ "lead_mm_fusion": {
+  "GND": 67.74,
+  "VIN": 68.54,
+  "SDA": 69.13,
+  "SCL": 71.75
+ },
+ "lead_mm_calc": {
+  "GND": 67.74,
+  "VIN": 68.54,
+  "SDA": 69.13,
+  "SCL": 71.75
+ },
+ "interference": {
+  "tilt_0": [
+   [
+    "module_parts",
+    "field_45x45",
+    0.004
+   ],
+   [
+    "module_parts",
+    "field_45x45_with_tolerance",
+    0.2942
+   ]
+  ],
+  "tilt_5": [
+   [
+    "module_parts",
+    "field_45x45",
+    0.004
+   ],
+   [
+    "module_parts",
+    "field_45x45_with_tolerance",
+    0.2942
+   ]
+  ],
+  "tilt_10": [
+   [
+    "module_parts",
+    "field_45x45",
+    0.004
+   ],
+   [
+    "module_parts",
+    "field_45x45_with_tolerance",
+    0.2942
+   ]
+  ],
+  "tilt_15": [
+   [
+    "module_parts",
+    "field_45x45",
+    0.004
+   ],
+   [
+    "module_parts",
+    "field_45x45_with_tolerance",
+    0.2942
+   ]
+  ],
+  "tilt_20": [
+   [
+    "module_parts",
+    "field_45x45",
+    0.004
+   ],
+   [
+    "module_parts",
+    "field_45x45_with_tolerance",
+    0.2942
+   ]
+  ],
+  "full_assembly_tilt_10": []
+ },
+ "install_sweep_vs_frame_mm3": [],
+ "tray_stl": true,
+ "f3d": true
+}

@@ -1,0 +1,80 @@
+# PURSUIT-1 onboard vision: the device profile for vision/maixcam/main.py.
+#
+# `pursuit:` overlays the shared pursuit.config.Config (typed and bounded the
+# same way as on the laptop); `device:` fills maixcam/settings.py.
+#
+# Every threshold marked PLACEHOLDER is set by VIS-001 on the device: the face
+# model on the MaixCAM is not the laptop's ArcFace R50, so its scores are on
+# another scale and none of the laptop's measured operating points (0.36
+# match, 0.15 veto, 0 false accepts in 24,110 impostor faces) carries over.
+# Until `device.faces.thresholds_validated` is true the app never sets ARMED.
+
+pursuit:
+  detector:
+    conf_thres: 0.25        # PLACEHOLDER: refit on GC4653 frames (est)
+    nms_iou: 0.45
+  face:
+    match_thres: 0.36       # PLACEHOLDER: set by VIS-001 on the device
+    veto_thres: 0.15        # PLACEHOLDER: set by VIS-001 on the device
+    min_face_px: 28         # PLACEHOLDER: crop px, set by VIS-001 on the device
+  body:
+    use_reid: false         # colour histogram; no device re-ID evaluated
+    match_thres: 0.55       # PLACEHOLDER: set by VIS-001 on the device
+  lock:
+    reacquire_enabled: false        # review item 9: off until evaluated
+    acquire_needs_accept: true      # the candidate's hands-up accepts
+    accept_timeout_s: 5.0
+    acquire_on_ground_only: true    # bind on the ground, disarmed
+    transfer_while_armed: false     # no identity moves in the air
+    acquire_single_person: true     # one person in view to bind
+    anchor_window_s: 3.0
+  control:
+    standoff_m: 3.0
+    keepout_m: 1.5
+    backoff_m: 1.2
+    no_blind_reverse: true
+    reverify_enabled: false # faces are read at the standoff on full crops
+    aim_elev_deg: 7.0
+    # The camera's exposure stamp already has the capture latency taken off
+    # (maixcam/camera.py), so the controller must not subtract it again.
+    video_latency_s: 0.0
+    mask_bottom_frac: 0.0   # PLACEHOLDER: from the CAD ray cast or a props-off frame
+    camera_height_offset_m: 0.01075   # camera axis above the flow lens, Quatrefoil r3: z 11.6 - 0.85 mm (calc)
+
+device:
+  # The one enrolled person to follow (maixcam/enroll.py). Empty: the app
+  # refuses to start.
+  target: ""
+  gallery: /root/pursuit/targets
+  camera_profile: configs/gc4653_portrait.yaml
+  camera:
+    rotate_deg: 90          # anticlockwise to upright: checked on the bench
+    capture_latency_ms: 35.0    # est until the light-flash test
+    face_hz: 5.0
+    full_w: 2560
+    full_h: 1440            # 1920 x 1080 if 2560 x 1440 does not fit (risk 6)
+  models:
+    detector: /root/models/yolo11n_224x320_person.mud
+    face_detect: /root/models/retinaface.mud
+    face_feature: /root/models/face_feature.mud
+    pose: /root/models/yolo11n_pose_224x320.mud
+  uart:
+    device: /dev/ttyS1      # UART1: A19 TX, A18 RX; never UART0, the console
+    baud: 460800
+  faces:
+    thresholds_validated: false
+    max_yaw_rate_dps: 10.0
+  gestures:
+    reads: 5
+    accept_reads: 5
+  record:
+    root: /root/pursuit/sessions
+    consent_file: /root/pursuit/consent.json
+    video: true
+    retention_days: 30.0
+  stall:
+    frame_stall_ms: 150.0
+    p95_window_s: 2.0
+    p95_limit_ms: 120.0
+  watchdog_ms: 2000         # est
+  allow_unvalidated: false  # bench only, props off

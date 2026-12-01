@@ -1,0 +1,30 @@
+{
+ "as sold, r3 bore kept": null,
+ "as sold, bore may move": {
+  "wall_move": 4.34,
+  "flip": true,
+  "xb": 70.95,
+  "yc": -15.95,
+  "sz": 4.7,
+  "r3_bore_ok": false,
+  "bore_shift": 6.84
+ },
+ "+y header removed, r3 bore kept": {
+  "wall_move": 1.8,
+  "flip": true,
+  "xb": 72.0,
+  "yc": -11.9,
+  "sz": 7.4,
+  "r3_bore_ok": true,
+  "bore_shift": 1.97
+ },
+ "+y header removed, bore may move": {
+  "wall_move": 1.3,
+  "flip": true,
+  "xb": 71.25,
+  "yc": -11.9,
+  "sz": 7.4,
+  "r3_bore_ok": false,
+  "bore_shift": 1.97
+ }
+}

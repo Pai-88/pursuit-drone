@@ -54,7 +54,7 @@ def test_disarmed_without_the_deadman(arb):
 def test_deadman_is_held_not_latched(arb):
     arb.request_mode(FlightMode.MANUAL)
     assert arb.update(held(throttle=0.5), None, DT).flags & FLAG_ARMED
-    # Releasing it disarms on the very next frame — no timeout, no grace.
+    # Releasing it disarms on the very next frame: no timeout, no grace.
     assert not (arb.update(PilotInput(throttle=0.5, deadman=False,
                                       connected=True), None, DT).flags
                 & FLAG_ARMED)
@@ -107,10 +107,11 @@ def test_small_stick_movement_does_not_override(arb):
 def test_override_inherits_the_altitude(arb):
     """Taking over must not command a step change in height."""
     arb.request_mode(FlightMode.FOLLOW)
-    arb.update(held(), vision_cmd(alt_sp=1.9), DT)
-    arb.update(held(pitch=0.8), vision_cmd(alt_sp=1.9), DT)
+    # 0.9 m: inside the companion's 1.0 m ceiling, which ASSIST respects.
+    arb.update(held(), vision_cmd(alt_sp=0.9), DT)
+    arb.update(held(pitch=0.8), vision_cmd(alt_sp=0.9), DT)
     assert arb.mode is FlightMode.ASSIST
-    assert arb.alt_sp == pytest.approx(1.9, abs=1e-6)
+    assert arb.alt_sp == pytest.approx(0.9, abs=1e-6)
 
 
 # ------------------------------------------ rule 3: vision only in FOLLOW
@@ -219,7 +220,7 @@ def test_mode_request_from_the_pilot(arb):
 
 
 def test_every_command_is_transmittable(arb):
-    """Whatever the arbiter emits must survive packing — no NaN, no infinity.
+    """Whatever the arbiter emits must survive packing: no NaN, no infinity.
 
     NaN is the one that matters. `x < lo` and `x > hi` are both false for NaN,
     so a plain two-sided clamp passes it through untouched; it would then reach
@@ -250,7 +251,7 @@ def test_a_stuck_nan_axis_reads_as_neutral(arb):
 
 def test_nan_does_not_trigger_a_false_override(arb):
     """`abs(nan) > threshold` is false, so NaN must not silently *prevent* an
-    override either — it is simply not an input."""
+    override either: it is simply not an input."""
     arb.request_mode(FlightMode.FOLLOW)
     arb.update(held(roll=float("nan")), vision_cmd(), DT)
     assert arb.mode is FlightMode.FOLLOW
@@ -268,7 +269,7 @@ def test_deadzone_is_continuous():
 
 
 def test_keyboard_deadman_expires():
-    """A keyboard gives events, not held state, so the deadman must decay —
+    """A keyboard gives events, not held state, so the deadman must decay:
     otherwise one press would arm the aircraft indefinitely."""
     kp = KeyboardPilot(hold_s=0.3)
     kp.poll(now=0.0, dt=DT)

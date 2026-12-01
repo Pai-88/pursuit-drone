@@ -1,0 +1,81 @@
+PURSUIT-1 carrier rev e study rpE: two packs at 4.35 V, 1 mOhm short at the Matrix pads at 1 ms, gate clamp fitted (design calculation)
+.param voc1=4.35 voc2=4.35 s1=1 s2=1 ton1=0 ton2=0 rld=1e9 tsh=1m rbk=10k kpq=1059 rdq=0.3725m
+.include rp_models.inc
+
+* pack 1: floating source, sign sets the polarity at the pads
+V1   pa1  pt1  {s1*voc1}
+R01  pa1  pb1  6m
+R11  pb1  pc1  4m
+C11  pb1  pc1  50
+Rlp1 pc1  pe1  3.95m
+Llp1 pe1  ph1  25n
+Rdp1 pe1  ph1  5
+Sp1  ph1  pp1 cn1 0 SWC
+Rln1 pt1  pf1  3.95m
+Lln1 pf1  pk1  25n
+Rdn1 pf1  pk1  5
+Sn1  pk1  pn1 cn1 0 SWC
+Vcn1 cn1 0     DC 1
+Rfl1 pt1  0     1e9
+Rfp1 pp1 0     1e9
+Rfn1 pn1 0     1e9
+Rf1  pp1 vbat  3.28m
+* low-side NMOS, drain at the - pad, source on board GND
+Vq1  pn1 d1  0
+M1   d1  g1  s1  QN
+Rg1  pp1 g1  100k
+Rs1  s1  0     1.4m
+* gate clamp: pulls the gate to the source when the drain rises about 1.2 V above it
+Rb1  d1  q1  {rbk}
+Rbe1 q1  s1  10k
+Qk1  g1  q1  s1  QK
+
+* pack 2: floating source, sign sets the polarity at the pads
+V2   pa2  pt2  {s2*voc2}
+R02  pa2  pb2  6m
+R12  pb2  pc2  4m
+C12  pb2  pc2  50
+Rlp2 pc2  pe2  3.95m
+Llp2 pe2  ph2  25n
+Rdp2 pe2  ph2  5
+Sp2  ph2  pp2 cn2 0 SWC
+Rln2 pt2  pf2  3.95m
+Lln2 pf2  pk2  25n
+Rdn2 pf2  pk2  5
+Sn2  pk2  pn2 cn2 0 SWC
+Vcn2 cn2 0     DC 1
+Rfl2 pt2  0     1e9
+Rfp2 pp2 0     1e9
+Rfn2 pn2 0     1e9
+Rf2  pp2 vbat  3.28m
+* low-side NMOS, drain at the - pad, source on board GND
+Vq2  pn2 d2  0
+M2   d2  g2  s2  QN
+Rg2  pp2 g2  100k
+Rs2  s2  0     1.4m
+* gate clamp: pulls the gate to the source when the drain rises about 1.2 V above it
+Rb2  d2  q2  {rbk}
+Rbe2 q2  s2  10k
+Qk2  g2  q2  s2  QK
+
+Lbk   vbat kb1  2n
+Rbk   kb1  kb2  2.5m
+Cbk   kb2  0    880u
+Rlk   vbat lk1  2.45m
+Llk   lk1  pad  15n
+Rbrd  pad  mb1  3m
+Lbrd  mb1  mb2  1n
+Cbrd  mb2  0    20u
+Iload pad  0    DC 0
+Rld   pad  0    {rld}
+Ssh   pad  sh   csh 0 SWC
+Rsh   sh   0    1m
+Vcsh  csh  0    PULSE(0 1 1m 1u 1u 1 2)
+.options method=gear reltol=1e-3 abstol=1e-6 vntol=1e-5
+.save V(d1) V(s1) V(g1) I(Vq1) V(d2) V(s2) V(g2) I(Vq2) V(vbat)
+.tran 0 3m 0 0.5u
+.meas tran ipk MIN i(vq1) FROM 1m TO 3m
+.meas tran i1ms AVG i(vq1) FROM 1.95m TO 2.05m
+.meas tran vgsmin MIN v(g1)-v(s1) FROM 1m TO 3m
+.meas tran vdsmin MIN v(d1)-v(s1) FROM 1m TO 3m
+.end

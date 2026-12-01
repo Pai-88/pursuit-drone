@@ -171,17 +171,19 @@ class Quadrotor:
 
         thrust = f.thrust_max_n * self.duty ** 2          # N, per motor
 
-        # Mixer geometry, mirroring firmware/src/mixer.cpp.
-        #   M1 front-left   M2 front-right
-        #   M3 rear-left    M4 rear-right
-        # +Y is LEFT, so the left pair (M1, M3) produces a NEGATIVE roll
-        # moment about +X when it pushes harder than the right pair.
+        # Moments from tau = r x F, F = (0, 0, T) per motor (S-01, fixed
+        # 2026-11-18). FLU body: M1 front-left (+a, +a), M2 front-right
+        # (+a, -a), M3 rear-left (-a, +a), M4 rear-right (-a, -a).
+        #   tau_x = y T   -> left motors (y > 0) give +roll moment
+        #   tau_y = -x T  -> rear motors (x < 0) give +pitch moment
+        # Matches firmware/src/mixer.cpp and sim/sil/sil.py.
         t1, t2, t3, t4 = thrust
-        tau_x = f.arm_m * ((t2 + t4) - (t1 + t3))         # roll,  right - left
-        tau_y = f.arm_m * ((t3 + t4) - (t1 + t2))         # pitch, rear  - front
-        # Reaction torque. M2 and M3 spin CCW seen from above, M1 and M4 CW;
-        # a prop's drag torque opposes its own rotation.
-        tau_z = f.k_drag * ((t2 + t3) - (t1 + t4))
+        tau_x = f.arm_m * ((t1 + t3) - (t2 + t4))         # roll,  left - right
+        tau_y = f.arm_m * ((t3 + t4) - (t1 + t2))         # pitch, rear - front
+        # Reaction torque opposes each prop's own rotation. M2 and M3 spin CCW
+        # seen from above, so they load the body clockwise (-z); M1 and M4 spin
+        # CW and load it +z.
+        tau_z = f.k_drag * ((t1 + t4) - (t2 + t3))
 
         tau = np.array([tau_x, tau_y, tau_z])
         w = np.array([self.p, self.q, self.r])

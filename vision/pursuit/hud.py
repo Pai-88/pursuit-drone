@@ -1,6 +1,6 @@
 """Annotated preview.
 
-The point of this window is not to look pretty — it is to make a wrong decision
+The point of this window is not to look pretty: it is to make a wrong decision
 obvious at a glance while you are standing in front of the camera and cannot
 read a terminal. So the things that get the most visual weight are the ones
 that are dangerous when wrong: which person is locked, whether the lock is
@@ -14,7 +14,7 @@ was legible and nothing was ORGANISED: the eye had no idea where to look
 first, and a value's meaning was carried entirely by its own text. That is the
 difference between a debug overlay and an instrument.
 
-This version composites the video into a designed surface — a header that
+This version composites the video into a designed surface: a header that
 answers "what is it doing", a deck that answers "what is it commanding and
 what is coming back", and the picture in between kept as clean as possible.
 Four things carry most of the improvement, and each is functional:
@@ -47,21 +47,24 @@ competing with the picture.
 from __future__ import annotations
 
 import math
+import time
 
 import cv2
 import numpy as np
 
 from .lock import LockState
-from .protocol import FLAG_ARMED, Command
+from .protocol import FLAG_ARMED, SHOW_GROUND, Command
+from .status_light import DEFAULT_RGB
+from .status_light import swatch as light_swatch
 
 # BGR throughout.
-INK = (17, 18, 21)          # chrome — near black, very slightly blue
+INK = (17, 18, 21)          # chrome: near black, very slightly blue
 PANEL = (28, 30, 34)        # raised surface inside the chrome
 WHITE = (238, 240, 242)     # slightly warm off-white, not clinical 255
 GREY = (152, 154, 158)
 DIM = (104, 106, 111)
 RULE = (58, 60, 66)         # hairline separators
-GREEN = (120, 200, 130)     # desaturated — an instrument green, not a laser
+GREEN = (120, 200, 130)     # desaturated: an instrument green, not a laser
 AMBER = (90, 175, 225)
 RED = (80, 85, 220)
 STEEL = (198, 168, 116)     # instrument scales: tapes, ladders, reticle
@@ -83,8 +86,8 @@ FONT = cv2.FONT_HERSHEY_DUPLEX
 HEAD_H = 50
 DECK_H = 138
 # The deck's four columns need this much width before the labels start
-# colliding. Rather than carry a second layout for narrow captures — which is
-# a second thing to get right and the one nobody looks at — a small frame is
+# colliding. Rather than carry a second layout for narrow captures, which is
+# a second thing to get right and the one nobody looks at, a small frame is
 # PILLARBOXED into a canvas this wide. One layout, always correct, and the
 # side chrome reads as deliberate rather than as a bug.
 CANVAS_MIN_W = 940
@@ -95,7 +98,7 @@ CANVAS_MIN_W = 940
 def _text(img, s, org, scale=0.45, colour=WHITE, thick=1, shadow=True):
     """Text with a centred outline, not an offset drop-shadow.
 
-    An offset black pass at (x+1, y+1) is not a shadow at these sizes — it is
+    An offset black pass at (x+1, y+1) is not a shadow at these sizes: it is
     a second, misaligned copy of every glyph, and the whole HUD reads as
     doubled. The outline goes at the SAME origin, thicker, underneath, so the
     coloured fill sits centred inside it.
@@ -178,13 +181,13 @@ def _spotlight(img, xyxy, keep=0.52, pad=18):
 
     The most important fact on screen is which person the aircraft has, and a
     coloured bracket competes with every other bracket for attention. Light
-    does not compete — it is pre-attentive. One full-frame scale plus one ROI
+    does not compete: it is pre-attentive. One full-frame scale plus one ROI
     copy, well under a millisecond at 720p.
 
     `keep` is a RATIO, so how much of the background survives depends on how
     much there was. At 0.38 a well-lit room still reads; a dim one goes to
     black and you lose the scene entirely, which is worse than not having the
-    effect. 0.52 keeps the subject clearly separated in both. [s] turns it off.
+    effect. 0.52 keeps the subject clearly separated in both. [h] turns it off.
     """
     x1, y1, x2, y2 = (int(round(v)) for v in xyxy)
     h, w = img.shape[:2]
@@ -219,7 +222,7 @@ def _sparkline(img, x, y, w, h, values, colour, lo=0.0, hi=1.0):
     collapsing to 0.7", and those call for opposite actions.
 
     One sample per pixel, anchored to the RIGHT edge. Stretching however many
-    samples exist across the full width — the obvious implementation — makes
+    samples exist across the full width, the obvious implementation, makes
     the time axis rescale every frame until the buffer fills, so a constant
     confidence draws a subtly different line each time and the whole chip
     shimmers for the first few seconds of every lock. It also means a given
@@ -285,7 +288,7 @@ def _meter(img, x, y, w, label, text, value, limit, colour, signed=True):
 def _horizon(img, cx, cy, r, roll, pitch, live=True):
     """Artificial horizon, drawn from telemetry roll and pitch.
 
-    The aircraft symbol is fixed and the world rotates behind it — the
+    The aircraft symbol is fixed and the world rotates behind it: the
     convention every real attitude indicator uses, and the opposite of what
     feels natural when you first draw one. Getting it backwards produces an
     instrument that looks right and reads exactly wrong.
@@ -424,7 +427,7 @@ class Hud:
     def __init__(self, aim_bias: float = 0.12,
                  show_all_tracks: bool = True):
         # Must match ControlConfig.aim_y_bias, or the crosshair will sit
-        # somewhere the controller is not actually steering toward — which
+        # somewhere the controller is not actually steering toward: which
         # would make a correctly-working loop look broken.
         self.aim_bias = aim_bias
         self.show_all_tracks = show_all_tracks
@@ -437,7 +440,7 @@ class Hud:
         # Display aspect (width/height) to pad the canvas out to, or None.
         # Set by the runner once it knows the screen, so a full-screen window
         # is filled with THIS module's chrome rather than with whatever grey
-        # the window manager pads a letterbox with — and without stretching
+        # the window manager pads a letterbox with, and without stretching
         # the picture to get there, which would put the aim point and the
         # error vector out of proportion with the video they are drawn over.
         self.fill_aspect: float | None = None
@@ -461,23 +464,36 @@ class Hud:
             for tr in result.tracks:
                 if tr.is_target:
                     continue
-                _corner_box(img, tr.xyxy, DIM, 1)
-                x1, y1 = int(tr.xyxy[0]), int(tr.xyxy[1])
-                # Name them if the gallery recognised them; a bare track id is
-                # only useful when it has not.
-                if tr.identity:
-                    tag = f"{tr.identity} {tr.identity_score:.2f}"
-                    sub = "NOT TARGET"
+                # A predicted (lost-but-recent) track is where someone WAS:
+                # thin full outline, the same visual language as the coasting
+                # target box, so it is never mistaken for a detection.
+                predicted = bool(getattr(tr, "predicted", False))
+                if predicted:
+                    x1, y1, x2, y2 = (int(round(v)) for v in tr.xyxy)
+                    cv2.rectangle(img, (x1, y1), (x2, y2), RULE, 1, cv2.LINE_4)
                 else:
-                    tag = f"#{tr.track_id}"
-                    sub = "UNKNOWN"
+                    _corner_box(img, tr.xyxy, DIM, 1)
+                x1, y1 = int(tr.xyxy[0]), int(tr.xyxy[1])
+                # Never a name on a track that is not the target (review item
+                # 19, RP-02): faces are only ever compared with the target.
+                # A non-target track whose face matched the target is worth
+                # flagging (a swap in progress), still without naming anyone.
+                tag = f"#{tr.track_id}"
+                sub = "TARGET FACE?" if tr.identity else "OTHER"
+                if predicted:
+                    sub = "PREDICTED"
                 _text(img, tag, (x1 + 3, y1 - 18), 0.42, GREY)
                 _label(img, sub, (x1 + 3, y1 - 6), DIM, 0.3)
 
         if self.show_faces:
             for face in result.faces:
                 x1, y1, x2, y2 = (int(v) for v in face.xyxy)
-                cv2.rectangle(img, (x1, y1), (x2, y2), (78, 96, 118), 1,
+                # A face that failed the quality gate (face.py measures it at
+                # detection) is drawn as a hairline: seen, but not evidence.
+                q = getattr(face, "quality", None)
+                gated_out = q is not None and not getattr(q, "ok", True)
+                cv2.rectangle(img, (x1, y1), (x2, y2),
+                              RULE if gated_out else (78, 96, 118), 1,
                               cv2.LINE_AA)
 
         aim_x = w // 2
@@ -523,14 +539,38 @@ class Hud:
             cv2.line(img, self._trail[i - 1], self._trail[i],
                      (fade, fade, fade), 1, cv2.LINE_AA)
 
+        self._draw_control_diag(img, getattr(result, "control", None))
+
         # Tall enough to read, short enough that the gradations are close
-        # together — a tape stretched over the full frame height has 5 m
+        # together: a tape stretched over the full frame height has 5 m
         # spread across 660 px and stops looking like a scale at all.
         th = max(200, min(380, h - 80))
         _alt_tape(img, w - 78, (h - th) // 2, th,
                   telemetry.alt if telemetry else 0.0,
                   result.command.alt_sp, self.alt_ceiling,
                   telemetry is not None)
+
+    def _draw_control_diag(self, img, diag):
+        """Controller self-report (2026-11-18): range,
+        prediction horizon, heading source, and why FOLLOW is refused."""
+        if diag is None:
+            return
+        h, w = img.shape[:2]
+        rng = f"{diag.range_m:.1f} m" if diag.range_m is not None else "--"
+        line = (f"RANGE {rng}   HORIZON {diag.horizon_s * 1e3:.0f} ms   "
+                f"HEADING {diag.heading_source.upper()}"
+                f"{'   REVERIFY' if diag.reverifying else ''}")
+        y = h - 14
+        _text(img, line, (12, y), 0.42, GREY)
+        if diag.follow_inhibited:
+            reason = str(diag.follow_inhibited)
+            # The controller's reason is a full sentence; the pill carries the
+            # first clause, sized to the frame.
+            reason = reason.split(":")[0].strip()
+            msg = f"FOLLOW INHIBITED: {reason}"
+            while len(msg) > 8 and _tw(msg, 0.45) > w - 60:
+                msg = msg[:-4] + "..."
+            _pill(img, 10, y - 40, 26, msg, INK, AMBER, 0.45, 10)
 
     def _chip(self, img, lock, x1, y1, x2, colour):
         """Identity card for the locked subject."""
@@ -541,7 +581,7 @@ class Hud:
         cy = y1 - ch - 8
         if cy < 0:                       # subject at the top of frame
             cy = y1 + 8
-        # Stay clear of the altitude tape as well as the frame edge — the tape
+        # Stay clear of the altitude tape as well as the frame edge: the tape
         # is a fixed 78 px strip and the chip would otherwise slide under it
         # whenever the subject drifts right.
         cx = max(0, min(x1, img.shape[1] - cw - 86))
@@ -566,7 +606,7 @@ class Hud:
         The RIGHT block is laid out first, from the edge inwards, and the left
         block is then clipped against wherever it ended. Laying out both from
         their own edge and hoping they meet in the middle is how a HUD ends up
-        with the target's name printed underneath a mode pill — which is
+        with the target's name printed underneath a mode pill, which is
         exactly what happened on a 640-wide capture.
         """
         w = bar.shape[1]
@@ -596,8 +636,15 @@ class Hud:
         live = bool(outgoing is not None and outgoing.flags & FLAG_ARMED)
         # Whether the motors can turn is the single most consequential fact in
         # this window, so it is the loudest thing on the right and it is never
-        # abbreviated.
-        txt = "MOTORS LIVE" if live else "SAFE"
+        # abbreviated. SAFE only on the companion's own word (review item 38,
+        # UX-03): its light reads GROUND only on the ground with Betaflight
+        # answering and disarmed. The laptop's flag alone said SAFE while
+        # armed props idled and through every operator landing.
+        telem = getattr(link, "telemetry", None) if link is not None else None
+        ground = (telem is not None and bool(getattr(link, "link_up", False))
+                  and getattr(telem, "light", None) == SHOW_GROUND)
+        txt = "MOTORS LIVE" if live else ("SAFE" if ground
+                                          else "MOTORS MAY SPIN")
         rx -= _tw(txt, 0.5) + 22
         _pill(bar, rx, 14, 24, txt, WHITE if live else DIM,
               RED if live else PANEL, 0.5)
@@ -638,7 +685,24 @@ class Hud:
 
     # ----------------------------------------------------------------- deck
 
-    def _draw_deck(self, deck, result, link, arbiter, telemetry):
+    def _draw_light(self, deck, x, y, link, telemetry, outgoing):
+        """Status-light mirror (2026-11-18): a swatch of
+        what the canopy strip shows the person, from the companion's own
+        report (Telemetry.light), animated like the strip. No live telemetry:
+        a grey '?', never a guess from what the laptop asked for."""
+        live = (telemetry is not None and link is not None
+                and getattr(link, "link_up", False))
+        rgb = (getattr(outgoing, "light_rgb", None) or DEFAULT_RGB) \
+            if outgoing is not None else DEFAULT_RGB
+        bgr, label = light_swatch(telemetry.light if live else None, rgb,
+                                  time.monotonic())
+        cv2.rectangle(deck, (x, y), (x + 22, y + 14), bgr, -1)
+        cv2.rectangle(deck, (x, y), (x + 22, y + 14), RULE, 1)
+        _text(deck, label.split(" ")[0], (x + 30, y + 12), 0.38,
+              WHITE if live else DIM)
+
+    def _draw_deck(self, deck, result, link, arbiter, telemetry,
+                   outgoing=None):
         w = deck.shape[1]
         cmd: Command = result.command
         cv2.line(deck, (0, 0), (w, 0), RULE, 1)
@@ -693,6 +757,8 @@ class Hud:
         x0, y0 = col(2)
         _label(deck, "aircraft", (x0 + 16, y0 + 20), DIM, 0.32)
         px = x0 + 16
+        # Top row, beside the column label: what the person is being shown.
+        self._draw_light(deck, x0 + 100, y0 + 9, link, telemetry, outgoing)
         if telemetry is None:
             _pill(deck, px, y0 + 30, 24, "NO TELEMETRY", DIM, PANEL, 0.46)
         else:
@@ -722,23 +788,31 @@ class Hud:
             _text(deck, f"{telemetry.alt:.2f} m", (px + 168, y0 + 104), 0.44,
                   WHITE)
 
+
         # --- 4. the link ---------------------------------------------------
         x0, y0 = col(3)
         _label(deck, "link", (x0 + 16, y0 + 20), DIM, 0.32)
         px = x0 + 16
         if link is None or not link.enabled:
-            _pill(deck, px, y0 + 30, 24, "OFFLINE — TEST MODE", DIM, PANEL,
+            _pill(deck, px, y0 + 30, 24, "OFFLINE: TEST MODE", DIM, PANEL,
                   0.44)
         else:
             up = link.link_up
             _pill(deck, px, y0 + 30, 24, "UP" if up else "NO TELEMETRY",
                   INK if up else WHITE, GREEN if up else RED, 0.46)
             s = link.stats
-            # Round trip, top right of the column. It is not a diagnostic —
+            # Round trip, top right of the column. It is not a diagnostic:
             # the controller's lead compensation is derived from it, and the
             # stability boundary without attitude compensation is ~17 ms, so
             # this number is the difference between settling and oscillating.
             rtt = getattr(s, "rtt_ms", 0.0) or 0.0
+            # XIAO chip temperature (companion telemetry, protocol v2).
+            tel = link.telemetry
+            if up and tel is not None and getattr(tel, "temp_known", False):
+                tc = tel.temp_c
+                _label(deck, "chip", (x0 + cw - 96, y0 + 20), DIM, 0.3)
+                _text(deck, f"{tc} C", (x0 + cw - 62, y0 + 20), 0.46,
+                      RED if tc >= 80 else (AMBER if tc >= 65 else WHITE))
             _label(deck, "rtt", (x0 + cw - 96, y0 + 48), DIM, 0.3)
             _text(deck, f"{rtt:.0f} ms" if rtt else "--",
                   (x0 + cw - 62, y0 + 48), 0.46,
@@ -754,13 +828,15 @@ class Hud:
                 _text(deck, str(val), (gx + 34, gy), 0.44, c)
 
         # --- key hints ------------------------------------------------------
+        # Keys as run.py maps them (run.KEY_ACTIONS). Nothing here may sit
+        # on a keyboard-pilot key: s is pitch back, q is yaw left.
         if arbiter is not None:
             keys = ("[1] manual   [2] assist   [3] follow   "
                     "hold SPACE deadman   wasd/qe/ik fly   "
-                    "[f] fullscreen   [s] spotlight   [x] quit")
+                    "[f] fullscreen   [h] spotlight   [p] pause   [x] quit")
         else:
-            keys = ("[space] arm   [r] reset lock   [t] tracks   "
-                    "[f] fullscreen   [s] spotlight   [p] pause   [q] quit")
+            keys = ("hold SPACE arm   [r] reset lock   [t] tracks   "
+                    "[f] fullscreen   [h] spotlight   [p] pause   [x] quit")
         cv2.line(deck, (0, DECK_H - 22), (w, DECK_H - 22), RULE, 1)
         _label(deck, keys, (16, DECK_H - 7), DIM, 0.32, 1)
 
@@ -807,19 +883,31 @@ class Hud:
             for lx in (xo - 1, xo + w):
                 cv2.line(canvas, (lx, HEAD_H), (lx, HEAD_H + h), RULE, 1)
 
-        # `armed` is the keyboard path's only authority — it has no arbiter and
-        # may pass no outgoing packet — so it is folded into the same flag the
+        # `armed` is the keyboard path's only authority (it has no arbiter and
+        # may pass no outgoing packet), so it is folded into the same flag the
         # header reads, rather than shown separately somewhere else.
         cmd_shown = outgoing if outgoing is not None else result.command
         if outgoing is None and armed:
             cmd_shown = Command(yaw_rate=cmd_shown.yaw_rate,
                                 pitch=cmd_shown.pitch,
                                 alt_sp=cmd_shown.alt_sp,
-                                flags=cmd_shown.flags | FLAG_ARMED)
+                                flags=cmd_shown.flags | FLAG_ARMED,
+                                light=cmd_shown.light,
+                                light_rgb=cmd_shown.light_rgb)
 
         self._draw_header(canvas[:HEAD_H], result, link, arbiter, pilot,
                           cmd_shown)
-        self._draw_deck(canvas[HEAD_H + h:], result, link, arbiter, telemetry)
+        self._draw_deck(canvas[HEAD_H + h:], result, link, arbiter, telemetry,
+                        cmd_shown)
+
+        # Video health. A frozen or no-signal picture still LOOKS
+        # like video, so the reason is spelled out over the frame itself.
+        video_status = getattr(result, "video", None)
+        if video_status is not None and not video_status.ok:
+            s = video_status.text
+            tw = _tw(s, 0.7, 1)
+            _pill(canvas, max(4, (cw - tw) // 2 - 14), HEAD_H + 18, 34, s,
+                  INK, RED if video_status.failsafe else AMBER, 0.7, 14)
 
         if paused:
             s = "PAUSED"

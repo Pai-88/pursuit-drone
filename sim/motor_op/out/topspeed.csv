@@ -1,0 +1,13 @@
+config,lean,p05,p50,p95,limit_share
+A current, 2-inch ducted,12,2.418,2.462,2.505,1.000
+A current, 2-inch ducted,20,3.659,3.770,3.896,0.925
+A current, 2-inch ducted,25,4.358,4.539,4.770,0.806
+A current, 2-inch ducted,35,5.757,6.122,6.612,0.464
+B 3-inch ducted,12,1.751,1.825,1.903,1.000
+B 3-inch ducted,20,2.773,2.819,2.876,1.000
+B 3-inch ducted,25,3.339,3.415,3.472,1.000
+B 3-inch ducted,35,4.451,4.635,4.799,1.000
+C 3-inch open,12,6.683,7.822,9.779,1.000
+C 3-inch open,20,9.051,10.615,13.335,1.000
+C 3-inch open,25,10.368,12.180,15.355,1.000
+C 3-inch open,35,12.917,15.203,19.241,1.000

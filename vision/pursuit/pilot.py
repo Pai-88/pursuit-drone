@@ -1,4 +1,4 @@
-"""Pilot input — what the human is asking for.
+"""Pilot input: what the human is asking for.
 
 Two backends behind one interface:
 
@@ -10,7 +10,7 @@ Two backends behind one interface:
 pygame would be the obvious choice and has no wheels for Python 3.14, so this
 reads HID reports directly. That means a per-controller byte layout, and the
 layouts below are from public HID descriptors rather than from testing against
-each pad — so `calibrate_gamepad.py` exists to dump raw reports and tell you
+each pad, so `calibrate_gamepad.py` exists to dump raw reports and tell you
 the offsets for whatever you actually own. Treat an untested profile as a
 hypothesis, and check it on the bench with props off.
 
@@ -21,6 +21,8 @@ number.
 """
 from __future__ import annotations
 
+import subprocess
+import sys
 from dataclasses import dataclass
 
 from .arbiter import FlightMode
@@ -53,27 +55,70 @@ def deadzone(value: float, dz: float = 0.08) -> float:
 
 # ------------------------------------------------------------------ keyboard --
 
+_REPEAT_DELAY: float | None = None
+
+
+def key_repeat_delay_s(default: float = 0.525) -> float:
+    """The OS "delay until repeat", seconds. macOS stores it as
+    InitialKeyRepeat in 15 ms ticks; unset means the system default, taken
+    as the middle slider stop (35 ticks). Read once and cached."""
+    global _REPEAT_DELAY
+    if _REPEAT_DELAY is not None:
+        return _REPEAT_DELAY
+    delay = default
+    if sys.platform == "darwin":
+        try:
+            out = subprocess.run(["defaults", "read", "-g", "InitialKeyRepeat"],
+                                 capture_output=True, text=True, timeout=1.0)
+            if out.returncode == 0:
+                delay = float(out.stdout.strip()) * 0.015
+        except Exception:                                 # pragma: no cover
+            pass
+    _REPEAT_DELAY = min(max(delay, 0.1), 2.0)
+    return _REPEAT_DELAY
+
+
 class KeyboardPilot:
     """Digital stand-in driven by the preview window's key codes.
 
-    Real flight needs analogue sticks, but this exercises every path — modes,
-    the deadman, the FOLLOW override — with no hardware at all, which is what
+    Real flight needs analogue sticks, but this exercises every path (modes,
+    the deadman, the FOLLOW override) with no hardware at all, which is what
     makes the arbiter testable before a controller exists.
 
     The deadman is the awkward part: a keyboard gives key *events*, not held
-    state, so it is held for `hold_s` after each press and the key must be
+    state, so it is held for a while after each press and the key must be
     repeated to sustain it. Autorepeat does that for you if you lean on it.
+
+    Two windows, because autorepeat has two rhythms (fix 2026-11-18).
+    After the FIRST press the OS waits its "delay until
+    repeat" (375 ms to 1.8 s on macOS, 525 ms mid-slider) before the first
+    repeat arrives; the old single 0.35 s window lapsed inside that gap, so
+    holding SPACE flickered the deadman off and on. A fresh press is now
+    held for `initial_hold_s` (the OS delay plus margin); once repeats are
+    arriving, each extends it only by `hold_s`, so letting go still drops the
+    deadman within `hold_s`. Cost: one tap arms for up to `initial_hold_s`.
     """
 
     RAMP = 2.5          # units per second while a direction key is held
     DECAY = 4.0         # return to centre when nothing is pressed
 
-    def __init__(self, hold_s: float = 0.35):
-        self.hold_s = hold_s
+    def __init__(self, hold_s: float | None = None,
+                 initial_hold_s: float | None = None):
+        explicit = hold_s is not None
+        self.hold_s = 0.35 if hold_s is None else float(hold_s)
+        if initial_hold_s is None:
+            # An explicit hold_s alone keeps its old single-window meaning.
+            initial_hold_s = self.hold_s if explicit else \
+                max(self.hold_s, key_repeat_delay_s() + 0.15)
+        self.initial_hold_s = float(initial_hold_s)
         self._axes = {"roll": 0.0, "pitch": 0.0, "yaw": 0.0, "throttle": 0.0}
         self._pressed_at = -1e9
+        self._fresh = True
         self._mode_request: FlightMode | None = None
         self._now = 0.0
+
+    def _window(self) -> float:
+        return self.initial_hold_s if self._fresh else self.hold_s
 
     def key(self, code: int) -> None:
         """Feed a key code from cv2.waitKey (-1/255 when nothing was pressed)."""
@@ -105,6 +150,10 @@ class KeyboardPilot:
         elif ch == "3":
             self._mode_request = FlightMode.FOLLOW
         elif ch == " ":
+            # A press while the deadman is still held is an autorepeat (or a
+            # deliberate re-press); one after it lapsed is a fresh press.
+            held = (self._now - self._pressed_at) < self._window()
+            self._fresh = not held
             self._pressed_at = self._now
 
     def poll(self, now: float, dt: float) -> PilotInput:
@@ -121,7 +170,7 @@ class KeyboardPilot:
         return PilotInput(
             roll=self._axes["roll"], pitch=self._axes["pitch"],
             yaw=self._axes["yaw"], throttle=self._axes["throttle"],
-            deadman=(now - self._pressed_at) < self.hold_s,
+            deadman=(now - self._pressed_at) < self._window(),
             mode_request=request, connected=True)
 
 
@@ -133,7 +182,7 @@ class _HidHandle:
     `hidapi` (Cython) exposes `hid.device()` with `.open()/.set_nonblocking()`.
     `hid` (ctypes) exposes `hid.Device(vid, pid)` with a `.nonblocking`
     attribute. They are different packages that install the same import name,
-    so which one you get depends on what was pip-installed — and calling the
+    so which one you get depends on what was pip-installed, and calling the
     wrong one fails with a bare AttributeError that looks nothing like the
     real problem.
     """
@@ -184,7 +233,7 @@ class PadProfile:
 
     **Axis width.** Xbox sticks are 16-bit little-endian centred on 0x8000;
     PlayStation sticks are 8-bit centred on 0x80. Reading an Xbox stick as one
-    byte gets you the *low* byte of a 16-bit value — which sweeps 0-255
+    byte gets you the *low* byte of a 16-bit value, which sweeps 0-255
     repeatedly as the stick moves, so the drone would twitch wildly and
     look, from the code's side, perfectly well behaved.
 
@@ -208,7 +257,7 @@ class PadProfile:
     # finger already is, and it springs back on its own.
     deadman_axis: int | None = None
     deadman_axis_bits: int = 16
-    # Declared, never learned — see HidGamepad._trigger. Xbox triggers are
+    # Declared, never learned: see HidGamepad._trigger. Xbox triggers are
     # 10-bit inside a 16-bit field, so this cannot come from the field width.
     deadman_full_scale: int = 1023
     deadman_thresh: float = 0.35
@@ -222,6 +271,11 @@ class PadProfile:
 
     invert_pitch: bool = True      # sticks report "up" as a low value
     invert_throttle: bool = True
+    # Seconds without a fresh HID report after which the deadman reads as
+    # released. Only for pads that stream reports continuously while
+    # connected; None for a pad that may report only on change, where a
+    # trigger held perfectly still would otherwise drop the deadman.
+    report_timeout_s: float | None = 0.2
 
 
 # Layouts from published HID descriptors, NOT verified against hardware.
@@ -239,9 +293,14 @@ PROFILES = [
                deadman_axis=11, deadman_axis_bits=16,
                deadman_full_scale=1023, deadman_thresh=0.35,
                mode_byte=14, mode_manual=0x01, mode_assist=0x02,
-               mode_follow=0x10),
+               mode_follow=0x10,
+               # Not verified to stream while nothing moves, so no silence
+               # timeout: a held trigger must not read as released. Measure
+               # the report rate with calibrate_gamepad.py before relying on
+               # this pad, and set 0.2 here if it streams.
+               report_timeout_s=None),
     # MEASURED on a real DualSense over USB, 2026-08-10, then VERIFIED by
-    # moving each control one at a time — not from a descriptor. 64-byte
+    # moving each control one at a time: not from a descriptor. 64-byte
     # report at ~200 Hz, report id 0x01. Observed, at rest and at full travel:
     #
     #   right stick up    byte 4  127 -> 0      left stick up   byte 2 125 -> 0
@@ -264,8 +323,8 @@ PROFILES = [
     #   byte 4  right stick Y  125     byte 9  shoulder + stick clicks
     #
     # The previous version of this profile had the two STICKS SWAPPED: it put
-    # roll and pitch on the left stick. RC mode 2 — which is what anyone who
-    # has flown a quad expects — is throttle and yaw on the LEFT, pitch and
+    # roll and pitch on the left stick. RC mode 2, which is what anyone who
+    # has flown a quad expects, is throttle and yaw on the LEFT, pitch and
     # roll on the RIGHT. Flying it the other way round is how you crash a
     # first flight while your hands do the right thing.
     #
@@ -295,13 +354,22 @@ PROFILES = [
 class HidGamepad:
     """Analogue pilot input over raw HID."""
 
-    def __init__(self, profile: PadProfile | None = None, dz: float = 0.08):
+    # A pad that has stopped reporting (Bluetooth dropout, a wedged HID
+    # queue, a flat battery) must not keep holding the deadman on its last
+    # report. For a pad that streams continuously (the DualSense measured
+    # ~200 Hz over USB), no fresh report within the profile's
+    # report_timeout_s (0.2 s) means the input is gone, and the deadman reads
+    # as released. `report_timeout_s` here overrides the profile.
+    def __init__(self, profile: PadProfile | None = None, dz: float = 0.08,
+                 report_timeout_s: float | None = None):
         import hid
         self._hid = hid
         self.dz = dz
         self.profile = profile
         self.dev = None
         self.last_report: bytes = b""
+        self._timeout_override = report_timeout_s
+        self._last_report_at: float | None = None
         self._open()
 
     # ------------------------------------------------------------- discovery --
@@ -333,7 +401,7 @@ class HidGamepad:
         """Anything that *looks* like a gamepad, profile or not.
 
         Used to tell "no controller plugged in" apart from "controller plugged
-        in but unrecognised" — different problems with different fixes.
+        in but unrecognised": different problems with different fixes.
         """
         try:
             import hid
@@ -370,6 +438,12 @@ class HidGamepad:
     def connected(self) -> bool:
         return self.dev is not None
 
+    @property
+    def report_timeout_s(self) -> float | None:
+        if self._timeout_override is not None:
+            return float(self._timeout_override)
+        return getattr(self.profile, "report_timeout_s", 0.2)
+
     # ------------------------------------------------------------------ poll --
     @staticmethod
     def _raw(report: bytes, index: int, bits: int) -> int | None:
@@ -403,7 +477,7 @@ class HidGamepad:
         fully squeezed the assumed range is too small, so a light touch reads
         as a large fraction and arms the aircraft earlier than the operator
         expects. A fixed scale is predictable, and being wrong in the other
-        direction — assuming a wider range than the hardware uses — fails
+        direction, assuming a wider range than the hardware uses, fails
         safe, because the deadman simply never engages.
 
         Xbox triggers are 10-bit (0-1023) inside a 16-bit field, which is why
@@ -419,6 +493,7 @@ class HidGamepad:
             return PilotInput(connected=False)
 
         report = self.last_report
+        fresh = False
         try:
             # Drain the queue: HID buffers reports, and acting on a stale one
             # means flying on a stick position from several frames ago.
@@ -427,14 +502,21 @@ class HidGamepad:
                 if not chunk:
                     break
                 report = bytes(chunk)
+                fresh = True
         except Exception:                                 # pragma: no cover
             self.dev.close()
             self.dev = None
             return PilotInput(connected=False)
 
+        if fresh:
+            self._last_report_at = now
         if not report:
             return PilotInput(connected=True)
         self.last_report = report
+        timeout = self.report_timeout_s
+        silent = timeout is not None and (
+            self._last_report_at is None
+            or now - self._last_report_at > timeout)
 
         p = self.profile
         mode = None
@@ -455,6 +537,8 @@ class HidGamepad:
             deadman = self.deadman_travel >= p.deadman_thresh
         elif p.deadman_byte is not None and p.deadman_byte < len(report):
             deadman = bool(report[p.deadman_byte] & p.deadman_mask)
+        if silent:
+            deadman = False
 
         return PilotInput(
             roll=self._axis(report, p.axis_roll, p.axis_bits, False),
@@ -493,5 +577,5 @@ def make_pilot(prefer_gamepad: bool = True, quiet: bool = False):
                       f"no profile")
                 print(f"            run: python calibrate_gamepad.py")
     if not quiet:
-        print("  pilot     keyboard (digital — bench testing only)")
+        print("  pilot     keyboard (digital: bench testing only)")
     return KeyboardPilot()

@@ -1,0 +1,126 @@
+PURSUIT-1 electrical 1: status-light supply and DATA threshold (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* AIO 5 V pad -> 1N4001 -> strip VDD (10 x WS2812-2020, 10 uF at the plug)
+* XIAO D0 (GPIO1) -> 330 Ohm -> DATA, 100 kOhm from DATA to GND at the plug
+*
+* Asked: VDD against strip current (5 to 60 mA steady, 0.36 A full-white glitch) for a pad of
+* 4.75 to 5.20 V and a junction of 0 to 50 C; margin of the DATA high level over 0.7 x VDD;
+* lowest VDD against the 3.7 V minimum.
+*
+* Run:  ngspice -b q1_led_supply.cir   (from sim/electrical; run_all.sh turns out/*.dat into CSV)
+*
+* Sources
+*   WS2812-2020 V1.0, Worldsemi: VDD 3.7 to 5.3 V, VIH 0.7 VDD, VIL 0.3 VDD (rows given for VDD 4.5 to 5.5 V)
+*     https://cdn.shopify.com/s/files/1/2386/9605/files/WS2812-2020_V1.0_EN.pdf
+*   ESP32-S3 Series Datasheet v2.2, Table 5-4: VOH min 0.8 x VDD (high-impedance load);
+*     IOH typ 40 mA at VOH >= 2.64 V with PAD_DRIVER = 3, so 16.5 Ohm or less at that setting
+*     https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+*   XIAO ESP32S3 schematic v1.4, Seeed: 3.3 V rail from U3 SGM6029CYG/TR (buck)
+*     https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf
+*   SGM6029 Rev. A.1, SG Micro: output voltage accuracy -2 to +2 % (PWM mode)
+*     https://www.sg-micro.com/rect/assets/3323f5dc-718f-4b81-b820-398ddb702989/SGM6029.pdf
+*
+* Assumed (not published): pad output drive 2 (default) taken as 33 Ohm, twice the 16.5 Ohm above.
+* The 4.75 to 5.20 V pad range is the sweep asked for; the AIO regulation under load is not measured.
+* ------------------------------------------------------------------------------------------------
+
+Vpad  pad  0  5.00
+* strip current, 1 V on ictl = 1 A, one control source for both diode models
+Vctl  ictl 0  0.030
+
+* branch a: 1N4001, datasheet fit
+D1a   pad  vdda D1N4001_DS
+Ga    vdda 0    ictl 0 1
+* branch b: 1N400x, library model
+D1b   pad  vddb D1N400X_LIB
+Gb    vddb 0    ictl 0 1
+
+* DATA line, static high level (the 10 uF at the plug and the LED input, 1 uA, play no part in DC)
+Vio   vio  0   3.300
+Rout  vio  gp  33
+R1    gp   din 330
+R2    din  0   100k
+
+* D1N4001_DS   datasheet fit. Diodes Incorporated DS28002 Rev. 7-2 (1N4001 to 1N4007), Fig. 2 typical
+*              forward characteristic at Tj = 25 C, read at 0.01 A 0.70 V, 0.1 A 0.78 V, 1 A 0.89 V.
+*              https://www.electrokit.com/upload/product/40310/40310003/ds28002.pdf
+.model D1N4001_DS  D(Is=10.4p N=1.30 Rs=45m Eg=1.11 Xti=3 Tnom=25)
+* D1N400X_LIB  named library. LTspice standard.dio (Analog Devices), entry 1N4007, mfg Diodes Inc.
+*              The library holds no 1N4001; DS28002 gives one forward curve for 1N4001 to 1N4007.
+.model D1N400X_LIB D(Is=90p N=1.4 Rs=40m Eg=1.11 Xti=3)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ---- VDD against strip current, 5 mA to 0.4 A, junction 0 / 25 / 50 C (three blocks per file) ----
+alter Vpad = 4.75
+dc Vctl 0.005 0.400 0.001 temp 0 50 25
+wrdata out/q1_vdd_pad475.dat v(vdda) v(vddb)
+alter Vpad = 5.00
+dc Vctl 0.005 0.400 0.001 temp 0 50 25
+wrdata out/q1_vdd_pad500.dat v(vdda) v(vddb)
+alter Vpad = 5.20
+dc Vctl 0.005 0.400 0.001 temp 0 50 25
+wrdata out/q1_vdd_pad520.dat v(vdda) v(vddb)
+
+* ---- corner table: pad x junction x current ----
+echo "vpad_v,tj_c,i_a,vdd_ds_v,vdd_lib_v" > out/q1_corners.csv
+foreach p 4.75 5.00 5.20
+  alter Vpad = $p
+  foreach t 0 25 50
+    set temp = $t
+    foreach i 0.005 0.030 0.060 0.360
+      alter Vctl = $i
+      op
+      echo "$p,$t,$i,$&v(vdda),$&v(vddb)" >> out/q1_corners.csv
+    end
+  end
+end
+
+* ---- DATA high level at the LED for the 3.3 V rail at -2 %, nominal, +2 % ----
+set temp = 25
+echo "v3v3_v,din_high_v,voh_spec_min_v" > out/q1_din.csv
+foreach r 3.234 3.300 3.366
+  alter Vio = $r
+  op
+  let vspec = 0.8 * $r
+  echo "$r,$&v(din),$&vspec" >> out/q1_din.csv
+end
+
+* ---- headline numbers ----
+alter Vio = 3.300
+alter Vpad = 5.00
+alter Vctl = 0.030
+set temp = 25
+op
+let m_nom = v(din) - 0.7 * v(vdda)
+echo "result: nominal (pad 5.00 V, 30 mA, 25 C): VDD $&v(vdda) V, DATA high $&v(din) V, margin over 0.7 VDD $&m_nom V"
+
+alter Vpad = 4.75
+set temp = 0
+alter Vctl = 0.060
+op
+let vmin = min(v(vdda), v(vddb))
+let m37 = vmin - 3.7
+echo "result: lowest VDD, steady (pad 4.75 V, 60 mA, 0 C): $&vmin V, $&m37 V above 3.7 V"
+alter Vctl = 0.360
+op
+let vmin = min(v(vdda), v(vddb))
+let m37 = vmin - 3.7
+echo "result: lowest VDD, glitch (pad 4.75 V, 0.36 A, 0 C): $&vmin V, $&m37 V above 3.7 V"
+
+alter Vpad = 5.20
+set temp = 50
+alter Vctl = 0.005
+alter Vio = 3.234
+op
+let vmax = max(v(vdda), v(vddb))
+let m_rail = v(din) - 0.7 * vmax
+let m_spec = 0.8 * 3.234 - 0.7 * vmax
+echo "result: highest VDD (pad 5.20 V, 5 mA, 50 C): $&vmax V, 0.7 VDD = $&m_rail V below DATA high with the rail at -2 %"
+echo "result: same corner against the datasheet minimum VOH (0.8 x 3.234 V): margin $&m_spec V"
+.endc
+.end

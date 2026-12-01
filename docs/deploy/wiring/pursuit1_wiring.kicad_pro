@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "filename": "pursuit1_wiring.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "page_layout_descr_file": "pursuit1_wiring.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "c7ed0637-9e85-581b-b9ed-9b9d668a727f",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

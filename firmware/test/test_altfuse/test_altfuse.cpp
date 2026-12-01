@@ -13,7 +13,7 @@
 static const float DT = 0.02f;   /* 50 Hz, roughly the barometer's rate */
 
 /* Feed both sensors for a while at a fixed true height. `baro_datum` is how
- * far the barometer's zero sits from the ground — the whole problem. */
+ * far the barometer's zero sits from the ground: the whole problem. */
 static void settle(AltitudeFuse &f, float true_h, float baro_datum,
                    int n = 400, bool tof_valid = true)
 {
@@ -57,7 +57,7 @@ void test_no_step_at_the_handover(void)
      * assert the fused height never jumps.
      *
      * Without the learned offset this is where altitude leaps by whatever the
-     * two datums differ by — mid-climb, under power, into a loop that will
+     * two datums differ by: mid-climb, under power, into a loop that will
      * dutifully correct for it. */
     AltitudeFuse f;
     f.arm(250.0f);                       /* an awkward datum on purpose */
@@ -107,8 +107,8 @@ void test_above_range_it_is_the_barometer(void)
 
 void test_offset_is_only_learned_where_the_tof_is_trustworthy(void)
 {
-    /* Feeding it a bad reading at 3.4 m — inside the band where the VL53L1X
-     * reads long — must not corrupt the offset the barometer depends on. */
+    /* Feeding it a bad reading at 3.4 m, inside the band where the VL53L1X
+     * reads long, must not corrupt the offset the barometer depends on. */
     AltitudeFuse f;
     f.arm(0.0f);
     settle(f, 1.0f, 0.0f);

@@ -1,0 +1,13 @@
+* PURSUIT-1 q5_step: the KiCad netlist of sheet 5, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q5_battery_path.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(board) V(istp)
+.tran 1m 1.0 0 1m
+.step V3 list 0 1
+.step V1 list 4.1 3.7 3.4
+.meas tran vb_before find V(board) at=0.09
+.meas tran vb_start find V(board) at=0.102
+.meas tran vb_end find V(board) at=0.599
+.meas tran t330 when V(board)=3.30 fall=1
+.meas tran t315 when V(board)=3.15 fall=1
+.end

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "filename": "q5_battery_path.kicad_pro",
+    "version": 3
+  },
+  "erc": {
+    "rule_severities": {
+      "isolated_pin_label": "ignore"
+    }
+  },
+  "schematic": {
+    "page_layout_descr_file": "circuits.kicad_wks",
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "3bb424aa-47ee-5747-8458-930d69e32f5b",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

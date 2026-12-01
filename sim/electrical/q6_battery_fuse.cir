@@ -1,0 +1,107 @@
+PURSUIT-1 electrical 6: battery path with the 30 A fuse, onboard build (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* Circuit: net/battery_path.inc and net/q6_loads.inc, shared unchanged with the LTspice decks ltspice/q6_*.net.
+*
+* Asked: what the fuse's 2.5 mOhm does in the battery path of the 128 g onboard build.
+*   1. voltage at the pads against load current, 0 to 30 A, at 4.1, 3.7, 3.5843 and 3.4 V open circuit, with
+*      and without the fuse; power in the fuse and the whole path at 24 A
+*   2. the 32.2 W hover (sim, FRONTIER section 4, 4IN1 board) as a constant-power load: the open-circuit voltage
+*      at which the pads first read 3.30 V (throttle cap) and 3.15 V (landing), with and without the fuse, and
+*      the power in each element at the 3.30 V point
+*   3. a 0.5 s burst of 24 A (the 70 % output limit, est) in place of the hover, from the 3.30 V point
+*   4. a 1 mOhm and a 20 mOhm short at the pads at 4.1 and 3.4 V open circuit: current, and the time for the
+*      integral of i^2 to reach the fuse's melting I2t of 1130 A2s
+*
+* Run from sim/electrical:  ngspice -b q6_battery_fuse.cir   (run_onboard.sh runs both programs)
+* Out: raw/ng/q6_*.raw (read by plots/lt_q6.m), "result:" lines in the log.
+* ------------------------------------------------------------------------------------------------
+.param ltrser=0 lbk=18n voc=3.70 rfuse=2.5m lld=115n cbrd=20u cbk=470u rbk=0.094
+.param iload=0 phov=32.2 hsel=0 ibst=24 bsel=0 rsh=1e9 tsh=1m
+.include net/battery_path.inc
+.include net/q6_loads.inc
+* options in the netlist, so that every reset in the control block keeps them
+.options method=gear numdgt=7
+
+.control
+set noaskquit
+
+* ---- 1. pads against load current, with and without the fuse ----
+foreach rf 1u 2.5m
+  foreach v 4.1 3.7 3.4 3.5843
+    alterparam rfuse = $rf
+    alterparam voc = $v
+    reset
+    dc Iload 0 30 0.1
+    write raw/ng/q6_load_rf{$rf}_oc{$v}.raw v(pad) v(cell) v(t1) v(f1) i(Vilead)
+  end
+end
+let pf24 = (v(t1) - v(f1))*i(Vilead)
+let pp24 = (v(oc) - v(pad))*i(Vilead)
+meas dc pfuse24 find pf24 at=24
+meas dc ppath24 find pp24 at=24
+meas dc vpad24 find v(pad) at=24
+echo "result: 24 A at 3.5843 V open circuit, fuse fitted: pads $&vpad24 V; fuse $&pfuse24 W; whole path $&ppath24 W"
+
+* ---- 2. open-circuit voltage at which the 32.2 W hover reads 3.30 V and 3.15 V, and the losses there ----
+alterparam hsel = 1
+foreach rf 1u 2.5m
+  alterparam rfuse = $rf
+  reset
+  dc Voc 3.2 4.2 0.0005
+  write raw/ng/q6_hover_rf{$rf}.raw v(pad) i(Vilead)
+  meas dc voc330 when v(pad)=3.30
+  meas dc voc315 when v(pad)=3.15
+  echo "result: hover 32.2 W, rfuse $rf: pads at 3.30 V from $&voc330 V open circuit, at 3.15 V from $&voc315 V"
+end
+let ih = i(Vilead)
+let pcell = (v(oc) - v(cell))*ih
+let ptab = (v(cell) - v(t1))*ih
+let pfuse = (v(t1) - v(f1))*ih
+let plead = (v(f2) - v(x1))*ih
+let pxt = (v(x1) - v(x2))*ih
+let ppig = (v(x2) - v(pad))*ih
+let ptot = (v(oc) - v(pad))*ih
+meas dc ih330 find ih when v(pad)=3.30
+meas dc pcell330 find pcell when v(pad)=3.30
+meas dc ptab330 find ptab when v(pad)=3.30
+meas dc pfuse330 find pfuse when v(pad)=3.30
+meas dc plead330 find plead when v(pad)=3.30
+meas dc pxt330 find pxt when v(pad)=3.30
+meas dc ppig330 find ppig when v(pad)=3.30
+meas dc ptot330 find ptot when v(pad)=3.30
+echo "result: hover at the 3.30 V point, fuse fitted: $&ih330 A; loss cell $&pcell330, tabs $&ptab330, fuse $&pfuse330, leads $&plead330, XT30 $&pxt330, pigtail $&ppig330, total $&ptot330 W"
+
+* ---- 3. 0.5 s burst of 24 A from the 3.30 V hover point ----
+alterparam bsel = 1
+foreach rf 1u 2.5m
+  alterparam rfuse = $rf
+  alterparam voc = 3.5843
+  reset
+  tran 20u 1.0 0 20u
+  write raw/ng/q6_burst_rf{$rf}.raw v(pad) i(Vilead)
+  meas tran vb_hov find v(pad) at=0.09
+  meas tran vb_start find v(pad) at=0.103
+  meas tran vb_end find v(pad) at=0.599
+  meas tran ib_end find i(Vilead) at=0.599
+  echo "result: burst, rfuse $rf, 3.5843 V open circuit: pads $&vb_hov V in hover, $&vb_start V at 2 ms, $&vb_end V at 0.5 s ($&ib_end A)"
+end
+alterparam bsel = 0
+
+* ---- 4. short at the pads, board drawing nothing, full and low cell ----
+alterparam rfuse = 2.5m
+alterparam hsel = 0
+foreach v 4.1 3.4
+  foreach r 1m 20m
+    alterparam voc = $v
+    alterparam rsh = $r
+    reset
+    tran 20u 0.4 0 20u
+    write raw/ng/q6_short_oc{$v}_r{$r}.raw v(pad) i(Vilead) v(i2t)
+    meas tran ish0 find i(Vilead) at=1.1m
+    meas tran ish100 find i(Vilead) at=101m
+    meas tran tmelt when v(i2t)=1130
+    echo "result: short $r at the pads, $v V open circuit: $&ish0 A at 0.1 ms, $&ish100 A at 100 ms; 1130 A2s reached at $&tmelt s"
+  end
+end
+.endc
+.end

@@ -1,0 +1,174 @@
+{
+ "S1_stand_frame": {
+  "time": "3h 14m 21s",
+  "filament_g": 70.68,
+  "support_g": 0.0,
+  "by_feature_g": {
+   "Brim": 0.27,
+   "Inner wall": 28.29,
+   "Outer wall": 13.89,
+   "Bottom surface": 0.91,
+   "Internal solid infill": 5.52,
+   "Sparse infill": 17.39,
+   "Floating vertical shell": 0.81,
+   "Bridge": 1.4,
+   "Top surface": 0.97
+  },
+  "bed": "Textured PEI Plate",
+  "bed_C": [
+   "0",
+   "55"
+  ],
+  "warnings": [],
+  "support_check": "sliced without support; a floating-region warning would show in warnings",
+  "mesh_solid_g_1p24": 127.18,
+  "settings": {
+   "wall_loops": "3",
+   "sparse_infill_density": "20%",
+   "enable_support": "0",
+   "brim_type": "outer_only",
+   "brim_width": "5",
+   "enable_height_slowdown": [
+    "1",
+    "1"
+   ],
+   "slowdown_start_height": [
+    "90",
+    "90"
+   ],
+   "slowdown_start_speed": [
+    "60",
+    "60"
+   ],
+   "slowdown_start_acc": [
+    "2000",
+    "2000"
+   ],
+   "slowdown_end_height": [
+    "151",
+    "151"
+   ],
+   "slowdown_end_speed": [
+    "60",
+    "60"
+   ],
+   "slowdown_end_acc": [
+    "2000",
+    "2000"
+   ]
+  }
+ },
+ "S2_yoke": {
+  "time": "54m 55s",
+  "filament_g": 24.69,
+  "support_g": 0.0,
+  "by_feature_g": {
+   "Inner wall": 7.41,
+   "Outer wall": 2.34,
+   "Bottom surface": 0.79,
+   "Internal solid infill": 5.34,
+   "Sparse infill": 5.7,
+   "Top surface": 1.19,
+   "Bridge": 1.27,
+   "Floating vertical shell": 0.14
+  },
+  "bed": "Textured PEI Plate",
+  "bed_C": [
+   "0",
+   "55"
+  ],
+  "warnings": [],
+  "support_check": "sliced without support; a floating-region warning would show in warnings",
+  "mesh_solid_g_1p24": 32.55,
+  "settings": {
+   "wall_loops": "4",
+   "sparse_infill_density": "40%",
+   "enable_support": "0"
+  }
+ },
+ "S3_coupon_C": {
+  "time": "25m 16s",
+  "filament_g": 6.62,
+  "support_g": 1.33,
+  "by_feature_g": {
+   "Support": 1.33,
+   "Inner wall": 0.86,
+   "Outer wall": 3.1,
+   "Bottom surface": 0.08,
+   "Internal solid infill": 0.5,
+   "Sparse infill": 0.3,
+   "Top surface": 0.12,
+   "Bridge": 0.11
+  },
+  "bed": "Textured PEI Plate",
+  "bed_C": [
+   "0",
+   "55"
+  ],
+  "warnings": [],
+  "mesh_solid_g_1p24": 6.32,
+  "settings": {
+   "wall_loops": "2",
+   "sparse_infill_density": "15%",
+   "bottom_shell_layers": "3",
+   "enable_support": "1",
+   "support_remove_small_overhang": "0"
+  }
+ },
+ "S4_coupon_A": {
+  "time": "13m 42s",
+  "filament_g": 2.77,
+  "support_g": 0.0,
+  "by_feature_g": {
+   "Inner wall": 0.65,
+   "Outer wall": 0.84,
+   "Bottom surface": 0.08,
+   "Internal solid infill": 0.5,
+   "Sparse infill": 0.3,
+   "Top surface": 0.13,
+   "Bridge": 0.11
+  },
+  "bed": "Textured PEI Plate",
+  "bed_C": [
+   "0",
+   "55"
+  ],
+  "warnings": [],
+  "support_check": "sliced without support; a floating-region warning would show in warnings",
+  "mesh_solid_g_1p24": 3.71,
+  "settings": {
+   "wall_loops": "2",
+   "sparse_infill_density": "15%",
+   "bottom_shell_layers": "3",
+   "enable_support": "0"
+  }
+ },
+ "S5_shield_feet": {
+  "time": "1h 35m 27s",
+  "filament_g": 61.16,
+  "support_g": 0.0,
+  "by_feature_g": {
+   "Inner wall": 16.14,
+   "Outer wall": 7.98,
+   "Bottom surface": 2.19,
+   "Internal solid infill": 13.66,
+   "Sparse infill": 14.15,
+   "Floating vertical shell": 0.11,
+   "Bridge": 3.4,
+   "Top surface": 2.46
+  },
+  "bed": "Textured PEI Plate",
+  "bed_C": [
+   "0",
+   "55"
+  ],
+  "warnings": [],
+  "support_check": "sliced without support; a floating-region warning would show in warnings",
+  "mesh_solid_g_1p24": 131.9,
+  "settings": {
+   "wall_loops": "3",
+   "sparse_infill_density": "15%",
+   "enable_support": "0"
+  }
+ }
+}

@@ -1,0 +1,5158 @@
+(export
+	(version "E")
+	(design
+		(source "/Users/paing/Documents/pursuit_drone/hardware/carrier/carrier.kicad_sch")
+		(date "2026-11-30T01:52:30")
+		(tool "Eeschema 10.0.4")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Carrier board")
+				(company "Paing Hein Htet")
+				(rev "A")
+				(date "2026-11-29")
+				(source "carrier.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "330uF 6.3V")
+			(footprint "carrier:CP_Elec_6.3x5.8_Tight")
+			(fields
+				(field
+					(name "LCSC") "C133476")
+				(field
+					(name "Manufacturer") "Chemi-Con")
+				(field
+					(name "MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Manufacturer") "Chemi-Con")
+				(field
+					(name "Alt MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Distributors") "Mouser 661-APXF6R3RA331MF61")
+				(field
+					(name "Alt Note") "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+				(field
+					(name "Footprint") "carrier:CP_Elec_6.3x5.8_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C133476")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "Alt MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 661-APXF6R3RA331MF61")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3dbc32f4-e550-59cf-ae47-ea8f45363459")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "330uF 6.3V")
+			(footprint "carrier:CP_Elec_6.3x5.8_Tight")
+			(fields
+				(field
+					(name "LCSC") "C133476")
+				(field
+					(name "Manufacturer") "Chemi-Con")
+				(field
+					(name "MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Manufacturer") "Chemi-Con")
+				(field
+					(name "Alt MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Distributors") "Mouser 661-APXF6R3RA331MF61")
+				(field
+					(name "Alt Note") "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+				(field
+					(name "Footprint") "carrier:CP_Elec_6.3x5.8_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C133476")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "Alt MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 661-APXF6R3RA331MF61")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5dc8b956-2b71-5ec0-97a5-aa24b3d75a77")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "330uF 6.3V")
+			(footprint "carrier:CP_Elec_6.3x5.8_Tight")
+			(fields
+				(field
+					(name "LCSC") "C133476")
+				(field
+					(name "Manufacturer") "Chemi-Con")
+				(field
+					(name "MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Manufacturer") "Chemi-Con")
+				(field
+					(name "Alt MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Distributors") "Mouser 661-APXF6R3RA331MF61")
+				(field
+					(name "Alt Note") "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+				(field
+					(name "Footprint") "carrier:CP_Elec_6.3x5.8_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C133476")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "Alt MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 661-APXF6R3RA331MF61")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f67d61b1-38ca-59e3-9c7e-b84a79433589")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "330uF 6.3V")
+			(footprint "carrier:CP_Elec_6.3x5.8_Tight")
+			(fields
+				(field
+					(name "LCSC") "C133476")
+				(field
+					(name "Manufacturer") "Chemi-Con")
+				(field
+					(name "MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Manufacturer") "Chemi-Con")
+				(field
+					(name "Alt MPN") "APXF6R3ARA331MF61G")
+				(field
+					(name "Alt Distributors") "Mouser 661-APXF6R3RA331MF61")
+				(field
+					(name "Alt Note") "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+				(field
+					(name "Footprint") "carrier:CP_Elec_6.3x5.8_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C133476")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Chemi-Con")
+			)
+			(property
+				(name "Alt MPN")
+				(value "APXF6R3ARA331MF61G")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 661-APXF6R3RA331MF61")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same part. Same F61 land as the 220 uF APXF6R3ARA221MF61G, C2161568, which is the fallback")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d2e5a039-d0fc-570f-8aaf-9510c7668001")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "220pF 50V")
+			(footprint "carrier:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C1603")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "MPN") "CL10B221KB8NNNC")
+				(field
+					(name "Alt Manufacturer") "Samsung")
+				(field
+					(name "Alt MPN") "CL10B221KB8NNNC")
+				(field
+					(name "Alt Distributors") "Mouser 187-CL10B221KB8NNNC")
+				(field
+					(name "Alt Note") "Same part, X7R 0603")
+				(field
+					(name "Footprint") "carrier:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "LCSC")
+				(value "C1603")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "MPN")
+				(value "CL10B221KB8NNNC")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Alt MPN")
+				(value "CL10B221KB8NNNC")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 187-CL10B221KB8NNNC")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same part, X7R 0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "44cca8ec-1aa6-5196-8730-18276b6f98e3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "B5817W")
+			(footprint "carrier:D_SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C7420328")
+				(field
+					(name "Manufacturer") "hongjiacheng")
+				(field
+					(name "MPN") "B5817W")
+				(field
+					(name "Alt Manufacturer") "MCC")
+				(field
+					(name "Alt MPN") "B5817W-TP")
+				(field
+					(name "Alt Distributors") "Mouser 833-B5817W-TP")
+				(field
+					(name "Alt Note") "Same SOD-123, 1 A 20 V")
+				(field
+					(name "Footprint") "carrier:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "LCSC")
+				(value "C7420328")
+			)
+			(property
+				(name "Manufacturer")
+				(value "hongjiacheng")
+			)
+			(property
+				(name "MPN")
+				(value "B5817W")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "MCC")
+			)
+			(property
+				(name "Alt MPN")
+				(value "B5817W-TP")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 833-B5817W-TP")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same SOD-123, 1 A 20 V")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a38551e9-1427-5ec7-b39a-2e2b41b91dde")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "20A 2410")
+			(footprint "carrier:Fuse_2410")
+			(fields
+				(field
+					(name "LCSC") "C39833125")
+				(field
+					(name "Manufacturer") "JDT")
+				(field
+					(name "MPN") "JFC2410-2200TS")
+				(field
+					(name "Alt Manufacturer") "Bel Fuse")
+				(field
+					(name "Alt MPN") "0ACA-9200-TE")
+				(field
+					(name "Alt Distributors") "Mouser 530-0ACA-9200-TE; DigiKey 5923-0ACA-9200-TECT-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. Same 2410 case, 20 A, 500 A at 72 V. 2.3 mOhm, 210 A2s against 1.88 mOhm, 394 A2s")
+				(field
+					(name "Footprint") "carrier:Fuse_2410")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "LCSC")
+				(value "C39833125")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JDT")
+			)
+			(property
+				(name "MPN")
+				(value "JFC2410-2200TS")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Bel Fuse")
+			)
+			(property
+				(name "Alt MPN")
+				(value "0ACA-9200-TE")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 530-0ACA-9200-TE; DigiKey 5923-0ACA-9200-TECT-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. Same 2410 case, 20 A, 500 A at 72 V. 2.3 mOhm, 210 A2s against 1.88 mOhm, 394 A2s")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b460c3da-2545-54cf-b753-d3d5a6397870")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F2")
+			(value "20A 2410")
+			(footprint "carrier:Fuse_2410")
+			(fields
+				(field
+					(name "LCSC") "C39833125")
+				(field
+					(name "Manufacturer") "JDT")
+				(field
+					(name "MPN") "JFC2410-2200TS")
+				(field
+					(name "Alt Manufacturer") "Bel Fuse")
+				(field
+					(name "Alt MPN") "0ACA-9200-TE")
+				(field
+					(name "Alt Distributors") "Mouser 530-0ACA-9200-TE; DigiKey 5923-0ACA-9200-TECT-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. Same 2410 case, 20 A, 500 A at 72 V. 2.3 mOhm, 210 A2s against 1.88 mOhm, 394 A2s")
+				(field
+					(name "Footprint") "carrier:Fuse_2410")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "LCSC")
+				(value "C39833125")
+			)
+			(property
+				(name "Manufacturer")
+				(value "JDT")
+			)
+			(property
+				(name "MPN")
+				(value "JFC2410-2200TS")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Bel Fuse")
+			)
+			(property
+				(name "Alt MPN")
+				(value "0ACA-9200-TE")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 530-0ACA-9200-TE; DigiKey 5923-0ACA-9200-TECT-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. Same 2410 case, 20 A, 500 A at 72 V. 2.3 mOhm, 210 A2s against 1.88 mOhm, 394 A2s")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3e951e44-bc36-51be-b17a-93d30abd28d3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F3")
+			(value "Bridged site")
+			(footprint "carrier:NetTie_0603_Site")
+			(fields
+				(field
+					(name "Footprint") "carrier:NetTie_0603_Site")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "NetTie_2")
+				(description "Net tie, 2 pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "net tie short")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Net*Tie*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4763c2f0-1db5-5ce3-88b5-8ae342080dc0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F4")
+			(value "Bridged site")
+			(footprint "carrier:NetTie_0603_Site_Wide")
+			(fields
+				(field
+					(name "Footprint") "carrier:NetTie_0603_Site_Wide")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "NetTie_2")
+				(description "Net tie, 2 pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "net tie short")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Net*Tie*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8653c2ec-3317-54b6-8468-0104389acf19")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F5")
+			(value "Bridged site")
+			(footprint "carrier:NetTie_0603_Site")
+			(fields
+				(field
+					(name "Footprint") "carrier:NetTie_0603_Site")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "NetTie_2")
+				(description "Net tie, 2 pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "net tie short")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Net*Tie*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c2e90aed-2d7a-52ef-9427-ed0680e9d835")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "SH 4P")
+			(footprint "carrier:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+			(fields
+				(field
+					(name "LCSC") "C51940130")
+				(field
+					(name "Manufacturer") "XYECONN")
+				(field
+					(name "MPN") "XY-SM04B-SRSS-TB")
+				(field
+					(name "Alt Manufacturer") "JST")
+				(field
+					(name "Alt MPN") "SM04B-SRSS-TB(LF)(SN)")
+				(field
+					(name "Alt Distributors") "Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. The footprint is JST's own land pattern")
+				(field
+					(name "Footprint") "carrier:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "SH4")
+				(description "JST-SH 4-pin header")
+			)
+			(property
+				(name "LCSC")
+				(value "C51940130")
+			)
+			(property
+				(name "Manufacturer")
+				(value "XYECONN")
+			)
+			(property
+				(name "MPN")
+				(value "XY-SM04B-SRSS-TB")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Alt MPN")
+				(value "SM04B-SRSS-TB(LF)(SN)")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. The footprint is JST's own land pattern")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1d762514-0dbe-5b31-b3c8-df08d1414cd0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "SH 4P")
+			(footprint "carrier:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+			(fields
+				(field
+					(name "LCSC") "C51940130")
+				(field
+					(name "Manufacturer") "XYECONN")
+				(field
+					(name "MPN") "XY-SM04B-SRSS-TB")
+				(field
+					(name "Alt Manufacturer") "JST")
+				(field
+					(name "Alt MPN") "SM04B-SRSS-TB(LF)(SN)")
+				(field
+					(name "Alt Distributors") "Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. The footprint is JST's own land pattern")
+				(field
+					(name "Footprint") "carrier:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "SH4")
+				(description "JST-SH 4-pin header")
+			)
+			(property
+				(name "LCSC")
+				(value "C51940130")
+			)
+			(property
+				(name "Manufacturer")
+				(value "XYECONN")
+			)
+			(property
+				(name "MPN")
+				(value "XY-SM04B-SRSS-TB")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Alt MPN")
+				(value "SM04B-SRSS-TB(LF)(SN)")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. The footprint is JST's own land pattern")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ef5ee592-f4f2-5903-9556-7172af599459")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "SH 4P")
+			(footprint "carrier:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+			(fields
+				(field
+					(name "LCSC") "C51940130")
+				(field
+					(name "Manufacturer") "XYECONN")
+				(field
+					(name "MPN") "XY-SM04B-SRSS-TB")
+				(field
+					(name "Alt Manufacturer") "JST")
+				(field
+					(name "Alt MPN") "SM04B-SRSS-TB(LF)(SN)")
+				(field
+					(name "Alt Distributors") "Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. The footprint is JST's own land pattern")
+				(field
+					(name "Footprint") "carrier:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "SH4")
+				(description "JST-SH 4-pin header")
+			)
+			(property
+				(name "LCSC")
+				(value "C51940130")
+			)
+			(property
+				(name "Manufacturer")
+				(value "XYECONN")
+			)
+			(property
+				(name "MPN")
+				(value "XY-SM04B-SRSS-TB")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "JST")
+			)
+			(property
+				(name "Alt MPN")
+				(value "SM04B-SRSS-TB(LF)(SN)")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 306-SM04BSRSSTBLFSN; DigiKey 455-SM04B-SRSS-TBCT-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. The footprint is JST's own land pattern")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9c8fe2f7-7546-5c66-a4ce-39d22d031aa8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JP2")
+			(value "Open")
+			(footprint "carrier:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
+			(fields
+				(field
+					(name "Footprint") "carrier:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Jumper")
+				(part "SolderJumper_2_Open")
+				(description "Solder Jumper, 2-pole, open")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(property
+				(name "ki_keywords")
+				(value "solder jumper SPST")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SolderJumper*Open*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ec1c0ac4-b51a-5224-a6b3-6742b100063a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q10")
+			(value "AO3401A")
+			(footprint "carrier:SOT-23_Tight")
+			(fields
+				(field
+					(name "LCSC") "C15127")
+				(field
+					(name "Manufacturer") "Alpha & Omega")
+				(field
+					(name "MPN") "AO3401A")
+				(field
+					(name "Alt Manufacturer") "Alpha & Omega")
+				(field
+					(name "Alt MPN") "AO3401A")
+				(field
+					(name "Alt Distributors") "DigiKey 785-1001-1-ND")
+				(field
+					(name "Alt Note") "Same part, SOT-23, 30 V P-channel")
+				(field
+					(name "Footprint") "carrier:SOT-23_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_PMOS_GSD")
+				(description "P-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "LCSC")
+				(value "C15127")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Alpha & Omega")
+			)
+			(property
+				(name "MPN")
+				(value "AO3401A")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Alpha & Omega")
+			)
+			(property
+				(name "Alt MPN")
+				(value "AO3401A")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "DigiKey 785-1001-1-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same part, SOT-23, 30 V P-channel")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor PMOS P-MOS P-MOSFET")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "90af6601-167d-5712-b480-c9594029d32a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q11")
+			(value "MMBT3906")
+			(footprint "carrier:SOT-23_Tight")
+			(fields
+				(field
+					(name "LCSC") "C7420354")
+				(field
+					(name "Manufacturer") "hongjiacheng")
+				(field
+					(name "MPN") "MMBT3906")
+				(field
+					(name "Alt Manufacturer") "onsemi")
+				(field
+					(name "Alt MPN") "MMBT3906LT1G")
+				(field
+					(name "Alt Distributors") "Mouser 863-MMBT3906LT1G")
+				(field
+					(name "Alt Note") "Same SOT-23, pin 1 base, 2 emitter, 3 collector")
+				(field
+					(name "Footprint") "carrier:SOT-23_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "Q_PNP_BEC")
+				(description "PNP transistor, base/emitter/collector")
+			)
+			(property
+				(name "LCSC")
+				(value "C7420354")
+			)
+			(property
+				(name "Manufacturer")
+				(value "hongjiacheng")
+			)
+			(property
+				(name "MPN")
+				(value "MMBT3906")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "onsemi")
+			)
+			(property
+				(name "Alt MPN")
+				(value "MMBT3906LT1G")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 863-MMBT3906LT1G")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same SOT-23, pin 1 base, 2 emitter, 3 collector")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BJT")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "acd62ef7-1102-58f2-8f2a-8a6266366687")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q12")
+			(value "MMBT3906")
+			(footprint "carrier:SOT-23_Tight")
+			(fields
+				(field
+					(name "LCSC") "C7420354")
+				(field
+					(name "Manufacturer") "hongjiacheng")
+				(field
+					(name "MPN") "MMBT3906")
+				(field
+					(name "Alt Manufacturer") "onsemi")
+				(field
+					(name "Alt MPN") "MMBT3906LT1G")
+				(field
+					(name "Alt Distributors") "Mouser 863-MMBT3906LT1G")
+				(field
+					(name "Alt Note") "Same SOT-23, pin 1 base, 2 emitter, 3 collector")
+				(field
+					(name "Footprint") "carrier:SOT-23_Tight")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "Q_PNP_BEC")
+				(description "PNP transistor, base/emitter/collector")
+			)
+			(property
+				(name "LCSC")
+				(value "C7420354")
+			)
+			(property
+				(name "Manufacturer")
+				(value "hongjiacheng")
+			)
+			(property
+				(name "MPN")
+				(value "MMBT3906")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "onsemi")
+			)
+			(property
+				(name "Alt MPN")
+				(value "MMBT3906LT1G")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 863-MMBT3906LT1G")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same SOT-23, pin 1 base, 2 emitter, 3 collector")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BJT")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b2617584-5ad1-5575-8053-991b40e87094")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "1k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-071KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-071KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "484a4b3e-1fb1-5d54-a893-82ce189b8f00")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "1k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-071KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-071KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "91ed8aea-6ae7-590a-86f5-5106f067b162")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "1k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-071KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-071KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ea306345-252a-5970-b866-7ba2f6749be3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "1k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-071KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-071KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e21c28e3-dcc0-53cf-9e01-bab6d55c9342")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "1k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-071KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-071KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-071KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "863ff977-b418-5073-b42d-2f5860a3a1d5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "2k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22975")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF2001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-072KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-072KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C22975")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF2001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-072KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-072KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8d1b2fc9-1329-53ff-b5e2-0aad9041d36a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "2k")
+			(footprint "carrier:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22975")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0603WAF2001T5E")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0603FR-072KL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0603FR-072KL")
+				(field
+					(name "Alt Note") "Same 0603 1 %")
+				(field
+					(name "Footprint") "carrier:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C22975")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF2001T5E")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0603FR-072KL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0603FR-072KL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0603 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d830ec43-b0ac-5503-af40-9e52c0402736")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "680")
+			(footprint "carrier:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25130")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0402WGF6800TCE")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0402FR-07680RL")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0402FR-07680RL")
+				(field
+					(name "Alt Note") "Same 0402 1 %. 26 mW of 62.5 mW")
+				(field
+					(name "Footprint") "carrier:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25130")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0402WGF6800TCE")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0402FR-07680RL")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0402FR-07680RL")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0402 1 %. 26 mW of 62.5 mW")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a21097ef-e5f0-526f-99aa-58941021fddf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "3.3k")
+			(footprint "carrier:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25890")
+				(field
+					(name "Manufacturer") "UNI-ROYAL")
+				(field
+					(name "MPN") "0402WGF3301TCE")
+				(field
+					(name "Alt Manufacturer") "YAGEO")
+				(field
+					(name "Alt MPN") "RC0402FR-073K3L")
+				(field
+					(name "Alt Distributors") "Mouser 603-RC0402FR-073K3L")
+				(field
+					(name "Alt Note") "Same 0402 1 %")
+				(field
+					(name "Footprint") "carrier:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25890")
+			)
+			(property
+				(name "Manufacturer")
+				(value "UNI-ROYAL")
+			)
+			(property
+				(name "MPN")
+				(value "0402WGF3301TCE")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "YAGEO")
+			)
+			(property
+				(name "Alt MPN")
+				(value "RC0402FR-073K3L")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 603-RC0402FR-073K3L")
+			)
+			(property
+				(name "Alt Note")
+				(value "Same 0402 1 %")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2024d93a-2b68-5f96-a92d-d6f4571d14ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b63e6445-63bd-522c-8d51-22c34bfa9874")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0268e1f3-41cc-5ed3-88d3-09fb4870200b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5b4b4033-b5f6-5b85-9537-1431c1a3e86c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dd34b546-15ac-5ead-9047-15e7caa60bd2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP5")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5a0c737e-3d92-5691-8abb-f13e29807f46")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP6")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ccd1e56c-03aa-565d-b16d-6ccc7e0b3889")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP7")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9da74b54-a980-5443-8119-b8179e61cd0b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP8")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fcd9a068-3001-5206-81bd-4f0a750430fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP9")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a2e0ed46-319a-560a-bbf9-a00ac0c517b8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP10")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a92ddbb7-7f19-5978-a742-dc3be85987cf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP11")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "01a17a74-31b4-5a90-8e9b-ef1e87a60c38")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP12")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cb509396-ab01-560c-926b-39b42ab4346e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP13")
+			(value "Test pad")
+			(footprint "carrier:TestPad_B_D1.0")
+			(fields
+				(field
+					(name "Footprint") "carrier:TestPad_B_D1.0")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "TestPad")
+				(description "Test pad, bottom side")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f31951a-8e26-58ba-80c4-96451baf9ecf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP1")
+			(value "P1+")
+			(footprint "carrier:WirePad_H1.2_D2.2")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H1.2_D2.2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "546e7017-a9e3-5c3d-bcea-31eeef075351")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP2")
+			(value "P1-")
+			(footprint "carrier:WirePad_H1.2_D2.2")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H1.2_D2.2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9d643434-3ea5-5178-9259-11515c575539")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP3")
+			(value "BAT+")
+			(footprint "carrier:WirePad_H1.3_D2.4")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H1.3_D2.4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5af69385-861f-5785-b320-f26e8449fee8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP4")
+			(value "BAT-")
+			(footprint "carrier:WirePad_H1.3_D2.4")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H1.3_D2.4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "488dbe2a-6606-57a2-949e-64cc9bf81530")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP5")
+			(value "P2-")
+			(footprint "carrier:WirePad_H1.2_D2.2")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H1.2_D2.2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "210fdf1c-f04b-57e8-a5d9-5ff5db5e8f44")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP6")
+			(value "P2+")
+			(footprint "carrier:WirePad_H1.2_D2.2")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H1.2_D2.2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d43f7c04-2a13-5634-9ac2-fb3e3a73f922")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP7")
+			(value "5V_IN")
+			(footprint "carrier:WirePad_H0.9_D1.8")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H0.9_D1.8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1365dcf6-f8e6-57e2-bfb0-7279c35b11dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP11")
+			(value "GND")
+			(footprint "carrier:WirePad_H0.7_D1.4_Square")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H0.7_D1.4_Square")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f382b1fd-2806-5e4e-bf8c-f93d719276bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP12")
+			(value "3V3")
+			(footprint "carrier:WirePad_H0.7_D1.4")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H0.7_D1.4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f0ec09ea-7c26-5fc3-9bdd-55f5ca8e8a83")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP13")
+			(value "SDA")
+			(footprint "carrier:WirePad_H0.7_D1.4")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H0.7_D1.4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "905bb05c-057e-5320-a926-48d530adae81")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "WP14")
+			(value "SCL")
+			(footprint "carrier:WirePad_H0.7_D1.4")
+			(fields
+				(field
+					(name "Footprint") "carrier:WirePad_H0.7_D1.4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "WirePad")
+				(description "Plated hand-solder pad")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "exclude_from_pos_files")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f81fa08d-0bd0-50fb-9743-8b765733dc0c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "X1")
+			(value "1x7 socket")
+			(footprint "carrier:PinSocket_1x07_SMD_Stagger")
+			(fields
+				(field
+					(name "LCSC") "C55218898")
+				(field
+					(name "Manufacturer") "SHOU HAN")
+				(field
+					(name "MPN") "PM2.54-1x7PLT-H8.5-R")
+				(field
+					(name "Alt Manufacturer") "Samtec")
+				(field
+					(name "Alt MPN") "SSM-107-L-SV")
+				(field
+					(name "Alt Distributors") "Mouser 200-SSM107LSV; DigiKey 612-SSM-107-L-SV-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. 7.37 mm tall against 8.5 mm. Samtec land pattern not confirmed against these pads")
+				(field
+					(name "Footprint") "carrier:PinSocket_1x07_SMD_Stagger")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "XIAO_X1")
+				(description "XIAO socket, 5V column")
+			)
+			(property
+				(name "LCSC")
+				(value "C55218898")
+			)
+			(property
+				(name "Manufacturer")
+				(value "SHOU HAN")
+			)
+			(property
+				(name "MPN")
+				(value "PM2.54-1x7PLT-H8.5-R")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Samtec")
+			)
+			(property
+				(name "Alt MPN")
+				(value "SSM-107-L-SV")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 200-SSM107LSV; DigiKey 612-SSM-107-L-SV-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. 7.37 mm tall against 8.5 mm. Samtec land pattern not confirmed against these pads")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d6babe37-8e1e-57d1-b9f8-82164c98075b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "X2")
+			(value "1x7 socket")
+			(footprint "carrier:PinSocket_1x07_SMD_Stagger")
+			(fields
+				(field
+					(name "LCSC") "C55218898")
+				(field
+					(name "Manufacturer") "SHOU HAN")
+				(field
+					(name "MPN") "PM2.54-1x7PLT-H8.5-R")
+				(field
+					(name "Alt Manufacturer") "Samtec")
+				(field
+					(name "Alt MPN") "SSM-107-L-SV")
+				(field
+					(name "Alt Distributors") "Mouser 200-SSM107LSV; DigiKey 612-SSM-107-L-SV-ND")
+				(field
+					(name "Alt Note") "Primary is LCSC-only. 7.37 mm tall against 8.5 mm. Samtec land pattern not confirmed against these pads")
+				(field
+					(name "Footprint") "carrier:PinSocket_1x07_SMD_Stagger")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "carrier")
+				(part "XIAO_X2")
+				(description "XIAO socket, D0 to D6 column")
+			)
+			(property
+				(name "LCSC")
+				(value "C55218898")
+			)
+			(property
+				(name "Manufacturer")
+				(value "SHOU HAN")
+			)
+			(property
+				(name "MPN")
+				(value "PM2.54-1x7PLT-H8.5-R")
+			)
+			(property
+				(name "Alt Manufacturer")
+				(value "Samtec")
+			)
+			(property
+				(name "Alt MPN")
+				(value "SSM-107-L-SV")
+			)
+			(property
+				(name "Alt Distributors")
+				(value "Mouser 200-SSM107LSV; DigiKey 612-SSM-107-L-SV-ND")
+			)
+			(property
+				(name "Alt Note")
+				(value "Primary is LCSC-only. 7.37 mm tall against 8.5 mm. Samtec land pattern not confirmed against these pads")
+			)
+			(property
+				(name "Sheetname")
+				(value "carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "06ef3143-f725-59de-ad3e-a31a7c3ff274")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized")
+			(description "Polarized capacitor")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Schottky")
+			(description "Schottky diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Schottky")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Fuse")
+			(description "Fuse")
+			(footprints
+				(fp "*Fuse*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "NetTie_2")
+			(description "Net tie, 2 pins")
+			(footprints
+				(fp "Net*Tie*")
+			)
+			(fields
+				(field
+					(name "Reference") "NT")
+				(field
+					(name "Value") "NetTie_2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Net tie, 2 pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Jumper")
+			(part "SolderJumper_2_Open")
+			(description "Solder Jumper, 2-pole, open")
+			(footprints
+				(fp "SolderJumper*Open*")
+			)
+			(fields
+				(field
+					(name "Reference") "JP")
+				(field
+					(name "Value") "SolderJumper_2_Open")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Solder Jumper, 2-pole, open")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_BJT")
+			(part "Q_PNP_BEC")
+			(description "PNP transistor, base/emitter/collector")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_PNP_BEC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PNP transistor, base/emitter/collector")
+				(field
+					(name "Sim.Device") "PNP")
+				(field
+					(name "Sim.Pins") "1=B 2=E 3=C")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "E")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "Q_PMOS_GSD")
+			(description "P-MOSFET transistor, gate/source/drain")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_PMOS_GSD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "P-MOSFET transistor, gate/source/drain")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "carrier")
+			(part "SH4")
+			(description "JST-SH 4-pin header")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "SH4")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "JST-SH 4-pin header")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "carrier")
+			(part "TestPad")
+			(description "Test pad, bottom side")
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPad")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test pad, bottom side")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "carrier")
+			(part "WirePad")
+			(description "Plated hand-solder pad")
+			(fields
+				(field
+					(name "Reference") "WP")
+				(field
+					(name "Value") "WirePad")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Plated hand-solder pad")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "carrier")
+			(part "XIAO_X1")
+			(description "XIAO socket, 5V column")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "XIAO_X1")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "XIAO socket, 5V column")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "D7")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "D8")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D9")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "D10")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "3V3")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "5V")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "carrier")
+			(part "XIAO_X2")
+			(description "XIAO socket, D0 to D6 column")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "XIAO_X2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "XIAO socket, D0 to D6 column")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "D0")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "D1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "D3")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "D4")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "D5")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "D6")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Jumper")
+			(uri "${KICAD10_SYMBOL_DIR}/Jumper.kicad_sym")
+		)
+		(library
+			(logical "Transistor_BJT")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym")
+		)
+		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
+		)
+		(library
+			(logical "carrier")
+			(uri "${KIPRJMOD}/carrier.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/3V3")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "5")
+				(pinfunction "3V3_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/5V_CAM")
+			(class "P5V")
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q10")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q12")
+				(pin "2")
+				(pinfunction "E_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "/5V_F3")
+			(class "P5V")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "F3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/5V_F4")
+			(class "P5V")
+			(node
+				(ref "F4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q10")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/5V_FLOW")
+			(class "P5V")
+			(node
+				(ref "F5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/5V_IN")
+			(class "P5V")
+			(node
+				(ref "F3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q11")
+				(pin "2")
+				(pinfunction "E_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/5V_XIAO")
+			(class "P5V")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "7")
+				(pinfunction "5V_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CAM_B")
+			(class "Default")
+			(node
+				(ref "Q11")
+				(pin "1")
+				(pinfunction "B_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Q11")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q12")
+				(pin "1")
+				(pinfunction "B_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/CAM_G")
+			(class "Default")
+			(node
+				(ref "Q10")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Q12")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CAM_RX")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/CAM_TX")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/FC_RX")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/FC_TX")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/FLOW_TX")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/J3_P2")
+			(class "P5V")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JP2")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/PACK1")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/PACK2")
+			(class "Default")
+			(node
+				(ref "F2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/SCL")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP14")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X2")
+				(pin "6")
+				(pinfunction "D5_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/SDA")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "4")
+				(pinfunction "D10_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/VBAT")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "F2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/XIAO_RX_CAM")
+			(class "Default")
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "3")
+				(pinfunction "D9_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/XIAO_RX_FC")
+			(class "Default")
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "X2")
+				(pin "5")
+				(pinfunction "D4_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/XIAO_RX_FLOW")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X2")
+				(pin "2")
+				(pinfunction "D1_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/XIAO_TX_CAM")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "2")
+				(pinfunction "D8_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/XIAO_TX_FC")
+			(class "Default")
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "X2")
+				(pin "4")
+				(pinfunction "D3_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "WP5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "X1")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(J5-Pad4)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "28")
+			(name "unconnected-(X1-D7-Pad1)")
+			(class "Default")
+			(node
+				(ref "X1")
+				(pin "1")
+				(pinfunction "D7_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "29")
+			(name "unconnected-(X2-D0-Pad1)")
+			(class "Default")
+			(node
+				(ref "X2")
+				(pin "1")
+				(pinfunction "D0_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "30")
+			(name "unconnected-(X2-D2-Pad3)")
+			(class "Default")
+			(node
+				(ref "X2")
+				(pin "3")
+				(pinfunction "D2_3")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "31")
+			(name "unconnected-(X2-D6-Pad7)")
+			(class "Default")
+			(node
+				(ref "X2")
+				(pin "7")
+				(pinfunction "D6_7")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

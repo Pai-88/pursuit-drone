@@ -1,0 +1,37 @@
+group,item,value,unit
+"idle operating point (DShot idle)","rotor speed",3591.65073069677,rpm
+"idle operating point (DShot idle)","winding current per motor",0.15918987547472,A
+"idle operating point (DShot idle)","no-load loss per motor",0.0205520472702531,W
+"hover operating point","cell current",7.38900449444648,A
+"hover operating point","board voltage",3.62113236784216,V
+"hover operating point","winding current per motor",3.32654632607052,A
+"hover operating point","electrical power per motor drive",5.93057265342464,W
+"hover operating point","shaft power per motor, 25 C (calibration)",4.01258959424132,W
+"hover operating point","implied figure of merit (calibration)",0.505171886620866,
+"per motor","winding copper",0.573997871191788,W
+"per motor","stator iron",0.420023896761771,W
+"per motor","rotor: magnets, windage, half the bearings",0.227512944079292,W
+"per motor","base: half the bearings",0.0525029870952213,W
+"per motor","motor total",1.27403769912807,W
+"per motor","leads",0.234084332264556,W
+"per motor","ESC stage with its MCU",0.415219952975231,W
+"per motor","socket pins and solder joints",0.0275142405756972,W
+"flight board","four ESC stages",1.66087981190092,W
+"flight board","socket pins and solder joints",0.110056962302789,W
+"flight board","VTX",0.725,W
+"flight board","flight controller and receiver",0.55,W
+"flight board","5 V regulator",0.282272727272727,W
+"flight board","board copper",0.1091947748379,W
+"flight board","battery pigtail",0.0578264324499512,W
+"flight board","board total",3.49523070876429,W
+"other","cell",1.45024935311726,W
+"other","companion chip and XIAO board",0.45,W
+"other","camera",0.55,W
+"other","flow sensor",0.2,W
+"steady hover, per motor","base to PLA seat (contact)",0.082417729781723,W
+"steady hover, per motor","base to PLA under the base (screws)",0.0515951911798702,W
+"steady hover, per motor","bell outer convection",0.55080999456419,W
+"steady hover, per motor","air drawn through the bell",0.404097587556034,W
+"steady hover, per motor","bell radiation",0.0123286492656131,W
+"steady hover, per motor","rotor to the prop",0.0279171235722424,W
+"steady hover, per motor","stator to rotor across the gap",0.216170714160828,W

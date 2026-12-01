@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="354.189mm" height="176.742mm"
+ viewBox="0 0 1004 501"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+<title>Qt SVG Document</title>
+<desc>MATLAB, The MathWorks, Inc. Version 26.1.0.3312084 R2026a Update 4</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M17,45 L2026,45 L2026,1047 L17,1047 L17,45"/>
+</g>
+
+<g fill="none" stroke="#c7c7c7" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M22.2635,1043.41 L511.588,1043.41 L511.588,50.3716 L22.2635,50.3716 L22.2635,1043.41"/>
+</g>
+
+<g fill="#8c8c8c" fill-opacity="1" stroke="#8c8c8c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,10.4351,13.398)"
+font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+>
+<text fill="#8c8c8c" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+ >ground station</text>
+</g>
+
+<g fill="none" stroke="#c7c7c7" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M713.074,1043.41 L2022.74,1043.41 L2022.74,50.3716 L713.074,50.3716 L713.074,1043.41"/>
+</g>
+
+<g fill="#8c8c8c" fill-opacity="1" stroke="#8c8c8c" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,355.841,13.398)"
+font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+>
+<text fill="#8c8c8c" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+ >aircraft</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M582432,2.23074e+06 L4.82804e+06,2.23074e+06 L4.82804e+06,863513 L582432,863513 L582432,2.23074e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="16" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M58.2432,223.074 L482.804,223.074 L482.804,86.3513 L58.2432,86.3513 L58.2432,223.074"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,80.6801,51.9035)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >5.8 GHz USB receiver</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,83.9301,62.8795)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >analog video in, UVC out</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M582432,7.77162e+06 L4.82804e+06,7.77162e+06 L4.82804e+06,4.74932e+06 L582432,4.74932e+06 L582432,7.77162e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M58.2432,777.162 L482.804,777.162 L482.804,474.932 L58.2432,474.932 L58.2432,777.162"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,74.6801,272.369)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >laptop or Raspberry Pi 5</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,76.1801,283.345)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >detect: YOLO11, person class</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,78.6801,293.48)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >track: multi-object + Kalman</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,78.6801,303.614)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >identity: ArcFace face match</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,85.9301,313.748)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >control: follow setpoints</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M582432,1.00743e+07 L4.82804e+06,1.00743e+07 L4.82804e+06,8.7071e+06 L582432,8.7071e+06 L582432,1.00743e+07"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M58.2432,1007.43 L482.804,1007.43 L482.804,870.709 L58.2432,870.709 L58.2432,1007.43"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,72.6801,444.083)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >ELRS 2.4 GHz transmitter</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,88.1801,455.059)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >pilot, Radiomaster T8L</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M8.49797e+06,2.23074e+06 L1.23838e+07,2.23074e+06 L1.23838e+07,863513 L8.49797e+06,863513 L8.49797e+06,2.23074e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M849.797,223.074 L1238.38,223.074 L1238.38,86.3513 L849.797,86.3513 L849.797,223.074"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,458.462,51.9035)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >5.8 GHz video transmitter</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,470.462,62.8795)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >on the AIO, 25 mW, OSD</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.41108e+07,2.23074e+06 L1.74209e+07,2.23074e+06 L1.74209e+07,863513 L1.41108e+07,863513 L1.41108e+07,2.23074e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1411.08,223.074 L1742.09,223.074 L1742.09,86.3513 L1411.08,86.3513 L1411.08,223.074"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,763.462,51.9035)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >camera</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,743.462,62.8795)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >BetaFPV C04, analog</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M7.34662e+06,4.24561e+06 L1.0153e+07,4.24561e+06 L1.0153e+07,3.0223e+06 L7.34662e+06,3.0223e+06 L7.34662e+06,4.24561e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M734.662,424.561 L1015.3,424.561 L1015.3,302.23 L734.662,302.23 L734.662,424.561"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,390.91,156.245)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >MATEK 3901-L0X</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,394.66,167.221)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >optical flow + range</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.05128e+07,4.24561e+06 L1.35351e+07,4.24561e+06 L1.35351e+07,3.0223e+06 L1.05128e+07,3.0223e+06 L1.05128e+07,4.24561e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1051.28,424.561 L1353.51,424.561 L1353.51,302.23 L1051.28,302.23 L1051.28,424.561"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,546.618,156.245)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >onboard vision board</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,578.118,167.221)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >optional</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M7.34662e+06,7.77162e+06 L1.23838e+07,7.77162e+06 L1.23838e+07,5.18108e+06 L7.34662e+06,5.18108e+06 L7.34662e+06,7.77162e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M734.662,777.162 L1238.38,777.162 L1238.38,518.108 L734.662,518.108 L734.662,777.162"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,425.678,283.163)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >XIAO ESP32-S3 companion</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,426.178,294.139)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >safety: link loss, handback, landing</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,427.178,304.274)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >height Kalman filter [h, v_z], 50 Hz</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,426.178,314.408)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >flow ground velocity, position hold</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,439.428,324.542)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >status light, 10 x WS2812B</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.40389e+07,7.77162e+06 L1.74929e+07,7.77162e+06 L1.74929e+07,5.18108e+06 L1.40389e+07,5.18108e+06 L1.40389e+07,7.77162e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1403.89,777.162 L1749.29,777.162 L1749.29,518.108 L1403.89,518.108 L1403.89,777.162"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,748.712,288.23)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >Betaflight AIO</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,725.212,299.206)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >BetaFPV Matrix 1S, STM32G473</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,747.212,309.341)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >Betaflight 2026.6.2</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,724.712,319.475)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >angle + rate loops, ESC, ELRS rx</text>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.86443e+07,7.12399e+06 L1.98676e+07,7.12399e+06 L1.98676e+07,5.82872e+06 L1.86443e+07,5.82872e+06 L1.86443e+07,7.12399e+06"/>
+</g>
+
+<g fill="none" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1864.43,712.399 L1986.76,712.399 L1986.76,582.872 L1864.43,582.872 L1864.43,712.399"/>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,934.714,298.365)"
+font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+>
+<text fill="#212121" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="19" font-weight="400" font-style="normal" 
+ >4 motors</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,937.964,309.341)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >brushless</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="1411.08,154.713 1238.38,154.713 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.23838e+07,1.54713e+06 L1.25421e+07,1.61189e+06 L1.25421e+07,1.48237e+06 L1.23838e+07,1.54713e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,631.283,46.4335)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >analog video</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="849.797,154.713 482.804,154.713 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M4.82804e+06,1.54713e+06 L4.98635e+06,1.61189e+06 L4.98635e+06,1.48237e+06 L4.82804e+06,1.54713e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,283.334,36.4335)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >5.8 GHz</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,279.084,46.4335)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >analog FM</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="270.524,223.074 270.524,474.932 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M2.70524e+06,4.74932e+06 L2.77e+06,4.59101e+06 L2.64047e+06,4.59101e+06 L2.70524e+06,4.74932e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,130.967,153.616)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >USB (UVC)</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="482.804,604.459 734.662,604.459 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M7.34662e+06,6.04459e+06 L7.18831e+06,5.97983e+06 L7.18831e+06,6.10936e+06 L7.34662e+06,6.04459e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,268.084,261.307)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >Wi-Fi UDP 14550</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,266.834,271.307)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >commands, 30 Hz</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="734.662,698.007 482.804,698.007 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M4.82804e+06,6.98007e+06 L4.98635e+06,7.04483e+06 L4.98635e+06,6.9153e+06 L4.82804e+06,6.98007e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,277.834,338.155)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >UDP 14551</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,281.084,348.155)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >telemetry</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="1238.38,604.459 1403.89,604.459 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.40389e+07,6.04459e+06 L1.38805e+07,5.97983e+06 L1.38805e+07,6.10936e+06 L1.40389e+07,6.04459e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,627.234,261.307)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >MSP v1, UART</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,627.234,271.307)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >115200, 50 Hz</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="1403.89,698.007 1238.38,698.007 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.23838e+07,6.98007e+06 L1.25421e+07,7.04483e+06 L1.25421e+07,6.9153e+06 L1.23838e+07,6.98007e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,628.234,338.155)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >attitude, IMU,</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,635.734,348.155)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >arm state</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="1749.29,647.635 1864.43,647.635 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.86443e+07,6.47635e+06 L1.84859e+07,6.41159e+06 L1.84859e+07,6.54112e+06 L1.86443e+07,6.47635e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,877.347,282.895)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >DShot300</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,885.847,292.895)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >bidir.</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="813.818,424.561 813.818,518.108 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M8.13818e+06,5.18108e+06 L8.20294e+06,5.02277e+06 L8.07341e+06,5.02277e+06 L8.13818e+06,5.18108e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,402.614,209.781)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >MSP v2, UART</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,402.614,219.781)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >115200, 30 Hz</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="1130.44,424.561 1130.44,518.108 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.13044e+07,5.18108e+06 L1.13692e+07,5.02277e+06 L1.12396e+07,5.02277e+06 L1.13044e+07,5.18108e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,560.925,209.781)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >UART 460800</text>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,560.925,219.781)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >commands, 30 Hz</text>
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="#212121" stroke-opacity="1" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="482.804,939.071 1576.59,939.071 " />
+<polyline fill="none" vector-effect="none" points="1576.59,939.071 1576.59,777.162 " />
+</g>
+
+<g fill="#212121" fill-opacity="1" stroke="none" transform="matrix(5e-05,0,0,5e-05,-9.33176,-23.3858)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<path vector-effect="none" fill-rule="evenodd" d="M1.57659e+07,7.77162e+06 L1.57011e+07,7.92993e+06 L1.58306e+07,7.92993e+06 L1.57659e+07,7.77162e+06"/>
+</g>
+
+<g fill="#4d4d4d" fill-opacity="1" stroke="#4d4d4d" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0.5,0,0,0.5,424.766,438.613)"
+font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+>
+<text fill="#4d4d4d" fill-opacity="1" stroke="none" xml:space="preserve" x="0" y="0" font-family="Avenir" font-size="15" font-weight="400" font-style="normal" 
+ >ELRS 2.4 GHz: arm, disarm, MSP override switch</text>
+</g>
+</g>
+</svg>

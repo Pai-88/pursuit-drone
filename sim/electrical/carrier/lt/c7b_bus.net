@@ -1,0 +1,20 @@
+* PURSUIT-1 carrier c7b_bus: peak bus at 4.35 V, 880 uF. k 1 to 4 running at 24 A, 5 to 8 braking at 24 A. Each four: two packs in phase, drifting, one in phase, drifting
+.param ltrser=1m voc1=4.35 voc2=4.35 rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib={if(k<=4,24,-24)} tstep=2m tramp=1m tlen=20m
+.param j={mod(k-1,4)+1}
+.param r2c={if(j<=2,1u,1e9)}
+.param stg={table(j,1,0,2,1,3,0,4,1)}
+.param fk1={table(j,1,1,2,1.007,3,1,4,1.007)}
+.param fk2={table(j,1,1,2,0.993,3,1,4,0.993)}
+.param fk3={table(j,1,1,2,1.013,3,1,4,1.013)}
+.include ../net/carrier_path.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat)
+.step param k 1 8 1
+.tran 0 8m 0 50n
+.meas tran vbk MAX V(vbat) FROM=1m TO=8m
+.meas tran vav MAX V(pav) FROM=1m TO=8m
+.meas tran vpk MAX V(pad) FROM=1m TO=8m
+.end

@@ -1,0 +1,19 @@
+* PURSUIT-1 carrier c7b_bus_rev_e_lead: Matrix lead 12.5 and 7.5 nH (k 3, 4, 7, 8; 15 and 10 nH are c7b_bus_rev_e_b cfg 1 and 4); braking 24 A in phase, two packs; k odd 4.35 V, k even 4.20 V; 2 ns step. The 5 nH case is ngspice only: LTspice's 5 nH step was stopped unfinished after about 10 min on a loaded machine
+.param ltrser=1m rfuse=1.88m fpwm=96k dh=0.45 db=0.70 ih=8.7 ib=-24 tstep=0.2m tramp=0.2m tlen=20m stg=0 fk1=1 fk2=1 fk3=1 r2c=1u
+.param li={floor((k-1)/2)+1}
+.param voc1={if(mod(k-1,2)==0,4.35,4.20)}
+.param voc2={voc1}
+.param llink={table(li,1,15n,2,12.5n,3,10n,4,7.5n,5,5n)}
+.param np=4 nx=0 nm=0 nd=0
+.include ../net/carrier_path_rev_e.inc
+.include ../../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options numdgt=7 plotwinsize=0 method=gear reltol=0.003 gminsteps=0
+.save V(pad) V(pav) V(vbat)
+.step param k list 3 4 7 8
+.tran 0 1.2m 0 2n
+.meas tran vbk MAX V(vbat) FROM=0.6m TO=1.2m
+.meas tran vav MAX V(pav) FROM=0.6m TO=1.2m
+.meas tran vpk MAX V(pad) FROM=0.6m TO=1.2m
+.end

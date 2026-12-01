@@ -1,0 +1,3 @@
+Do not use. In this run the passive temperature was transported with D = nut only (the function object had 'nut nut;',
+which makes OpenFOAM ignore alphaD and alphaDt), while the wall flux used nu/Pr + nut/Prt. tools/gen3d.py is corrected;
+a valid export needs the temperature re-solved on the frozen v_hover_m1 flow.

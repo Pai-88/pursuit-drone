@@ -1,0 +1,47 @@
+PURSUIT-1 carrier c7, release e power study: ripple per bank part with the Matrix lead at 7.5 and 5 nH (design calculation)
+* Run from sim/electrical/carrier: ngspice -b c7_bank_rev_e_lead.cir > out/rev_e_pwr/c7_bank_rev_e_lead.log
+* As c7_bank_rev_e.cir cfg 4 with a shorter lead laid together: 7.5 nH (est, about 10 mm) and 5 nH. 3.60 V, 24 A, 96 kHz.
+* Cases: 1 two packs, clocks in phase; 2 two packs, drifting.
+.param ltrser=0 voc1=3.60 voc2=3.60 r2c=1u rfuse=1.88m fpwm=96k stg=0 fk1=1 fk2=1 fk3=1 dh=0.45 db=0.70 ih=8.7 ib=24
+.param tstep=2m tramp=1m tlen=20m
+.param np=4 nx=0 nm=0 nd=0 llink=15n
+.include net/carrier_path_rev_e.inc
+.include ../net/esc_pwm.inc
+Rav    pad   pav   1k
+Cav    pav   0     1n
+.options method=gear numdgt=7 reltol=0.003
+.control
+set noaskquit
+set nfreqs=9
+foreach ll 7.5n 5n
+  alterparam llink = $ll
+  foreach k 1 2
+    if $k = 1
+      alterparam stg = 0
+      alterparam fk1 = 1
+      alterparam fk2 = 1
+      alterparam fk3 = 1
+    end
+    if $k = 2
+      alterparam stg = 1
+      alterparam fk1 = 1.007
+      alterparam fk2 = 0.993
+      alterparam fk3 = 1.013
+    end
+    reset
+    tran 50n 12m 0 50n
+    meas tran ppb pp v(pav) from=10m to=12m
+    meas tran vmin min v(pav) from=2m to=12m
+    meas tran irb rms i(Vibk) from=10m to=12m
+    meas tran irh rms i(Vibk) from=1m to=2m
+    let lkv = v(vbat) - v(pad)
+    meas tran lkmax max lkv from=10m to=12m
+    echo "resultL: lead $ll case $k: bank group $&irb A rms (hover $&irh), pad ripple $&ppb V, pad lowest $&vmin V, lead drop peak $&lkmax V"
+    if $k = 1
+      echo "fourierL: lead $ll"
+      fourier 96k i(Vibk)
+    end
+  end
+end
+.endc
+.end

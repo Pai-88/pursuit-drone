@@ -1,0 +1,6 @@
+LTspice c6_load: done
+LTspice c6_short: done
+LTspice c6_fault: done
+LTspice c7_bank: done
+LTspice c8_rail: done
+LTspice c9_i2c: done

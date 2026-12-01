@@ -31,8 +31,8 @@ Constant velocity between frames, so
     cx' = cx + vx*dt      vx' = vx
 
 Height is carried in the same filter rather than a separate one because it is
-the range cue — distance comes from box HEIGHT, never width, since a person
-gets much wider when they gesture and no taller — and smoothing it matters for
+the range cue: distance comes from box HEIGHT, never width, since a person
+gets much wider when they gesture and no taller. Smoothing it matters for
 the same reason smoothing the centre does.
 
 The process noise is a proper piecewise-white-acceleration model rather than
@@ -41,9 +41,20 @@ an ad-hoc diagonal: an unknown acceleration acting over dt perturbs position by
 diagonal Q pretends they are independent, which makes the filter trust its
 position estimate more than it should exactly when the subject changes speed.
 
+Units and time (2026-11-18, review M4/M5)
+--------------------------------------------------------------
+The filter is unit-agnostic: the controller runs it on (bearing deg,
+elevation deg, range m) in the world frame, the original pixel use is
+unchanged. Every constant is per SECOND, never per frame. And it keeps its own
+timestamp: `predict_to(t)` advances by the REAL time since the state was last
+valid, so a measurement that arrives after a run of frames on which nothing
+was measured is predicted across the whole gap. Before this the controller
+skipped predict() on non-commanding frames and then predicted by one frame's
+dt, so the gap's motion was read as one frame's worth and velocity inflated.
+
 Deliberately NOT a tracker
 --------------------------
-This does not do association, birth or death — `bytetrack.py` owns all of
+This does not do association, birth or death: `bytetrack.py` owns all of
 that. This filter sees one target, the one the lock machine has already
 decided to follow, and its only job is to hand the controller a smooth state
 and an honest confidence.
@@ -56,7 +67,7 @@ import numpy as np
 class TargetKF:
     """Constant-velocity filter over (cx, cy, h) in pixels.
 
-    Units are pixels and seconds throughout — never pixels-per-frame, which is
+    Units are pixels and seconds throughout: never pixels-per-frame, which is
     what the previous lead computation used and which silently changes meaning
     whenever the frame rate does.
     """
@@ -97,6 +108,9 @@ class TargetKF:
         self.initialised = False
         self.coast_s = 0.0
         self.updates = 0
+        # Time (any monotonic seconds) the state refers to, when driven by
+        # predict_to(). None until the first timestamped call.
+        self.t: float | None = None
 
     # ------------------------------------------------------------------ core
     def reset(self) -> None:
@@ -105,6 +119,7 @@ class TargetKF:
         self.initialised = False
         self.coast_s = 0.0
         self.updates = 0
+        self.t = None
 
     def _F(self, dt: float) -> np.ndarray:
         F = np.eye(self.NDIM)
@@ -139,20 +154,61 @@ class TargetKF:
         self.x = F @ self.x
         self.P = F @ self.P @ F.T + self._Q(dt)
         self.coast_s += dt
+        if self.t is not None:
+            self.t += dt
 
-    def update(self, cx: float, cy: float, h: float) -> None:
+    def predict_to(self, t: float) -> float:
+        """Advance the state to absolute time `t` by the real elapsed time.
+
+        Returns the dt applied. Time going backwards (a late frame) applies
+        nothing. Before the first measurement it only records the clock.
+        """
+        if self.t is None or not self.initialised:
+            self.t = float(t)
+            return 0.0
+        dt = float(t) - self.t
+        if dt <= 0.0:
+            return 0.0
+        self.predict(dt)
+        self.t = float(t)
+        return dt
+
+    def _R(self, pos_std: float | None, h_std: float | None) -> np.ndarray:
+        ps = self.pos_std if pos_std is None else float(pos_std)
+        hs = self.h_std if h_std is None else float(h_std)
+        return np.diag([ps ** 2, ps ** 2, hs ** 2])
+
+    def kalman_gain(self, dt: float, pos_std: float | None = None,
+                    h_std: float | None = None) -> np.ndarray:
+        """The gain the next update would use after predict(dt), without
+        changing the filter. For loop analysis: once P has converged the
+        filter is the linear system x+ = (I-KH)F x + K z."""
+        F = self._F(dt)
+        P = F @ self.P @ F.T + self._Q(dt)
+        H = np.zeros((3, self.NDIM))
+        H[0, 0] = H[1, 1] = H[2, 2] = 1.0
+        S = H @ P @ H.T + self._R(pos_std, h_std)
+        return P @ H.T @ np.linalg.inv(S)
+
+    def update(self, cx: float, cy: float, h: float,
+               pos_std: float | None = None,
+               h_std: float | None = None) -> None:
+        """Fuse one measurement. `pos_std`/`h_std` override the configured
+        measurement noise for this update only (range noise grows with
+        range, so the controller passes it per frame)."""
         z = np.array([float(cx), float(cy), float(h)])
         if not np.all(np.isfinite(z)):
             return
 
         if not self.initialised:
-            # Seed position from the measurement and velocity from nothing —
+            # Seed position from the measurement and velocity from nothing:
             # with a large velocity covariance, so the first few updates move
             # it freely rather than fighting a fabricated zero.
             self.x[:3] = z
             self.x[3:] = 0.0
-            self.P = np.diag([self.pos_std ** 2, self.pos_std ** 2,
-                              self.h_std ** 2,
+            ps = self.pos_std if pos_std is None else float(pos_std)
+            hs = self.h_std if h_std is None else float(h_std)
+            self.P = np.diag([ps ** 2, ps ** 2, hs ** 2,
                               (self.accel_std * 0.5) ** 2,
                               (self.accel_std * 0.5) ** 2,
                               (self.h_accel_std * 0.5) ** 2])
@@ -163,7 +219,7 @@ class TargetKF:
 
         H = np.zeros((3, self.NDIM))
         H[0, 0] = H[1, 1] = H[2, 2] = 1.0
-        R = np.diag([self.pos_std ** 2, self.pos_std ** 2, self.h_std ** 2])
+        R = self._R(pos_std, h_std)
 
         y = z - H @ self.x
         S = H @ self.P @ H.T + R
@@ -179,6 +235,56 @@ class TargetKF:
         self.coast_s = 0.0
         self.updates += 1
 
+    def update_partial(self, channels, values, stds) -> None:
+        """Fuse a measurement of some of the three channels only.
+
+        `channels` indexes (0, 1, 2) = (cx, cy, h); `values` and `stds` are
+        the matching measurements and 1-sigma noises. Used to fuse the
+        bearing and elevation from the camera and the range from another
+        sensor (the front time-of-flight) each with its own noise. Needs an
+        initialised filter (seed it with update() first); a non-finite value
+        skips the whole update."""
+        if not self.initialised:
+            return
+        idx = [int(c) for c in channels]
+        z = np.array([float(v) for v in values])
+        sd = np.array([float(v) for v in stds])
+        if not (np.all(np.isfinite(z)) and np.all(np.isfinite(sd))) \
+                or not idx:
+            return
+        H = np.zeros((len(idx), self.NDIM))
+        for row, c in enumerate(idx):
+            H[row, c] = 1.0
+        R = np.diag(np.maximum(sd, 1e-6) ** 2)
+        y = z - H @ self.x
+        S = H @ self.P @ H.T + R
+        K = self.P @ H.T @ np.linalg.inv(S)
+        self.x = self.x + K @ y
+        I_KH = np.eye(self.NDIM) - K @ H
+        self.P = I_KH @ self.P @ I_KH.T + K @ R @ K.T
+        self.coast_s = 0.0
+        self.updates += 1
+
+    def innovation_sigmas(self, values, stds, channels=(0, 1, 2)) -> list:
+        """|z - Hx| / sqrt(S) per channel: how many sigma each measurement
+        sits from the prediction (inf before the filter is seeded)."""
+        if not self.initialised:
+            return [float("inf")] * len(channels)
+        out = []
+        for c, v, s in zip(channels, values, stds):
+            var = float(self.P[c, c]) + float(s) ** 2
+            out.append(abs(float(v) - float(self.x[c]))
+                       / max(var, 1e-12) ** 0.5)
+        return out
+
+    def inflate(self, channel: int, var: float) -> None:
+        """Add `var` to one channel's position variance, so a known step in
+        that channel (a change of range sensor) is taken up as position, not
+        as velocity."""
+        if self.initialised and var > 0.0 and np.isfinite(var):
+            c = int(channel)
+            self.P[c, c] += float(var)
+
     # ------------------------------------------------------------- accessors
     @property
     def valid(self) -> bool:
@@ -192,6 +298,11 @@ class TargetKF:
     @property
     def box_h(self) -> float:
         return float(self.x[2])
+
+    @property
+    def h_rate(self) -> float:
+        """Rate of the third channel (box height px/s, or range m/s)."""
+        return float(self.x[5])
 
     @property
     def velocity(self) -> tuple[float, float]:

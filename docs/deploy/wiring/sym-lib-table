@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "pursuit1_wiring")(type "KiCad")(uri "${KIPRJMOD}/pursuit1_wiring.kicad_sym")(options "")(descr "PURSUIT-1 wiring sheet: modules, carrier pads, plugs and sockets"))
+)

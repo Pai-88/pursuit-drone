@@ -1,0 +1,162 @@
+PURSUIT-1 electrical 3: XIAO supply through the series Schottky (design calculation, nothing built)
+* ------------------------------------------------------------------------------------------------
+* AIO 5 V pad -> 2 x 100 mm of 28 AWG -> Schottky -> XIAO 5V pin (VBUS)
+* inside the XIAO: VBUS -> D2 LMBR4010BST5G -> VIN -> U3 SGM6029CYG/TR (buck) -> 3.3 V
+*
+* Asked: voltage at the 5V pin for 100 to 350 mA (Wi-Fi bursts as 350 mA pulses on a 100 mA base),
+* pad 4.75 to 5.20 V; the regulator part and its minimum input for 3.3 V out; the margin.
+*
+* Run:  ngspice -b q3_xiao_supply.cir   (from sim/electrical; run_all.sh turns out/*.dat into CSV)
+*
+* Sources
+*   XIAO ESP32S3 schematic v1.4, Seeed (sheet 4): D2 LMBR4010BST5G from VBUS to VIN, C10 1 uF on VBUS,
+*     C3 2.2 uF + C4 4.7 uF on VIN, U3 SGM6029CYG/TR, L4 470 nH, R13 249 k (selects 3.3 V)
+*     https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf
+*   SGM6029 Rev. A.1, SG Micro: VIN 1.95 to 5.5 V, 100 % duty cycle operation, high-side switch
+*     185 mOhm typ, 310 mOhm max, output accuracy -2 to +2 %
+*     https://www.sg-micro.com/rect/assets/3323f5dc-718f-4b81-b820-398ddb702989/SGM6029.pdf
+*   LMBR4010BST5G Rev. C, LRC: VF max 0.39 V at 0.1 A, 0.50 V at 0.5 A, 0.55 V at 0.7 A, 0.60 V at 1 A
+*     https://static.chipdip.ru/lib/572/DOC042572745.pdf
+*   1N5817/D Rev. 11, onsemi: vF max 0.32 V at 0.1 A, 0.45 V at 1 A (1N5817); 0.34 V, 0.60 V (1N5819)
+*     https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf
+*   B5817W to B5819W Rev. 3-5, MCC: VF max 0.60 V at 1 A (B5819W); Fig. 2 typical curve
+*     https://www.mccsemi.com/pdf/Products/B5817W-B5819W(SOD-123).pdf
+*   28 AWG copper 212.9 mOhm/m at 20 C: https://en.wikipedia.org/wiki/American_wire_gauge
+*   ESP32-S3 Series Datasheet v2.2: peak 340 mA in 802.11b transmit at 21 dBm, VDD3P3 3.0 V minimum
+*     https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+*
+* Minimum regulator input for 3.3 V out (100 % duty): 3.3 V + I x (0.310 + 0.050) Ohm, the 0.050 Ohm
+* being an assumed resistance for L4 (not on the schematic).
+* The load is a current sink at VIN equal to the 3.3 V load, the asked 100 to 350 mA. A buck draws less
+* than its load current while VIN is above 3.3 V, so the sink is the upper bound.
+* RsA, RsB, RsC stand for the AIO regulator's output resistance, which is not published: 0 for the
+* pad sweep (the pad voltage is the swept quantity), 0.3 Ohm in one transient as a sensitivity case.
+* The three branches are alternatives for the external diode; they share only the pad source.
+* ------------------------------------------------------------------------------------------------
+
+Vpad  pad  0   4.75
+* load current, 1 V on ictl = 1 A: V(idc) for the DC sweeps, plus the burst pulse when V(sel) = 1
+Vdc   idc  0   0.35
+Vsel  sel  0   0
+Vpul  ipul 0   PULSE(0 0.25 1m 10u 10u 2m 20m)
+Bctl  ictl 0   V = V(idc) + V(sel) * V(ipul)
+
+* branch A: 1N5817 (the diode on the parts list), library model. The same library gives the 1N5819
+*           identical Is, Rs and N, so branch A is also the library answer for a 1N5819 / B5819W.
+RsA   pad  p1A  1u
+RwA   p1A  aA   42.6m
+DxA   aA   pinA D1N5817_LIB
+C10A  pinA 0    1u
+D2A   pinA vinA DLMBR4010_MAX
+CinA  vinA 0    6.9u
+GA    vinA 0    ictl 0 1
+
+* branch B: 1N5817 at its datasheet maximum forward voltage
+RsB   pad  p1B  1u
+RwB   p1B  aB   42.6m
+DxB   aB   pinB D1N5817_MAX
+C10B  pinB 0    1u
+D2B   pinB vinB DLMBR4010_MAX
+CinB  vinB 0    6.9u
+GB    vinB 0    ictl 0 1
+
+* branch C: B5819W (the diode named in the build documents) at its datasheet maximum
+RsC   pad  p1C  1u
+RwC   p1C  aC   42.6m
+DxC   aC   pinC DB5819W_MAX
+C10C  pinC 0    1u
+D2C   pinC vinC DLMBR4010_MAX
+CinC  vinC 0    6.9u
+GC    vinC 0    ictl 0 1
+
+* D1N5817_LIB   named library: LTspice standard.dio (Analog Devices), entry 1N5817, mfg onsemi.
+.model D1N5817_LIB   D(Is=31.7u Rs=.051 N=1.373 Cjo=190p M=.3 Eg=.69 Xti=2)
+* D1N5817_MAX   datasheet fit: the library model with Is lowered so that vF meets the onsemi maxima
+*               (0.321 V at 0.1 A against 0.32 V; 0.449 V at 1 A against 0.45 V).
+.model D1N5817_MAX   D(Is=13.6u Rs=.051 N=1.373 Cjo=190p M=.3 Eg=.69 Xti=2)
+* DB5819W_MAX   datasheet fit: MCC Fig. 2 typical curve at 25 C (0.34 V at 0.1 A, 0.39 V at 0.3 A,
+*               0.50 V at 1 A gives Is 0.39 uA, N 1.025, Rs 0.10 Ohm), then Is lowered so that
+*               vF = 0.60 V at 1 A, the datasheet maximum.
+.model DB5819W_MAX   D(Is=6.4n Rs=.10 N=1.025 Cjo=110p M=.35 Eg=.69 Xti=2 Tnom=25)
+* DLMBR4010_MAX datasheet fit to the four LRC maximum points at 25 C (0.388, 0.498, 0.539, 0.598 V).
+.model DLMBR4010_MAX D(Is=0.195u Rs=.161 N=1.10 Eg=.69 Xti=2 Tnom=25)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+
+* ---- pin and regulator-input voltage against load, junction 0 / 25 / 50 C (three blocks per file) ----
+alter Vpad = 4.75
+dc Vdc 0.10 0.35 0.005 temp 0 50 25
+wrdata out/q3_load_pad475.dat v(pinA) v(vinA) v(pinB) v(vinB) v(pinC) v(vinC)
+alter Vpad = 5.00
+dc Vdc 0.10 0.35 0.005 temp 0 50 25
+wrdata out/q3_load_pad500.dat v(pinA) v(vinA) v(pinB) v(vinB) v(pinC) v(vinC)
+alter Vpad = 5.20
+dc Vdc 0.10 0.35 0.005 temp 0 50 25
+wrdata out/q3_load_pad520.dat v(pinA) v(vinA) v(pinB) v(vinB) v(pinC) v(vinC)
+
+* ---- corner table ----
+echo "vpad_v,tj_c,i_a,vin_min_v,pin_a_v,vin_a_v,pin_b_v,vin_b_v,pin_c_v,vin_c_v" > out/q3_corners.csv
+foreach p 4.75 5.00 5.20
+  alter Vpad = $p
+  foreach t 0 25 50
+    set temp = $t
+    foreach i 0.10 0.35
+      alter Vdc = $i
+      op
+      let vmin = 3.3 + $i * 0.360
+      echo "$p,$t,$i,$&vmin,$&v(pinA),$&v(vinA),$&v(pinB),$&v(vinB),$&v(pinC),$&v(vinC)" >> out/q3_corners.csv
+    end
+  end
+end
+
+* ---- pad voltage at which the regulator input reaches its minimum, 350 mA, 0 C ----
+set temp = 0
+alter Vdc = 0.35
+dc Vpad 3.90 5.20 0.002
+wrdata out/q3_padsweep.dat v(pinA) v(vinA) v(pinB) v(vinB) v(pinC) v(vinC)
+let vlim = 3.3 + 0.35 * 0.360
+meas dc pad0a when v(vinA)=$&vlim
+meas dc pad0b when v(vinB)=$&vlim
+meas dc pad0c when v(vinC)=$&vlim
+echo "result: pad voltage where the regulator input falls to $&vlim V at 350 mA, 0 C: A $&pad0a V, B $&pad0b V, C $&pad0c V"
+
+* ---- burst transient: 100 mA base, 350 mA for 2 ms, pad 4.75 V, 0 C ----
+alter Vpad = 4.75
+alter Vdc = 0.10
+alter Vsel = 1
+tran 5u 6m 0 5u
+wrdata out/q3_burst_r0.dat v(pinB) v(vinB) v(pinC) v(vinC) v(ictl)
+meas tran pinc_min min v(pinC) from=1m to=3m
+meas tran vinc_min min v(vinC) from=1m to=3m
+echo "result: burst, branch C, source resistance 0: lowest pin $&pinc_min V, lowest regulator input $&vinc_min V"
+alter RsA = 0.3
+alter RsB = 0.3
+alter RsC = 0.3
+tran 5u 6m 0 5u
+wrdata out/q3_burst_r03.dat v(pinB) v(vinB) v(pinC) v(vinC) v(ictl)
+meas tran pinc_min3 min v(pinC) from=1m to=3m
+meas tran vinc_min3 min v(vinC) from=1m to=3m
+echo "result: burst, branch C, source resistance 0.3 Ohm: lowest pin $&pinc_min3 V, lowest regulator input $&vinc_min3 V"
+alter RsA = 1u
+alter RsB = 1u
+alter RsC = 1u
+alter Vsel = 0
+
+* ---- headline numbers: pad 4.75 V, 350 mA, 0 C ----
+set temp = 0
+alter Vdc = 0.35
+op
+let vmin = 3.3 + 0.35 * 0.360
+let ma = v(vinA) - vmin
+let mb = v(vinB) - vmin
+let mc = v(vinC) - vmin
+echo "result: pad 4.75 V, 350 mA, 0 C, minimum regulator input $&vmin V"
+echo "result: A 1N5817 library:  pin $&v(pinA) V, regulator input $&v(vinA) V, margin $&ma V"
+echo "result: B 1N5817 maximum:  pin $&v(pinB) V, regulator input $&v(vinB) V, margin $&mb V"
+echo "result: C B5819W maximum:  pin $&v(pinC) V, regulator input $&v(vinC) V, margin $&mc V"
+.endc
+.end

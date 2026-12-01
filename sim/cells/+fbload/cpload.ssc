@@ -1,0 +1,29 @@
+component cpload
+% Constant-power load : 1.5
+% Draws power P at its terminals: i = P / max(v, vmin). The aircraft at hover,
+% motors and avionics together, seen at the Matrix battery pads. Output vo is
+% the terminal voltage, used only to end the run.
+  nodes
+    p = foundation.electrical.electrical; % +:left
+    n = foundation.electrical.electrical; % -:right
+  end
+  outputs
+    vo = {0, 'V'}; % V:right
+  end
+  parameters
+    P = {20, 'W'};    % Load power
+    vmin = {1, 'V'};  % Voltage floor
+  end
+  variables
+    i = {0, 'A'};     % Current
+    v = {0, 'V'};     % Voltage
+  end
+  branches
+    i : p.i -> n.i;
+  end
+  equations
+    v == p.v - n.v;
+    i == P / max(v, vmin);
+    vo == v;
+  end
+end

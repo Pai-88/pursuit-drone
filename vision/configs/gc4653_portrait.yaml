@@ -1,0 +1,28 @@
+# GC4653 on the MaixCAM Lite, mounted portrait (51 deg across, 81 deg up and
+# down), in the printed adapter in the camera slot with 0 to 20 deg of tilt.
+#
+# NOMINAL, NOT CALIBRATED. Every number below is a placeholder until
+# tools/calibrate_camera.py measures this lens and the tilt (VIS-04):
+#   fx = fy = 1499 px (calc): 1280 px / tan(81 deg / 2), from the 81 x 51 deg
+#            field of the 3.05 mm F2.5 lens (spec, Sipeed's camera page) over
+#            the 2560 px sensor width; square pixels assumed.
+#   cx, cy   the frame centre (est).
+#   D        none yet (k1 k2 p1 p2 k3 = 0): the lens is a normal one, so the
+#            calibration fits OpenCV's radial-tangential model, not fisheye.
+#   tilt     10 deg (est): the middle of the adapter's 0 to 20 deg range.
+# With calibrated: false the follow law refuses to pitch toward the target or
+# change height (yaw-only tracking), exactly as on the laptop path.
+#
+# Resolution is the full upright frame. The 180 x 320 detection channel and
+# the face crops use the same lens scaled (CameraModel.for_frame).
+name: gc4653_portrait_nominal
+model: pinhole
+width: 1440
+height: 2560
+fx: 1499.0
+fy: 1499.0
+cx: 720.0
+cy: 1280.0
+D: [0.0, 0.0, 0.0, 0.0, 0.0]
+tilt_deg: 10.0
+calibrated: false

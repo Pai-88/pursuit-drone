@@ -1,0 +1,34 @@
+PURSUIT-1 rev D power path: boost as constant-power load, find required R
+* ---------------------------------------------------------------------------
+* Calibrated against sag_calibrate.cir: real R_total is 0.30-0.40 ohm, NOT the
+* 0.06 that worst_case.cir assumes.
+*
+* Rev D adds:
+*   - AON7407 P-FET in the main path,  +0.018 ohm  (COSTS resistance)
+*   - XT30 instead of JST-PH,          -0.02..0.03 ohm (SAVES resistance)
+*   - LN2220 boost feeding the XIAO, modelled as a CONSTANT-POWER load:
+*       2.5 W out / 0.85 eff = 2.94 W in, so I_in = 2.94/Vbat.
+*     A constant-power load draws MORE current as the rail falls, which is a
+*     positive-feedback term on a resistive source. That is the thing worth
+*     simulating, not the switching waveform.
+* ---------------------------------------------------------------------------
+Voc   oc 0 3.70
+Rpath oc vbat 0.35
+Vduty duty 0 0
+Bmot  vbat 0 I=4*V(duty)*V(vbat)/1.45
+* boost input, clamped away from the V->0 singularity
+Bboost vbat 0 I=2.94/max(V(vbat),0.8)
+
+.control
+set noaskquit
+echo ""
+echo "=== rev D, MID-DISCHARGE pack (3.70 V rest) at hover duty 0.69 ===
+echo "Rtot     Vbat@69%   verdict (XIAO buck needs >3.5 raw; boost holds to 2.0)"
+foreach rv 0.40 0.35 0.30 0.25 0.20 0.15 0.12 0.10 0.08 0.06
+  alter Rpath = $rv
+  dc Vduty 0.05 0.95 0.005
+  meas dc v69 find v(vbat) when v(duty)=0.69
+  echo "$rv      $&v69"
+end
+.endc
+.end

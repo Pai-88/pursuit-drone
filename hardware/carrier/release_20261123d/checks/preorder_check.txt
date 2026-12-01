@@ -1,0 +1,12 @@
+lcsc         mpn                     lib        live stock  status
+------------------------------------------------------------------------------
+C2161568     APXF6R3ARA221MF61G      Extended          546  OK
+C7420328     B5817W                  Extended       421003  OK
+C22466347    DSL34                   Extended       116007  OK
+C39833125    JFC2410-2200TS          Extended         1495  OK
+C51940130    XY-SM04B-SRSS-TB        Extended        17994  OK
+C21190       0603WAF1001T5E          Basic        39690735  OK
+C22975       0603WAF2001T5E          Basic         9131044  OK
+C55218898    PM2.54-1x7PLT-H8.5-R    Extended          666  OK
+------------------------------------------------------------------------------
+8 checked | 0 BLOCKED | 0 warnings

@@ -1,0 +1,127 @@
+{
+ "coupon_C_cut_solids": [
+  2702.26
+ ],
+ "coupon_A_cut_solids": [
+  416.98
+ ],
+ "coupon_C_solids": 1,
+ "coupon_C_valid": true,
+ "coupon_A_solids": 1,
+ "coupon_A_valid": true,
+ "tip_gap_calc_mm": 0.85,
+ "C_material_inside_RI_z5p5_to_12p6_mm3": 0.0,
+ "C_tip_gap_at_blade_plane_min_max_mm": [
+  0.85,
+  0.85,
+  0
+ ],
+ "duct_only_g": 2.74,
+ "shield_foot_slot_open_ends_mm3": 0.0,
+ "prop_plane_above_pan_mm": 149.4,
+ "prop_plane_above_pan_D": 2.94,
+ "prop_plane_above_coin_cup_mm": 126.4,
+ "prop_plane_above_cup_D": 2.49,
+ "fin_inner_edge_r_mm_at_prop_plane": 52.0,
+ "fin_inner_edge_over_R": 2.05,
+ "yoke_inner_r_over_R": 1.69,
+ "matrix_corner_r_mm": 37.58,
+ "deck_inner_r_mm": 37.21,
+ "overlap_mm3": {
+  "stand_yoke": 0.0,
+  "yoke_C": 0.0,
+  "yoke_A": 0.0,
+  "board_C": 0.0,
+  "board_A": 0.0,
+  "board_yoke": 0.0,
+  "bell_C": 3.534,
+  "prop_C": 0.0,
+  "prop_A": 0.0,
+  "prop_stand_yoke": 0.0
+ },
+ "board_to_duct_lip_mm": 9.58,
+ "board_to_A_mm": 9.58,
+ "prop_to_anything_but_coupon_mm": 11.81,
+ "stand_r1_frame": {
+  "mass_solid_g": 127.19,
+  "bbox": [
+   121.08,
+   121.08,
+   151.0
+  ],
+  "zmin": 0.0,
+  "solids": 1,
+  "valid": true,
+  "facets": 5746,
+  "mesh_closed": true,
+  "nonmanifold": false
+ },
+ "stand_r1_yoke": {
+  "mass_solid_g": 32.55,
+  "bbox": [
+   126.13,
+   155.52,
+   8.0
+  ],
+  "zmin": 151.0,
+  "solids": 1,
+  "valid": true,
+  "facets": 6536,
+  "mesh_closed": true,
+  "nonmanifold": false
+ },
+ "coupon_C_r5duct": {
+  "mass_solid_g": 6.34,
+  "bbox": [
+   90.47,
+   90.47,
+   15.1
+  ],
+  "zmin": -0.0,
+  "solids": 1,
+  "valid": true,
+  "facets": 69682,
+  "mesh_closed": true,
+  "nonmanifold": false
+ },
+ "coupon_A_open": {
+  "mass_solid_g": 3.65,
+  "bbox": [
+   90.47,
+   90.47,
+   5.2
+  ],
+  "zmin": -0.0,
+  "solids": 1,
+  "valid": true,
+  "facets": 57544,
+  "mesh_closed": true,
+  "nonmanifold": false
+ },
+ "shield_foot": {
+  "mass_solid_g": 32.97,
+  "bbox": [
+   110.0,
+   24.0,
+   26.0
+  ],
+  "zmin": 0.0,
+  "solids": 1,
+  "valid": true,
+  "facets": 44,
+  "mesh_closed": true,
+  "nonmanifold": false
+ },
+ "weighed": {
+  "total_g": 219.1,
+  "cg_mm": [
+   1.2,
+   -4.7,
+   78.6
+  ],
+  "with_60g_thrust_g": 279.1,
+  "tip_angle_deg": 21.6,
+  "side_force_to_tip_at_rotor_gf": 45.7,
+  "reverse_lift_margin_60g": 3.65
+ }
+}

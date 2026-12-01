@@ -1,0 +1,10 @@
+* PURSUIT-1 q3_pad: the KiCad netlist of sheet 3, unchanged, plus LTspice analysis cards
+.include ../kicad/netlists/q3_xiao_supply.cir
+.options threads=4 numdgt=7 plotwinsize=0
+.save V(vinA) V(vinB) V(vinC)
+.temp 0
+.dc V1 3.90 5.20 0.002
+.meas dc pad_a when V(vinA)=3.426
+.meas dc pad_b when V(vinB)=3.426
+.meas dc pad_c when V(vinC)=3.426
+.end

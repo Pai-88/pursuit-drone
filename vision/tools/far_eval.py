@@ -72,10 +72,25 @@ def main() -> int:
     ap.add_argument("--out", default="scores.json")
     ap.add_argument("--label-from-dir", action="store_true",
                     help="use the parent directory name as an identity label")
+    ap.add_argument("--gallery", nargs="+", metavar="NPZ",
+                    help="score against each of these enrolled galleries "
+                         "(default: every targets/*.npz); results per person "
+                         "with the bound counted over impostor PEOPLE "
+                         "(review item 50, IDML-04; needs --label-from-dir)")
+    ap.add_argument("--groups", metavar="CSV",
+                    help="person,group table (e.g. FairFace) for per-group "
+                         "bounds")
     args = ap.parse_args()
 
     cfg = Config()
-    vectors = np.load(TARGET)["vectors"].astype(np.float32)
+    galleries = {}
+    for path in (args.gallery or sorted(glob.glob(os.path.join(
+            os.path.dirname(TARGET), "*.npz")))):
+        g = np.load(path)["vectors"].astype(np.float32)
+        galleries[os.path.basename(path)[:-4]] = g / np.linalg.norm(
+            g, axis=1, keepdims=True)
+    vectors = galleries.get(os.path.basename(TARGET)[:-4],
+                            next(iter(galleries.values())))
     # The enrolled vectors are stored normalised, but never assume it.
     vectors = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 
@@ -87,6 +102,7 @@ def main() -> int:
     print(f"enrolled vectors: {vectors.shape}   min_face_px={cfg.face.min_face_px}")
 
     scores, labels, kept, no_face, too_small = [], [], 0, 0, 0
+    embs = []
     t0 = time.time()
     for i, p in enumerate(paths):
         img = cv2.imread(p)
@@ -102,6 +118,7 @@ def main() -> int:
             too_small += 1
             continue
         emb = fa.embed(img, f)
+        embs.append(emb.astype(np.float32))      # in memory only
         scores.append(similarity(vectors, emb))
         labels.append(os.path.basename(os.path.dirname(p))
                       if args.label_from_dir else "")
@@ -159,6 +176,23 @@ def main() -> int:
         tag = "measured" if fa_n else "upper bound"
         print(f"   thresh {t:.2f}   FAR {far:.2e} ({tag})   "
               f"P = {1-(1-far)**N:7.2%}")
+
+    if args.label_from_dir and embs:
+        from pursuit.fareval import report
+        groups = None
+        if args.groups:
+            import csv
+            with open(args.groups, newline="") as gh:
+                groups = {r["person"]: r["group"] for r in csv.DictReader(gh)}
+        rep = report(galleries, np.stack(embs), labels, cfg.face.match_thres,
+                     groups)
+        print(f"\nper enrolled person at {cfg.face.match_thres:.2f}, counted "
+              f"over {rep['impostor_people']:,} impostor people:")
+        for name, r in rep["persons"].items():
+            print(f"  {name:12} {r['false_accept_people']} people accepted, "
+                  f"95% bound {r['bound_people']:.2e}")
+        with open(os.path.splitext(args.out)[0] + "_people.json", "w") as fh:
+            json.dump(rep, fh, indent=1)
 
     with open(args.out, "w") as fh:
         json.dump({"scores": [round(float(x), 4) for x in s],

@@ -1,4 +1,4 @@
-# Test images — provenance
+# Test images: provenance
 
 | File | Origin | Licence |
 |---|---|---|
@@ -6,14 +6,14 @@
 | `zidane.jpg` | Standard sample image from the [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) repository | AGPL-3.0 |
 
 Neither image was produced by this project. They are used as fixtures because
-they are the canonical detector regression images — a change in detector
+they are the canonical detector regression images: a change in detector
 behaviour shows up against them immediately and comparably to everyone else's
 results.
 
 `zidane.jpg` earns its place for a second reason worth recording: its subject
 stands with both arms extended, giving a bounding box of 993 x 511 px. That is
 the counterexample which forced distance estimation in
-`vision/pursuit/control.py` to key on box **height** and never width — a person
+`vision/pursuit/control.py` to key on box **height** and never width: a person
 does not get taller when they gesture, but they do get much wider. The test
 `test_distance_uses_height_not_width` pins that behaviour to this image.
 

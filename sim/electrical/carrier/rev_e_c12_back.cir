@@ -1,0 +1,201 @@
+PURSUIT-1 carrier release e: fitted MaixCAM feed, MaixCAM on its own USB (design calculation)
+* Q12 weaker by 20 mV (est), the case that holds Q10 on longest. Run from sim/electrical/carrier: ngspice -b rev_e_c12_back.cir
+.param vpad=3.30 vref=4.90 vusb=5.25 fc5=10k dsel=1 t33=0 aq3=0.46 vos=3.9m
+.include ../net/models.inc
+.include net/rev_e_models.inc
+.include net/rev_e_rail_fit.inc
+.include net/rev_e_feed_fit.inc
+Vpad   pad   0     {vpad}
+Vi33   i33n  0     0.305
+Vpm    pmn   0     1.6
+Bus    0     mx    I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx))
+Bbk    bk    0     V = (V(fa) - V(vi5))/3.82m
+Rbk    bk    0     1e6
+.options numdgt=7 itl1=1000 itl6=200 gminsteps=50
+.temp 0
+.control
+set noaskquit
+alterparam vos = 0.003900
+alterparam vpad = 0
+alterparam vref = 4.90
+alterparam vusb = 5.25
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 1 (aircraft off, USB 5.25 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = 0.003900
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 5.25
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 2 (aircraft on at 4.90 V, USB 5.25 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = 0.003900
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 5.00
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 3 (aircraft on at 4.90 V, USB 5.00 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = 0.003900
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 5.15
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 4 (aircraft on at 5.10 V, USB 5.15 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = 0.003900
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 5.00
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 5 (aircraft on at 5.10 V, PC VBUS 5.00 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = 0.003900
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 4.75
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 6 (aircraft on at 5.10 V, PC VBUS 4.75 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = 0.003900
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 4.75
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 7 (aircraft on at 4.90 V, PC VBUS 4.75 V, Q11 tap 3.9 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 0
+alterparam vref = 4.90
+alterparam vusb = 5.25
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 1 (aircraft off, USB 5.25 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 5.25
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 2 (aircraft on at 4.90 V, USB 5.25 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 5.00
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 3 (aircraft on at 4.90 V, USB 5.00 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 5.15
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 4 (aircraft on at 5.10 V, USB 5.15 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 5.00
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 5 (aircraft on at 5.10 V, PC VBUS 5.00 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 3.30
+alterparam vref = 5.10
+alterparam vusb = 4.75
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 6 (aircraft on at 5.10 V, PC VBUS 4.75 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+alterparam vos = -0.000200
+alterparam vpad = 3.30
+alterparam vref = 4.90
+alterparam vusb = 4.75
+reset
+tran 1u 4m 0 1u
+meas tran bkmax max v(bk) from=0.5m to=4m
+meas tran bkend avg v(bk) from=3.5m to=4m
+meas tran v5end avg v(v5) from=3.5m to=4m
+meas tran mxend avg v(mx) from=3.5m to=4m
+let vebv = v(b1) - v(fe)
+meas tran vebr max vebv from=0.5m to=4m
+echo "result: back 7 (aircraft on at 4.90 V, PC VBUS 4.75 V, Q11 tap -0.2 mV): into the rail highest $&bkmax A, settled $&bkend A; 5V_IN settled $&v5end V; MaixCAM $&mxend V; Q11 reverse VEB $&vebr V"
+.endc
+.end

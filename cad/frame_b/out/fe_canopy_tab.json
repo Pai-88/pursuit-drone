@@ -1,0 +1,24 @@
+{
+ "date": "2026-11-19",
+ "geometry": "canopy +x,+y tab in place (out/canopy.step), region x 8 to 12, y 14 to 24, z 10.5 to 25.5; tab 5.2 wide, window 3.2 x 1.4 at z 12.8 to 14.2, ligaments 1.0",
+ "model": "CalculiX static, C3D10 (gmsh, 0.1 to 0.25 mm), PLA E 3000 MPa nu 0.35 (assumed), region cut faces fixed, tab bottom bar inner face (z 12.2 to 12.8, window width) pushed 0.45 mm outward = nub engagement + 0.05",
+ "deflection_mm": 0.45,
+ "P99.9_max_principal_MPa": 19.9,
+ "P99_MPa": 12.1,
+ "peak_node_MPa": 37.5,
+ "peak_at": [
+  10.2,
+  17.4,
+  12.8
+ ],
+ "P99.9_szz_across_layers_MPa": 19.1,
+ "snap_force_N_per_tab": 0.66,
+ "nodes": 50542,
+ "note": "peak node is the sharp window corner (mesh singularity); P99.9 is the figure to compare with about 25 MPa across layers (assumed printed PLA)",
+ "previous_v33c": {
+  "P99.9_max_principal_MPa": 27.6,
+  "snap_force_N_per_tab": 0.52,
+  "tab_w": 4.0,
+  "ligament_mm": 0.4
+ }
+}

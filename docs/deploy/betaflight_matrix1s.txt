@@ -1,0 +1,359 @@
+# PURSUIT-1 / BetaFPV Matrix 1S 4IN1, no video transmitter (target BETAFPVG473),
+# Betaflight 2026.6.2 EXACTLY (released 2026-09-16; every line below was checked against its source).
+# Older Betaflight holds the last MSP stick values forever when the companion stops (DEPLOY_CORE.md section 5); newer
+# versions change the `serial` command (master already splits it into per-feature settings): re-check before
+# moving off 2026.6.2. The 5IN1 II (target BETAFPVG473_V2) is the fallback if the 4IN1 has gone: its extra lines are
+# at the end, commented out (DECISIONS_2026-11-22.md section 1).
+#
+# Target facts used here (Betaflight unified target BETAFPVG473, betaflight/config configs/BEFH/BETAFPVG473/config.h,
+# read 22 Nov 2026): MCU STM32G474; gyro ICM-42688-P or BMI270 (both drivers in the target); the on-board ELRS
+# receiver on UART3 (CRSF); SmartAudio on UART2 by default; UART1 (PA9, PA10) and UART4 (PC10, PC11) with no
+# function; blackbox to the 16 MB SPI flash.
+#
+# How to use (full order in docs/BUILD.md section 1):
+#   1. USB only: `status` (note the gyro fitted), `version` (must say BETAFPVG473 and 2026.6.2), and save the output
+#      of `diff all` to a file.
+#   2. Check that 2026.6.2 has a driver for that gyro on this target; if not, use BetaFPV's matching custom build and
+#      re-check the MSP override 300 ms fallback on it.
+#   3. Flash with "Full chip erase", before binding.
+#   4. Setup tab, the bare board level and still: "Calibrate Accelerometer". Until this is done Betaflight reports the
+#      accelerometer as 0 on every axis, the companion refuses to learn its scale and never uses the IMU (it prints
+#      "calibrate it in the Configurator" over USB). Calibrate AGAIN on the complete aircraft standing on its feet on
+#      a level surface at the end of BUILD.md section 4, and after any frame, damper or board swap (review FC-06: each
+#      degree of error is about 0.23 m/s of drift in a pilot hover); trim with acc_trim_roll and acc_trim_pitch at
+#      gate 3.
+#   5. Configurator > CLI, type `serial` and read it (see the ports section below) BEFORE pasting anything.
+#   6. Edit the `serial` line below to the chosen UART, paste this whole file, press Enter.
+#      Every line must echo without "###ERROR###". Then type:  save
+#   7. After the save: check the READ BACK list at the end and the Modes tab by eye. Plug in a cell at 4.20 V or more
+#      and check that the Power and Battery tab shows 1S and no warning.
+#
+# Values marked MUST MATCH are copied in firmware/src/companion/companion.h (CompanionConfig); change both or neither.
+# The host tests test_betaflight_cli_makes_the_stick_map_linear and test_betaflight_cli_forces_one_cell_and_the_
+# 4_30_v_full_cell read this file (the last `set` line of each name, so profile 0 written last) and fail if the stick
+# map, the angle limit or the cell settings stop matching the companion.
+
+# ---- ports: the companion (MSP, 115200) on a UART that is FREE and has BOTH TX and RX pads.
+# First type `serial` and read every line: "serial UARTn <mask> ...". Pick a UART whose function mask is 0 and whose
+# pads exist on the board (UART1 or UART4 in the target; check BetaFPV's 4IN1 wiring diagram for the pads). NEVER
+# UART3, mask 64 (Serial RX): the on-board ELRS receiver sits there, and overwriting it loses the radio. UART2 carries
+# the SmartAudio function (mask 2048) in the target defaults; with no video transmitter it is free once that line is
+# replaced, if its pads are reachable.
+# 2026.6.2 syntax: serial <UART name> <function mask> <msp baud> <gps baud> <telemetry baud> <blackbox baud>; mask 1 = MSP.
+serial UART1 1 115200 57600 0 115200
+# (for UART4 instead:  serial UART4 1 115200 57600 0 115200)
+
+# ---- MSP budget: Betaflight handles ONE MSP command per port per serial-task run. Default 100 Hz; the companion sends
+# two commands per 20 ms tick (SET_RAW_RC + one MSP_MULTIPLE_MSP poll, or on its tick MSP_SET_ARMING_DISABLED),
+# 100 per second. 500 gives margin (range 100 to 2000).
+set serial_update_rate_hz = 500
+
+# ---- MSP override: channels 1 to 4 (AETR) from the companion while the MSP OVERRIDE switch is on
+set msp_override_channels_mask = 15
+set msp_override_failsafe = OFF
+# The companion also holds Betaflight's arming disabled over MSP (MSP_SET_ARMING_DISABLED) until its pre-arm interlock
+# passes: ToF streams, flow, MSP replies, the override bit, profile 0, a disarmed cell of 3.60 V or more and a measured
+# hover seed. Meanwhile the Setup tab lists MSP among the arming disable flags and ARM does nothing; the companion's
+# USB `v` line names the reason. After a landing on the floor it disarms Betaflight the same way; it never arms.
+
+# ---- the radio (no CLI lines; the receiver and the LiteRadio 3, DECISIONS_2026-11-22.md section 1)
+# ARM (AUX1) and MSP OVERRIDE (AUX2) each on a TWO-POSITION LATCHING switch, never a momentary button (review UX-09:
+# ARM on a button disarms the moment a finger lifts, and with failsafe DROP the aircraft falls). Which LiteRadio 3
+# switch feeds which channel is not confirmed from a published manual for this radio: map them in its configuration,
+# then read the Receiver tab while flipping each one. Gate 0: arm, take every finger off the radio for 10 s, and
+# confirm it is still armed; flip MSP OVERRIDE and watch AUX2 follow.
+# ExpressLRS (review B12 and item 34): both ends on the same major version and the same regulatory domain
+# (EU_CE_2400, or 10 mW EIRP on ISM2G4); packet rate D500 first (F1000 if not offered), and also try 250 Hz LoRa on
+# the bench; the radio on BEFORE the aircraft, and power-cycle any aircraft left on over 60 s without it (the
+# receiver opens its own Wi-Fi and stops listening). Uplink link quality is CRSF channel 15, shown as AUX11 on the
+# Receiver tab (2012 us = 100 %); the companion reads it through MSP_RC. rssi_channel stays 0: setting it stops
+# Betaflight's CRSF link-statistics updates (review B15).
+set rssi_channel = 0
+
+# ---- AIRMODE off: it is on by default in 2026.6.2. With it on, an aircraft armed and sitting on the floor at zero
+# throttle runs full PID authority against the floor contact (and the companion's IDLE, take-off idle and GROUNDED
+# all sit armed at zero throttle). This aircraft never needs zero-throttle authority in the air: the altitude hold
+# never commands below 0.15 while flying.
+feature -AIRMODE
+
+# ---- battery: two GNB 1050 mAh 1S packs in parallel on the carrier (one-pack flight is prohibited), 1S forced
+# (review PWR-02, FC-05: with the cell count detected and vbat_max_cell_voltage 420, a cell reading 4.21 to 6.00 V is
+# "no battery" and one at exactly 4.20 V is taken for 2S, so the warnings sit at 6.60 V and 6.30 V for that flight.
+# 430 is Betaflight's own default; the count is forced, so a full cell is always 1S.)
+set force_battery_cell_count = 1
+set vbat_max_cell_voltage = 430
+set vbat_warning_cell_voltage = 330
+set vbat_min_cell_voltage = 315
+# (warnings only: Betaflight never lands on these. The companion caps throttle below 3.30 V, lands below 3.15 V,
+#  refuses ARM below 3.60 V read disarmed, and lands on a stale or implausible reading. With no video transmitter
+#  there is no OSD: the pilot's battery cues are the companion's status light and Betaflight's beeper, if fitted.)
+
+# ---- motors: RCinpower GTS V3 1003 (9N12P = 12 poles), bidirectional DShot for the RPM filter
+set motor_pwm_protocol = DSHOT300
+set dshot_bidir = ON
+set motor_poles = 12
+# Idle (review FC-11): the 2026.6.2 name is motor_idle (dshot_idle_value errors on paste). 5.5 % or more, with the
+# dynamic idle floor below in every profile; move the floor to a quiet gap in the gate-3 idle spectrum.
+set motor_idle = 550
+# No pid_process_denom line (review FC-08): Betaflight sets it for the gyro fitted; forcing 2 on a BMI270 board halves
+# the loop. Read the gyro and PID loop rates from `status` and record them.
+# Motors tab (review FC-01): the slider bypasses motor_output_limit. For the limit-current step in MOTOR_TEST.md burst
+# to slider 1000 + 10 x limit (1700 for 70 %, DShot 1447, the ceiling the limit gives in flight), search down in 50 us
+# steps and write what passes (6 A or less per motor, 24 A total) into motor_output_limit below; keep the 8 A stop.
+
+# ---- board alignment and motor order, Quatrefoil r3: no align_board line. The carrier and Matrix sit 2.0 mm toward +y
+# (the aircraft's left) of the motor centre: a shift, not a turn, so the alignment and the mixer do not change. To confirm
+# on the real board: the Matrix arrow points at the nose (the Setup tab model follows a hand tilt), and the Motors tab
+# spins motor 1 rear right, 2 front right, 3 rear left, 4 front left.
+
+# ---- accelerometer filter (review EC-01): written explicitly, the height filter is tuned against it
+set acc_lpf_hz = 25
+
+# ---- radio loss: indoor micro, drop after half a second of no ELRS link
+set failsafe_delay = 5
+# DROP (review FC-03): the channels hold 300 ms, then the throttle goes to idle; disarm at 0.5 s. From the 1.0 m
+# ceiling that is a free fall at about 4.4 m/s at the floor (3.1 m/s from 0.5 m), which can crack the frame
+# (docs/record/notes/fe.md); it stops the props near a person.
+set failsafe_procedure = DROP
+# The owner's alternative, only after gate 3 has measured the hover throttle and with a gate 5b (radio off at 0.5 m
+# over the mat, 5 of 5): an AUTO-LAND a little under hover. Read every name and unit back on 2026.6.2 before use.
+#   set failsafe_procedure = AUTO-LAND
+#   set failsafe_delay = 2
+#   set failsafe_throttle = <hover from gate 3, minus about 40>
+#   set failsafe_landing_time = 3
+#   set failsafe_throttle_low_delay = 5
+
+# ---- blackbox to the 16 MB flash (review FC-09): 1/8 for every flight (half rate fills it in part of one flight and
+# loses the end); 1/2 only for gate 3 and filter work, set by hand and put back.
+set blackbox_device = SPIFLASH
+set blackbox_sample_rate = 1/8
+
+# ---- modes: ARM on AUX1 high, ANGLE always on, MSP OVERRIDE on AUX2 high
+# aux <slot> <permanent mode id> <channel: 0 = AUX1> <low> <high> <logic> <linked>   (ids: ARM 0, ANGLE 1,
+# MSP OVERRIDE 50, checked in 2026.6.2 msp_box.c; aux takes the permanent id)
+aux 0 0 0 1700 2100 0 0
+aux 1 1 0 900 2100 0 0
+aux 2 50 1 1700 2100 0 0
+# The companion finds MSP OVERRIDE's bit through MSP_BOXIDS at start, and never applies throttle unless Betaflight
+# reports ARMED and MSP OVERRIDE both active (USB log: "MSP OVERRIDE is mode bit N"). It takes off only on the pass
+# where Betaflight goes from disarmed to armed with MSP OVERRIDE already on: the ARM switch is the only take-off.
+
+# ---- the limits, in EVERY profile (review FC-04): angle_limit, motor_output_limit, vbat_sag_compensation and
+# dyn_idle_min_rpm are PID-profile values and the stick map is a rate-profile value. A disarmed stick command can
+# switch profile, and another profile restores 60 deg and 100 %. So each profile carries the same lines, the file ends
+# on profile 0 and rate profile 0, and the companion refuses throttle (and lands, in flight) unless MSP_STATUS_EX
+# reports PID, rate and battery profile 0.
+#   angle_limit (MUST MATCH angle_limit_deg = 25): per axis (review FC-12), so a full diagonal stick tilts about 35 deg;
+#     the companion's 12 deg follow clamp is per axis too (about 17 deg combined).
+#   motor_output_limit 70: PROVISIONAL until the limit-current step in MOTOR_TEST.md. One current limit: 6 A per motor,
+#     24 A total (hardware/carrier/bringup.md section 10). Four motors at full throttle draw about 43 A (est); at 70 %
+#     about 6 A per motor and 24 A total (est, vendor figures interpolated).
+#   vbat_sag_compensation 100 (review FC-02): in 2026.6.2 it only lowers the output ceiling above 3.30 V and equals
+#     OFF below it, so the hover mark, the take-off seed and any AUTO-LAND throttle hold above 3.30 V instead of at
+#     one voltage only.
+#   dyn_idle_min_rpm 66 (review FC-11): acts only after the first take-off.
+#   angle_feedforward_smoothing_ms 40 (review FC-07 / item 74): only if the owner chooses that over modelling
+#     Betaflight's self-level response; commented until then. angle_p_gain stays 50: 100 drops the first-hover tune to
+#     9,930 of 12,960 corners with 2.4 dB of attitude gain margin (calc, docs/record/notes/pid_tuning.md section 7).
+#
+# ---- first-hover PID tune, in every profile. Prediction only: not flown, not bench tested. From
+# sim/pid_tuning/out/proposed_pid_cli.txt. For use only if the motor lag has not been measured: predicted to meet 45 deg
+# and 6 dB (classical) from 15 to 55 ms, 43.3 deg at 60 ms (calc). Measure the lag first (pid_tuning.md section 8) and,
+# if you can, replace the matching lines in every profile with its row:
+#   Measured lag        p/i/d/d_max roll        p/i/d/d_max pitch
+#   10 to 20 ms          23  30  19  19          28  30  19  19
+#   20 to 30 ms          33  30  30  30          36  30  31  31
+#   30 to 40 ms          39  30  41  41          38  30  50  50
+#   40 to 60 ms          41  30  60  60          46  30  62  62
+# A measured lag on a band edge uses the lower band. Outside 10 to 60 ms: stop, the study does not cover it.
+# Each row keeps p_yaw 45, i_yaw 30, tpa_rate 65, tpa_breakpoint 1800 and angle_p_gain 50.
+profile 3
+set angle_limit = 25
+set motor_output_limit = 70
+set vbat_sag_compensation = 100
+set dyn_idle_min_rpm = 66
+set simplified_pids_mode = OFF
+set p_roll = 27
+set i_roll = 30
+set d_roll = 42
+set d_max_roll = 42
+set p_pitch = 28
+set i_pitch = 30
+set d_pitch = 43
+set d_max_pitch = 43
+set p_yaw = 45
+set i_yaw = 30
+set tpa_mode = D
+set tpa_rate = 65
+set tpa_breakpoint = 1800
+set angle_p_gain = 50
+# set angle_feedforward_smoothing_ms = 40
+profile 2
+set angle_limit = 25
+set motor_output_limit = 70
+set vbat_sag_compensation = 100
+set dyn_idle_min_rpm = 66
+set simplified_pids_mode = OFF
+set p_roll = 27
+set i_roll = 30
+set d_roll = 42
+set d_max_roll = 42
+set p_pitch = 28
+set i_pitch = 30
+set d_pitch = 43
+set d_max_pitch = 43
+set p_yaw = 45
+set i_yaw = 30
+set tpa_mode = D
+set tpa_rate = 65
+set tpa_breakpoint = 1800
+set angle_p_gain = 50
+# set angle_feedforward_smoothing_ms = 40
+profile 1
+set angle_limit = 25
+set motor_output_limit = 70
+set vbat_sag_compensation = 100
+set dyn_idle_min_rpm = 66
+set simplified_pids_mode = OFF
+set p_roll = 27
+set i_roll = 30
+set d_roll = 42
+set d_max_roll = 42
+set p_pitch = 28
+set i_pitch = 30
+set d_pitch = 43
+set d_max_pitch = 43
+set p_yaw = 45
+set i_yaw = 30
+set tpa_mode = D
+set tpa_rate = 65
+set tpa_breakpoint = 1800
+set angle_p_gain = 50
+# set angle_feedforward_smoothing_ms = 40
+profile 0
+set angle_limit = 25
+set motor_output_limit = 70
+set vbat_sag_compensation = 100
+set dyn_idle_min_rpm = 66
+set simplified_pids_mode = OFF
+set p_roll = 27
+set i_roll = 30
+set d_roll = 42
+set d_max_roll = 42
+set p_pitch = 28
+set i_pitch = 30
+set d_pitch = 43
+set d_max_pitch = 43
+set p_yaw = 45
+set i_yaw = 30
+set tpa_mode = D
+set tpa_rate = 65
+set tpa_breakpoint = 1800
+set angle_p_gain = 50
+# set angle_feedforward_smoothing_ms = 40
+
+# ---- angle mode stick map, in EVERY rate profile (MUST MATCH angle_limit_deg = 25, yaw_rate_full_dps = 200, linear
+# throttle). Angle mode takes its target from the acro rate curve: angle = angle_limit x setpoint / max rate (pid.c
+# pidLevel). With the defaults (rc_rate 7, srate 67) the centre gain is 0.10: the companion's 12 deg came out as
+# 6.4 deg and 2 deg as 0.35 deg. rc_rate = srate with expo 0 makes the curve a straight line, so stick fraction x
+# 25 deg is exact. (min_check stays at its default 1050: the companion maps throttle as 1050 + 950 x t and sends 1000
+# for zero.)
+rateprofile 3
+set rates_type = ACTUAL
+set roll_rc_rate = 50
+set roll_srate = 50
+set roll_expo = 0
+set pitch_rc_rate = 50
+set pitch_srate = 50
+set pitch_expo = 0
+set yaw_rc_rate = 20
+set yaw_srate = 20
+set yaw_expo = 0
+set thr_mid = 50
+set thr_expo = 0
+rateprofile 2
+set rates_type = ACTUAL
+set roll_rc_rate = 50
+set roll_srate = 50
+set roll_expo = 0
+set pitch_rc_rate = 50
+set pitch_srate = 50
+set pitch_expo = 0
+set yaw_rc_rate = 20
+set yaw_srate = 20
+set yaw_expo = 0
+set thr_mid = 50
+set thr_expo = 0
+rateprofile 1
+set rates_type = ACTUAL
+set roll_rc_rate = 50
+set roll_srate = 50
+set roll_expo = 0
+set pitch_rc_rate = 50
+set pitch_srate = 50
+set pitch_expo = 0
+set yaw_rc_rate = 20
+set yaw_srate = 20
+set yaw_expo = 0
+set thr_mid = 50
+set thr_expo = 0
+rateprofile 0
+set rates_type = ACTUAL
+set roll_rc_rate = 50
+set roll_srate = 50
+set roll_expo = 0
+set pitch_rc_rate = 50
+set pitch_srate = 50
+set pitch_expo = 0
+set yaw_rc_rate = 20
+set yaw_srate = 20
+set yaw_expo = 0
+set thr_mid = 50
+set thr_expo = 0
+
+# READ BACK after save (each must print the value shown):
+#   version                             -> BETAFPVG473, 2026.6.2
+#   serial                              -> the chosen UART reads  serial UART1 1 115200 57600 0 115200  (or UART4);
+#                                          UART3's line (mask 64, the receiver) is unchanged
+#   status                              -> record the gyro and the gyro and PID loop rates
+#   profile / rateprofile               -> 0 / 0
+#   diff all                            -> profiles 0 to 3 and rate profiles 0 to 3 all show the lines above
+#   get serial_update_rate_hz           -> 500
+#   get msp_override_channels_mask      -> 15   (Betaflight clears the AUX bit if a mismatch exists)
+#   get angle_limit                     -> 25
+#   get roll_rc_rate / get roll_srate   -> 50 / 50   (and the same for pitch)
+#   get force_battery_cell_count        -> 1
+#   get vbat_max_cell_voltage           -> 430
+#   get vbat_sag_compensation           -> 100
+#   get motor_idle / get dyn_idle_min_rpm -> 550 / 66
+#   get simplified_pids_mode            -> OFF
+#   get p_roll / i_roll / d_roll / d_max_roll     -> 27 / 30 / 42 / 42   (or the measured-lag row)
+#   get p_pitch / i_pitch / d_pitch / d_max_pitch -> 28 / 30 / 43 / 43   (or the measured-lag row)
+#   get p_yaw / i_yaw                   -> 45 / 30
+#   get tpa_mode / tpa_rate / tpa_breakpoint -> D / 65 / 1800
+#   get angle_p_gain                    -> 50
+#   get acc_lpf_hz                      -> 25
+#   get blackbox_sample_rate            -> 1/8
+#   get rssi_channel                    -> 0
+#   feature                             -> AIRMODE listed as disabled
+
+# ======================= FALLBACK: Matrix 1S 5IN1 II (target BETAFPVG473_V2), commented out =======================
+# Only if the 4IN1 has gone (DECISIONS_2026-11-22.md section 1). Everything above applies; in addition:
+#   - `version` must print BETAFPVG473_V2. UART1 and UART4 are listed free on the 5IN1 II (check the board photos).
+#   - Step 3 becomes: flash with "Full chip erase", then load BetaFPV's vtxtable for the 5IN1 II at once (from their
+#     support page), before binding.
+#   - The video transmitter stays in PIT MODE (DECISIONS: it overheats in hover, docs/record/notes/heat.md). It still
+#     needs a channel and power set (review RP-01, RF-05): after the full chip erase Betaflight 2026.6.2 resets
+#     vtx_band, vtx_channel, vtx_power and vtx_freq to 0 and pushes no channel, so the transmitter keeps BetaFPV's
+#     factory channel (given as R1 5658 MHz, outside the UK licence-exempt 5725 to 5875 MHz band). After loading the
+#     vtxtable:
+#       set vtx_freq = 5860
+#       set vtx_power = 1
+#       set vtx_low_power_disarm = OFF
+#     then turn pit mode on in the Video Transmitter tab. Gate 0: the tab shows the device ready, 5860 MHz, level 1
+#     and pit mode; if not, check that the VTX UART (UART2) is set to TBS SmartAudio and the vtxtable loaded, else
+#     flash BetaFPV's own build and repeat gate 2. Do not add NONCOMPLIANT_SMARTAUDIO on 2026.6.2 (the symbol does not
+#     exist there).
+#   - The 25 mW entry is conducted power: about 41 mW EIRP with the 2.15 dBi whip (review RF-04, item 33); it is a
+#     flight setting only if LNK-02 closes on a measurement. Pit mode for this build.
+#   - READ BACK adds:  get vtx  -> 5860 MHz (pass 5740 to 5860), power 1; the Video Transmitter tab shows pit mode.

@@ -3,7 +3,7 @@
  * The I2C is not testable on a laptop; the maths is, and the maths is where
  * this goes wrong. Each trim coefficient has its OWN power-of-two scaling, and
  * using one coefficient's exponent for its neighbour produces a pressure that
- * looks entirely plausible and is wrong by a constant factor — which becomes a
+ * looks entirely plausible and is wrong by a constant factor, which becomes a
  * constant factor in altitude, which becomes an aircraft that thinks it is
  * somewhere it is not.
  */
@@ -52,7 +52,7 @@ void test_altitude_increases_as_pressure_falls(void)
 void test_altitude_matches_the_standard_atmosphere(void)
 {
     /* Textbook checkpoints. 500 m is about 95461 Pa, 1000 m about 89876 Pa
-     * in the ISA. Loose tolerance — the formula is an approximation — but
+     * in the ISA. Loose tolerance (the formula is an approximation), but
      * tight enough to catch an exponent typo, which is the realistic error. */
     TEST_ASSERT_FLOAT_WITHIN(15.0f, 500.0f, bmp390_altitude_m(95461.0f));
     TEST_ASSERT_FLOAT_WITHIN(25.0f, 1000.0f, bmp390_altitude_m(89876.0f));
@@ -61,7 +61,7 @@ void test_altitude_matches_the_standard_atmosphere(void)
 void test_thirty_feet_is_about_nine_metres_of_pressure_change(void)
 {
     /* The whole point of fitting this part. Near sea level roughly 12 Pa per
-     * metre, so 30 ft should be a bit over 100 Pa — well inside the BMP390's
+     * metre, so 30 ft should be a bit over 100 Pa: well inside the BMP390's
      * resolution, which is why it can hold that altitude at all. */
     const float ground = bmp390_altitude_m(101325.0f);
     const float up = bmp390_altitude_m(101325.0f - 108.0f);
@@ -101,8 +101,8 @@ void test_pressure_compensation_stays_finite_across_the_range(void)
 
 void test_pressure_responds_to_the_raw_word(void)
 {
-    /* A compensation that ignores its input — easy to write by dropping a
-     * term — would produce a constant, and a constant pressure reads as an
+    /* A compensation that ignores its input, easy to write by dropping a
+     * term, would produce a constant, and a constant pressure reads as an
      * aircraft that never changes height. */
     const Bmp390Calib c = nominal_calib();
     const float t = bmp390_compensate_temperature(Bmp390Raw{0, 8000000}, c);

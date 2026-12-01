@@ -24,7 +24,7 @@ constexpr uint32_t LAND_TIMEOUT_MS = 3000;
  *
  * Two seconds, not ten. The descent runs at hover*0.80, and under that cap
  * this airframe reaches the ground from any height it can legally hold long
- * before ten seconds are up — a ten-second timer would just be ten seconds of
+ * before ten seconds are up: a ten-second timer would just be ten seconds of
  * props spinning on the floor.
  *
  * Deliberately elapsed time in state and not a landed detector: the obvious
@@ -32,8 +32,14 @@ constexpr uint32_t LAND_TIMEOUT_MS = 3000;
  * board, because the ToF is NOT FITTED and alt_hold.cpp freezes climb_ms_
  * whenever have_height is false. It would go quiet at exactly the moment it
  * had to fire. A dumb timer cannot be fooled by a missing sensor.
+ *
+ * 2026-11-17, found by the software-in-the-loop sim: 2 s cut the motors in mid-air. A controlled
+ * descent at the altitude hold's 0.6 m/s slew needs 1.7 s from 1 m and 4.2 s
+ * from the 2.5 m rangefinder ceiling; the SIL touched down at 1.8 m/s after
+ * the cut. The timer is now the BACKSTOP at 5 s. When a fresh height exists,
+ * LandingDetector (control_law.h) disarms on touchdown first.
  */
-constexpr uint32_t LANDING_TIMEOUT_MS = 2000;
+constexpr uint32_t LANDING_TIMEOUT_MS = 5000;
 
 float clampf(float v, float lo, float hi)
 {
@@ -90,15 +96,15 @@ void FlightState::disarm()
 
 void FlightState::emergency_land()
 {
-    /* BOOT is not a flying state to be landed from — it is the gate that says
+    /* BOOT is not a flying state to be landed from: it is the gate that says
      * the sensors have NOT passed, and a fault must never move the aircraft
      * forward through the state machine.
      *
      * Observed on hardware 2026-08-11: a bare XIAO has no battery divider, so
      * VBAT reads 0.00V, the limiter latches critical, and this was called at
      * 50Hz. The aircraft reported IDLE over telemetry while the boot banner
-     * insisted it was held in BOOT. Arming was still correctly refused —
-     * that gate is `sensors_ok_`, which is independent of the state — but
+     * insisted it was held in BOOT. Arming was still correctly refused
+     * (that gate is `sensors_ok_`, which is independent of the state), but
      * every downstream reader (telemetry, the HUD's AIRCRAFT panel) was being
      * told the sensors had passed when they had not. */
     if (state_ == PURSUIT_STATE_BOOT) return;
@@ -106,11 +112,11 @@ void FlightState::emergency_land()
     /* LANDING is in this list because this call is REPEATED, not one-shot.
      * Found by inspection 2026-08-19: main.cpp calls emergency_land() on
      * every battery tick (50Hz) while critical() is true, and critical()
-     * LATCHES — battery.cpp never clears it, and Battery::reset() is only
+     * LATCHES: battery.cpp never clears it, and Battery::reset() is only
      * called from setup(). With LANDING missing from this list the second
      * call fell through to the else and drove LANDING -> IDLE, which clears
      * motors_enabled() and cuts the motors. So a flat pack gave exactly ONE
-     * 20 ms tick of controlled descent and then dropped the aircraft — this
+     * 20 ms tick of controlled descent and then dropped the aircraft: this
      * function turning into the fall it exists to prevent. The same one-tick
      * cut applied to the repeated IMU-loss call.
      *
@@ -202,7 +208,7 @@ bool FlightState::on_packet(const uint8_t *buf, uint32_t len, uint32_t now_ms)
          * seconds each cycle, on the one pack that can least afford it.
          *
          * critical() is driven by the SLOW (2s) filtered voltage and latches,
-         * so a momentary sag under a throttle burst cannot trip this — only a
+         * so a momentary sag under a throttle burst cannot trip this, only a
          * pack that genuinely sits low. It clears on Battery::reset(), which
          * runs in setup(); swapping the pack power-cycles the board anyway.
          *
@@ -242,7 +248,7 @@ void FlightState::tick(uint32_t now_ms)
 
     /* --- the way out of LANDING -----------------------------------------
      * Timed from the first tick that observes the state rather than from
-     * enter(), because enter() has no clock — at loop rate that costs one
+     * enter(), because enter() has no clock: at loop rate that costs one
      * pass. The clock is started here and NOT in the branch below on purpose:
      * two of the three routes into LANDING (a battery-critical or IMU-loss
      * emergency_land() before the laptop has ever been heard from) leave
@@ -259,7 +265,7 @@ void FlightState::tick(uint32_t now_ms)
         } else if ((uint32_t)(now_ms - landing_since_ms_)
                        >= LANDING_TIMEOUT_MS) {
             /* Descent is over: cut. disarm() rather than enter(IDLE) so the
-             * sequence number is dropped too — the next flight must not
+             * sequence number is dropped too: the next flight must not
              * inherit this one's window. */
             disarm();
             return;

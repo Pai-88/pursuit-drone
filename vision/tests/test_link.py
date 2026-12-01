@@ -1,4 +1,4 @@
-"""Link integration — the real sockets, against the drone simulator.
+"""Link integration: the real sockets, against the drone simulator.
 
 These run over loopback rather than with mocks, because the things that break a
 UDP control link are exactly the things a mock papers over: ports already in
@@ -55,32 +55,56 @@ def pump_once(drone, link, cmd, settle=0.05):
         time.sleep(0.002)
 
 
+def arm_cycle(drone, link, seq=1):
+    """The operator's un-arm then arm. The companion (and the sim) refuse to
+    fly on ARM until they have seen a command without it."""
+    before = drone.accepted
+    link.send(Command(seq=seq, flags=FLAG_ALT_HOLD))
+    deadline = time.monotonic() + 2.0
+    while drone.accepted == before and time.monotonic() < deadline:
+        drone.poll()
+    assert drone.accepted == before + 1, "the un-arm never reached the sim"
+    return seq + 1
+
+
+def pump_unarmed(drone, pump, settle=0.05):
+    """arm_cycle through a CommandPump, which owns the wire sequence."""
+    before = drone.accepted
+    pump.submit(Command(flags=FLAG_ALT_HOLD))
+    deadline = time.monotonic() + 2.0
+    while drone.accepted == before and time.monotonic() < deadline:
+        drone.poll()
+    assert drone.accepted > before, "the un-arm never reached the sim"
+
+
 def test_command_reaches_the_drone(rig):
     drone, link = rig()
-    pump_once(drone, link, Command(seq=1, yaw_rate=30.0, alt_sp=1.5,
+    seq = arm_cycle(drone, link)
+    pump_once(drone, link, Command(seq=seq, yaw_rate=30.0, alt_sp=1.5,
                                    flags=FLAG_ARMED | FLAG_ALT_HOLD))
-    # One command, accepted once — even though the link transmits several
-    # copies of it. The duplicates are discarded by the sequence check, which
-    # is what makes redundancy free rather than a source of repeated setpoints.
-    assert drone.accepted == 1
-    assert drone.stale == LinkConfig().redundancy - 1
+    # Each command goes out once and is accepted once.
+    assert drone.accepted == 2
+    assert drone.stale == 0
     assert drone.state == STATE_FLYING
 
 
-def test_redundancy_survives_packet_loss(rig):
-    """The reason for sending copies: a burst of loss must not gap the link,
-    because a gap past the watchdog drops the aircraft into failsafe."""
-    drone, link = rig(lossy=0.5)
-    delivered = 0
-    for seq in range(1, 41):
-        before = drone.accepted
-        pump_once(drone, link, Command(seq=seq, flags=FLAG_ARMED | FLAG_ALT_HOLD),
+def test_arm_without_an_unarmed_command_first_is_refused(rig):
+    """Boot latch: ARM on the very first command never starts the motors."""
+    drone, link = rig()
+    pump_once(drone, link, Command(seq=1, yaw_rate=30.0, alt_sp=0.8,
+                                   flags=FLAG_ARMED | FLAG_ALT_HOLD))
+    assert drone.accepted == 1
+    assert drone.state != STATE_FLYING
+
+
+def test_link_sends_each_command_once(rig):
+    """No back-to-back copies: they fell inside the same loss burst."""
+    drone, link = rig()
+    for seq in range(1, 11):
+        pump_once(drone, link, Command(seq=seq, flags=FLAG_ALT_HOLD),
                   settle=0.01)
-        if drone.accepted > before:
-            delivered += 1
-    # At 50% loss per packet, 3 copies give ~87% per command versus 50% for a
-    # single send. Assert comfortably above the single-send rate.
-    assert delivered >= 28, f"only {delivered}/40 commands got through"
+    assert link.stats.sent == 10
+    assert drone.accepted == 10 and drone.stale == 0
 
 
 def test_telemetry_comes_back(rig):
@@ -145,7 +169,8 @@ def test_packet_loss_does_not_break_the_stream(rig):
 def test_watchdog_trips_when_commands_stop(rig):
     from pursuit.protocol import STATE_FAILSAFE
     drone, link = rig()
-    pump_once(drone, link, Command(seq=1, yaw_rate=90.0,
+    seq = arm_cycle(drone, link)
+    pump_once(drone, link, Command(seq=seq, yaw_rate=90.0,
                                    flags=FLAG_ARMED | FLAG_ALT_HOLD))
     assert drone.state == STATE_FLYING
 
@@ -161,9 +186,11 @@ def test_pump_substitutes_failsafe_for_a_stale_command(rig):
     Re-sending a stale hard-left yaw at 30Hz would look like a perfectly
     healthy link from the firmware's side, right up until it hit something.
     """
+    from pursuit.protocol import STATE_FAILSAFE
     drone, link = rig()
     pump = CommandPump(link, hz=60.0, stale_ms=40.0).start()
     try:
+        pump_unarmed(drone, pump)
         pump.submit(Command(seq=1, yaw_rate=95.0,
                             flags=FLAG_ARMED | FLAG_ALT_HOLD, alt_sp=1.4))
         deadline = time.monotonic() + 0.6
@@ -176,14 +203,16 @@ def test_pump_substitutes_failsafe_for_a_stale_command(rig):
     assert pump.substituted > 0, "pump kept resending a stale command"
     assert drone.accepted > 1
     # The vehicle must have been told to stop steering, and must not have
-    # been left holding the original 95 deg/s.
-    assert drone.state != STATE_FLYING
+    # been left holding the original 95 deg/s: ARM + FAILSAFE is HOLD.
+    assert drone.state == STATE_FAILSAFE
+    assert drone.cmd_yaw_rate == 0.0
 
 
 def test_pump_forwards_fresh_commands_unchanged(rig):
     drone, link = rig()
     pump = CommandPump(link, hz=60.0, stale_ms=200.0).start()
     try:
+        pump_unarmed(drone, pump)
         for seq in range(1, 16):
             pump.submit(Command(seq=seq, yaw_rate=25.0, alt_sp=1.2,
                                 flags=FLAG_ARMED | FLAG_ALT_HOLD))
@@ -215,7 +244,7 @@ def test_rtt_is_not_poisoned_by_a_gap_in_commands(rig):
 
     The firmware echoes the timestamp of the last command it ACCEPTED, and
     telemetry keeps flowing at 20Hz whether or not new commands arrive. So a
-    repeated echo does not mean a slow round trip — it means no new command
+    repeated echo does not mean a slow round trip: it means no new command
     has been accepted, and the age of that stamp is the length of the gap.
 
     Measured on hardware 2026-08-11: six seconds of commands followed by five
@@ -236,7 +265,7 @@ def test_rtt_is_not_poisoned_by_a_gap_in_commands(rig):
     settled = link.stats.rtt_ms
     assert 0.0 < settled < 250.0, f"loopback rtt implausible: {settled}"
 
-    # Now go quiet, but keep the drone talking — which is exactly what real
+    # Now go quiet, but keep the drone talking, which is exactly what real
     # hardware does, telemetry at 20Hz regardless. Every packet from here on
     # echoes the SAME stamp, growing stale by the length of the silence.
     deadline = time.monotonic() + 1.2
@@ -247,4 +276,4 @@ def test_rtt_is_not_poisoned_by_a_gap_in_commands(rig):
     assert link.stats.received > 0
     assert link.stats.rtt_ms == pytest.approx(settled, abs=1.0), (
         f"a {1.2:.1f}s command gap moved the rtt estimate from {settled:.1f}ms "
-        f"to {link.stats.rtt_ms:.1f}ms — stale echoes are being averaged in")
+        f"to {link.stats.rtt_ms:.1f}ms: stale echoes are being averaged in")

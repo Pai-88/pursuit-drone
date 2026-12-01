@@ -70,8 +70,8 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
     for i in (1, 2, 3, 4):
         j = JOG_P[i]
         T(f"M{i}_SW", F, "motor_w",
-          [pad(f"Q{i}", 3), AP(i, 25.6, j), AP(i, 31.4, j),
-           pad(f"D{i}", 2), AP(i, 34.5, 0.0), pad(f"MT{i}", 2)])
+          [pad(f"Q{i}", 3), AP(i, 25.6, j), AP(i, 30.4, j),
+           pad(f"D{i}", 2), AP(i, 33.0, 1.27), pad(f"MT{i}", 2)])
 
     # ---------------- battery telemetry -----------------------------------
     T("VBAT_SENSE", B, "sig_w", [pad("U1", 3), (-6.6, -9.27), (13.8, -9.27)])
@@ -90,16 +90,58 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
 
         # enters arm 2 outboard of the Q2 ground-via cluster (radial <=22.65)
     T("LED1_A", F, "sig_w", [pad("R13", 2), (18.6, -11.6), (20.2, -13.6),
-                             AP(2, 26, 5.0), AP(2, 35.8, 5.0),
-                             pad("LED1", 2)])
+                             AP(2, 26, 5.0), pad("LED1", 2)])
     T("LED2_A", F, "sig_w", [pad("R14", 2), pad("LED2", 2)])
+
+    # ---------------- REV D power bay (rear tab) --------------------------
+    # VBAT_RAW: the XT30's + pad (belly THT, pierces) north into Q5's drain
+    # column, entering at the bottom pad (5). 2mm: the full pack current.
+    T("VBAT_RAW", F, "motor_w", [pad("J1", 2), (5.5, 31.5), (5.5, 27.0), pad("Q5", 5)])
+    T("VBAT_RAW", F, "pwr_w", [pad("Q5", 5), pad("Q5", 8)])
+    T("PFET_GATE", F, "sig_w", [pad("Q5", 4), (1.55, 27.2), pad("R15", 1)])
+    # REV E boost (TPS61023, synchronous): EN tied to VIN beside it; VIN and
+    # GND straight south into C14; SW straight east into L1; VOUT north into
+    # C15; FB west to the divider. Every power loop is a few millimetres.
+    _u = {n: pad("U3", n) for n in range(1, 7)}
+    # Narrow where the 0.5mm-pitch pins are, widening once clear of the row.
+    T("VBAT", F, "fine_w", [_u[2], _u[3]])
+    T("VBAT", F, "pwr_w", [_u[3], (_u[3][0], 26.6), pad("C14", 1)])
+    T("GND", F, "sig_w", [_u[4], (_u[4][0], 26.1)])
+    T("GND", F, "pwr_w", [(_u[4][0], 26.1), pad("C14", 2)])
+    T("BOOST_SW", F, "sig_w", [_u[5], (-3.4, _u[5][1])])
+    T("BOOST_SW", F, "mid_w", [(-3.4, _u[5][1]), pad("L1", 1)])
+    T("+5V", F, "sig_w", [_u[6], (_u[6][0], 23.3)])
+    T("+5V", F, "pwr_w", [(_u[6][0], 23.3), pad("C15", 1)])
+    _r16b, _r17a = pad("R16", 2), pad("R17", 1)
+    T("BOOST_FB", F, "sig_w", [_u[1], (_r16b[0], _u[1][1])])
+    T("BOOST_FB", F, "sig_w", [_r16b, _r17a])
+    # +5V to the divider top, north of the FB pads
+    _c15 = pad("C15", 1)
+    _r16a = pad("R16", 1)
+    T("+5V", F, "sig_w", [_c15, (_c15[0] - 0.55, 22.05), (_r16a[0], 22.05), _r16a])
+    # ...and on to the module's 5V pin (U1.8, front-right): down a via just
+    # north of C15, east along the belly at y 21.4, then rev D's proven lane.
+    # The IMU_INT column (B, x 6.35, y -5.5..8.5) spans the whole waist, so the
+    # westward return crosses it on F. Belly lane at x 7.8: 0.35 clear of TP2's
+    # 2.0mm PTH pad (6.3,14.8) and of the IMU_INT jog at 6.57. Jog to x 9.1
+    # between the bridge via (8.3,4.0) and LED_CTRL (B, x 9.65), up to F at
+    # (8.8,1.0). F: west along y 1.0, down x 4.6 into pin 8. 0.3mm: ~1A
+    # against a 0.5A load.
+    _v5 = (_c15[0], 20.6)
+    T("+5V", F, "sig_w", [_c15, _v5])
+    V("+5V", *_v5)
+    T("+5V", B, "sig_w", [_v5, (0.2, 20.6), (1.0, 20.5), (7.8, 20.5), (7.8, 6.2),
+                          (9.1, 6.2), (9.1, 2.0), (8.8, 2.0), (8.8, 1.0)])
+    V("+5V", 8.8, 1.0)
+    _u8 = pad("U1", 8)
+    T("+5V", F, "sig_w", [(8.8, 1.0), (4.6, 1.0), (4.6, _u8[1]), _u8])
 
     # ---------------- I2C bus ----------------------------------------------
     # SDA: B column through the J4 gap, up the J2.3/4 pin gap, via, top fan
     T("SDA", B, "sig_w", [pad("U1", 5), (-0.3, -5.0), (-0.3, 5.05),
                           (-1.05, 5.9), (-1.05, 7.75)])
     V("SDA", -1.05, 7.75)
-    T("SDA", F, "sig_w", [(-1.05, 7.75), (0.0, 7.5), pad("J2", 4)])
+    T("SDA", F, "sig_w", [(-1.05, 7.75), (0.0, 7.5), pad("J2", 3)])
     T("SDA", F, "sig_w", [(-1.05, 7.75), (-0.68, 8.7), pad("U2", 14)])
     T("SDA", F, "sig_w", [(-1.05, 7.75), (-2.0, 8.35), (-8.5, 8.35),
                           (-11.3, 8.55), pad("R9", 1)])
@@ -110,7 +152,7 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
                           (3.9, -6.73), (4.03, 4.2), (4.03, 7.5),
                           (3.55, 8.3), (2.9, 8.6)])
     V("SCL", 2.9, 8.6)
-    T("SCL", F, "sig_w", [(2.9, 8.6), (2.76, 7.6), pad("J2", 5)])
+    T("SCL", F, "sig_w", [(2.9, 8.6), (2.76, 7.6), pad("J2", 4)])
     T("SCL", F, "sig_w", [(2.9, 8.6), (0.9, 8.5), (0.0, 8.75),
                           pad("U2", 13)])
     T("SCL", B, "sig_w", [(2.9, 8.6), (-3.0, 9.1), (-8.0, 9.3),
@@ -129,7 +171,7 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
     # B trunk west between U1 pin gaps, around antenna keepout, to J2.2
     T("+3V3", B, "sig_w",
       [pad("U1", 10), (6.4, -11.81), (-6.2, -11.81), (-9.6, -11.81),
-       (-10.2, -10.8), (-10.2, 5.4), (-4.86, 5.4), pad("J2", 2)])
+       (-10.2, -10.8), (-10.2, 5.4), (-4.86, 5.4), pad("J2", 1)])
     T("+3V3", B, "sig_w", [(-10.2, 5.4), (-12.6, 7.4), (-13.2, 10.9)])
     V("+3V3", -13.2, 10.9)
     T("+3V3", F, "sig_w", [(-13.2, 10.9), pad("R9", 2)])
@@ -139,7 +181,7 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
     T("+3V3", F, "sig_w", [pad("C2", 1), (-3.4, 12.2), (-0.55, 11.85),
                            pad("U2", 5)])
     # top corridor from J2.2 (THT) east to the capacitor chain
-    T("+3V3", F, "sig_w", [pad("J2", 2), (-4.5, 5.7), (3.5, 5.7),
+    T("+3V3", F, "sig_w", [pad("J2", 1), (-4.5, 5.7), (3.5, 5.7),
                            (4.45, 4.9), pad("C6", 1)])
     # ---- J2, the I2C expansion connector, out on the west plate ----------
     # Four short runs. SDA and SCL come straight off U1's left pin row 6-7mm
@@ -175,7 +217,6 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
         ("C3", 2, [(4.35, 10.1)], (3.6, 10.4)),
         ("C4", 2, [], (-5.75, 10.0)),
         ("C6", 2, [], (7.5, 4.6)),
-        ("J4", 2, [(2.9, 3.3)], (2.9, 2.4)),
         ("C7", 2, [], (8.6, 9.3)),
         ("C8", 2, [], (20.2, -11.0)),
         ("R12", 2, [], (19.6, -4.0)),
@@ -187,8 +228,13 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
         ("U2", 6, [(0.0, 12.5)], (0.3, 13.15)),
         ("U2", 7, [(0.4, 12.3)], (0.3, 13.15)),
         ("U2", 9, [(2.4, 10.45)], (3.6, 10.4)),     # shares C3's via
-        ("LED1", 1, [AP(2, 31.9, 1.9)], AP(2, 31.9, 1.9)),
+        ("LED1", 1, [], AP(2, 32.9, 3.3)),
         ("LED2", 1, [], (5.4, 18.6)),
+        # REV D power bay grounds, each to its own via on the tab
+        ("C14", 2, [], (-4.05, 28.9)),
+        ("R17", 2, [], (-9.3, 25.6)),
+        ("R15", 2, [], (3.5, 29.3)),
+        ("C15", 2, [], (-2.3, 21.95)),
 
         # rev C arm bypass caps, now top-side: their GROUND pad is stranded in
         # the F.Cu VBAT pour and needs its own via down. Perp 4.6 -- outboard
@@ -204,7 +250,7 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
         # to perp 4.2 to clear LED1_A brought it within 0.15mm of the cap's
         # own VBAT pad at r=28.22 -- the other pad, the one it must NOT touch.
         # r=30.2 sits it beside pad 2 (r=29.78), which is its own net.
-        *[(f"C{i + 9}", 2, [], AP(i, 30.2, 4.2) if i == 2 else AP(i, 29.0, 4.6))
+        *[(f"C{i + 9}", 2, [], AP(i, 29.2, 4.2) if i == 2 else AP(i, 28.0, 4.6))
           for i in (1, 2, 3, 4)],
     ]
     # ---- FET source: the motor return, same 2.75A as the drain ----------
@@ -243,7 +289,7 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
         sx, sy = SIGN[i]
         ux, uy = sx * C45, sy * C45
         px, py = -uy, ux                     # arm perpendicular unit
-        vxy = AP(i, 29.0, 1.9)           # beside D's VBAT pad, clear of it
+        vxy = AP(i, 28.0, 1.9)           # beside D's VBAT pad, clear of it
         # rev C: C10-C13 moved from the BELLY to the TOP face, so the B.Cu
         # track that used to carry each cap's VBAT pad up to this via is gone
         # -- the pad now sits directly ON the F.Cu VBAT pour. The via stays,
@@ -257,8 +303,8 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
         # reappeared here when arm 2's pour pinched into an island. Three
         # barrels means a cracked one is not a dead motor.
         for _dr in (-1.5, 1.4):
-            V("VBAT", *AP(i, 29.0 + _dr, 1.9))
-            T("VBAT", B, "sig_w", [vxy, AP(i, 29.0 + _dr, 1.9)])
+            V("VBAT", *AP(i, 28.0 + _dr, 1.9))
+            T("VBAT", B, "sig_w", [vxy, AP(i, 28.0 + _dr, 1.9)])
         T("VBAT", F, "pwr_w", [pad(f"D{i}", 1), vxy])
         # Explicit VBAT spine down the arm on B.Cu. The F.Cu pour is the
         # nominal path, but the M_SW jog, the flyback pads and (on arm 2)
@@ -273,20 +319,16 @@ def add_routes(board, nets, placed, P, FromMM, FAB):
         pr, pp = {1: (15.0, -1.5), 2: (20.0, -5.0),
                   3: (16.0, -1.5), 4: (20.0, -1.5)}[i]
         pxy = AP(i, pr, pp)
-        T("VBAT", B, "src_w", [pxy, AP(i, 27.0, -1.5), vxy,
-                               AP(i, 34.0, -1.0), pad(f"MT{i}", 1)])
+        # REV E: MT pad 1 (VBAT) sits at perp -1.27, so the spine runs out
+        # along perp -1.5 and the cathode via cluster joins it across r=28.
+        T("VBAT", B, "src_w", [pxy, AP(i, 26.0, -1.5), AP(i, 33.0, -1.5),
+                               pad(f"MT{i}", 1)])
+        T("VBAT", B, "pwr_w", [vxy, AP(i, 28.0, -1.5)])
         V("VBAT", *pxy)
 
-    # The waist GND pocket (holding J4.2, the XIAO's battery-negative wire
-    # pad) is fenced off from the main B.Cu pour by the SDA/SCL/IMU_INT/3V3
-    # trunks. Its whole return path is this F.Cu bridge, so give it real
-    # width and a second via at each end rather than one 0.3mm strand.
-    T("GND", F, "mid_w", [(2.9, 2.4), (5.0, 2.4), (6.9, 3.3), (7.5, 4.0),
-                          (7.5, 4.6)])
-    T("GND", F, "mid_w", [(2.9, 2.4), (2.9, 1.5)])
-    V("GND", 2.9, 1.5)
-    T("GND", F, "mid_w", [(7.5, 4.6), (8.3, 4.0)])
-    V("GND", 8.3, 4.0)
+    # REV D: the waist GND pocket and its F.Cu bridge are gone with J4. The
+    # pocket is now a no-fill rule area (gen_pcb "waist-pocket-nofill"); C6's
+    # ground reaches the main B.Cu pour through its own via at (7.5, 4.6).
 
     seen = set()
     for ref, num, stub, (vx, vy) in gnd:

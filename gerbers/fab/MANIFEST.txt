@@ -1,7 +1,7 @@
 PURSUIT-1 fabrication package
-board sha256[:16] : 063ea4f53800d7c1
-board mtime       : 2026-09-21 01:20:36.492654
-exported          : 2026-09-21 01:20:51.424213
+board sha256[:16] : 2110aa80bd44f32a
+board mtime       : 2026-11-17 20:27:39.689023
+exported          : 2026-11-17 20:28:05.866982
 export flags      : --subtract-soldermask, absolute drill origin
 If the board hash above does not match hardware/pursuit.kicad_pcb,
 THIS PACKAGE IS STALE - regenerate before ordering.

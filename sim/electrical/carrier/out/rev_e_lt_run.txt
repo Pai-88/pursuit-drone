@@ -1,0 +1,19 @@
+LTspice 26.0.2, one deck at a time, 29 Nov 2026
+LTspice rev_e_c10_edge: done (Total elapsed time: 11.079 seconds)
+LTspice rev_e_c10_uart_1: done (Total elapsed time: 43.044 seconds)
+LTspice rev_e_c10_uart_2: done (Total elapsed time: 57.840 seconds)
+LTspice rev_e_c10_uart_3: done (Total elapsed time: 40.864 seconds)
+LTspice rev_e_c10_uart_4: done (Total elapsed time: 41.499 seconds)
+LTspice rev_e_c10_uart_5: done (Total elapsed time: 40.049 seconds)
+LTspice rev_e_c10_uart_6: done (Total elapsed time: 53.526 seconds)
+LTspice rev_e_c10_uart_7: done (Total elapsed time: 52.879 seconds)
+LTspice rev_e_c10_uart_8: done (Total elapsed time: 48.023 seconds)
+LTspice rev_e_c10_uart_9: done (Total elapsed time: 68.302 seconds)
+LTspice rev_e_c8_d34: done (Total elapsed time: 94.838 seconds)
+LTspice rev_e_c8_mbr: done (Total elapsed time: 881.866 seconds)
+LTspice rev_e_c8bf_d34: done (Total elapsed time: 25.774 seconds)
+LTspice rev_e_c8bf_mbr: done (Total elapsed time: 13.295 seconds)
+LTspice rev_e_c8bfs: done (Total elapsed time: 1.925 seconds)
+LTspice rev_e_c8pu: done (Total elapsed time: 13.896 seconds)
+Not completed (LTspice fell to nanosecond steps or stalled in its operating point; ngspice only):
+  rev_e_c8_pfet rev_e_c8_pfetm rev_e_c8_pfet25 rev_e_c8_lm rev_e_c8_bst rev_e_c8_bstsag rev_e_c8bf_pfet rev_e_c8bf_pfetm rev_e_c8bf_lm rev_e_c8bf_bst

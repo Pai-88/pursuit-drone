@@ -4,7 +4,7 @@
 
 /* --------------------------------------------------------------- scaling --
  * Shared with the Python decoder (tools/decode_blackbox.py). Kept here as
- * plain functions so the host tests can round-trip them — a scale mismatch
+ * plain functions so the host tests can round-trip them: a scale mismatch
  * between writer and decoder produces a plot that looks plausible and is
  * wrong by a constant factor, which is the hardest kind of wrong to notice.
  */
@@ -120,7 +120,7 @@ bool blackbox_begin(uint32_t sample_hz, uint32_t seconds)
 
     if (!psramFound()) {
         /* No PSRAM: no logging. Deliberately NOT falling back to internal
-         * RAM — a few hundred records is not a flight log, and stealing heap
+         * RAM: a few hundred records is not a flight log, and stealing heap
          * from the WiFi stack to get them is a poor trade. */
         g_buf = nullptr;
         g_cap = 0;
@@ -173,7 +173,7 @@ bool blackbox_begin(uint32_t sample_hz, uint32_t seconds)
 void blackbox_push(const BlackboxRecord &r)
 {
     /* The one function that runs at loop rate. No locks, no allocation, no
-     * branches that can block — a full buffer overwrites the oldest record
+     * branches that can block: a full buffer overwrites the oldest record
      * rather than stalling the caller. */
     if (!g_recording || !g_buf || !g_cap) return;
 
@@ -219,7 +219,7 @@ bool blackbox_peek(uint32_t i, BlackboxRecord *out)
     return true;
 }
 
-#else  /* PURSUIT_HOST_BUILD — a plain heap ring, so the tests can drive it */
+#else  /* PURSUIT_HOST_BUILD: a plain heap ring, so the tests can drive it */
 
 #include <cstdlib>
 #include <cstring>

@@ -1,0 +1,26 @@
+* PURSUIT-1 carrier release e, item 4: FC_TX edges at the XIAO pin for each receive filter
+.param ltrser=1m
+VtxE   e0    0     PWL(0 3.3 1u 3.3 1.002u 0 9.681u 0 9.683u 3.3 30u 3.3)
+RdE    e0    e1    40
+LwE    e1    e2    80n
+RwE    e2    j3e   20.3m
+CwE    j3e   0     5p
+R1Ea   j3e   xea   1k
+CEa    xea   0     7p
+R1Eb   j3e   xeb   1k
+CEb    xeb   0     227p
+R1Ec   j3e   xec   1k
+CEc    xec   0     337p
+R1Ed   j3e   xed   2.2k
+CEd    xed   0     227p
+.options numdgt=7 plotwinsize=0
+.tran 0 30u 0 2n
+.meas tran tfa WHEN V(xea)=0.825 FALL=1
+.meas tran tra WHEN V(xea)=2.475 RISE=1
+.meas tran tfb WHEN V(xeb)=0.825 FALL=1
+.meas tran trb WHEN V(xeb)=2.475 RISE=1
+.meas tran tfc WHEN V(xec)=0.825 FALL=1
+.meas tran trc WHEN V(xec)=2.475 RISE=1
+.meas tran tfd WHEN V(xed)=0.825 FALL=1
+.meas tran trd WHEN V(xed)=2.475 RISE=1
+.end

@@ -1,4 +1,5 @@
 #include "icm42688.h"
+#include "icm42688_part.h"
 #include <cstdio>
 
 #ifndef PURSUIT_HOST_BUILD
@@ -23,19 +24,15 @@ constexpr uint8_t REG_GYRO_ACCEL_CFG0 = 0x52;
 constexpr uint8_t REG_WHO_AM_I        = 0x75;
 constexpr uint8_t REG_BANK_SEL        = 0x76;
 
-constexpr uint8_t WHOAMI_EXPECTED = 0x47;
-
-/* GYRO_CONFIG0: FS_SEL in [7:5], ODR in [3:0].
- * FS 0 = +/-2000 dps, ODR 0x06 = 1kHz. */
-constexpr uint8_t GYRO_CFG  = (0u << 5) | 0x06;
-/* ACCEL_CONFIG0: FS 0 = +/-16g, ODR 0x06 = 1kHz. */
-constexpr uint8_t ACCEL_CFG = (0u << 5) | 0x06;
+/* Two pin- and register-compatible parts are accepted (rev E.1): see
+ * icm42688_part.h for the WHO_AM_I values and the per-part FS_SEL that
+ * keeps +/-2000 dps and +/-16 g, hence identical LSB scaling, on both. */
 
 /* PWR_MGMT0: gyro [3:2] = 11 (low noise), accel [1:0] = 11 (low noise). */
 constexpr uint8_t PWR_LOW_NOISE = 0x0F;
 
 /* GYRO_ACCEL_CONFIG0: anti-alias/notch bandwidth selectors, accel [7:4],
- * gyro [3:0]. 0 = ODR/2, the widest available — the control loop wants the
+ * gyro [3:0]. 0 = ODR/2, the widest available: the control loop wants the
  * least phase lag it can get, and filtering belongs in the D term where its
  * cutoff is explicit rather than buried in a sensor register. */
 constexpr uint8_t FILTER_CFG = 0x00;
@@ -94,7 +91,7 @@ bool Icm42688::begin()
     /* Bound a hung transaction. The arduino-esp32 default is 50ms, which at
      * a 1kHz control loop is fifty missed cycles from ONE stuck read. 5ms,
      * not 2: timeOutMillis is divided by portTICK_RATE_MS, so 2ms becomes 2
-     * FreeRTOS ticks and quantisation can expire it ~1ms after a boundary —
+     * FreeRTOS ticks and quantisation can expire it ~1ms after a boundary:
      * against a ~400us nominal 14-byte burst at 400kHz. Too tight a timeout
      * manufactures the failures it is meant to survive. */
     Wire.setTimeOut(5);
@@ -112,7 +109,7 @@ bool Icm42688::begin()
         err_ = "no response";
         return false;
     }
-    if (whoami_ != WHOAMI_EXPECTED) {
+    if (!imu_part::known(whoami_)) {
         /* Wrong part, wrong address, or a bus with no pull-ups. Do not
          * proceed: an aircraft armed on a sensor that is not there is worse
          * than one that refuses to arm. */
@@ -120,8 +117,10 @@ bool Icm42688::begin()
         return false;
     }
 
-    if (!write_reg(REG_GYRO_CONFIG0, GYRO_CFG))   { err_ = "gyro cfg";  return false; }
-    if (!write_reg(REG_ACCEL_CONFIG0, ACCEL_CFG)) { err_ = "accel cfg"; return false; }
+    const uint8_t gyro_cfg  = imu_part::config_byte(whoami_);   /* +/-2000 dps, 1 kHz */
+    const uint8_t accel_cfg = imu_part::config_byte(whoami_);   /* +/-16 g,     1 kHz */
+    if (!write_reg(REG_GYRO_CONFIG0, gyro_cfg))   { err_ = "gyro cfg";  return false; }
+    if (!write_reg(REG_ACCEL_CONFIG0, accel_cfg)) { err_ = "accel cfg"; return false; }
     if (!write_reg(REG_GYRO_ACCEL_CFG0, FILTER_CFG)) { err_ = "filt cfg"; return false; }
 
     /* Power up last, so the sensors start already configured. */
@@ -131,7 +130,7 @@ bool Icm42688::begin()
      * then returns data that looks valid and is not. */
     delay(60);
 
-    /* INT1 push-pull, active high, pulsed — the pin is wired to GPIO8 but the
+    /* INT1 push-pull, active high, pulsed: the pin is wired to GPIO8 but the
      * loop currently polls. Configured anyway so the line is driven rather
      * than floating next to a 400kHz bus. */
     write_reg(REG_INT_CONFIG, 0x03);
@@ -167,7 +166,7 @@ ImuSample Icm42688::read()
     s.temp_c = (float)traw / 132.48f + 25.0f;
 
     /* Chip axes -> FLU body axes, via the config.h mapping. Bias is applied
-     * AFTER the remap so it is a body-frame quantity — recalibrating after a
+     * AFTER the remap so it is a body-frame quantity: recalibrating after a
      * mapping change therefore starts clean instead of subtracting an offset
      * measured in a different frame. */
     const float rax = (float)ax * accel_scale_;
@@ -239,7 +238,7 @@ void Icm42688::gyro_bias(float out[3]) const
     out[0] = bias_[0]; out[1] = bias_[1]; out[2] = bias_[2];
 }
 
-#else  /* PURSUIT_HOST_BUILD — no I2C on the host */
+#else  /* PURSUIT_HOST_BUILD: no I2C on the host */
 
 Icm42688::Icm42688()
     : gyro_scale_(2000.0f / 32768.0f), accel_scale_(16.0f / 32768.0f),

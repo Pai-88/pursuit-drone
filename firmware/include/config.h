@@ -1,6 +1,6 @@
 /* PURSUIT-1 board configuration.
  *
- * Pin numbers are the ESP32-S3 GPIO numbers, taken from scripts/design.py —
+ * Pin numbers are the ESP32-S3 GPIO numbers, taken from scripts/design.py,
  * which is the canonical netlist the PCB was generated from. The XIAO silk
  * labels (D0, D1, ...) are given alongside because that is what is printed on
  * the module, and they are NOT the same numbers.
@@ -13,6 +13,20 @@
 #define PURSUIT_CONFIG_H
 
 #include <stdint.h>
+
+/* ---- board revision -----------------------------------------------------
+ * Only the battery limits depend on it (see "battery protection" below).
+ *
+ *   1..3  rev A / B / C: the XIAO is fed straight from the pack, so its 3V3
+ *         buck browns out near 3.5 V and the limits must protect the BRAIN.
+ *   4     rev D (default): the XIAO runs from the on-board boost, which keeps
+ *         going down to a 2.0 V pack, so the limits protect the CELL instead.
+ *
+ * Build for the old board with `pio run -e xiao_reva`. Flashing rev D limits
+ * onto a rev A/C board lets the pack sag far below its brownout point. */
+#ifndef PURSUIT_BOARD_REV
+#define PURSUIT_BOARD_REV 4
+#endif
 
 /* ---- motors -------------------------------------------------------------
  * X-quad layout seen from above, USB-C edge forward:
@@ -27,7 +41,7 @@
  *
  * Diagonal pairs spin the same way, which is the standard X pattern: it makes
  * the net torque cancel in hover and lets a torque imbalance produce yaw.
- * The belly silkscreen marks each position AND its required rotation — the
+ * The belly silkscreen marks each position AND its required rotation: the
  * firmware mix and the fitted motors must agree or yaw runs away.
  */
 #define PIN_M1_PWM   1   /* D0  */
@@ -36,9 +50,9 @@
 #define PIN_M4_PWM   7   /* D8  */
 
 /* ---- sensors ------------------------------------------------------------ */
-#define PIN_SDA      5   /* D4  — XIAO default SDA */
-#define PIN_SCL      6   /* D5  — XIAO default SCL */
-#define PIN_IMU_INT  8   /* D9  — ICM-42688-P INT1, open-drain */
+#define PIN_SDA      5   /* D4: XIAO default SDA */
+#define PIN_SCL      6   /* D5: XIAO default SCL */
+#define PIN_IMU_INT  8   /* D9: ICM-4268x INT1 (42688-P on rev A, 42686-P on rev E.1), open-drain */
 
 #define I2C_ADDR_IMU   0x68  /* AD0 tied low on the board */
 #define I2C_ADDR_TOF   0x29  /* VL53L1X default */
@@ -47,7 +61,7 @@
 
 /* ---- battery ------------------------------------------------------------
  * Divider is 1:1, so the ADC sees half the pack voltage. GPIO3 is ADC1_CH2
- * and also a strap pin — high-Z at reset is fine, which is why it was chosen.
+ * and also a strap pin: high-Z at reset is fine, which is why it was chosen.
  *
  * REV B changed the resistors 100k/100k -> 10k/10k. VBAT_DIVIDER is unchanged
  * at 2.0 because the RATIO is unchanged; what changed is the source impedance
@@ -59,7 +73,7 @@
 #define ADC_VREF       3.3f
 
 /* ---- indicators --------------------------------------------------------- */
-#define PIN_LED_CTRL 9   /* D10 — BOTH LEDs share this pin */
+#define PIN_LED_CTRL 9   /* D10: BOTH LEDs share this pin */
 
 /* ---- PWM ----------------------------------------------------------------
  * 32kHz is above audio and comfortably inside the AO3400A's switching
@@ -73,13 +87,14 @@
 /* ---- loop rates --------------------------------------------------------- */
 #define LOOP_HZ        1000   /* attitude control */
 #define TOF_HZ         30     /* VL53L1X long-range mode caps out near here */
-#define BARO_HZ        50     /* BMP390 ODR — comfortably above the alt loop */
+#define BARO_HZ        50     /* BMP390 ODR: comfortably above the alt loop */
 #define TELEM_HZ       20
 #define BATT_HZ        50
 
 /* ---- flight limits ------------------------------------------------------
- * Deliberately conservative: this airframe has T:W around 1.6 once pack sag
- * is accounted for, so there is little authority to spare.
+ * Deliberately conservative: rev D with the GNB 660 pack models at T:W 1.39
+ * (pursuit_printed/params.py, sag-derated thrust), so there is little
+ * authority to spare.
  */
 #define MAX_ANGLE_DEG      25.0f
 #define MAX_YAW_RATE_DPS   180.0f
@@ -93,13 +108,13 @@
  * observable and clamps it if not.
  *
  * Without a barometer, altitude hold goes blind somewhere past the VL53L1X's
- * 3.5 m — and the failure is quiet, because losing the floor degrades to
+ * 3.5 m, and the failure is quiet, because losing the floor degrades to
  * open-loop throttle rather than to an error. The aircraft then holds
  * whatever throttle it last learned, at whatever height it happened to lose
  * the reading, and drifts. So the rangefinder-only ceiling sits at 2.5 m,
  * well inside the sensor's honest range with the tilt correction applied.
  *
- * With the BMP390 fitted the ceiling is 9.5 m — a shade over 30 ft. Not a
+ * With the BMP390 fitted the ceiling is 9.5 m: a shade over 30 ft. Not a
  * physical limit; a deliberate one, because this is a 92 mm airframe with no
  * GPS, and beyond visual judgement of its attitude there is nothing to fly by.
  */
@@ -112,7 +127,7 @@
  * correction it last computed while the aircraft drifts out from under it.
  *
  * A DURATION, not a count of failed reads. It was a count of 50, justified in
- * the comment as "~50ms on a 1kHz bus" — which silently assumed the reads
+ * the comment as "~50ms on a 1kHz bus", which silently assumed the reads
  * stay fast. Measured on hardware: a read against a dead I2C bus BLOCKS for
  * about 7.5ms waiting for a timeout, so the loop drops to ~130Hz and 50
  * failures takes ~375ms, not 50. Seven times longer flying blind than
@@ -132,14 +147,14 @@
 /* ---- radio link ----------------------------------------------------------
  * CHANNEL. softAP() with no channel lands on 1, which in any built-up area is
  * the most congested of the three non-overlapping 2.4GHz channels (1, 6, 11).
- * Outdoors the limit on this link is almost never transmit power — it is other
- * people's networks — so picking a quiet channel buys more usable range than
+ * Outdoors the limit on this link is almost never transmit power: it is other
+ * people's networks, so picking a quiet channel buys more usable range than
  * anything else free. 6 is the middle one and the least likely to sit under a
  * neighbouring router's skirts. Change it if a scan shows 6 is busy where you
  * fly; the laptop follows the AP, so nothing else needs to know.
  *
  * TX POWER. The Arduino default is already at or near maximum, so setting it
- * explicitly buys little — but it removes a silent dependency on whatever the
+ * explicitly buys little, but it removes a silent dependency on whatever the
  * core happens to default to this release.
  */
 #define WIFI_AP_CHANNEL   6
@@ -159,7 +174,7 @@
  * RANGE mode trades resolution for link margin. MEASURED on the live stream,
  * 2026-08-16: SVGA q12 2.61 Mbps -> VGA q26 1.70 Mbps, a 35% saving, at an
  * unchanged ~25 fps. It costs face recognition, which past 3.4 m does not work
- * anyway — so at the distance where you would want this, you are spending
+ * anyway, so at the distance where you would want this, you are spending
  * bandwidth on something you cannot use.
  *
  * Deliberately a runtime toggle, not a new default: the close-in work that
@@ -170,15 +185,40 @@
 #define CAM_QUALITY_RANGE  26
 
 /* ---- battery protection -------------------------------------------------
- * The XIAO's 3V3 comes from an SGM6029C buck that drops out around 3.5V in.
- * SPICE puts the pack at 3.61V during a four-motor full-throttle burst with
- * an optimistic 60mR source model, so a real cell is worse. Without a limiter
- * the flight controller browns out in the air.
+ * Every threshold here is a LOADED voltage: the ADC reads the pack while the
+ * motors draw from it, so these are not the resting numbers printed on a
+ * charger.
+ *
+ * REV A/B/C. The XIAO's 3V3 comes from an SGM6029C buck fed from the pack,
+ * and it drops out around 3.5V in. SPICE puts the pack at 3.61V during a
+ * four-motor full-throttle burst with an optimistic 60mR source model, so a
+ * real cell is worse. Without a limiter the flight controller browns out in
+ * the air. Hence the old window: full authority above 3.85 V, land at 3.40 V.
+ *
+ * REV D. The XIAO runs from the LN2220 boost, which holds its rail down to a
+ * 2.0 V pack, so the 3.5 V brownout no longer exists. Keeping the old window
+ * would have been actively harmful: docs/REVD_POWER.md 9.4 models the GNB 660
+ * at hover as 3.62-3.76 V on a full pack and 3.15-3.27 V at mid-discharge.
+ * The old limiter would already cap throttle at 0.67-0.87 on a FULL pack
+ * (hover needs ~0.69) and the old land threshold would trip at about half
+ * charge. The rev D numbers protect the cell instead:
+ *
+ *   land      3.05 V loaded. With the modelled 0.054-0.074 ohm path and ~7 A
+ *             of hover current (0.38-0.52 V of sag) that is a RESTING
+ *             3.43-3.57 V: the usual "land now" point for a LiPo/LiHV cell.
+ *             A worse pack sags more and simply lands earlier, the safe side.
+ *   warn      3.20 V loaded, about 3.6-3.7 V resting.
+ *   limiter   full authority above 3.00 V, tapering to the 0.35 floor at
+ *             2.60 V. It now only fights a burst that would take the cell
+ *             towards the boost's 2.0 V floor.
+ *
+ * All estimates until the BRINGUP 8a pack gate and a first flight's blackbox
+ * (it logs pack volts every 2 ms) replace them with measurements.
  */
 /* Below this the sample is the ADC lying, not the pack.
  *
  * Measured 2026-08-20: with motor PWM running, the ADC returned 1.70 V at 0%
- * duty and 0.00 V during a sustained run — while the board was demonstrably
+ * duty and 0.00 V during a sustained run, while the board was demonstrably
  * alive and printing those very numbers over serial. Neither is physically
  * reachable: the XIAO's buck needs 1.95 V in and cannot boost, so at 1.70 V
  * there is no 3V3 rail and no firmware running to report anything.
@@ -189,22 +229,35 @@
  * low idle draw and paid for it in measurement integrity.
  *
  * FIXED IN HARDWARE ON REV B: 10k/10k, a 5 kOhm source, inside what the S3's
- * sample-and-hold needs. The rejection below is KEPT anyway — it costs one
+ * sample-and-hold needs. The rejection below is KEPT anyway: it costs one
  * comparison, it is the only thing standing between a corrupted sample and a
  * throttle clamp, and this firmware still has to run on a rev A board.
  *
  * 2.50 V, not 3.00: a genuinely collapsing pack must still be visible. This
  * rejects the impossible, not the alarming. Anything above it is believed. */
-#define VBAT_SANE_MIN_V   2.50f
-
-#define VBAT_CRITICAL_V   3.40f  /* land now */
-#define VBAT_LOW_V        3.60f  /* start clamping throttle */
-#define VBAT_NOMINAL_V    3.85f  /* full authority above this */
-#define VBAT_FULL_V       4.20f
+#if PURSUIT_BOARD_REV >= 4
+/* REV D: the boost keeps the MCU alive down to a 2.0 V pack, so a reading
+ * between 2.0 and 2.5 V is physically possible and must be believed. Below
+ * 1.90 V no firmware could be running to report it. The rev A glitches (1.70
+ * and 0.00 V) are still rejected. */
+#define VBAT_SANE_MIN_V     1.90f
+#define VBAT_CRITICAL_V     3.05f  /* land now (slow 2 s filter, latches) */
+#define VBAT_LOW_V          3.20f  /* warning only */
+#define VBAT_LIMIT_FULL_V   3.00f  /* limiter: full authority above this */
+#define VBAT_LIMIT_FLOOR_V  2.60f  /* limiter: 0.35 floor at and below */
+#else
+#define VBAT_SANE_MIN_V     2.50f
+#define VBAT_CRITICAL_V     3.40f  /* land now */
+#define VBAT_LOW_V          3.60f  /* start clamping throttle */
+#define VBAT_LIMIT_FULL_V   3.85f  /* full authority above this */
+#define VBAT_LIMIT_FLOOR_V  3.40f  /* 0.35 floor at and below */
+#endif
+#define VBAT_NOMINAL_V      3.85f  /* start-up value for the filters */
+#define VBAT_FULL_V         4.35f  /* LiHV full charge (4.20 for plain LiPo) */
 
 /* ---- IMU mounting orientation -------------------------------------------
  * The flight maths runs in the FLU body frame: +X forward (USB-C edge),
- * +Y LEFT, +Z up, right-handed — see src/frame.h. Whether the ICM-42688-P's
+ * +Y LEFT, +Z up, right-handed: see src/frame.h. Whether the ICM-42688-P's
  * own axes deliver that depends on how the chip sits on the PCB, which no
  * amount of desk reasoning settles. These macros remap sensor axes into the
  * body frame in one place; the bench 'o' test is the ground truth that
@@ -214,7 +267,7 @@
  *     tilt the NOSE down        -> pitch must read POSITIVE
  *
  * If either sign is wrong, fix it HERE (swap/negate), never in the filter.
- * The same mapping applies to gyro and accel — any rigid mounting is a
+ * The same mapping applies to gyro and accel: any rigid mounting is a
  * permutation with signs, identical for both.
  */
 /* Determined on real hardware via the bench 'o' test, 2026-08-18: the fitted

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How much transport delay can the pitch cascade tolerate before it oscillates?
 
-    python sim/flight/lag_sweep.py            # sweep, table, and a plot
+    python sim/flight/lag_sweep.py            # sweep, table, and the figure data
     python sim/flight/lag_sweep.py --trace 60 # one run at 60 ms, traced
 
 The question
@@ -251,7 +251,9 @@ def main() -> int:
                     help="override the motor time constant, to see how much "
                          "the answer depends on the least certain number")
     ap.add_argument("--out", default=None,
-                    help="where to write the plot (default docs/media/)")
+                    help="directory for lag_stability.csv (default docs/media/); "
+                         "the figure is drawn from it by "
+                         "tools/figures/lag_stability.m")
     args = ap.parse_args()
 
     frame = Airframe()
@@ -324,66 +326,51 @@ def main() -> int:
         print(f"large. Against a continuously MOVING subject the loop closes")
         print(f"through the tracker and the true margin will be smaller.")
 
-    _plot(delays, off, on, b_off, frame, args.out)
+    _write_data(delays, off, on, args.out)
     return 0
 
 
-def _plot(delays, off, on, boundary, frame, out) -> None:
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-    except ImportError:
-        print("\n(matplotlib not installed — skipping the plot)")
-        return
+def _write_data(delays, off, on, out_dir) -> None:
+    """Write the numbers behind docs/media/lag_stability.png as CSV.
+
+    The figure itself is drawn by tools/figures/lag_stability.m (MATLAB) from
+    this file; nothing here plots. Long format, one value per row:
+
+        panel  series     x                y
+        sweep  no_comp    delay (ms)       residual oscillation (deg p-p)
+        sweep  with_comp  delay (ms)       residual oscillation (deg p-p)
+        trace  no_comp    time (s)         tracking error (deg), at off[2]
+        trace  with_comp  time (s)         tracking error (deg), at on[2]
+        meta   <name>     (empty)          a constant the figure marks
+    """
+    import csv
 
     root = os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))))
-    out = out or os.path.join(root, "docs", "media", "lag_stability.png")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
+    out_dir = out_dir or os.path.join(root, "docs", "media")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "lag_stability.csv")
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9.5, 8.5))
+    def num(v) -> str:
+        return repr(float(v))
 
-    ax1.plot(delays, [r["residual_deg"] for r in off], "o-", lw=2,
-             color="#d62728", label="no attitude compensation")
-    ax1.plot(delays, [r["residual_deg"] for r in on], "s-", lw=2,
-             color="#2ca02c", label="with attitude compensation (geometry.py)")
-    ax1.axhline(2.0, color="#666", ls="--", lw=1.2,
-                label="2 deg p-p — visible hunting")
-    ax1.axvline(20, color="#1f77b4", ls=":", lw=1.5,
-                label="20 ms measured round trip (e2e_loop.py)")
-    if boundary:
-        ax1.annotate("unstable from the first\nframe of delay",
-                     xy=(boundary, 7.6), xytext=(boundary + 25, 16),
-                     arrowprops=dict(arrowstyle="->", color="#d62728"),
-                     color="#d62728", fontsize=9)
-    ax1.set_xlabel("transport delay in the vision loop (ms)")
-    ax1.set_ylabel("residual oscillation (deg peak-to-peak)")
-    ax1.set_title("PURSUIT-1 pitch cascade: does the outer loop survive the "
-                  "link delay?\n"
-                  f"rigid-body model, ESTIMATED mass properties, motor tau "
-                  f"{frame.tau_motor_s*1000:.0f} ms — see quadrotor.py",
-                  fontsize=11)
-    ax1.grid(alpha=0.3)
-    ax1.legend(fontsize=8, loc="upper left")
-
-    for r, c, lab in ((off[2], "#d62728", "no comp"),
-                      (on[2], "#2ca02c", "with comp")):
-        ax2.plot(r["t"], r["err"], lw=1.5, color=c,
-                 label=f"{lab}, {r['delay_ms']:.0f} ms delay")
-    ax2.axvline(STEP_AT_S, color="#666", ls=":", lw=1,
-                label=f"{TARGET_STEP_DEG:.0f} deg target step")
-    ax2.axhline(0, color="#999", lw=0.8)
-    ax2.set_xlabel("time (s)")
-    ax2.set_ylabel("tracking error (deg off camera axis)")
-    ax2.set_title("Step response — the subject moves, the aircraft re-centres "
-                  "them", fontsize=11)
-    ax2.grid(alpha=0.3)
-    ax2.legend(fontsize=8)
-
-    fig.tight_layout()
-    fig.savefig(out, dpi=130)
-    print(f"plot -> {os.path.relpath(out, root)}")
+    with open(out, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["panel", "series", "x", "y"])
+        for runs, tag in ((off, "no_comp"), (on, "with_comp")):
+            for d, r in zip(delays, runs):
+                w.writerow(["sweep", tag, num(d), num(r["residual_deg"])])
+        for r, tag in ((off[2], "no_comp"), (on[2], "with_comp")):
+            for t, e in zip(r["t"], r["err"]):
+                w.writerow(["trace", tag, num(t), num(e)])
+        for k, v in (("trace_delay_ms", off[2]["delay_ms"]),
+                     ("hunting_deg", 2.0),
+                     ("measured_delay_ms", 20.0),
+                     ("step_at_s", STEP_AT_S),
+                     ("target_step_deg", TARGET_STEP_DEG)):
+            w.writerow(["meta", k, "", num(v)])
+    print(f"data -> {os.path.relpath(out, root)}  "
+          f"(draw with tools/figures/lag_stability.m)")
 
 
 if __name__ == "__main__":

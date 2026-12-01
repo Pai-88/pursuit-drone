@@ -1,0 +1,55 @@
+.title KiCad schematic
+.param vpad=3.30 vref=5.00 fc5=20k dsel=0 t33=0
+.param i33a=0.195 i33b=0.195 pma=1.6 pmb=1.6
+.param eta=0.88 cout5=22u esr5=5m tauc=1.6u
+.param ilim=4 vuvlo=2.5 vinn=3.3
+.param kp={6.2832*fc5*cout5*vref/(eta*vinn)}
+.param ki={kp*6.2832*fc5*0.577}
+.param ifc=0.15 iflow=0.04 rw28=42.6m rwt=42.6m itof=0.095
+.param rsl={1u + dsel*1e6} rsm={1u + (1 - dsel)*1e6}
+.include ../net/models.inc
+.nodeset V(v5)=5 V(xpin)=4.6 V(xvin)=4.2 V(mx)=4.6
++ V(xi)=1.3 V(xc)=1.3 V(ic)=1.3 V(icf)=1.3
+B4 0 xi I = ki*(vref - V(v5))
+B5 xc 0 V = kp*(vref - V(v5)) + V(xi)
+C2 xi 0 1
+R2 xi 0 1
+C3 icf 0 {tauc}
+R3 ic icf 1
+B6 ic 0 V = V(xc)/pow(1 + pow(V(xc)*V(xc)/(ilim*ilim), 4), 0.125)
+R16 xam 0 1T
+R5 v5 xa 42.6m
+V1 pad 0 DC {vpad} 
+R7 xa xam {rsm}
+D2 xam xpin D1N5817_MAX
+D3 xpin xvin DLMBR4010_MAX
+B3 v5 0 I = ifc*min(1, V(v5)/4)
+C6 xvin 0 6.9u
+C1 v5 c5 22u
+C5 xpin 0 1u
+B2 0 v5 I = eta*V(pad)*V(icf)*0.5*(1 + tanh((V(pad) - vuvlo)/0.02))/max(V(v5), 0.5)
+R1 c5 0 5m
+R15 xal 0 1T
+D1 xal xpin D1N5817_LIB
+B1 pad 0 I = V(icf)*0.5*(1 + tanh((V(pad) - vuvlo)/0.02))
+R6 xa xal {rsl}
+B7 fl 0 I = iflow*min(1, V(fl)/4)
+C4 fl 0 1u
+R4 v5 fl 42.6m
+R9 v33 0 1Meg
+B9 v33 0 V = min(3.3*(1 + t33), V(xvin) - V(i33n)*0.36)
+R10 tof 0 1Meg
+B10 tof 0 V = V(v33) - itof*rwt
+R18 mam 0 1T
+D4 mal mx D1N5817_LIB
+R17 mal 0 1T
+D5 mam mx D1N5817_MAX
+B11 mx 0 I = V(pmn)/max(V(mx), 2.5)*min(1, V(mx)/2.5)
+C7 mx 0 10u
+B8 xvin 0 I = V(i33n)*min(1, V(xvin)/3)
+R11 v5 ma 42.6m
+R12 ma mal {rsl}
+V3 pmn 0 PULSE({pma} {pmb} 6m 10u 10u 5m 100)
+R13 ma mam {rsm}
+V2 i33n 0 PULSE({i33a} {i33b} 1m 10u 10u 2m 100)
+.end

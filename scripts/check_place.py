@@ -26,17 +26,30 @@ SHAPES = {
         "HDR_1x7": (1.15, 9.15),
     "XIAO": (9.15, 11.55),          # rev B: oval along the row only
     "IMU": (1.75, 1.5),
-    "MT": ("circle", 3.4),          # rev B: pads offset 0.3 outboard
+    # REV E: the real pad pair, not a 3.4mm circle. Footprint frame: pads at
+    # x +/-1.27, 2.4 wide with a 0.3mm outboard offset, 2.0 tall; +0.25 margin.
+    # The circle was harmless out on the arm tips and fatal in the corners.
+    "MT": (3.02, 1.25),
     # rev B: pads grew OUTBOARD only (drill offset), so the inner edge is
     # unchanged and only these outer half-extents move.
     "W2": (3.1, 1.3), "W2HD": (4.95, 1.85),
     "TP": ("circle", 1.25),         # 2.0mm pad + courtyard
     "HOLE32": ("circle", 1.85),     # 3.2 NPTH + 0.25 clearance ring
     "HOLE22": ("circle", 1.35),
+    # REV D power bay. Half-extents READ FROM EACH FOOTPRINT'S F.CrtYd.
+    "DFN33": (2.15, 1.75),          # AOS DFN 3x3 EP (pads reach +/-1.90)
+    "SOT23_6": (2.05, 1.70),
+    "SOD123": (2.36, 1.15),
+    "L4040": (2.30, 2.25),          # FNR4020S
+    # REV E power bay, read with pcbnew from each footprint's F.CrtYd
+    "SOT563": (1.245, 0.995),       # TPS61023 DRL
+    "L3015": (1.995, 1.995),        # Wurth WE-MAPI 3015
+    "XT30UPB": (5.60, 3.10),        # court -3.10..8.10 x, origin = pad 1
+    "HDR_1x4": (1.15, 5.19),
 }
 # footprint origin offsets (pin1 vs centre) for headers: origin at pin1,
 # body extends +y; model centre offset (0, (n-1)*1.27)
-OFFSET = {"HDR_1x7": (0.0, 7.62),
+OFFSET = {"HDR_1x7": (0.0, 7.62), "HDR_1x4": (0.0, 3.81), "XT30UPB": (2.5, 0.0),
           "XIAO": (0.0, -0.15), "JST_S2B": (1.0, 2.45)}
 # JST_S2B_SMD deliberately has NO offset entry: its footprint origin is the
 # body centre. The THT part's was pin 1, which is why the swap needed the
@@ -45,23 +58,34 @@ OFFSET = {"HDR_1x7": (0.0, 7.62),
 # physically-intended overlaps (screw heads under the elevated module, the
 # BAT wire pads tucked at the module rear edge)
 ALLOWED = {frozenset(p) for p in
-           [("H1", "U1"), ("H2", "U1"), ("J4", "U1")]}
+           [("H1", "U1"), ("H2", "U1"),
+            # rev D: the XT30 body is on the BELLY under these top-side SMD
+            # parts. Its two THT pads are what can collide, and DRC checks
+            # those directly (pad-to-pad clearance on F.Cu); KiCad courtyards
+            # are per-face, so the bodies cannot touch.
+            ("J1", "C15"), ("J1", "L1"), ("J1", "R15")]}
 
 REFS = {
-    "U1": "XIAO", "U2": "IMU", "J1": "JST_S2B", "J2": "HDR_1x7",
-    "J4": "W2", "J5": "W2HD", "C1": "CP63",
+    "U1": "XIAO", "U2": "IMU", "J1": "XT30UPB", "J2": "HDR_1x4",
+    "C1": "CP63",
+    # REV D power bay
+    "Q5": "DFN33", "R15": "R_0603", "U3": "SOT563", "C14": "C_0805",
+    "L1": "L3015", "C15": "C_0805",
+    "R16": "R_0603", "R17": "R_0603",
     "C2": "C_0603", "C3": "C_0603", "C4": "C_0603", "C6": "C_0805",
     "C7": "C_1206", "C8": "C_0603",
     "LED1": "LED_0805", "LED2": "LED_0805",
     **{f"Q{i}": "SOT23" for i in (1, 2, 3, 4)},
     **{f"D{i}": "SMA" for i in (1, 2, 3, 4)},
-    **{f"R{i}": "R_0603" for i in list(range(1, 15)) if i != 15},
+    **{f"R{i}": "R_0603" for i in range(1, 15)},
     **{f"C{i+9}": "C_0603" for i in (1, 2, 3, 4)},
     **{f"MT{i}": "MT" for i in (1, 2, 3, 4)},
     "TP1": "TP", "TP2": "TP", "TP3": "TP",
 }
 
 PLATE = 21.0
+TAB_HALF = 12.515     # rev D rear tab (gen_pcb.TAB_HALF)
+TAB_DEPTH = 15.0
 DIAG = 37.05          # corner-cut line (tracks ARM_HALF)
 EDGE_M = 0.35         # courtyard-ish margin to straight edges
 DIAG_M = 0.55
@@ -75,7 +99,7 @@ KEEPOUTS = []         # checked visually; pads allowed inside
 # part is named with an S, T or J -- and rev C adds a shunt RS1, probe pads
 # TP4-TP8 and a flow connector J6. Guessing here does not fail loudly; it
 # silently skips a collision test.
-THT = {"U1", "J1", "J2", "J4", "J5", "J6",
+THT = {"U1", "J1", "J2", "J6",
        "MT1", "MT2", "MT3", "MT4",
        "TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8"}
 
@@ -98,10 +122,13 @@ BODIES = {
     "JST_S2B_SMD": (3.0, 3.5),      # S2B-PH-SM4-TB body, shroud included
     "SMA": (2.30, 1.35),            # DO-214AC body
     "IMU": (1.25, 1.50),            # LGA-14 2.5 x 3.0
+    "DFN33": (1.50, 1.50), "SOT23_6": (1.45, 0.80),
+    "SOD123": (1.35, 0.80), "L4040": (2.00, 2.00),
+    "SOT563": (0.60, 0.80), "L3015": (1.50, 1.50),
 }
 # Exempt from the component-to-edge rule: JLCPCB does not place these, so
 # their proximity to an edge is the builder's problem, not a yield risk.
-HAND_FITTED = {"U1", "J1", "J2", "J4", "J5", "J6", "C1", "C6", "C7",
+HAND_FITTED = {"U1", "J1", "J2", "J6", "C1", "C6", "C7",
                "MT1", "MT2", "MT3", "MT4",
                "TP1", "TP2", "TP3", "TP4", "TP5", "TP6", "TP7", "TP8"}
 
@@ -238,30 +265,23 @@ def check(place, holes, outline=None, rings=(), warn=None):
                 continue
             if poly_overlap(polys[a], polys[b]):
                 bad.append(f"OVERLAP {a} <-> {b}")
+    # REV E: the outline is a plain rectangle (gen_pcb.BOARD_*), so every
+    # courtyard corner is simply tested against it. The rev A-D PLATE/DIAG arm
+    # model went with the arms.
+    import gen_pcb as _g
     for ref, pts in polys.items():
         if ref.startswith("H") and not ref.startswith("HDR"):
-            continue          # bare holes may sit anywhere incl. motor rings
+            continue
         for (px, py) in pts:
-            if abs(px) > PLATE - EDGE_M and abs(px) < PLATE + 4 \
-                    and abs(py) < PLATE + 4 and abs(py) > PLATE - EDGE_M:
-                pass
-            # parts that legitimately sit out on the arms rather than the plate
-            on_arm_ok = ref in ON_ARM
-            if (abs(px) > PLATE - EDGE_M or abs(py) > PLATE - EDGE_M) \
-                    and not on_arm_ok:
+            if (abs(px) > _g.BOARD_X - EDGE_M or py < _g.BOARD_Y_FRONT + EDGE_M
+                    or py > _g.BOARD_Y_REAR - EDGE_M):
                 bad.append(f"EDGE {ref} corner ({px:.1f},{py:.1f})")
                 break
-            if abs(px) + abs(py) > DIAG - DIAG_M and \
-                    not (ref.startswith("MT") or ref.startswith("HOLE")):
-                r = math.hypot(px, py)
-                # on-arm parts are fine while inside the 10mm arm corridor
-                d_perp = abs(abs(px) - abs(py)) / math.sqrt(2)
-                if d_perp > 6.0 - 0.55:
-                    bad.append(f"ARM-EDGE {ref} ({px:.1f},{py:.1f}) perp={d_perp:.2f}")
-                    break
     # ---- rev C gate: nothing on the back -------------------------------
     for ref, (x, y, rot, side) in sorted(place.items()):
-        if side == "B" and ref not in BACK_SIDE_ALLOWED:
+        # THT parts are hand-soldered and never enter the CPL, so the PCBA
+        # tier rule this gate enforces does not apply to them (rev D: J1).
+        if side == "B" and ref not in BACK_SIDE_ALLOWED and ref not in THT:
             bad.append(f"BACK-SIDE {ref} is placed on B.Cu -- Economic PCBA "
                        f"is single-sided only; add to BACK_SIDE_ALLOWED only "
                        f"if you mean to pay for Standard")
@@ -297,8 +317,7 @@ if __name__ == "__main__":
     place = dict(gen_pcb.PLACE)
     holes = list(gen_pcb.MOUNT_HOLES)     # (x, y, footprint) — the name matters
     outline = gen_pcb.outline_points()
-    rings = [(mx, my, gen_pcb.RING_OUT)
-             for mx, my in gen_pcb.MOTOR_POS.values()]
+    rings = []          # REV E: no motor rings in the board
     warn = []
     bad = check(place, holes, outline, rings, warn)
     for b in bad:

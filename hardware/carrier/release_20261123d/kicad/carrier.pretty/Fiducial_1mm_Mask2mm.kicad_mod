@@ -1,0 +1,74 @@
+(footprint "Fiducial_1mm_Mask2mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Fiducial, 1.0 mm copper, 2.0 mm mask opening")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "53b1a51d-1c40-418d-b822-605e4d8f882c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fiducial_1mm_Mask2mm"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "73f29e86-c8f6-4a13-979f-22415cf3d1e1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8b7ca9f6-d032-4e8e-9e5e-2d66af5b3e20")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b63ff2b1-4f54-40e1-b918-40b255e62080")
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+	)
+	(attr smd board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 1.02 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c9854c67-ecda-481a-af0c-5a8646f060c5")
+	)
+	(pad "" smd circle
+		(at 0 0)
+		(size 1 1)
+		(property pad_prop_fiducial_glob)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin 0.5)
+		(clearance 0.5)
+		(uuid "bac99495-2c38-49bc-9a01-1ba971b0cb43")
+	)
+	(embedded_fonts no)
+)

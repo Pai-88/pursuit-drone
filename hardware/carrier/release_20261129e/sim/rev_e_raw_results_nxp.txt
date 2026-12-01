@@ -1,0 +1,1109 @@
+# c12 and c13 result lines, transistor model Q3906_NXP (LTspice standard.bjt 2N3906, mfg NXP). ngspice 46 and LTspice 26.0.2.
+
+## out/rev_e_c12_back.log
+result: back 1 (aircraft off, USB 5.25 V, Q11 tap 3.9 mV): into the rail highest 7.20742E-05 A, settled 9.45751E-12 A; 5V_IN settled 3.39468E-08 V; MaixCAM 5.18678 V; Q11 reverse VEB 4.12454 V
+result: back 2 (aircraft on at 4.90 V, USB 5.25 V, Q11 tap 3.9 mV): into the rail highest -0.00116946 A, settled -0.00138862 A; 5V_IN settled 4.89999 V; MaixCAM 5.18704 V; Q11 reverse VEB -0.706733 V
+result: back 3 (aircraft on at 4.90 V, USB 5.00 V, Q11 tap 3.9 mV): into the rail highest -0.00534015 A, settled -0.00544511 A; 5V_IN settled 4.89999 V; MaixCAM 4.93472 V; Q11 reverse VEB -0.743446 V
+result: back 4 (aircraft on at 5.10 V, USB 5.15 V, Q11 tap 3.9 mV): into the rail highest -0.00628127 A, settled -0.00630007 A; 5V_IN settled 5.09999 V; MaixCAM 5.08677 V; Q11 reverse VEB -0.747531 V
+result: back 5 (aircraft on at 5.10 V, PC VBUS 5.00 V, Q11 tap 3.9 mV): into the rail highest -0.326333 A, settled -0.362578 A; 5V_IN settled 5.09998 V; MaixCAM 5.00719 V; Q11 reverse VEB -0.747893 V
+result: back 6 (aircraft on at 5.10 V, PC VBUS 4.75 V, Q11 tap 3.9 mV): into the rail highest -0.327519 A, settled -1.02746 A; 5V_IN settled 5.09997 V; MaixCAM 4.8887 V; Q11 reverse VEB -0.747196 V
+result: back 7 (aircraft on at 4.90 V, PC VBUS 4.75 V, Q11 tap 3.9 mV): into the rail highest -0.339662 A, settled -0.500489 A; 5V_IN settled 4.89998 V; MaixCAM 4.78185 V; Q11 reverse VEB -0.746572 V
+result: back 1 (aircraft off, USB 5.25 V, Q11 tap -0.2 mV): into the rail highest 7.20788E-05 A, settled 9.45338E-12 A; 5V_IN settled 3.31915E-08 V; MaixCAM 5.18678 V; Q11 reverse VEB 4.12044 V
+result: back 2 (aircraft on at 4.90 V, USB 5.25 V, Q11 tap -0.2 mV): into the rail highest -0.00124215 A, settled -0.00145438 A; 5V_IN settled 4.89999 V; MaixCAM 5.18705 V; Q11 reverse VEB -0.708025 V
+result: back 3 (aircraft on at 4.90 V, USB 5.00 V, Q11 tap -0.2 mV): into the rail highest -0.00540941 A, settled -0.00550643 A; 5V_IN settled 4.89999 V; MaixCAM 4.93473 V; Q11 reverse VEB -0.743766 V
+result: back 4 (aircraft on at 5.10 V, USB 5.15 V, Q11 tap -0.2 mV): into the rail highest -0.00633122 A, settled -0.00634423 A; 5V_IN settled 5.09999 V; MaixCAM 5.08678 V; Q11 reverse VEB -0.747732 V
+result: back 5 (aircraft on at 5.10 V, PC VBUS 5.00 V, Q11 tap -0.2 mV): into the rail highest -0.326131 A, settled -0.36987 A; 5V_IN settled 5.09998 V; MaixCAM 5.00867 V; Q11 reverse VEB -0.74791 V
+result: back 6 (aircraft on at 5.10 V, PC VBUS 4.75 V, Q11 tap -0.2 mV): into the rail highest -0.327321 A, settled -1.03167 A; 5V_IN settled 5.09997 V; MaixCAM 4.88956 V; Q11 reverse VEB -0.747215 V
+result: back 7 (aircraft on at 4.90 V, PC VBUS 4.75 V, Q11 tap -0.2 mV): into the rail highest -0.339451 A, settled -0.506866 A; 5V_IN settled 4.89998 V; MaixCAM 4.78315 V; Q11 reverse VEB -0.74659 V
+
+## out/rev_e_c12_feed.log
+result: feed 1 (largest drop, Q12 20 mV strong) set point 4.90 V: 5 V pad lowest 4.81065 V; MaixCAM lowest 4.70003 V, at peak 4.76504 V; feed drop at peak 0.071578 V; XIAO VIN lowest 3.8047 V; flow lowest 4.79837 V; source to gate highest 2.16351 V
+result: feed 1 (largest drop, Q12 20 mV strong) set point 5.00 V: 5 V pad lowest 4.91056 V; MaixCAM lowest 4.80156 V, at peak 4.8667 V; feed drop at peak 0.0711866 V; XIAO VIN lowest 3.90465 V; flow lowest 4.89832 V; source to gate highest 2.14897 V
+result: feed 1 (largest drop, Q12 20 mV strong) set point 5.10 V: 5 V pad lowest 5.01047 V; MaixCAM lowest 4.90246 V, at peak 4.96828 V; feed drop at peak 0.0708245 V; XIAO VIN lowest 4.0046 V; flow lowest 4.99827 V; source to gate highest 2.13474 V
+result: feed 2 (matched pair) set point 4.90 V: 5 V pad lowest 4.8107 V; MaixCAM lowest 4.71662 V, at peak 4.78143 V; feed drop at peak 0.0553932 V; XIAO VIN lowest 3.80476 V; flow lowest 4.79843 V; source to gate highest 2.44632 V
+result: feed 2 (matched pair) set point 5.00 V: 5 V pad lowest 4.91061 V; MaixCAM lowest 4.81898 V, at peak 4.8832 V; feed drop at peak 0.05489 V; XIAO VIN lowest 3.9047 V; flow lowest 4.89837 V; source to gate highest 2.43184 V
+result: feed 2 (matched pair) set point 5.10 V: 5 V pad lowest 5.01052 V; MaixCAM lowest 4.91994 V, at peak 4.98487 V; feed drop at peak 0.0544228 V; XIAO VIN lowest 4.00465 V; flow lowest 4.99832 V; source to gate highest 2.41737 V
+result: feed 3 (largest drop, 2.5 W peak) set point 4.90 V: 5 V pad lowest 4.79543 V; MaixCAM lowest 4.6409 V, at peak 4.7476 V; feed drop at peak 0.0735332 V; XIAO VIN lowest 3.8047 V; flow lowest 4.78287 V; source to gate highest 2.38838 V
+result: feed 3 (largest drop, 2.5 W peak) set point 5.00 V: 5 V pad lowest 4.89761 V; MaixCAM lowest 4.74535 V, at peak 4.8497 V; feed drop at peak 0.0730382 V; XIAO VIN lowest 3.90465 V; flow lowest 4.88514 V; source to gate highest 2.37129 V
+result: feed 3 (largest drop, 2.5 W peak) set point 5.10 V: 5 V pad lowest 4.9997 V; MaixCAM lowest 4.84958 V, at peak 4.95169 V; feed drop at peak 0.0725807 V; XIAO VIN lowest 4.0046 V; flow lowest 4.98731 V; source to gate highest 2.35443 V
+
+## out/rev_e_c13_d34.log
+result: d34 2.5 W; locked; 4.90; mxpre=4.4758 mxmin=4.12186 mxavg=4.42049 mxfmin=4.14449 vimin=4.4674 flmin=4.47155 flfmin=4.56052 xvmin=3.65021 mgmin=-0.307473 mgmax=0.481478 bkmax=-2.44679E-05 bkavg=-0.567152
+result: d34 2.5 W; braking; 4.90; mxpre=4.47862 mxmin=4.10801 mxavg=4.38207 mxfmin=4.13343 vimin=4.38516 flmin=4.38861 flfmin=4.48082 xvmin=3.62086 mgmin=-0.484157 mgmax=0.304967 bkmax=0.000548946 bkavg=-0.567184
+
+## out/rev_e_c13_fit7_a05_braking.log
+result: fit 0.5 A; braking; 4.90; mxpre=4.73938 mxmin=4.47873 mxavg=4.71983 mxfmin=4.49948 vimin=4.57049 flmin=4.5731 flfmin=4.62432 xvmin=3.66993 mgmin=-0.308854 mgmax=0.31972 bkmax=-0.00135952 bkavg=-0.507104
+result: fit 0.5 A; braking; 4.95; mxpre=4.78982 mxmin=4.52893 mxavg=4.77014 mxfmin=4.5497 vimin=4.62036 flmin=4.62296 flfmin=4.67417 xvmin=3.71979 mgmin=-0.308828 mgmax=0.319784 bkmax=-0.00138606 bkavg=-0.507178
+result: fit 0.5 A; braking; 5.00; mxpre=4.84025 mxmin=4.57913 mxavg=4.82044 mxfmin=4.59992 vimin=4.67025 flmin=4.67283 flfmin=4.72402 xvmin=3.76965 mgmin=-0.30886 mgmax=0.319927 bkmax=-0.00140974 bkavg=-0.507252
+result: fit 0.5 A; braking; 5.05; mxpre=4.89066 mxmin=4.62932 mxavg=4.87074 mxfmin=4.65013 vimin=4.72013 flmin=4.7227 flfmin=4.77388 xvmin=3.81952 mgmin=-0.308803 mgmax=0.319334 bkmax=-0.00143146 bkavg=-0.507326
+result: fit 0.5 A; braking; 5.10; mxpre=4.94107 mxmin=4.67951 mxavg=4.92102 mxfmin=4.70033 vimin=4.77001 flmin=4.77257 flfmin=4.82373 xvmin=3.86939 mgmin=-0.308857 mgmax=0.319337 bkmax=-0.00146019 bkavg=-0.5074
+
+## out/rev_e_c13_fit7_a05_drifting.log
+result: fit 0.5 A; drifting; 4.90; mxpre=4.76519 mxmin=4.54613 mxavg=4.76723 mxfmin=4.55752 vimin=4.65 flmin=4.64664 flfmin=4.67337 xvmin=3.7044 mgmin=-0.155611 mgmax=0.194914 bkmax=-0.0473812 bkavg=-0.506234
+result: fit 0.5 A; drifting; 4.95; mxpre=4.81534 mxmin=4.5961 mxavg=4.81739 mxfmin=4.6075 vimin=4.69988 flmin=4.69652 flfmin=4.72325 xvmin=3.75427 mgmin=-0.155612 mgmax=0.194924 bkmax=-0.0465866 bkavg=-0.506318
+result: fit 0.5 A; drifting; 5.00; mxpre=4.86549 mxmin=4.64606 mxavg=4.86755 mxfmin=4.65748 vimin=4.74976 flmin=4.7464 flfmin=4.77312 xvmin=3.80415 mgmin=-0.155612 mgmax=0.194935 bkmax=-0.045816 bkavg=-0.506402
+result: fit 0.5 A; drifting; 5.05; mxpre=4.91564 mxmin=4.69602 mxavg=4.9177 mxfmin=4.70746 vimin=4.79964 flmin=4.79628 flfmin=4.823 xvmin=3.85402 mgmin=-0.155612 mgmax=0.194945 bkmax=-0.0450686 bkavg=-0.506485
+result: fit 0.5 A; drifting; 5.10; mxpre=4.9658 mxmin=4.74597 mxavg=4.96785 mxfmin=4.75744 vimin=4.84952 flmin=4.84616 flfmin=4.87287 xvmin=3.9039 mgmin=-0.155613 mgmax=0.194956 bkmax=-0.0443429 bkavg=-0.50657
+
+## out/rev_e_c13_fit7_a05_locked.log
+result: fit 0.5 A; locked; 4.90; mxpre=4.75893 mxmin=4.49949 mxavg=4.7487 mxfmin=4.51968 vimin=4.52982 flmin=4.53476 flfmin=4.62505 xvmin=3.69027 mgmin=-0.321387 mgmax=0.307524 bkmax=-0.000251351 bkavg=-0.507284
+result: fit 0.5 A; locked; 4.95; mxpre=4.80929 mxmin=4.54997 mxavg=4.79921 mxfmin=4.57028 vimin=4.57971 flmin=4.58467 flfmin=4.67499 xvmin=3.74019 mgmin=-0.321379 mgmax=0.307764 bkmax=-0.00028685 bkavg=-0.50737
+result: fit 0.5 A; locked; 5.00; mxpre=4.85965 mxmin=4.60043 mxavg=4.84971 mxfmin=4.62086 vimin=4.6296 flmin=4.63458 flfmin=4.72492 xvmin=3.79012 mgmin=-0.321348 mgmax=0.307765 bkmax=-0.000337426 bkavg=-0.507456
+result: fit 0.5 A; locked; 5.05; mxpre=4.91 mxmin=4.65088 mxavg=4.9002 mxfmin=4.67142 vimin=4.6795 flmin=4.68449 flfmin=4.77485 xvmin=3.84005 mgmin=-0.321273 mgmax=0.307675 bkmax=-0.000385939 bkavg=-0.507543
+result: fit 0.5 A; locked; 5.10; mxpre=4.96034 mxmin=4.70131 mxavg=4.95067 mxfmin=4.72197 vimin=4.72939 flmin=4.7344 flfmin=4.82479 xvmin=3.88998 mgmin=-0.321412 mgmax=0.307939 bkmax=-0.000429808 bkavg=-0.50763
+
+## out/rev_e_c13_fit7_w25_braking.log
+result: fit 2.5 W; braking; 4.90; mxpre=4.73901 mxmin=4.45038 mxavg=4.71407 mxfmin=4.4712 vimin=4.55453 flmin=4.55682 flfmin=4.60775 xvmin=3.65332 mgmin=-0.309703 mgmax=0.319758 bkmax=-0.00168061 bkavg=-0.537315
+result: fit 2.5 W; braking; 4.95; mxpre=4.79075 mxmin=4.50285 mxavg=4.76547 mxfmin=4.52375 vimin=4.60543 flmin=4.60779 flfmin=4.65879 xvmin=3.70438 mgmin=-0.308942 mgmax=0.320055 bkmax=-0.00161821 bkavg=-0.531677
+result: fit 2.5 W; braking; 5.00; mxpre=4.84245 mxmin=4.55538 mxavg=4.81685 mxfmin=4.57634 vimin=4.65632 flmin=4.65872 flfmin=4.70976 xvmin=3.75539 mgmin=-0.308919 mgmax=0.320057 bkmax=-0.00156036 bkavg=-0.526165
+result: fit 2.5 W; braking; 5.05; mxpre=4.89411 mxmin=4.60791 mxavg=4.8682 mxfmin=4.6289 vimin=4.70719 flmin=4.70962 flfmin=4.76068 xvmin=3.80634 mgmin=-0.308869 mgmax=0.319324 bkmax=-0.0015107 bkavg=-0.520772
+result: fit 2.5 W; braking; 5.10; mxpre=4.94574 mxmin=4.66042 mxavg=4.91952 mxfmin=4.68143 vimin=4.75803 flmin=4.76048 flfmin=4.81155 xvmin=3.85725 mgmin=-0.30881 mgmax=0.319328 bkmax=-0.00146015 bkavg=-0.515498
+
+## out/rev_e_c13_fit7_w25_drifting.log
+result: fit 2.5 W; drifting; 4.90; mxpre=4.76495 mxmin=4.52264 mxavg=4.76319 mxfmin=4.5342 vimin=4.63426 flmin=4.63089 flfmin=4.65773 xvmin=3.68912 mgmin=-0.155641 mgmax=0.194917 bkmax=-0.0480893 bkavg=-0.531146
+result: fit 2.5 W; drifting; 4.95; mxpre=4.81552 mxmin=4.57481 mxavg=4.81427 mxfmin=4.58639 vimin=4.68537 flmin=4.682 flfmin=4.70883 xvmin=3.74021 mgmin=-0.155638 mgmax=0.194932 bkmax=-0.0444821 bkavg=-0.525661
+result: fit 2.5 W; drifting; 5.00; mxpre=4.86616 mxmin=4.62692 mxavg=4.86532 mxfmin=4.63852 vimin=4.73645 flmin=4.73308 flfmin=4.7599 xvmin=3.79128 mgmin=-0.155635 mgmax=0.194947 bkmax=-0.0409847 bkavg=-0.520297
+result: fit 2.5 W; drifting; 5.05; mxpre=4.91685 mxmin=4.67898 mxavg=4.91634 mxfmin=4.6906 vimin=4.7875 flmin=4.78413 flfmin=4.81095 xvmin=3.84231 mgmin=-0.155632 mgmax=0.194962 bkmax=-0.0375982 bkavg=-0.515049
+result: fit 2.5 W; drifting; 5.10; mxpre=4.96756 mxmin=4.73099 mxavg=4.96734 mxfmin=4.74263 vimin=4.83853 flmin=4.83516 flfmin=4.86198 xvmin=3.89333 mgmin=-0.155629 mgmax=0.194976 bkmax=-0.0343243 bkavg=-0.509912
+
+## out/rev_e_c13_fit7_w25_locked.log
+result: fit 2.5 W; locked; 4.90; mxpre=4.7588 mxmin=4.47007 mxavg=4.74367 mxfmin=4.49183 vimin=4.51751 flmin=4.52106 flfmin=4.60952 xvmin=3.67443 mgmin=-0.321311 mgmax=0.307537 bkmax=-0.00030598 bkavg=-0.53433
+result: fit 2.5 W; locked; 4.95; mxpre=4.81012 mxmin=4.52335 mxavg=4.79522 mxfmin=4.54503 vimin=4.56809 flmin=4.57187 flfmin=4.66061 xvmin=3.7256 mgmin=-0.321395 mgmax=0.30777 bkmax=-0.00032751 bkavg=-0.528754
+result: fit 2.5 W; locked; 5.00; mxpre=4.8614 mxmin=4.57656 mxavg=4.84675 mxfmin=4.59817 vimin=4.61866 flmin=4.62266 flfmin=4.71167 xvmin=3.77674 mgmin=-0.32138 mgmax=0.307664 bkmax=-0.000356459 bkavg=-0.523302
+result: fit 2.5 W; locked; 5.05; mxpre=4.91264 mxmin=4.62972 mxavg=4.89823 mxfmin=4.65126 vimin=4.66922 flmin=4.67344 flfmin=4.76272 xvmin=3.82785 mgmin=-0.32139 mgmax=0.30789 bkmax=-0.000391987 bkavg=-0.51797
+result: fit 2.5 W; locked; 5.10; mxpre=4.96386 mxmin=4.68282 mxavg=4.94968 mxfmin=4.70428 vimin=4.71978 flmin=4.72419 flfmin=4.81373 xvmin=3.87894 mgmin=-0.321258 mgmax=0.30798 bkmax=-0.000427786 bkavg=-0.512755
+
+## out/rev_e_c13_fit_a05_braking.log
+result: fit 0.5 A; braking; 4.90; mxpre=4.73651 mxmin=4.48267 mxavg=4.73072 mxfmin=4.50131 vimin=4.39294 flmin=4.39664 flfmin=4.49132 xvmin=3.63856 mgmin=-0.480955 mgmax=0.305311 bkmax=0.00359945 bkavg=-0.506595
+result: fit 0.5 A; braking; 4.95; mxpre=4.78738 mxmin=4.5333 mxavg=4.78135 mxfmin=4.5522 vimin=4.4428 flmin=4.44651 flfmin=4.54121 xvmin=3.68848 mgmin=-0.481005 mgmax=0.305275 bkmax=0.00355061 bkavg=-0.506644
+result: fit 0.5 A; braking; 5.00; mxpre=4.83822 mxmin=4.58391 mxavg=4.83195 mxfmin=4.60306 vimin=4.49267 flmin=4.49638 flfmin=4.5911 xvmin=3.73839 mgmin=-0.481106 mgmax=0.305205 bkmax=0.00352689 bkavg=-0.506697
+result: fit 0.5 A; braking; 5.05; mxpre=4.88905 mxmin=4.6345 mxavg=4.88254 mxfmin=4.65389 vimin=4.54254 flmin=4.54625 flfmin=4.641 xvmin=3.7883 mgmin=-0.481008 mgmax=0.305221 bkmax=0.00348118 bkavg=-0.50675
+result: fit 0.5 A; braking; 5.10; mxpre=4.93985 mxmin=4.68507 mxavg=4.93312 mxfmin=4.70469 vimin=4.59241 flmin=4.59612 flfmin=4.69089 xvmin=3.83822 mgmin=-0.481052 mgmax=0.304977 bkmax=0.00347172 bkavg=-0.5068
+
+## out/rev_e_c13_fit_a05_drifting.log
+result: fit 0.5 A; drifting; 4.90; mxpre=4.73884 mxmin=4.5072 mxavg=4.75854 mxfmin=4.52204 vimin=4.60278 flmin=4.60223 flfmin=4.63772 xvmin=3.68445 mgmin=-0.205896 mgmax=0.320987 bkmax=-0.000582983 bkavg=-0.504662
+result: fit 0.5 A; drifting; 4.95; mxpre=4.78927 mxmin=4.55723 mxavg=4.80884 mxfmin=4.57216 vimin=4.65251 flmin=4.65198 flfmin=4.68765 xvmin=3.73435 mgmin=-0.205967 mgmax=0.321015 bkmax=-0.000614159 bkavg=-0.504739
+result: fit 0.5 A; drifting; 5.00; mxpre=4.83969 mxmin=4.60725 mxavg=4.85914 mxfmin=4.62228 vimin=4.70225 flmin=4.70174 flfmin=4.73758 xvmin=3.78425 mgmin=-0.206003 mgmax=0.321043 bkmax=-0.000649798 bkavg=-0.504816
+result: fit 0.5 A; drifting; 5.05; mxpre=4.8901 mxmin=4.65726 mxavg=4.90944 mxfmin=4.67238 vimin=4.75199 flmin=4.7515 flfmin=4.78752 xvmin=3.83415 mgmin=-0.206023 mgmax=0.321071 bkmax=-0.000683799 bkavg=-0.504893
+result: fit 0.5 A; drifting; 5.10; mxpre=4.9405 mxmin=4.70728 mxavg=4.95972 mxfmin=4.72248 vimin=4.80174 flmin=4.80126 flfmin=4.83745 xvmin=3.88406 mgmin=-0.205899 mgmax=0.321099 bkmax=-0.000714539 bkavg=-0.504971
+
+## out/rev_e_c13_fit_a05_locked.log
+result: fit 0.5 A; locked; 4.90; mxpre=4.72157 mxmin=4.45647 mxavg=4.7356 mxfmin=4.48186 vimin=4.4855 flmin=4.48986 flfmin=4.58038 xvmin=3.67204 mgmin=-0.305341 mgmax=0.46821 bkmax=0.00632011 bkavg=-0.505722
+result: fit 0.5 A; locked; 4.95; mxpre=4.77263 mxmin=4.50713 mxavg=4.78687 mxfmin=4.53259 vimin=4.53539 flmin=4.53982 flfmin=4.63042 xvmin=3.72199 mgmin=-0.305108 mgmax=0.468289 bkmax=0.00620498 bkavg=-0.505803
+result: fit 0.5 A; locked; 5.00; mxpre=4.82367 mxmin=4.55776 mxavg=4.83812 mxfmin=4.58329 vimin=4.5853 flmin=4.58978 flfmin=4.68046 xvmin=3.77195 mgmin=-0.30553 mgmax=0.468203 bkmax=0.00611694 bkavg=-0.505887
+result: fit 0.5 A; locked; 5.05; mxpre=4.87468 mxmin=4.60837 mxavg=4.88933 mxfmin=4.63398 vimin=4.63521 flmin=4.63975 flfmin=4.73049 xvmin=3.8219 mgmin=-0.304013 mgmax=0.46842 bkmax=0.00600706 bkavg=-0.505975
+result: fit 0.5 A; locked; 5.10; mxpre=4.92567 mxmin=4.65897 mxavg=4.94051 mxfmin=4.68464 vimin=4.68513 flmin=4.68972 flfmin=4.78053 xvmin=3.87186 mgmin=-0.305552 mgmax=0.468523 bkmax=0.00585263 bkavg=-0.506055
+
+## out/rev_e_c13_fit_w25_braking.log
+result: fit 2.5 W; braking; 4.90; mxpre=4.73657 mxmin=4.44137 mxavg=4.72261 mxfmin=4.4676 vimin=4.37772 flmin=4.38133 flfmin=4.47519 xvmin=3.62122 mgmin=-0.481167 mgmax=0.305232 bkmax=0.00351641 bkavg=-0.536126
+result: fit 2.5 W; braking; 4.95; mxpre=4.7889 mxmin=4.49642 mxavg=4.77497 mxfmin=4.52241 vimin=4.42857 flmin=4.4322 flfmin=4.52621 xvmin=3.67248 mgmin=-0.48122 mgmax=0.305245 bkmax=0.00350637 bkavg=-0.530328
+result: fit 2.5 W; braking; 5.00; mxpre=4.84119 mxmin=4.55134 mxavg=4.82726 mxfmin=4.57644 vimin=4.47941 flmin=4.48305 flfmin=4.57719 xvmin=3.72371 mgmin=-0.4812 mgmax=0.305092 bkmax=0.00348753 bkavg=-0.524661
+result: fit 2.5 W; braking; 5.05; mxpre=4.89342 mxmin=4.60614 mxavg=4.8795 mxfmin=4.63032 vimin=4.53022 flmin=4.53387 flfmin=4.62815 xvmin=3.77491 mgmin=-0.481195 mgmax=0.305009 bkmax=0.00348739 bkavg=-0.519127
+result: fit 2.5 W; braking; 5.10; mxpre=4.94561 mxmin=4.66083 mxavg=4.93168 mxfmin=4.68406 vimin=4.58101 flmin=4.58468 flfmin=4.67909 xvmin=3.82608 mgmin=-0.481193 mgmax=0.305056 bkmax=0.00347553 bkavg=-0.513717
+
+## out/rev_e_c13_fit_w25_drifting.log
+result: fit 2.5 W; drifting; 4.90; mxpre=4.73884 mxmin=4.48246 mxavg=4.75465 mxfmin=4.49739 vimin=4.58833 flmin=4.58751 flfmin=4.62121 xvmin=3.66875 mgmin=-0.207122 mgmax=0.320965 bkmax=-0.000752699 bkavg=-0.530638
+result: fit 2.5 W; drifting; 4.95; mxpre=4.79032 mxmin=4.53479 mxavg=4.80575 mxfmin=4.54984 vimin=4.63893 flmin=4.63818 flfmin=4.67248 xvmin=3.71992 mgmin=-0.206505 mgmax=0.320935 bkmax=-0.000729829 bkavg=-0.52509
+result: fit 2.5 W; drifting; 5.00; mxpre=4.84178 mxmin=4.58706 mxavg=4.85686 mxfmin=4.60223 vimin=4.68954 flmin=4.68885 flfmin=4.72373 xvmin=3.77108 mgmin=-0.205689 mgmax=0.320908 bkmax=-0.000725492 bkavg=-0.519661
+result: fit 2.5 W; drifting; 5.05; mxpre=4.89321 mxmin=4.63928 mxavg=4.90792 mxfmin=4.65456 vimin=4.74014 flmin=4.73952 flfmin=4.77496 xvmin=3.8222 mgmin=-0.205967 mgmax=0.320881 bkmax=-0.000711702 bkavg=-0.514355
+result: fit 2.5 W; drifting; 5.10; mxpre=4.94463 mxmin=4.69144 mxavg=4.95899 mxfmin=4.70682 vimin=4.79074 flmin=4.79017 flfmin=4.82616 xvmin=3.87331 mgmin=-0.205928 mgmax=0.320856 bkmax=-0.000708135 bkavg=-0.50916
+
+## out/rev_e_c13_fit_w25_locked.log
+result: fit 2.5 W; locked; 4.90; mxpre=4.7215 mxmin=4.42376 mxavg=4.72872 mxfmin=4.45091 vimin=4.47269 flmin=4.47562 flfmin=4.5639 xvmin=3.65568 mgmin=-0.305457 mgmax=0.468916 bkmax=0.00630262 bkavg=-0.534588
+result: fit 2.5 W; locked; 4.95; mxpre=4.77441 mxmin=4.47748 mxavg=4.78138 mxfmin=4.50453 vimin=4.52325 flmin=4.52648 flfmin=4.61518 xvmin=3.70692 mgmin=-0.304714 mgmax=0.469028 bkmax=0.00622027 bkavg=-0.52884
+result: fit 2.5 W; locked; 5.00; mxpre=4.82728 mxmin=4.53112 mxavg=4.83399 mxfmin=4.55809 vimin=4.57384 flmin=4.57734 flfmin=4.66643 xvmin=3.75813 mgmin=-0.3056 mgmax=0.468912 bkmax=0.00609702 bkavg=-0.523227
+result: fit 2.5 W; locked; 5.05; mxpre=4.88012 mxmin=4.5847 mxavg=4.88656 mxfmin=4.61156 vimin=4.62444 flmin=4.6282 flfmin=4.71765 xvmin=3.80931 mgmin=-0.305276 mgmax=0.46897 bkmax=0.00596856 bkavg=-0.517739
+result: fit 2.5 W; locked; 5.10; mxpre=4.93292 mxmin=4.63821 mxavg=4.93907 mxfmin=4.66497 vimin=4.67506 flmin=4.67905 flfmin=4.76886 xvmin=3.86047 mgmin=-0.305046 mgmax=0.46865 bkmax=0.00587225 bkavg=-0.51238
+
+## out/rev_e_c13_lead10.log
+result: lead 10 nH 2.5 W; locked; 4.90; mxpre=4.75175 mxmin=4.45413 mxavg=4.73882 mxfmin=4.47885 vimin=4.4715 flmin=4.47853 flfmin=4.58282 xvmin=3.66381 mgmin=-0.299515 mgmax=0.375174 bkmax=0.00138224 bkavg=-0.535522
+result: lead 10 nH 2.5 W; braking; 4.90; mxpre=4.75006 mxmin=4.43719 mxavg=4.71372 mxfmin=4.46271 vimin=4.51702 flmin=4.51923 flfmin=4.57829 xvmin=3.64267 mgmin=-0.380529 mgmax=0.297894 bkmax=0.00182246 bkavg=-0.538225
+
+## out/rev_e_c13_lead22.log
+result: lead 22 nH 2.5 W; locked; 4.90; mxpre=4.80572 mxmin=4.40024 mxavg=4.75209 mxfmin=4.43278 vimin=4.26417 flmin=4.27276 flfmin=4.43553 xvmin=3.68179 mgmin=-0.513626 mgmax=0.646964 bkmax=0.0397273 bkavg=-0.529857
+result: lead 22 nH 2.5 W; braking; 4.90; mxpre=4.79596 mxmin=4.41151 mxavg=4.74554 mxfmin=4.43918 vimin=4.12469 flmin=4.13106 flfmin=4.30257 xvmin=3.70078 mgmin=-0.643509 mgmax=0.488328 bkmax=0.0350564 bkavg=-0.532604
+
+## out/rev_e_c13_lead7.5.log
+result: lead 7.5 nH 2.5 W; locked; 4.90; mxpre=4.76978 mxmin=4.48075 mxavg=4.74903 mxfmin=4.50285 vimin=4.51908 flmin=4.52265 flfmin=4.61135 xvmin=3.67617 mgmin=-0.321403 mgmax=0.310103 bkmax=-0.000109384 bkavg=-0.533669
+result: lead 7.5 nH 2.5 W; braking; 4.90; mxpre=4.74674 mxmin=4.4512 mxavg=4.71374 mxfmin=4.47164 vimin=4.55499 flmin=4.55707 flfmin=4.60769 xvmin=3.65344 mgmin=-0.310431 mgmax=0.32004 bkmax=-0.00137811 bkavg=-0.537217
+
+## out/rev_e_c13_m1.log
+result: pair 1 2.5 W; locked; 4.90; mxpre=4.73669 mxmin=4.43991 mxavg=4.74137 mxfmin=4.4665 vimin=4.47334 flmin=4.47598 flfmin=4.56404 xvmin=3.65599 mgmin=-0.30384 mgmax=0.470519 bkmax=0.0713032 bkavg=-0.533246
+result: pair 1 2.5 W; braking; 4.90; mxpre=4.748 mxmin=4.4539 mxavg=4.73453 mxfmin=4.4792 vimin=4.37821 flmin=4.38183 flfmin=4.47556 xvmin=3.62151 mgmin=-0.481098 mgmax=0.305743 bkmax=0.0540629 bkavg=-0.534783
+
+## out/rev_e_c13_old.log
+result: old 2.5 W; locked; 4.90; mxpre=4.43881 mxmin=4.11833 mxavg=4.51047 mxfmin=4.13435 vimin=4.44929 flmin=4.45305 flfmin=4.54488 xvmin=3.65433 mgmin=-0.30745 mgmax=0.483387 bkmax=0.090346 bkavg=-0.568211
+result: old 2.5 W; braking; 4.90; mxpre=4.4414 mxmin=3.94409 mxavg=4.43897 mxfmin=3.96062 vimin=4.32166 flmin=4.32364 flfmin=4.41324 xvmin=3.57194 mgmin=-0.484001 mgmax=0.305686 bkmax=0.0884842 bkavg=-0.549974
+
+## out/rev_e_c13_r1k.log
+result: r1k 2.5 W; locked; 4.90; mxpre=4.70578 mxmin=4.40163 mxavg=4.69311 mxfmin=4.42647 vimin=4.47041 flmin=4.47312 flfmin=4.55844 xvmin=3.65234 mgmin=-0.306362 mgmax=0.473983 bkmax=0.0173751 bkavg=-0.535989
+result: r1k 2.5 W; braking; 4.90; mxpre=4.71053 mxmin=4.42082 mxavg=4.70965 mxfmin=4.43339 vimin=4.37507 flmin=4.37866 flfmin=4.47201 xvmin=3.61884 mgmin=-0.480598 mgmax=0.307919 bkmax=0.0113953 bkavg=-0.536256
+
+## out/rev_e_c13_r22.log
+result: r22 2.5 W; locked; 4.90; mxpre=4.68229 mxmin=4.34425 mxavg=4.64342 mxfmin=4.36846 vimin=4.43847 flmin=4.4433 flfmin=4.5343 xvmin=3.6363 mgmin=-0.304293 mgmax=0.484672 bkmax=0.00907898 bkavg=-0.547366
+result: r22 2.5 W; braking; 4.90; mxpre=4.65071 mxmin=4.29494 mxavg=4.64063 mxfmin=4.31526 vimin=4.36585 flmin=4.3692 flfmin=4.46308 xvmin=3.61702 mgmin=-0.481018 mgmax=0.310332 bkmax=0.0577123 bkavg=-0.540177
+
+## out/rev_e_c13_sens.log
+As c13: result: s0; locked; 4.90; mxpre=4.7215 mxmin=4.42375 mxavg=4.72872 mxfmin=4.45091 vimin=4.47269 flmin=4.47562 flfmin=4.5639 xvmin=3.65568 mgmin=-0.305457 mgmax=0.468878 bkmax=0.00630262 bkavg=-0.534586
+As c13: result: s0; braking; 4.90; mxpre=4.73657 mxmin=4.44137 mxavg=4.72261 mxfmin=4.4676 vimin=4.37772 flmin=4.38133 flfmin=4.47519 xvmin=3.62122 mgmin=-0.481167 mgmax=0.305232 bkmax=0.00351641 bkavg=-0.536126
+Lead 7.5 nH: result: s1; locked; 4.90; mxpre=4.7588 mxmin=4.47007 mxavg=4.74367 mxfmin=4.49183 vimin=4.51751 flmin=4.52106 flfmin=4.60952 xvmin=3.67443 mgmin=-0.321311 mgmax=0.307537 bkmax=-0.000305984 bkavg=-0.53433
+Lead 7.5 nH: result: s1; braking; 4.90; mxpre=4.73901 mxmin=4.45038 mxavg=4.71407 mxfmin=4.4712 vimin=4.55453 flmin=4.55682 flfmin=4.60775 xvmin=3.65332 mgmin=-0.309703 mgmax=0.319758 bkmax=-0.00168061 bkavg=-0.537315
+Q10 Ciss +40 %: result: s2; locked; 4.90; mxpre=4.70542 mxmin=4.40216 mxavg=4.69497 mxfmin=4.42719 vimin=4.47122 flmin=4.47362 flfmin=4.55891 xvmin=3.65262 mgmin=-0.306021 mgmax=0.473939 bkmax=0.0122698 bkavg=-0.538005
+Q10 Ciss +40 %: result: s2; braking; 4.90; mxpre=4.71061 mxmin=4.42038 mxavg=4.70913 mxfmin=4.43372 vimin=4.37528 flmin=4.37886 flfmin=4.47218 xvmin=3.61889 mgmin=-0.480541 mgmax=0.307912 bkmax=0.00801014 bkavg=-0.538533
+85 C: result: s3; locked; 4.90; mxpre=4.69642 mxmin=4.39712 mxavg=4.69389 mxfmin=4.42254 vimin=4.47217 flmin=4.47338 flfmin=4.56074 xvmin=3.85726 mgmin=-0.304439 mgmax=0.471374 bkmax=0.00281799 bkavg=-0.53882
+85 C: result: s3; braking; 4.90; mxpre=4.70411 mxmin=4.40487 mxavg=4.68866 mxfmin=4.42674 vimin=4.37561 flmin=4.37901 flfmin=4.47289 xvmin=3.82281 mgmin=-0.4814 mgmax=0.305817 bkmax=0.000801579 bkavg=-0.540619
+3.30 V cell through the real pads: result: s4; locked; 4.90; mxpre=4.72067 mxmin=4.4101 mxavg=4.73418 mxfmin=4.43589 vimin=4.43274 flmin=4.43935 flfmin=4.555 xvmin=3.63411 mgmin=-0.307001 mgmax=0.476559 bkmax=0.00668422 bkavg=-0.53356
+3.30 V cell through the real pads: result: s4; braking; 4.90; mxpre=4.73692 mxmin=4.44974 mxavg=4.72203 mxfmin=4.47651 vimin=4.39136 flmin=4.39463 flfmin=4.48506 xvmin=3.62913 mgmin=-0.482607 mgmax=0.308644 bkmax=0.00357831 bkavg=-0.536275
+3.30 V cell through the real pads and Q10 Ciss +40 %: result: s5; locked; 4.90; mxpre=4.70561 mxmin=4.4207 mxavg=4.73358 mxfmin=4.43961 vimin=4.41761 flmin=4.42427 flfmin=4.5509 xvmin=3.63134 mgmin=-0.309413 mgmax=0.478888 bkmax=0.017224 bkavg=-0.532212
+3.30 V cell through the real pads and Q10 Ciss +40 %: result: s5; braking; 4.90; mxpre=4.71073 mxmin=4.42927 mxavg=4.70833 mxfmin=4.44516 vimin=4.38895 flmin=4.39218 flfmin=4.48204 xvmin=3.62683 mgmin=-0.481911 mgmax=0.31082 bkmax=0.00821481 bkavg=-0.538753
+Q10 Ciss +40 %, lead 7.5 nH: result: s6; locked; 4.90; mxpre=4.74896 mxmin=4.45182 mxavg=4.73139 mxfmin=4.47058 vimin=4.51509 flmin=4.51828 flfmin=4.6064 xvmin=3.67193 mgmin=-0.321827 mgmax=0.305628 bkmax=0.000138759 bkavg=-0.535823
+Q10 Ciss +40 %, lead 7.5 nH: result: s6; braking; 4.90; mxpre=4.7279 mxmin=4.44842 mxavg=4.7095 mxfmin=4.46845 vimin=4.55369 flmin=4.55578 flfmin=4.60634 xvmin=3.65194 mgmin=-0.312468 mgmax=0.319798 bkmax=-0.00157301 bkavg=-0.538241
+85 C, lead 7.5 nH: result: s7; locked; 4.90; mxpre=4.73557 mxmin=4.44698 mxavg=4.71733 mxfmin=4.46701 vimin=4.51769 flmin=4.52013 flfmin=4.60847 xvmin=3.8749 mgmin=-0.322104 mgmax=0.307662 bkmax=-0.00182573 bkavg=-0.537384
+85 C, lead 7.5 nH: result: s7; braking; 4.90; mxpre=4.71297 mxmin=4.44141 mxavg=4.69054 mxfmin=4.45846 vimin=4.55288 flmin=4.55445 flfmin=4.60377 xvmin=3.85085 mgmin=-0.312972 mgmax=0.319789 bkmax=-0.00319799 bkavg=-0.540243
+3.30 V cell through the real pads, lead 7.5 nH: result: s8; locked; 4.90; mxpre=4.75757 mxmin=4.45765 mxavg=4.74351 mxfmin=4.47983 vimin=4.50827 flmin=4.5114 flfmin=4.59825 xvmin=3.66202 mgmin=-0.32175 mgmax=0.310043 bkmax=-0.000449021 bkavg=-0.534279
+3.30 V cell through the real pads, lead 7.5 nH: result: s8; braking; 4.90; mxpre=4.73899 mxmin=4.45969 mxavg=4.71429 mxfmin=4.48074 vimin=4.56593 flmin=4.56838 flfmin=4.61816 xvmin=3.66292 mgmin=-0.30963 mgmax=0.321152 bkmax=-0.00147918 bkavg=-0.537346
+3.30 V cell through the real pads and Q10 Ciss +40 %, lead 7.5 nH: result: s9; locked; 4.90; mxpre=4.748 mxmin=4.43987 mxavg=4.73114 mxfmin=4.4588 vimin=4.50587 flmin=4.50866 flfmin=4.5952 xvmin=3.65906 mgmin=-0.322258 mgmax=0.308235 bkmax=-3.89991E-05 bkavg=-0.535759
+3.30 V cell through the real pads and Q10 Ciss +40 %, lead 7.5 nH: result: s9; braking; 4.90; mxpre=4.72798 mxmin=4.45202 mxavg=4.70967 mxfmin=4.47346 vimin=4.5652 flmin=4.56656 flfmin=4.61784 xvmin=3.66217 mgmin=-0.309955 mgmax=0.321126 bkmax=-0.00132032 bkavg=-0.538293
+MaixCAM 4.7 uF: result: s10; locked; 4.90; mxpre=4.64491 mxmin=4.32646 mxavg=4.73469 mxfmin=4.38303 vimin=4.46578 flmin=4.46759 flfmin=4.55467 xvmin=3.64587 mgmin=-0.30931 mgmax=0.473293 bkmax=0.00899072 bkavg=-0.534513
+MaixCAM 4.7 uF: result: s10; braking; 4.90; mxpre=4.67358 mxmin=4.27981 mxavg=4.70302 mxfmin=4.34729 vimin=4.38316 flmin=4.38698 flfmin=4.47909 xvmin=3.61598 mgmin=-0.482182 mgmax=0.307312 bkmax=0.00289878 bkavg=-0.538574
+MaixCAM 4.7 uF, lead 7.5 nH: result: s11; locked; 4.90; mxpre=4.71143 mxmin=4.37876 mxavg=4.73724 mxfmin=4.43112 vimin=4.5109 flmin=4.5143 flfmin=4.60251 xvmin=3.66577 mgmin=-0.320851 mgmax=0.309193 bkmax=-0.000882663 bkavg=-0.536114
+MaixCAM 4.7 uF, lead 7.5 nH: result: s11; braking; 4.90; mxpre=4.68314 mxmin=4.37 mxavg=4.711 mxfmin=4.41235 vimin=4.54393 flmin=4.54729 flfmin=4.60358 xvmin=3.64876 mgmin=-0.309286 mgmax=0.319319 bkmax=-0.000428747 bkavg=-0.53641
+MaixCAM 4.7 uF, 10 uF added at its end, lead 7.5 nH: result: s12; locked; 4.90; mxpre=4.77339 mxmin=4.5074 mxavg=4.74555 mxfmin=4.52129 vimin=4.524 flmin=4.52805 flfmin=4.61736 xvmin=3.68139 mgmin=-0.321651 mgmax=0.307616 bkmax=-0.000438309 bkavg=-0.534115
+MaixCAM 4.7 uF, 10 uF added at its end, lead 7.5 nH: result: s12; braking; 4.90; mxpre=4.75119 mxmin=4.4901 mxavg=4.71734 mxfmin=4.50302 vimin=4.55954 flmin=4.56098 flfmin=4.60945 xvmin=3.65734 mgmin=-0.312917 mgmax=0.320043 bkmax=-0.00196811 bkavg=-0.537068
+MaixCAM 2.2 uF, 10 uF added at its end, lead 7.5 nH: result: s13; locked; 4.90; mxpre=4.76635 mxmin=4.49044 mxavg=4.74484 mxfmin=4.5077 vimin=4.52073 flmin=4.52439 flfmin=4.61315 xvmin=3.67876 mgmin=-0.321577 mgmax=0.307793 bkmax=-0.000494069 bkavg=-0.534187
+MaixCAM 2.2 uF, 10 uF added at its end, lead 7.5 nH: result: s13; braking; 4.90; mxpre=4.74552 mxmin=4.4758 mxavg=4.71476 mxfmin=4.49134 vimin=4.55737 flmin=4.55876 flfmin=4.60746 xvmin=3.65439 mgmin=-0.3133 mgmax=0.320033 bkmax=-0.00203266 bkavg=-0.537371
+
+## out/rev_e_c13_usb_s.log
+result: usb 5.25 pair 2.2; locked; 4.90; mxpre=4.73347 mxmin=5.18671 mxavg=5.18684 mxfmin=5.18671 vimin=4.54543 flmin=4.55152 flfmin=4.64963 xvmin=3.75046 mgmin=-0.303298 mgmax=0.4828 bkmax=0.000322401 bkavg=-0.000676018
+result: usb 5.25 pair 2.2; braking; 4.90; mxpre=4.78776 mxmin=5.18671 mxavg=5.18677 mxfmin=5.18671 vimin=4.47906 flmin=4.48327 flfmin=4.58465 xvmin=3.73414 mgmin=-0.483895 mgmax=0.302335 bkmax=0.000501231 bkavg=-0.000331165
+result: usb 5.00 pair 2.2; locked; 4.90; mxpre=4.72769 mxmin=4.93394 mxavg=4.94587 mxfmin=4.93412 vimin=4.56084 flmin=4.56699 flfmin=4.66565 xvmin=3.76538 mgmin=-0.303115 mgmax=0.483232 bkmax=0.00325161 bkavg=-0.0618951
+result: usb 5.00 pair 2.2; braking; 4.90; mxpre=4.78776 mxmin=4.93381 mxavg=4.93505 mxfmin=4.9339 vimin=4.47877 flmin=4.48298 flfmin=4.5843 xvmin=3.73413 mgmin=-0.48373 mgmax=0.302123 bkmax=0.000542105 bkavg=-0.00724975
+result: usb 5.15 pair 2.2; locked; 5.10; mxpre=4.93774 mxmin=5.08652 mxavg=5.10471 mxfmin=5.0869 vimin=4.76391 flmin=4.77005 flfmin=4.86841 xvmin=3.96669 mgmin=-0.302519 mgmax=0.483282 bkmax=0.00424809 bkavg=-0.0971266
+result: usb 5.15 pair 2.2; braking; 5.10; mxpre=4.98816 mxmin=5.08577 mxavg=5.09246 mxfmin=5.0859 vimin=4.68691 flmin=4.69111 flfmin=4.79231 xvmin=3.9424 mgmin=-0.483013 mgmax=0.302426 bkmax=0.000543078 bkavg=-0.0357839
+
+## out/rev_e_c13_usb_w.log
+result: usb 5.25 pair 0.46; locked; 4.90; mxpre=4.7657 mxmin=5.18683 mxavg=5.18719 mxfmin=5.18685 vimin=4.54561 flmin=4.55169 flfmin=4.6498 xvmin=3.75059 mgmin=-0.303312 mgmax=0.483506 bkmax=0.000104098 bkavg=-0.00220874
+result: usb 5.25 pair 0.46; braking; 4.90; mxpre=4.81126 mxmin=5.18686 mxavg=5.18712 mxfmin=5.18689 vimin=4.47921 flmin=4.48342 flfmin=4.58479 xvmin=3.73432 mgmin=-0.483866 mgmax=0.302704 bkmax=0.000506151 bkavg=-0.00182669
+result: usb 5.00 pair 0.46; locked; 4.90; mxpre=4.76009 mxmin=4.93448 mxavg=4.94761 mxfmin=4.93468 vimin=4.56147 flmin=4.56762 flfmin=4.66619 xvmin=3.76588 mgmin=-0.302811 mgmax=0.483295 bkmax=0.130093 bkavg=-0.0705573
+result: usb 5.00 pair 0.46; braking; 4.90; mxpre=4.8089 mxmin=4.93404 mxavg=4.93747 mxfmin=4.93416 vimin=4.48171 flmin=4.48592 flfmin=4.58718 xvmin=3.73702 mgmin=-0.483064 mgmax=0.302717 bkmax=0.0380463 bkavg=-0.0196364
+result: usb 5.15 pair 0.46; locked; 5.10; mxpre=4.96351 mxmin=5.08708 mxavg=5.10779 mxfmin=5.08734 vimin=4.76612 flmin=4.77224 flfmin=4.87045 xvmin=3.96853 mgmin=-0.302484 mgmax=0.483168 bkmax=0.161486 bkavg=-0.112341
+result: usb 5.15 pair 0.46; braking; 5.10; mxpre=5.00291 mxmin=5.08656 mxavg=5.10242 mxfmin=5.08666 vimin=4.69985 flmin=4.70405 flfmin=4.80496 xvmin=3.95641 mgmin=-0.482565 mgmax=0.302862 bkmax=0.122226 bkavg=-0.0865208
+
+## out/rev_e_c13_w.log
+result: pair 0.46 2.5 W; locked; 4.90; mxpre=4.75484 mxmin=4.45408 mxavg=4.75332 mxfmin=4.48024 vimin=4.46798 flmin=4.47725 flfmin=4.56437 xvmin=3.65628 mgmin=-0.305283 mgmax=0.472221 bkmax=0.206411 bkavg=-0.532161
+result: pair 0.46 2.5 W; braking; 4.90; mxpre=4.7578 mxmin=4.46611 mxavg=4.74529 mxfmin=4.49211 vimin=4.37942 flmin=4.38312 flfmin=4.47669 xvmin=3.62219 mgmin=-0.481432 mgmax=0.305768 bkmax=0.194172 bkavg=-0.533318
+
+## out/lt_rev_e_c12_1.log
+v5min: MIN(V(v5) )=4.81063999208 FROM 0.0005 TO 0.014
+mxmin: MIN(V(mx) )=4.699764022 FROM 0.0005 TO 0.014
+mxend: V(mx) =4.76477033882 at 0.0109
+dfpk: V(df) =0.0718424585338 at 0.0109
+xvmin: MIN(V(xvin) )=3.80469207954 FROM 0.0005 TO 0.014
+flmin: MIN(V(fl) )=4.79838183262 FROM 0.0005 TO 0.014
+vgmax: MAX(V(vsg) )=2.19213191651 FROM 0.0005 TO 0.014
+
+## out/lt_rev_e_c12_2.log
+v5min: MIN(V(v5) )=4.81068628137 FROM 0.0005 TO 0.014
+mxmin: MIN(V(mx) )=4.7163377794 FROM 0.0005 TO 0.014
+mxend: V(mx) =4.7811609752 at 0.0109
+dfpk: V(df) =0.0556611802705 at 0.0109
+xvmin: MIN(V(xvin) )=3.80474546606 FROM 0.0005 TO 0.014
+flmin: MIN(V(fl) )=4.79843559403 FROM 0.0005 TO 0.014
+vgmax: MAX(V(vsg) )=2.47234619677 FROM 0.0005 TO 0.014
+
+## out/lt_rev_e_c12_3.log
+v5min: MIN(V(v5) )=4.7954255696 FROM 0.0005 TO 0.014
+mxmin: MIN(V(mx) )=4.64061987977 FROM 0.0005 TO 0.014
+mxend: V(mx) =4.74732214646 at 0.0109
+dfpk: V(df) =0.0738076596883 at 0.0109
+xvmin: MIN(V(xvin) )=3.80469207954 FROM 0.0005 TO 0.014
+flmin: MIN(V(fl) )=4.78285745682 FROM 0.0005 TO 0.014
+vgmax: MAX(V(vsg) )=2.41563490591 FROM 0.0005 TO 0.014
+
+## out/lt_rev_e_c13_fit7_a05_braking.log
+Measurement: mxpre
+1	4.7605978807	0.0001	0.0003
+2	4.81104154491	0.0001	0.0003
+3	4.86147475585	0.0001	0.0003
+4	4.91189776903	0.0001	0.0003
+5	4.96231099151	0.0001	0.0003
+Measurement: mxmin
+1	4.50015890451	0.0003	0.0009
+2	4.55043258859	0.0003	0.0009
+3	4.60069715738	0.0003	0.0009
+4	4.65095313197	0.0003	0.0009
+5	4.70120069447	0.0003	0.0009
+Measurement: mxavg
+1	4.74545875761	0.0008	0.0009
+2	4.79579628367	0.0008	0.0009
+3	4.84612463196	0.0008	0.0009
+4	4.89644413987	0.0008	0.0009
+5	4.946755341	0.0008	0.0009
+Measurement: mxfmin
+1	4.52099831038	0.0003	0.0009
+2	4.57126504384	0.0003	0.0009
+3	4.62152270149	0.0003	0.0009
+4	4.6717717023	0.0003	0.0009
+5	4.72201234742	0.0003	0.0009
+Measurement: vimin
+1	4.54093350252	0.0003	0.0009
+2	4.59075692384	0.0003	0.0009
+3	4.64058178703	0.0003	0.0009
+4	4.69040788413	0.0003	0.0009
+5	4.74023462272	0.0003	0.0009
+Measurement: flmin
+1	4.54488196221	0.0003	0.0009
+2	4.59472048425	0.0003	0.0009
+3	4.64456006376	0.0003	0.0009
+4	4.69440063522	0.0003	0.0009
+5	4.74424184976	0.0003	0.0009
+Measurement: flfmin
+1	4.64814975398	0.0003	0.0009
+2	4.69800541913	0.0003	0.0009
+3	4.74786184618	0.0003	0.0009
+4	4.79771920315	0.0003	0.0009
+5	4.84757742349	0.0003	0.0009
+Measurement: xvmin
+1	3.69685783245	0.0003	0.0009
+2	3.7467012265	0.0003	0.0009
+3	3.7965461161	0.0003	0.0009
+4	3.84639241944	0.0003	0.0009
+5	3.89624001599	0.0003	0.0009
+Measurement: mgmin
+1	-0.270755393923	0.0001	0.0009
+2	-0.270714254023	0.0001	0.0009
+3	-0.270751514368	0.0001	0.0009
+4	-0.270720772248	0.0001	0.0009
+5	-0.270709230232	0.0001	0.0009
+Measurement: mgmax
+1	0.351286790003	0.0001	0.0009
+2	0.351286949317	0.0001	0.0009
+3	0.351298559974	0.0001	0.0009
+4	0.351291330753	0.0001	0.0009
+5	0.351306287675	0.0001	0.0009
+Measurement: bkmax
+1	0.00235450488708	0.0003	0.0009
+2	0.00235585535552	0.0003	0.0009
+3	0.00233779606128	0.0003	0.0009
+4	0.00231910823641	0.0003	0.0009
+5	0.00230014930617	0.0003	0.0009
+Measurement: bkavg
+1	-0.5070726328	0.0007	0.0009
+2	-0.507143688284	0.0007	0.0009
+3	-0.507215189943	0.0007	0.0009
+4	-0.507286761733	0.0007	0.0009
+5	-0.507359461148	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit7_a05_drifting.log
+Measurement: mxpre
+1	4.74465160594	0.0001	0.0003
+2	4.79478332172	0.0001	0.0003
+3	4.84493031108	0.0001	0.0003
+4	4.89508614279	0.0001	0.0003
+5	4.94524869299	0.0001	0.0003
+Measurement: mxmin
+1	4.53023299662	0.0003	0.0017
+2	4.58021625602	0.0003	0.0017
+3	4.63019698475	0.0003	0.0017
+4	4.68017531803	0.0003	0.0017
+5	4.73015114297	0.0003	0.0017
+Measurement: mxavg
+1	4.74392247168	0.0016	0.0017
+2	4.79409317944	0.0016	0.0017
+3	4.84425884978	0.0016	0.0017
+4	4.89441966438	0.0016	0.0017
+5	4.94457582525	0.0016	0.0017
+Measurement: mxfmin
+1	4.53907999456	0.0003	0.0017
+2	4.58908208884	0.0003	0.0017
+3	4.63908125751	0.0003	0.0017
+4	4.68907761061	0.0003	0.0017
+5	4.7390711229	0.0003	0.0017
+Measurement: vimin
+1	4.63921982539	0.0003	0.0017
+2	4.68909559182	0.0003	0.0017
+3	4.73897302696	0.0003	0.0017
+4	4.788852217	0.0003	0.0017
+5	4.83873222323	0.0003	0.0017
+Measurement: flmin
+1	4.63605727392	0.0003	0.0017
+2	4.68593309734	0.0003	0.0017
+3	4.73581067275	0.0003	0.0017
+4	4.7856897951	0.0003	0.0017
+5	4.8355698629	0.0003	0.0017
+Measurement: flfmin
+1	4.65888762204	0.0003	0.0017
+2	4.70875881916	0.0003	0.0017
+3	4.75863164584	0.0003	0.0017
+4	4.80850603927	0.0003	0.0017
+5	4.85838148789	0.0003	0.0017
+Measurement: xvmin
+1	3.6847022156	0.0003	0.0017
+2	3.73457540805	0.0003	0.0017
+3	3.78445019942	0.0003	0.0017
+4	3.83432650577	0.0003	0.0017
+5	3.88420408812	0.0003	0.0017
+Measurement: mgmin
+1	-0.17104957265	0.0001	0.0017
+2	-0.171247740536	0.0001	0.0017
+3	-0.171261171618	0.0001	0.0017
+4	-0.171097873443	0.0001	0.0017
+5	-0.171151250802	0.0001	0.0017
+Measurement: mgmax
+1	0.17289651955	0.0001	0.0017
+2	0.172893579203	0.0001	0.0017
+3	0.173136599092	0.0001	0.0017
+4	0.173085581207	0.0001	0.0017
+5	0.173148921687	0.0001	0.0017
+Measurement: bkmax
+1	-0.0090984442013	0.0003	0.0017
+2	-0.00857617219208	0.0003	0.0017
+3	-0.00808694486955	0.0003	0.0017
+4	-0.007646295315	0.0003	0.0017
+5	-0.00725857321868	0.0003	0.0017
+Measurement: bkavg
+1	-0.506089209422	0.0015	0.0017
+2	-0.506173201862	0.0015	0.0017
+3	-0.506257319264	0.0015	0.0017
+4	-0.506341551665	0.0015	0.0017
+5	-0.506425898369	0.0015	0.0017
+
+## out/lt_rev_e_c13_fit7_a05_locked.log
+Measurement: mxpre
+1	4.73092858471	0.0001	0.0003
+2	4.78134970488	0.0001	0.0003
+3	4.83175883823	0.0001	0.0003
+4	4.88215652104	0.0001	0.0003
+5	4.93254322391	0.0001	0.0003
+Measurement: mxmin
+1	4.47379797095	0.0003	0.0009
+2	4.52430788161	0.0003	0.0009
+3	4.57480166359	0.0003	0.0009
+4	4.62528067496	0.0003	0.0009
+5	4.67574539526	0.0003	0.0009
+Measurement: mxavg
+1	4.72001701077	0.0008	0.0009
+2	4.77059390785	0.0008	0.0009
+3	4.82115623941	0.0008	0.0009
+4	4.87170450509	0.0008	0.0009
+5	4.92223903055	0.0008	0.0009
+Measurement: mxfmin
+1	4.4955247723	0.0003	0.0009
+2	4.54616046322	0.0003	0.0009
+3	4.5967717054	0.0003	0.0009
+4	4.64736070729	0.0003	0.0009
+5	4.69792866027	0.0003	0.0009
+Measurement: vimin
+1	4.50444883108	0.0003	0.0009
+2	4.55434700846	0.0003	0.0009
+3	4.60424518618	0.0003	0.0009
+4	4.65414312345	0.0003	0.0009
+5	4.70404176179	0.0003	0.0009
+Measurement: flmin
+1	4.50948025977	0.0003	0.0009
+2	4.55940118611	0.0003	0.0009
+3	4.60932187291	0.0003	0.0009
+4	4.65924215749	0.0003	0.0009
+5	4.70916234257	0.0003	0.0009
+Measurement: flfmin
+1	4.60191750056	0.0003	0.0009
+2	4.65186308424	0.0003	0.0009
+3	4.70180816419	0.0003	0.0009
+4	4.75175263	0.0003	0.0009
+5	4.80169653718	0.0003	0.0009
+Measurement: xvmin
+1	3.66569503967	0.0003	0.0009
+2	3.71563483667	0.0003	0.0009
+3	3.76557471174	0.0003	0.0009
+4	3.81551447086	0.0003	0.0009
+5	3.86545423761	0.0003	0.0009
+Measurement: mgmin
+1	-0.350742458079	0.0001	0.0009
+2	-0.351194719616	0.0001	0.0009
+3	-0.351176131743	0.0001	0.0009
+4	-0.351196627187	0.0001	0.0009
+5	-0.35119653282	0.0001	0.0009
+Measurement: mgmax
+1	0.272605602979	0.0001	0.0009
+2	0.272638449584	0.0001	0.0009
+3	0.272638589985	0.0001	0.0009
+4	0.272847196823	0.0001	0.0009
+5	0.272869297386	0.0001	0.0009
+Measurement: bkmax
+1	0.000236093635976	0.0003	0.0009
+2	0.000197429973696	0.0003	0.0009
+3	0.000160158302833	0.0003	0.0009
+4	0.000120904273217	0.0003	0.0009
+5	7.68757154219e-05	0.0003	0.0009
+Measurement: bkavg
+1	-0.50734759265	0.0007	0.0009
+2	-0.507436050059	0.0007	0.0009
+3	-0.50752480115	0.0007	0.0009
+4	-0.50761382252	0.0007	0.0009
+5	-0.50770308853	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit7_w25_braking.log
+Measurement: mxpre
+1	4.7608250863	0.0001	0.0003
+2	4.81254808142	0.0001	0.0003
+3	4.86423537641	0.0001	0.0003
+4	4.91588794677	0.0001	0.0003
+5	4.96750682456	0.0001	0.0003
+Measurement: mxmin
+1	4.46816412803	0.0003	0.0009
+2	4.52164236044	0.0003	0.0009
+3	4.57501949068	0.0003	0.0009
+4	4.62829796022	0.0003	0.0009
+5	4.68148036063	0.0003	0.0009
+Measurement: mxavg
+1	4.73953720797	0.0008	0.0009
+2	4.79113656534	0.0008	0.0009
+3	4.84269460903	0.0008	0.0009
+4	4.8942130022	0.0008	0.0009
+5	4.94569339051	0.0008	0.0009
+Measurement: mxfmin
+1	4.48997246135	0.0003	0.0009
+2	4.54333099693	0.0003	0.0009
+3	4.59659373347	0.0003	0.0009
+4	4.64976301551	0.0003	0.0009
+5	4.70284129136	0.0003	0.0009
+Measurement: vimin
+1	4.52767012868	0.0003	0.0009
+2	4.5782651656	0.0003	0.0009
+3	4.62884376996	0.0003	0.0009
+4	4.67940450508	0.0003	0.0009
+5	4.72994690131	0.0003	0.0009
+Measurement: flmin
+1	4.53066794549	0.0003	0.0009
+2	4.58142343784	0.0003	0.0009
+3	4.63215320274	0.0003	0.0009
+4	4.68285782414	0.0003	0.0009
+5	4.73353645752	0.0003	0.0009
+Measurement: flfmin
+1	4.63223785474	0.0003	0.0009
+2	4.68325592797	0.0003	0.0009
+3	4.73424019117	0.0003	0.0009
+4	4.78519103735	0.0003	0.0009
+5	4.8361086462	0.0003	0.0009
+Measurement: xvmin
+1	3.68106841969	0.0003	0.0009
+2	3.73206751648	0.0003	0.0009
+3	3.78303434207	0.0003	0.0009
+4	3.8339688253	0.0003	0.0009
+5	3.88487108995	0.0003	0.0009
+Measurement: mgmin
+1	-0.270732166076	0.0001	0.0009
+2	-0.270725846973	0.0001	0.0009
+3	-0.270719776354	0.0001	0.0009
+4	-0.270733862226	0.0001	0.0009
+5	-0.270713659001	0.0001	0.0009
+Measurement: mgmax
+1	0.35124189876	0.0001	0.0009
+2	0.351288328343	0.0001	0.0009
+3	0.351159728865	0.0001	0.0009
+4	0.351172651134	0.0001	0.0009
+5	0.35128419657	0.0001	0.0009
+Measurement: bkmax
+1	0.002231606838	0.0003	0.0009
+2	0.00225656996076	0.0003	0.0009
+3	0.00228129859897	0.0003	0.0009
+4	0.0022885548201	0.0003	0.0009
+5	0.00231922105309	0.0003	0.0009
+Measurement: bkavg
+1	-0.534464908652	0.0007	0.0009
+2	-0.528855922883	0.0007	0.0009
+3	-0.523373045945	0.0007	0.0009
+4	-0.518011969191	0.0007	0.0009
+5	-0.512768575818	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit7_w25_drifting.log
+Measurement: mxpre
+1	4.74436281924	0.0001	0.0003
+2	4.79471942309	0.0001	0.0003
+3	4.84525169171	0.0001	0.0003
+4	4.89587671271	0.0001	0.0003
+5	4.94635960054	0.0001	0.0003
+Measurement: mxmin
+1	4.50571509969	0.0003	0.0017
+2	4.55795045172	0.0003	0.0017
+3	4.61012522726	0.0003	0.0017
+4	4.66223962034	0.0003	0.0017
+5	4.71429756151	0.0003	0.0017
+Measurement: mxavg
+1	4.73950199368	0.0016	0.0017
+2	4.790591662	0.0016	0.0017
+3	4.84165357065	0.0016	0.0017
+4	4.89268879822	0.0016	0.0017
+5	4.94369836898	0.0016	0.0017
+Measurement: mxfmin
+1	4.51474605278	0.0003	0.0017
+2	4.56699742672	0.0003	0.0017
+3	4.61918809027	0.0003	0.0017
+4	4.67131814832	0.0003	0.0017
+5	4.72339158089	0.0003	0.0017
+Measurement: vimin
+1	4.62292357637	0.0003	0.0017
+2	4.67404491643	0.0003	0.0017
+3	4.72513791897	0.0003	0.0017
+4	4.77620203081	0.0003	0.0017
+5	4.82723936166	0.0003	0.0017
+Measurement: flmin
+1	4.61975077075	0.0003	0.0017
+2	4.67087331198	0.0003	0.0017
+3	4.7219675155	0.0003	0.0017
+4	4.77303299259	0.0003	0.0017
+5	4.82407135024	0.0003	0.0017
+Measurement: flfmin
+1	4.64269796991	0.0003	0.0017
+2	4.69381541265	0.0003	0.0017
+3	4.74490477634	0.0003	0.0017
+4	4.79596496096	0.0003	0.0017
+5	4.84699831992	0.0003	0.0017
+Measurement: xvmin
+1	3.66891403462	0.0003	0.0017
+2	3.72002024584	0.0003	0.0017
+3	3.77109868233	0.0003	0.0017
+4	3.8221482026	0.0003	0.0017
+5	3.87317125335	0.0003	0.0017
+Measurement: mgmin
+1	-0.171169972837	0.0001	0.0017
+2	-0.17101220111	0.0001	0.0017
+3	-0.170943458101	0.0001	0.0017
+4	-0.171138124315	0.0001	0.0017
+5	-0.171229264421	0.0001	0.0017
+Measurement: mgmax
+1	0.173131155681	0.0001	0.0017
+2	0.172893667848	0.0001	0.0017
+3	0.173122292792	0.0001	0.0017
+4	0.172909618057	0.0001	0.0017
+5	0.173109659548	0.0001	0.0017
+Measurement: bkmax
+1	-0.0105129732126	0.0003	0.0017
+2	-0.00765617759203	0.0003	0.0017
+3	-0.00616841675014	0.0003	0.0017
+4	-0.00616991101856	0.0003	0.0017
+5	-0.0061904196923	0.0003	0.0017
+Measurement: bkavg
+1	-0.533679723683	0.0015	0.0017
+2	-0.528136631375	0.0015	0.0017
+3	-0.522715496515	0.0015	0.0017
+4	-0.517412291048	0.0015	0.0017
+5	-0.512223168582	0.0015	0.0017
+
+## out/lt_rev_e_c13_fit7_w25_locked.log
+Measurement: mxpre
+1	4.7302292568	0.0001	0.0003
+2	4.78158511494	0.0001	0.0003
+3	4.83290565328	0.0001	0.0003
+4	4.88419198401	0.0001	0.0003
+5	4.93544560402	0.0001	0.0003
+Measurement: mxmin
+1	4.44343978336	0.0003	0.0009
+2	4.49667918625	0.0003	0.0009
+3	4.5498683102	0.0003	0.0009
+4	4.6030046827	0.0003	0.0009
+5	4.65608731844	0.0003	0.0009
+Measurement: mxavg
+1	4.71469496614	0.0008	0.0009
+2	4.76626179133	0.0008	0.0009
+3	4.81779742724	0.0008	0.0009
+4	4.86930116517	0.0008	0.0009
+5	4.92077428406	0.0008	0.0009
+Measurement: mxfmin
+1	4.466992152	0.0003	0.0009
+2	4.52013891858	0.0003	0.0009
+3	4.57323499808	0.0003	0.0009
+4	4.62627771979	0.0003	0.0009
+5	4.67926604191	0.0003	0.0009
+Measurement: vimin
+1	4.49204723371	0.0003	0.0009
+2	4.54262582957	0.0003	0.0009
+3	4.59316853527	0.0003	0.0009
+4	4.64370676175	0.0003	0.0009
+5	4.69423828441	0.0003	0.0009
+Measurement: flmin
+1	4.49527869573	0.0003	0.0009
+2	4.54612350966	0.0003	0.0009
+3	4.59694229235	0.0003	0.0009
+4	4.64773615611	0.0003	0.0009
+5	4.69850814825	0.0003	0.0009
+Measurement: flfmin
+1	4.58577880275	0.0003	0.0009
+2	4.63688697337	0.0003	0.0009
+3	4.68796937443	0.0003	0.0009
+4	4.73902698989	0.0003	0.0009
+5	4.7900604314	0.0003	0.0009
+Measurement: xvmin
+1	3.64923412719	0.0003	0.0009
+2	3.70041659042	0.0003	0.0009
+3	3.75157262366	0.0003	0.0009
+4	3.80270284967	0.0003	0.0009
+5	3.85380816345	0.0003	0.0009
+Measurement: mgmin
+1	-0.351074262829	0.0001	0.0009
+2	-0.351190221517	0.0001	0.0009
+3	-0.351168873505	0.0001	0.0009
+4	-0.351115475606	0.0001	0.0009
+5	-0.351178880322	0.0001	0.0009
+Measurement: mgmax
+1	0.272915502633	0.0001	0.0009
+2	0.273004712085	0.0001	0.0009
+3	0.273010395745	0.0001	0.0009
+4	0.272802310406	0.0001	0.0009
+5	0.272965114741	0.0001	0.0009
+Measurement: bkmax
+1	0.000121108442272	0.0003	0.0009
+2	0.000111435704639	0.0003	0.0009
+3	0.000102246652204	0.0003	0.0009
+4	8.75502896633e-05	0.0003	0.0009
+5	6.65158513584e-05	0.0003	0.0009
+Measurement: bkavg
+1	-0.537633266286	0.0007	0.0009
+2	-0.531988425	0.0007	0.0009
+3	-0.526470071747	0.0007	0.0009
+4	-0.521074097793	0.0007	0.0009
+5	-0.515796455507	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit_a05_braking.log
+Measurement: mxpre
+1	4.75056153104	0.0001	0.0003
+2	4.80169260841	0.0001	0.0003
+3	4.85279755454	0.0001	0.0003
+4	4.90387719381	0.0001	0.0003
+5	4.95493247321	0.0001	0.0003
+Measurement: mxmin
+1	4.49441689342	0.0003	0.0009
+2	4.54505429463	0.0003	0.0009
+3	4.59566493288	0.0003	0.0009
+4	4.64624631471	0.0003	0.0009
+5	4.69679655965	0.0003	0.0009
+Measurement: mxavg
+1	4.74701773153	0.0008	0.0009
+2	4.79770033786	0.0008	0.0009
+3	4.84836727552	0.0008	0.0009
+4	4.89901910535	0.0008	0.0009
+5	4.9496563482	0.0008	0.0009
+Measurement: mxfmin
+1	4.5151075478	0.0003	0.0009
+2	4.56609020143	0.0003	0.0009
+3	4.61703323407	0.0003	0.0009
+4	4.66793522261	0.0003	0.0009
+5	4.71879487687	0.0003	0.0009
+Measurement: vimin
+1	4.42003364883	0.0003	0.0009
+2	4.46990153058	0.0003	0.0009
+3	4.51976481139	0.0003	0.0009
+4	4.56962084548	0.0003	0.0009
+5	4.61946572323	0.0003	0.0009
+Measurement: flmin
+1	4.42287467817	0.0003	0.0009
+2	4.47274416072	0.0003	0.0009
+3	4.5226086501	0.0003	0.0009
+4	4.57246559732	0.0003	0.0009
+5	4.62231183278	0.0003	0.0009
+Measurement: flfmin
+1	4.50921443316	0.0003	0.0009
+2	4.55911479369	0.0003	0.0009
+3	4.60900892402	0.0003	0.0009
+4	4.65889395659	0.0003	0.0009
+5	4.70876699906	0.0003	0.0009
+Measurement: xvmin
+1	3.65608289522	0.0003	0.0009
+2	3.70600965849	0.0003	0.0009
+3	3.7559294734	0.0003	0.0009
+4	3.80583914603	0.0003	0.0009
+5	3.85573564099	0.0003	0.0009
+Measurement: mgmin
+1	-0.481409702312	0.0001	0.0009
+2	-0.481413275327	0.0001	0.0009
+3	-0.481526141345	0.0001	0.0009
+4	-0.481476300164	0.0001	0.0009
+5	-0.481615446839	0.0001	0.0009
+Measurement: mgmax
+1	0.325743013371	0.0001	0.0009
+2	0.325651476852	0.0001	0.0009
+3	0.325448147337	0.0001	0.0009
+4	0.325817376294	0.0001	0.0009
+5	0.325619178576	0.0001	0.0009
+Measurement: bkmax
+1	0.00341146773576	0.0003	0.0009
+2	0.00338943153747	0.0003	0.0009
+3	0.00336471934565	0.0003	0.0009
+4	0.00334130565057	0.0003	0.0009
+5	0.00331567295507	0.0003	0.0009
+Measurement: bkavg
+1	-0.506146914199	0.0007	0.0009
+2	-0.506187392042	0.0007	0.0009
+3	-0.506228303031	0.0007	0.0009
+4	-0.506269666497	0.0007	0.0009
+5	-0.506311483819	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit_a05_drifting.log
+Measurement: mxpre
+1	4.71641310151	0.0001	0.0003
+2	4.76690329688	0.0001	0.0003
+3	4.81737810267	0.0001	0.0003
+4	4.86783885063	0.0001	0.0003
+5	4.9182853525	0.0001	0.0003
+Measurement: mxmin
+1	4.49399152816	0.0003	0.0017
+2	4.54406243931	0.0003	0.0017
+3	4.59412854132	0.0003	0.0017
+4	4.64418962063	0.0003	0.0017
+5	4.69424512186	0.0003	0.0017
+Measurement: mxavg
+1	4.73087718716	0.0016	0.0017
+2	4.78119357212	0.0016	0.0017
+3	4.8315073999	0.0016	0.0017
+4	4.88180943881	0.0016	0.0017
+5	4.93209821916	0.0016	0.0017
+Measurement: mxfmin
+1	4.50357340416	0.0003	0.0017
+2	4.55375687158	0.0003	0.0017
+3	4.60393204928	0.0003	0.0017
+4	4.65409856078	0.0003	0.0017
+5	4.70425642845	0.0003	0.0017
+Measurement: vimin
+1	4.55174079893	0.0003	0.0017
+2	4.60151722651	0.0003	0.0017
+3	4.651298545	0.0003	0.0017
+4	4.7010826529	0.0003	0.0017
+5	4.75087088592	0.0003	0.0017
+Measurement: flmin
+1	4.55215375014	0.0003	0.0017
+2	4.60193757987	0.0003	0.0017
+3	4.65172621959	0.0003	0.0017
+4	4.70151740129	0.0003	0.0017
+5	4.75131214855	0.0003	0.0017
+Measurement: flfmin
+1	4.63073559492	0.0003	0.0017
+2	4.68056941244	0.0003	0.0017
+3	4.73040626788	0.0003	0.0017
+4	4.78024449451	0.0003	0.0017
+5	4.83008478463	0.0003	0.0017
+Measurement: xvmin
+1	3.66988055117	0.0003	0.0017
+2	3.71975304995	0.0003	0.0017
+3	3.76962949509	0.0003	0.0017
+4	3.81950911864	0.0003	0.0017
+5	3.86939081101	0.0003	0.0017
+Measurement: mgmin
+1	-0.243257523159	0.0001	0.0017
+2	-0.243649306138	0.0001	0.0017
+3	-0.243673667473	0.0001	0.0017
+4	-0.2435844354	0.0001	0.0017
+5	-0.24347086665	0.0001	0.0017
+Measurement: mgmax
+1	0.299973670095	0.0001	0.0017
+2	0.299375447084	0.0001	0.0017
+3	0.300026510061	0.0001	0.0017
+4	0.299981469428	0.0001	0.0017
+5	0.299453245095	0.0001	0.0017
+Measurement: bkmax
+1	0.000479049630485	0.0003	0.0017
+2	0.000455951807908	0.0003	0.0017
+3	0.000425716585596	0.0003	0.0017
+4	0.000413687925175	0.0003	0.0017
+5	0.000387955296674	0.0003	0.0017
+Measurement: bkavg
+1	-0.503511897025	0.0015	0.0017
+2	-0.503551500308	0.0015	0.0017
+3	-0.503609727325	0.0015	0.0017
+4	-0.503678601819	0.0015	0.0017
+5	-0.503753789319	0.0015	0.0017
+
+## out/lt_rev_e_c13_fit_a05_locked.log
+Measurement: mxpre
+1	4.69983718972	0.0001	0.0003
+2	4.75112321998	0.0001	0.0003
+3	4.80237625399	0.0001	0.0003
+4	4.85359674827	0.0001	0.0003
+5	4.90478580181	0.0001	0.0003
+Measurement: mxmin
+1	4.46461611579	0.0003	0.0009
+2	4.51462656597	0.0003	0.0009
+3	4.56466776801	0.0003	0.0009
+4	4.61472899789	0.0003	0.0009
+5	4.66479663325	0.0003	0.0009
+Measurement: mxavg
+1	4.74682672888	0.0008	0.0009
+2	4.79753755861	0.0008	0.0009
+3	4.84823075852	0.0008	0.0009
+4	4.8989068644	0.0008	0.0009
+5	4.94956640498	0.0008	0.0009
+Measurement: mxfmin
+1	4.48301377706	0.0003	0.0009
+2	4.5331539141	0.0003	0.0009
+3	4.58332276026	0.0003	0.0009
+4	4.63350924071	0.0003	0.0009
+5	4.68369929948	0.0003	0.0009
+Measurement: vimin
+1	4.41273174745	0.0003	0.0009
+2	4.46236478362	0.0003	0.0009
+3	4.51203714127	0.0003	0.0009
+4	4.56173888421	0.0003	0.0009
+5	4.61145612249	0.0003	0.0009
+Measurement: flmin
+1	4.42102448568	0.0003	0.0009
+2	4.47066719525	0.0003	0.0009
+3	4.52034787428	0.0003	0.0009
+4	4.57005643189	0.0003	0.0009
+5	4.61977986476	0.0003	0.0009
+Measurement: flfmin
+1	4.56714456184	0.0003	0.0009
+2	4.61683648823	0.0003	0.0009
+3	4.66656498502	0.0003	0.0009
+4	4.71631980201	0.0003	0.0009
+5	4.76608803725	0.0003	0.0009
+Measurement: xvmin
+1	3.65927491081	0.0003	0.0009
+2	3.70909825234	0.0003	0.0009
+3	3.75896225204	0.0003	0.0009
+4	3.80885524199	0.0003	0.0009
+5	3.85876321174	0.0003	0.0009
+Measurement: mgmin
+1	-0.32600576534	0.0001	0.0009
+2	-0.325996593755	0.0001	0.0009
+3	-0.326012146262	0.0001	0.0009
+4	-0.326012688637	0.0001	0.0009
+5	-0.326025401406	0.0001	0.0009
+Measurement: mgmax
+1	0.47958233089	0.0001	0.0009
+2	0.479668002903	0.0001	0.0009
+3	0.479622997258	0.0001	0.0009
+4	0.479645726205	0.0001	0.0009
+5	0.479796007977	0.0001	0.0009
+Measurement: bkmax
+1	0.00875435630383	0.0003	0.0009
+2	0.00840121311217	0.0003	0.0009
+3	0.00809733990718	0.0003	0.0009
+4	0.00777197107323	0.0003	0.0009
+5	0.00745254732624	0.0003	0.0009
+Measurement: bkavg
+1	-0.504130294182	0.0007	0.0009
+2	-0.504240266496	0.0007	0.0009
+3	-0.504349699663	0.0007	0.0009
+4	-0.504458617966	0.0007	0.0009
+5	-0.504567022776	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit_w25_braking.log
+Measurement: mxpre
+1	4.75095250545	0.0001	0.0003
+2	4.80358385156	0.0001	0.0003
+3	4.85615867998	0.0001	0.0003
+4	4.90867829958	0.0001	0.0003
+5	4.96114398723	0.0001	0.0003
+Measurement: mxmin
+1	4.45459831056	0.0003	0.0009
+2	4.5096064416	0.0003	0.0009
+3	4.56449289648	0.0003	0.0009
+4	4.61926197432	0.0003	0.0009
+5	4.67390067328	0.0003	0.0009
+Measurement: mxavg
+1	4.73959235266	0.0008	0.0009
+2	4.79196210862	0.0008	0.0009
+3	4.84427253935	0.0008	0.0009
+4	4.89652606525	0.0008	0.0009
+5	4.94872489937	0.0008	0.0009
+Measurement: mxfmin
+1	4.48296223042	0.0003	0.0009
+2	4.53780073538	0.0003	0.0009
+3	4.59186201455	0.0003	0.0009
+4	4.64569743178	0.0003	0.0009
+5	4.69938561763	0.0003	0.0009
+Measurement: vimin
+1	4.40532944862	0.0003	0.0009
+2	4.45616166906	0.0003	0.0009
+3	4.50697235709	0.0003	0.0009
+4	4.55776237827	0.0003	0.0009
+5	4.60851865877	0.0003	0.0009
+Measurement: flmin
+1	4.40808672334	0.0003	0.0009
+2	4.45893371028	0.0003	0.0009
+3	4.50975850167	0.0003	0.0009
+4	4.56056203942	0.0003	0.0009
+5	4.61133114226	0.0003	0.0009
+Measurement: flfmin
+1	4.49360968514	0.0003	0.0009
+2	4.54461365691	0.0003	0.0009
+3	4.59559136264	0.0003	0.0009
+4	4.64654357716	0.0003	0.0009
+5	4.69745698655	0.0003	0.0009
+Measurement: xvmin
+1	3.6393130909	0.0003	0.0009
+2	3.69056933794	0.0003	0.0009
+3	3.74179559368	0.0003	0.0009
+4	3.7929926525	0.0003	0.0009
+5	3.84414495268	0.0003	0.0009
+Measurement: mgmin
+1	-0.481543199266	0.0001	0.0009
+2	-0.481490548535	0.0001	0.0009
+3	-0.481608629981	0.0001	0.0009
+4	-0.481647858589	0.0001	0.0009
+5	-0.481536682592	0.0001	0.0009
+Measurement: mgmax
+1	0.326177917317	0.0001	0.0009
+2	0.325774852014	0.0001	0.0009
+3	0.326040741323	0.0001	0.0009
+4	0.325545460001	0.0001	0.0009
+5	0.325821032766	0.0001	0.0009
+Measurement: bkmax
+1	0.00338496963991	0.0003	0.0009
+2	0.00337623507676	0.0003	0.0009
+3	0.00335934286409	0.0003	0.0009
+4	0.00332747410198	0.0003	0.0009
+5	0.00333145748255	0.0003	0.0009
+Measurement: bkavg
+1	-0.533726285361	0.0007	0.0009
+2	-0.527961781419	0.0007	0.0009
+3	-0.522329444363	0.0007	0.0009
+4	-0.516824652505	0.0007	0.0009
+5	-0.511443000972	0.0007	0.0009
+
+## out/lt_rev_e_c13_fit_w25_drifting.log
+Measurement: mxpre
+1	4.71605300782	0.0001	0.0003
+2	4.76763674434	0.0001	0.0003
+3	4.81917966154	0.0001	0.0003
+4	4.87066048693	0.0001	0.0003
+5	4.92211033571	0.0001	0.0003
+Measurement: mxmin
+1	4.46840872068	0.0003	0.0017
+2	4.520785613	0.0003	0.0017
+3	4.57311494886	0.0003	0.0017
+4	4.62540596186	0.0003	0.0017
+5	4.67764254551	0.0003	0.0017
+Measurement: mxavg
+1	4.72708463341	0.0016	0.0017
+2	4.77818104839	0.0016	0.0017
+3	4.82919644162	0.0016	0.0017
+4	4.88009493627	0.0016	0.0017
+5	4.93099203361	0.0016	0.0017
+Measurement: mxfmin
+1	4.47786974202	0.0003	0.0017
+2	4.530413053	0.0003	0.0017
+3	4.58290283284	0.0003	0.0017
+4	4.63534848491	0.0003	0.0017
+5	4.68773367013	0.0003	0.0017
+Measurement: vimin
+1	4.53602106856	0.0003	0.0017
+2	4.58679293591	0.0003	0.0017
+3	4.63757188404	0.0003	0.0017
+4	4.68836022513	0.0003	0.0017
+5	4.73914229083	0.0003	0.0017
+Measurement: flmin
+1	4.53639169753	0.0003	0.0017
+2	4.587186472	0.0003	0.0017
+3	4.63798499771	0.0003	0.0017
+4	4.68878982199	0.0003	0.0017
+5	4.73958543107	0.0003	0.0017
+Measurement: flfmin
+1	4.61440173302	0.0003	0.0017
+2	4.66535468209	0.0003	0.0017
+3	4.71629922311	0.0003	0.0017
+4	4.76723980857	0.0003	0.0017
+5	4.81816179313	0.0003	0.0017
+Measurement: xvmin
+1	3.65388546831	0.0003	0.0017
+2	3.70499955686	0.0003	0.0017
+3	3.75610961947	0.0003	0.0017
+4	3.80722240953	0.0003	0.0017
+5	3.85831870336	0.0003	0.0017
+Measurement: mgmin
+1	-0.243202953067	0.0001	0.0017
+2	-0.243286918223	0.0001	0.0017
+3	-0.243409981281	0.0001	0.0017
+4	-0.243543930006	0.0001	0.0017
+5	-0.243399738258	0.0001	0.0017
+Measurement: mgmax
+1	0.299618648177	0.0001	0.0017
+2	0.29992925818	0.0001	0.0017
+3	0.299510399405	0.0001	0.0017
+4	0.299501495982	0.0001	0.0017
+5	0.29973471384	0.0001	0.0017
+Measurement: bkmax
+1	0.000298418784951	0.0003	0.0017
+2	0.000324449510117	0.0003	0.0017
+3	0.000344931439713	0.0003	0.0017
+4	0.000360376857543	0.0003	0.0017
+5	0.00038113448295	0.0003	0.0017
+Measurement: bkavg
+1	-0.533065817121	0.0015	0.0017
+2	-0.527331327291	0.0015	0.0017
+3	-0.521685915815	0.0015	0.0017
+4	-0.516131900766	0.0015	0.0017
+5	-0.510733379715	0.0015	0.0017
+
+## out/lt_rev_e_c13_fit_w25_locked.log
+Measurement: mxpre
+1	4.69914851205	0.0001	0.0003
+2	4.75236627561	0.0001	0.0003
+3	4.80552806724	0.0001	0.0003
+4	4.8586330428	0.0001	0.0003
+5	4.91168228006	0.0001	0.0003
+Measurement: mxmin
+1	4.44005983026	0.0003	0.0009
+2	4.49236948291	0.0003	0.0009
+3	4.5445427542	0.0003	0.0009
+4	4.5965675263	0.0003	0.0009
+5	4.64845023104	0.0003	0.0009
+Measurement: mxavg
+1	4.74018147242	0.0008	0.0009
+2	4.79237725845	0.0008	0.0009
+3	4.84451936284	0.0008	0.0009
+4	4.89660958589	0.0008	0.0009
+5	4.94864963438	0.0008	0.0009
+Measurement: mxfmin
+1	4.45815386621	0.0003	0.0009
+2	4.51070072949	0.0003	0.0009
+3	4.56309784208	0.0003	0.0009
+4	4.61533251902	0.0003	0.0009
+5	4.66741155327	0.0003	0.0009
+Measurement: vimin
+1	4.39727223101	0.0003	0.0009
+2	4.44804820138	0.0003	0.0009
+3	4.49874335665	0.0003	0.0009
+4	4.54933818979	0.0003	0.0009
+5	4.59982901758	0.0003	0.0009
+Measurement: flmin
+1	4.40574097761	0.0003	0.0009
+2	4.45650270902	0.0003	0.0009
+3	4.50717858932	0.0003	0.0009
+4	4.55775516515	0.0003	0.0009
+5	4.60823702118	0.0003	0.0009
+Measurement: flfmin
+1	4.551858562	0.0003	0.0009
+2	4.6026897714	0.0003	0.0009
+3	4.65343127597	0.0003	0.0009
+4	4.70406984405	0.0003	0.0009
+5	4.75460943963	0.0003	0.0009
+Measurement: xvmin
+1	3.64462637161	0.0003	0.0009
+2	3.69566764529	0.0003	0.0009
+3	3.74661540751	0.0003	0.0009
+4	3.79745440777	0.0003	0.0009
+5	3.8481890188	0.0003	0.0009
+Measurement: mgmin
+1	-0.325870307883	0.0001	0.0009
+2	-0.326093284311	0.0001	0.0009
+3	-0.325918672236	0.0001	0.0009
+4	-0.326041070198	0.0001	0.0009
+5	-0.326129457646	0.0001	0.0009
+Measurement: mgmax
+1	0.479744447466	0.0001	0.0009
+2	0.479747577743	0.0001	0.0009
+3	0.479678738293	0.0001	0.0009
+4	0.479732346622	0.0001	0.0009
+5	0.479761044768	0.0001	0.0009
+Measurement: bkmax
+1	0.00907044539395	0.0003	0.0009
+2	0.0087320193943	0.0003	0.0009
+3	0.00840678285726	0.0003	0.0009
+4	0.00802153318068	0.0003	0.0009
+5	0.00762109068501	0.0003	0.0009
+Measurement: bkavg
+1	-0.531859270559	0.0007	0.0009
+2	-0.526220566441	0.0007	0.0009
+3	-0.520710440419	0.0007	0.0009
+4	-0.515324427144	0.0007	0.0009
+5	-0.510058261741	0.0007	0.0009

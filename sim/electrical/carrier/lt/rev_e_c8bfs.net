@@ -1,0 +1,90 @@
+* PURSUIT-1 carrier release e, item 3: standalone back-feed check of the feeds (design calculation)
+* 5V_IN: a 4.90 V source behind 7.2 mOhm that can sink, or with the aircraft off the rail's loads as 10 Ohm (est).
+* The MaixCAM's own USB (0.2 Ohm, est) joins at 0.5 ms; the MaixCAM draws 1.6 W throughout. 0 C.
+.param ra=10k rb=47k on={table(k,1,0,2,1,3,1)} vusb={table(k,1,5.25,2,5.25,3,5.0)}
+.include ../../net/models.inc
+.include ../net/rev_e_models.inc
+* ---- d34 ----
+Vs_d34  vs_d34  0  {4.90*on}
+Rs_d34  vs_d34  r_d34  {7.2m + (1 - on)*1e9}
+Rl_d34  r_d34  0  10
+Rca_d34  r_d34  fa_d34  25m
+Dfd_d34 fa_d34 fk_d34 D1N5817_MAX
+Rcb_d34  fk_d34  mx_d34  147m
+Cmx_d34  mx_d34  0  10u
+Bmx_d34  mx_d34  0  I = 1.6/max(V(mx_d34), 2.5)*min(1, V(mx_d34)/2.5)
+Bus_d34  0  mx_d34  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_d34))
+* ---- mbr ----
+Vs_mbr  vs_mbr  0  {4.90*on}
+Rs_mbr  vs_mbr  r_mbr  {7.2m + (1 - on)*1e9}
+Rl_mbr  r_mbr  0  10
+Rca_mbr  r_mbr  fa_mbr  25m
+Dfm_mbr fa_mbr fk_mbr DMBR120VL_MAX
+Rcb_mbr  fk_mbr  mx_mbr  147m
+Cmx_mbr  mx_mbr  0  10u
+Bmx_mbr  mx_mbr  0  I = 1.6/max(V(mx_mbr), 2.5)*min(1, V(mx_mbr)/2.5)
+Bus_mbr  0  mx_mbr  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_mbr))
+* ---- pfet ----
+Vs_pfet  vs_pfet  0  {4.90*on}
+Rs_pfet  vs_pfet  r_pfet  {7.2m + (1 - on)*1e9}
+Rl_pfet  r_pfet  0  10
+Rca_pfet  r_pfet  fa_pfet  25m
+Mfp_pfet fa_pfet g1_pfet fk_pfet AO3401A_W
+Q11_pfet b1_pfet b1_pfet fa_pfet Q3906
+Q12_pfet g1_pfet b1_pfet fk_pfet Q3906 {0.46}
+R10_pfet b1_pfet 0 {ra}
+R11_pfet g1_pfet 0 {rb}
+Rcb_pfet  fk_pfet  mx_pfet  147m
+Cmx_pfet  mx_pfet  0  10u
+Bmx_pfet  mx_pfet  0  I = 1.6/max(V(mx_pfet), 2.5)*min(1, V(mx_pfet)/2.5)
+Bus_pfet  0  mx_pfet  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_pfet))
+* ---- pfetm ----
+Vs_pfetm  vs_pfetm  0  {4.90*on}
+Rs_pfetm  vs_pfetm  r_pfetm  {7.2m + (1 - on)*1e9}
+Rl_pfetm  r_pfetm  0  10
+Rca_pfetm  r_pfetm  fa_pfetm  25m
+Mfp_pfetm fa_pfetm g1_pfetm fk_pfetm AO3401A_W
+Q11_pfetm b1_pfetm b1_pfetm fa_pfetm Q3906
+Q12_pfetm g1_pfetm b1_pfetm fk_pfetm Q3906 {1}
+R10_pfetm b1_pfetm 0 {ra}
+R11_pfetm g1_pfetm 0 {rb}
+Rcb_pfetm  fk_pfetm  mx_pfetm  147m
+Cmx_pfetm  mx_pfetm  0  10u
+Bmx_pfetm  mx_pfetm  0  I = 1.6/max(V(mx_pfetm), 2.5)*min(1, V(mx_pfetm)/2.5)
+Bus_pfetm  0  mx_pfetm  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_pfetm))
+* ---- lm ----
+Vs_lm  vs_lm  0  {4.90*on}
+Rs_lm  vs_lm  r_lm  {7.2m + (1 - on)*1e9}
+Rl_lm  r_lm  0  10
+Rca_lm  r_lm  fa_lm  25m
+Elm_lm lmc_lm 0 fa_lm fk_lm 1
+Rlmc_lm lmc_lm lmf_lm 1k
+Clmc_lm lmf_lm 0 1n
+Slmv_lm fa_lm lmm_lm fa_lm 0 SWLM66V
+Slm_lm lmm_lm fk_lm lmf_lm 0 SWLM66
+Dlm_lm fa_lm fk_lm DLM66_BODY
+.model SWLM66V SW(Ron=1m Roff=1e9 Vt=1.45 Vh=0.05)
+Rcb_lm  fk_lm  mx_lm  147m
+Cmx_lm  mx_lm  0  10u
+Bmx_lm  mx_lm  0  I = 1.6/max(V(mx_lm), 2.5)*min(1, V(mx_lm)/2.5)
+Bus_lm  0  mx_lm  I = 5*min(1, max(0, (time - 0.5m)/50u))*(vusb - V(mx_lm))
+.temp 0
+.options numdgt=7 plotwinsize=0 method=gear
+.step param k list 1 2 3
+.tran 0 1.5m 0 1u
+.meas tran rev_d34 MAX (V(fa_d34)-V(r_d34))/25m FROM=0.5m TO=1.5m
+.meas tran end_d34 AVG (V(fa_d34)-V(r_d34))/25m FROM=1.3m TO=1.5m
+.meas tran v5_d34 AVG V(r_d34) FROM=1.3m TO=1.5m
+.meas tran rev_mbr MAX (V(fa_mbr)-V(r_mbr))/25m FROM=0.5m TO=1.5m
+.meas tran end_mbr AVG (V(fa_mbr)-V(r_mbr))/25m FROM=1.3m TO=1.5m
+.meas tran v5_mbr AVG V(r_mbr) FROM=1.3m TO=1.5m
+.meas tran rev_pfet MAX (V(fa_pfet)-V(r_pfet))/25m FROM=0.5m TO=1.5m
+.meas tran end_pfet AVG (V(fa_pfet)-V(r_pfet))/25m FROM=1.3m TO=1.5m
+.meas tran v5_pfet AVG V(r_pfet) FROM=1.3m TO=1.5m
+.meas tran rev_pfetm MAX (V(fa_pfetm)-V(r_pfetm))/25m FROM=0.5m TO=1.5m
+.meas tran end_pfetm AVG (V(fa_pfetm)-V(r_pfetm))/25m FROM=1.3m TO=1.5m
+.meas tran v5_pfetm AVG V(r_pfetm) FROM=1.3m TO=1.5m
+.meas tran rev_lm MAX (V(fa_lm)-V(r_lm))/25m FROM=0.5m TO=1.5m
+.meas tran end_lm AVG (V(fa_lm)-V(r_lm))/25m FROM=1.3m TO=1.5m
+.meas tran v5_lm AVG V(r_lm) FROM=1.3m TO=1.5m
+.end

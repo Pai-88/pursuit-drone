@@ -1,0 +1,50 @@
+{
+ "r3": {
+  "raw_facets": 308100,
+  "facets": 308101,
+  "boundary_edges_before": 16,
+  "boundary_box": [
+   -68.25,
+   -36.57,
+   13.05,
+   68.82,
+   -21.6,
+   15.1
+  ],
+  "boundary_edges_after": 13,
+  "watertight": false,
+  "is_volume": false,
+  "volume_mm3": 18578.161,
+  "centre": [
+   -0.0742,
+   0.0311,
+   10.1275
+  ],
+  "shells": 1,
+  "out": "cad/concepts2/quatrefoil_r5/build/fc/r3_frame_fcmesh.stl"
+ },
+ "r5": {
+  "raw_facets": 333514,
+  "facets": 333515,
+  "boundary_edges_before": 16,
+  "boundary_box": [
+   -68.25,
+   -35.13,
+   13.05,
+   68.59,
+   -21.6,
+   15.1
+  ],
+  "boundary_edges_after": 13,
+  "watertight": false,
+  "is_volume": false,
+  "volume_mm3": 18591.908,
+  "centre": [
+   -0.0749,
+   0.0308,
+   10.1207
+  ],
+  "shells": 1,
+  "out": "cad/concepts2/quatrefoil_r5/quatrefoil_r5_frame.stl"
+ }
+}

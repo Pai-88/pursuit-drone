@@ -11,7 +11,7 @@
 namespace {
 
 /* XIAO ESP32S3 Sense camera pins. These are on the module's own internal
- * connector, which is why none of them appear in scripts/design.py — the
+ * connector, which is why none of them appear in scripts/design.py: the
  * board never routes them. */
 constexpr int PIN_XCLK  = 10;
 constexpr int PIN_SIOD  = 40;
@@ -72,7 +72,7 @@ void camera_task(void *)
         WiFiClient client = g_server->available();
         if (client) {
             g_clients++;
-            /* Read and discard the request line — the server serves exactly
+            /* Read and discard the request line: the server serves exactly
              * one thing, so parsing the path would only add ways to fail. */
             uint32_t start = millis();
             while (client.connected() && client.available() == 0 &&
@@ -111,8 +111,8 @@ bool camera_begin(uint16_t port)
     cfg.xclk_freq_hz = 20000000;
     cfg.pixel_format = PIXFORMAT_JPEG;
 
-    /* SVGA (800x600). The *detector* would be happy with QVGA — it letterboxes
-     * to 640 anyway — but the FACE needs roughly ten times more pixels on
+    /* SVGA (800x600). The *detector* would be happy with QVGA (it letterboxes
+     * to 640 anyway), but the FACE needs roughly ten times more pixels on
      * target, and it is the face that acquires the lock.
      *
      * Face width is ~0.15m. At a focal length of (width/2)/tan(hfov/2) the
@@ -123,12 +123,12 @@ bool camera_begin(uint16_t port)
      *     SVGA  800x600   face is 31.4px at 3m   usable to 3.36m  <-- this
      *
      * At QVGA the aircraft could never re-acquire its target at the distance
-     * it is trying to hold — it would follow until the first occlusion and
+     * it is trying to hold: it would follow until the first occlusion and
      * then be unable to find them again. SVGA costs bandwidth and a little
      * latency; losing the lock costs the demo.
      *
      * If the link cannot sustain it at range, drop to VGA and lower
-     * `face.min_face_px` to 24 — that keeps face acquisition usable to ~3.1m.
+     * `face.min_face_px` to 24: that keeps face acquisition usable to ~3.1m.
      */
     cfg.frame_size = FRAMESIZE_SVGA;
     cfg.jpeg_quality = CAM_QUALITY_CLOSE;
@@ -168,7 +168,7 @@ bool camera_begin(uint16_t port)
          *     blur 15px  -> 0      gain 4x, noise sigma 28  -> 2
          *
          * YOLO tolerates a very noisy frame and falls off a cliff with motion
-         * blur — it keys on edges, and blur destroys them while noise leaves
+         * blur: it keys on edges, and blur destroys them while noise leaves
          * them intact. A quadcopter yawing to track someone produces blur
          * constantly, so the right trade is a dark noisy frame every time.
          *
@@ -185,7 +185,7 @@ bool camera_begin(uint16_t port)
          * came back with a heavy yellow-green cast. That is not cosmetic
          * here: a face embedding is not colour-invariant, so a cast present
          * at enrolment and absent at match time (or the reverse) costs
-         * similarity on every comparison — and the whole identity layer is a
+         * similarity on every comparison, and the whole identity layer is a
          * threshold on that similarity.
          *
          * The gain control matters as much as the mode: with awb_gain off the
@@ -198,8 +198,8 @@ bool camera_begin(uint16_t port)
     g_server = new WiFiServer(port);
     g_server->begin();
 
-    /* Core 0. loop() runs on core 1, and this must never be able to delay it
-     * — see the header. Priority 1 keeps it below the WiFi driver's own
+    /* Core 0. loop() runs on core 1, and this must never be able to delay it:
+     * see the header. Priority 1 keeps it below the WiFi driver's own
      * tasks so it cannot starve the stack it depends on. */
     xTaskCreatePinnedToCore(camera_task, "camstream", 4096, nullptr, 1,
                             nullptr, 0);

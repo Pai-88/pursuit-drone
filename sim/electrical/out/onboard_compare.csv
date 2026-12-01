@@ -1,0 +1,764 @@
+circuit,quantity,unit,ltspice,ngspice,difference
+q6,open circuit at 3.30 and 3.15 V, rfuse 1u,V,3.55992229,3.5599223,-2.28e-09
+q6,open circuit at 3.30 and 3.15 V, rfuse 1u,V,3.42229955,3.42229955,-2.39e-09
+q6,open circuit at 3.30 and 3.15 V, rfuse 2.5m,V,3.58430648,3.58430648,-2.28e-09
+q6,open circuit at 3.30 and 3.15 V, rfuse 2.5m,V,3.44784488,3.44784488,-2.39e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u,V,3.32644398,3.32644398,2.43e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u,V,3.32644398,3.32644398,2.43e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u,V,3.07228094,3.07228094,-5.69e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u,V,2.99247855,2.99247854,1.38e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u,V,2.95562224,2.95562223,4.64e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 1u,V,3.27332784,3.27332783,7.76e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m,V,3.29999291,3.2999929,2.48e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m,V,3.29999291,3.2999929,2.48e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m,V,3.01161809,3.0116181,-5.74e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m,V,2.93224614,2.93224614,1.36e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m,V,2.89558881,2.8955888,4.64e-09
+q6,burst pads at 0.05 0.09 0.103 0.3 0.599 0.8 s, rfuse 2.5m,V,3.24537505,3.24537505,8.16e-09
+q6,short: time after it to 1130 A2s (4 cases),s,0.0320339047,0.0320338588,4.6e-08
+q6,short: time after it to 1130 A2s (4 cases),s,0.12087165,0.120871593,5.8e-08
+q6,short: time after it to 1130 A2s (4 cases),s,0.0479406086,0.0479405485,6.01e-08
+q6,short: time after it to 1130 A2s (4 cases),s,0.183033721,0.183033661,6.01e-08
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.021489419,0.021489419,1.39e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0216702871,0.0216702871,1.41e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0220266776,0.0220266775,1.43e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0220874143,0.0220874143,1.36e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0155674581,0.0155674581,7.1e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0156093956,0.0156093956,7.09e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.015663566,0.015663566,6.99e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0155154378,0.0155154378,6.5e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0177378017,0.0177378017,9.38e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0178270155,0.0178270155,9.43e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0179860569,0.0179860569,9.42e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0179276689,0.0179276689,8.86e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.020303928,0.020303928,1.24e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0204545763,0.0204545762,1.25e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0207469437,0.0207469437,1.27e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0207773398,0.0207773398,1.2e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0258174293,0.0258174293,1.98e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0263778332,0.0263778332,2.08e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0277992532,0.0277992532,2.34e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0297688288,0.0297688288,2.66e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0185726529,0.0185726529,1.05e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0187323421,0.0187323421,1.06e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0190810272,0.0190810272,1.09e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0193507899,0.0193507899,1.08e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0212101484,0.0212101484,1.36e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0214963984,0.0214963984,1.4e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0221741461,0.0221741461,1.49e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0229432905,0.0229432905,1.55e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0243543149,0.0243543149,1.78e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0248200087,0.0248200087,1.86e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.025980279,0.025980279,2.05e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.027518876,0.027518876,2.27e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.032779982,0.0327799819,2.96e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0339954754,0.0339954753,3.24e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0374156137,0.0374156136,4.08e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0435633564,0.0435633563,5.76e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0230046459,0.0230046459,1.61e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0233247259,0.0233247259,1.65e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0240622109,0.0240622108,1.75e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0247743554,0.0247743553,1.79e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.026611822,0.026611822,2.11e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0272069054,0.0272069053,2.22e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0287130122,0.0287130122,2.5e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0307575598,0.0307575598,2.84e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0308463931,0.0308463931,2.7e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0318463278,0.0318463278,2.91e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0345751085,0.0345751085,3.54e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0391134307,0.0391134306,4.64e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0457049885,0.0457049884,5.1e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.048540866,0.0485408659,5.91e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0575400935,0.0575400934,8.98e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0777855542,0.077785554,1.84e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0299557823,0.0299557823,2.72e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0305146553,0.0305146552,2.83e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0317565975,0.0317565974,3.04e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0325412705,0.0325412705,2.99e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0359587852,0.0359587852,3.77e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0371816873,0.0371816873,4.08e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0403594299,0.0403594298,4.92e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0443397087,0.0443397086,5.82e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0427849417,0.0427849417,4.8e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0450660817,0.0450660817,5.45e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0518845405,0.0518845404,7.68e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0646527542,0.0646527541,1.27e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0252777361,0.0252777361,1.08e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0261754325,0.0261754325,1.09e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0278971386,0.0278971386,9.87e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0265729974,0.0265729974,3.08e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0173944079,0.0173944079,4.3e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0176589809,0.0176589809,4.19e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0180696439,0.0180696439,3.58e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0174063069,0.0174063069,1.67e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0204202197,0.0204202197,6.38e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0208717762,0.0208717762,6.29e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0216446475,0.0216446475,5.46e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0207732295,0.0207732294,2.22e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0237821858,0.0237821858,9.27e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0245211355,0.0245211355,9.31e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0258927694,0.0258927694,8.29e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0247270333,0.0247270333,2.83e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.039890415,0.039890415,3.23e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0438391184,0.0438391183,3.8e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0551880543,0.0551880543,5e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.051213842,0.051213842,8.36e-13
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0248762191,0.0248762191,1.02e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0256911786,0.0256911786,1.02e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0271806317,0.0271806317,9.01e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0257077309,0.0257077309,2.68e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.030700765,0.030700765,1.72e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0323470759,0.0323470759,1.81e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0358674971,0.0358674971,1.76e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.033675005,0.033675005,3.43e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0371689293,0.0371689293,2.73e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0402821656,0.0402821655,3.1e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0483741005,0.0483741005,3.63e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.045038806,0.045038806,2.69e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0613102352,0.0613102352,7.87e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0728252622,0.0728252621,1.1e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.11547618,0.11547618,2e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.061723612,0.061723612,-3.79e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0325665946,0.0325665945,1.7e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0338522823,0.0338522823,1.69e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0355886435,0.0355886435,1.27e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0303769199,0.0303769199,-2.91e-13
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0433770889,0.0433770888,3.47e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0467852786,0.0467852786,3.76e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0529340262,0.0529340262,3.16e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0409616836,0.0409616836,-5.35e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0562402537,0.0562402536,6.49e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0646531655,0.0646531655,8.29e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.088135798,0.0881357979,1.05e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.055136889,0.055136889,-2.32e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.101546283,0.101546283,2.16e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.140455477,0.140455477,4.12e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.228207607,0.228207607,-6.07e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0528860925,0.0528860925,-4.38e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0402103016,0.0402103016,2.32e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0415438971,0.041543897,2.15e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0415803385,0.0415803385,1.05e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0312585725,0.0312585725,-4.45e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0599738466,0.0599738465,6.25e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0652885083,0.0652885083,6.46e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0679336485,0.0679336485,2.45e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0406002593,0.0406002593,-1.43e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0897840746,0.0897840745,1.66e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.112998367,0.112998367,2.48e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.141582091,0.141582091,5.09e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0499417747,0.0499417747,-3.4e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0399177337,0.0399177337,5.83e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0465492972,0.0465492972,3.15e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.048266517,0.048266517,-1.55e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0213628524,0.0213628524,-4.73e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0234658496,0.0234658496,4.11e-13
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0247835153,0.0247835153,-4.35e-13
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0251514816,0.0251514816,-3.14e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0168843107,0.0168843107,-2.63e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0295553548,0.0295553548,1.35e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0320137158,0.0320137158,-2.66e-13
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0322868502,0.0322868502,-5.95e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0187101566,0.0187101566,-3.44e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0367783252,0.0367783252,3.95e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.041724986,0.041724986,1.38e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0425712414,0.0425712414,-1.16e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0205818252,0.0205818252,-4.34e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0980851425,0.0980851425,5.93e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.164126453,0.164126453,1.04e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0638836954,0.0638836955,-4.34e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0206481483,0.0206481483,-4.53e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.036604622,0.036604622,1.92e-13
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0389960501,0.0389960501,-3.35e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0342876848,0.0342876849,-9.08e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0179143201,0.0179143201,-3.29e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.054306106,0.054306106,3.84e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0609414385,0.0609414386,-8.25e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0450347818,0.0450347818,-1.87e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0191432546,0.0191432546,-3.88e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0838138706,0.0838138706,2.99e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.114174782,0.114174782,-1.44e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.058293042,0.0582930421,-3.53e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0202375613,0.0202375613,-4.36e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.226136411,0.226136411,3.17e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.295103426,0.295103427,-8.47e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.051847226,0.051847226,-2.81e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0191095903,0.0191095903,-3.84e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0438768322,0.0438768322,-2.64e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0452007862,0.0452007862,-8.47e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0346050403,0.0346050404,-1.08e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0172353651,0.0172353651,-3.12e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0735272316,0.0735272316,-4.5e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0758324626,0.0758324626,-3.13e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0426286868,0.0426286868,-1.86e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0181014744,0.0181014744,-3.49e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.156625936,0.156625936,5.91e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.171836012,0.171836013,-2.28e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0497494873,0.0497494873,-2.63e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0188400282,0.0188400282,-3.76e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.919957608,0.919957609,-3.08e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.171960452,0.171960453,-3.09e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0446280111,0.0446280112,-2.04e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0180641164,0.0180641164,-3.41e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0479802815,0.0479802815,-6.52e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0473969136,0.0473969136,-1.27e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0333617074,0.0333617074,-1.07e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0166072549,0.0166072549,-2.92e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0858952037,0.0858952037,-2.48e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0778030845,0.0778030846,-4.69e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0392438924,0.0392438924,-1.62e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0172851189,0.0172851189,-3.18e-12
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.257239069,0.25723907,-2.11e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.142961922,0.142961922,-2.13e-10
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0435670021,0.0435670022,-2e-11
+q7,impedance at 24, 48, 96 kHz (64 cases),Ohm,0.0178565898,0.0178565898,-3.36e-12
+q7,peak impedance (64 cases),Ohm,0.198643801,0.198643801,-7.62e-11
+q7,peak impedance (64 cases),Ohm,0.10365689,0.10365689,-4.44e-11
+q7,peak impedance (64 cases),Ohm,0.061212047,0.061212047,1.62e-14
+q7,peak impedance (64 cases),Ohm,0.0613836254,0.0613836254,1.63e-14
+q7,peak impedance (64 cases),Ohm,0.0607800659,0.0607800659,-2.41e-12
+q7,peak impedance (64 cases),Ohm,0.0576784099,0.0576784099,1.41e-14
+q7,peak impedance (64 cases),Ohm,0.0580719837,0.0580719837,1.44e-14
+q7,peak impedance (64 cases),Ohm,0.0582263869,0.0582263869,1.45e-14
+q7,peak impedance (64 cases),Ohm,0.0714853021,0.0714853021,-6.46e-12
+q7,peak impedance (64 cases),Ohm,0.0576873866,0.0576873866,1.41e-14
+q7,peak impedance (64 cases),Ohm,0.0580811211,0.0580811211,1.44e-14
+q7,peak impedance (64 cases),Ohm,0.0582355877,0.0582355877,1.45e-14
+q7,peak impedance (64 cases),Ohm,0.12886165,0.12886165,-3.04e-11
+q7,peak impedance (64 cases),Ohm,0.0810437413,0.0810437414,-2.56e-11
+q7,peak impedance (64 cases),Ohm,0.0582894879,0.0582894879,1.45e-14
+q7,peak impedance (64 cases),Ohm,0.0584451347,0.0584451347,1.46e-14
+q7,peak impedance (64 cases),Ohm,0.433405831,0.433405832,-7.95e-10
+q7,peak impedance (64 cases),Ohm,0.221363957,0.221363958,-3.19e-10
+q7,peak impedance (64 cases),Ohm,0.09933487,0.0993348701,-5.71e-11
+q7,peak impedance (64 cases),Ohm,0.062124872,0.062124872,1.09e-14
+q7,peak impedance (64 cases),Ohm,0.0606608137,0.0606608137,-3.64e-12
+q7,peak impedance (64 cases),Ohm,0.0583323873,0.0583323873,9.32e-15
+q7,peak impedance (64 cases),Ohm,0.0587349761,0.0587349761,9.53e-15
+q7,peak impedance (64 cases),Ohm,0.058892933,0.058892933,9.61e-15
+q7,peak impedance (64 cases),Ohm,0.0822803782,0.0822803783,-2.03e-11
+q7,peak impedance (64 cases),Ohm,0.0686338404,0.0686338404,-2.69e-11
+q7,peak impedance (64 cases),Ohm,0.0587442727,0.0587442727,9.53e-15
+q7,peak impedance (64 cases),Ohm,0.0589022949,0.0589022949,9.6e-15
+q7,peak impedance (64 cases),Ohm,0.196010538,0.196010538,-1.54e-10
+q7,peak impedance (64 cases),Ohm,0.137218665,0.137218665,-1.18e-10
+q7,peak impedance (64 cases),Ohm,0.0782112488,0.0782112488,-3.29e-11
+q7,peak impedance (64 cases),Ohm,0.0591163599,0.0591163599,9.69e-15
+q7,peak impedance (64 cases),Ohm,0.684620884,0.684620887,-2.67e-09
+q7,peak impedance (64 cases),Ohm,0.348697097,0.348697097,-6.61e-10
+q7,peak impedance (64 cases),Ohm,0.154005399,0.154005399,-3.06e-11
+q7,peak impedance (64 cases),Ohm,0.0770104983,0.0770104982,3.95e-11
+q7,peak impedance (64 cases),Ohm,0.0594495843,0.0594495843,-4.26e-12
+q7,peak impedance (64 cases),Ohm,0.058535992,0.058535992,8.58e-15
+q7,peak impedance (64 cases),Ohm,0.0589414087,0.0589414087,8.8e-15
+q7,peak impedance (64 cases),Ohm,0.0591004806,0.0591004806,8.84e-15
+q7,peak impedance (64 cases),Ohm,0.0860385942,0.0860385942,-3.28e-11
+q7,peak impedance (64 cases),Ohm,0.0759383656,0.0759383656,-3.42e-11
+q7,peak impedance (64 cases),Ohm,0.0595493406,0.0595493406,-6.05e-12
+q7,peak impedance (64 cases),Ohm,0.0591098905,0.0591098905,8.84e-15
+q7,peak impedance (64 cases),Ohm,0.233846357,0.233846357,-2.91e-10
+q7,peak impedance (64 cases),Ohm,0.176367798,0.176367798,-1.73e-10
+q7,peak impedance (64 cases),Ohm,0.108025688,0.108025688,-1.89e-11
+q7,peak impedance (64 cases),Ohm,0.0637044887,0.0637044886,2.85e-11
+q7,peak impedance (64 cases),Ohm,1.05651636,1.05651637,-6.02e-09
+q7,peak impedance (64 cases),Ohm,0.537981396,0.537981397,-8.76e-10
+q7,peak impedance (64 cases),Ohm,0.235484364,0.235484364,2.39e-10
+q7,peak impedance (64 cases),Ohm,0.115534643,0.115534643,1.96e-10
+q7,peak impedance (64 cases),Ohm,0.0583312682,0.0583312682,-4.43e-12
+q7,peak impedance (64 cases),Ohm,0.058658828,0.058658828,8.31e-15
+q7,peak impedance (64 cases),Ohm,0.0590659558,0.0590659558,8.53e-15
+q7,peak impedance (64 cases),Ohm,0.0592257023,0.0592257023,8.58e-15
+q7,peak impedance (64 cases),Ohm,0.088398654,0.0883986541,-4.29e-11
+q7,peak impedance (64 cases),Ohm,0.0811905828,0.0811905828,-2.67e-11
+q7,peak impedance (64 cases),Ohm,0.068027791,0.068027791,1.6e-11
+q7,peak impedance (64 cases),Ohm,0.0592351406,0.0592351406,8.58e-15
+q7,peak impedance (64 cases),Ohm,0.264569836,0.264569837,-4e-10
+q7,peak impedance (64 cases),Ohm,0.213600724,0.213600725,-1.44e-10
+q7,peak impedance (64 cases),Ohm,0.141990531,0.141990531,7.98e-11
+q7,peak impedance (64 cases),Ohm,0.0876623269,0.0876623268,1.07e-10
+q7,470 uF rms current, hover and burst (14 cases),A,2.32838852e-06,2.32864748e-06,-2.59e-10
+q7,470 uF rms current, hover and burst (14 cases),A,6.59118062,6.58945594,0.00172
+q7,470 uF rms current, hover and burst (14 cases),A,0.247017831,0.246690986,0.000327
+q7,470 uF rms current, hover and burst (14 cases),A,3.80252839,3.80086129,0.00167
+q7,470 uF rms current, hover and burst (14 cases),A,3.14769277e-08,3.09563658e-08,5.21e-10
+q7,470 uF rms current, hover and burst (14 cases),A,7.32583783e-07,7.32771833e-07,-1.88e-10
+q7,470 uF rms current, hover and burst (14 cases),A,4.65675256,4.65567757,0.00107
+q7,470 uF rms current, hover and burst (14 cases),A,6.63886069e-07,6.63679101e-07,2.07e-10
+q7,470 uF rms current, hover and burst (14 cases),A,3.48395942,3.48334957,0.00061
+q7,470 uF rms current, hover and burst (14 cases),A,3.39409778,3.39257247,0.00153
+q7,470 uF rms current, hover and burst (14 cases),A,3.7907158,3.79118826,-0.000472
+q7,470 uF rms current, hover and burst (14 cases),A,1.6128537,1.61270246,0.000151
+q7,470 uF rms current, hover and burst (14 cases),A,0.804029521,0.803780636,0.000249
+q7,470 uF rms current, hover and burst (14 cases),A,1.09661454e-06,1.09578042e-06,8.34e-10
+q7,470 uF rms current, hover and burst (14 cases),A,3.60963513e-06,3.60589766e-06,3.74e-09
+q7,470 uF rms current, hover and burst (14 cases),A,10.0969074,10.0805479,0.0164
+q7,470 uF rms current, hover and burst (14 cases),A,0.451536639,0.450895906,0.000641
+q7,470 uF rms current, hover and burst (14 cases),A,5.87328313,5.85776209,0.0155
+q7,470 uF rms current, hover and burst (14 cases),A,3.27022561e-07,3.2774366e-07,-7.21e-10
+q7,470 uF rms current, hover and burst (14 cases),A,2.25776494e-06,2.25702735e-06,7.38e-10
+q7,470 uF rms current, hover and burst (14 cases),A,8.6313257,8.62884147,0.00248
+q7,470 uF rms current, hover and burst (14 cases),A,1.08482319e-06,1.0845868e-06,2.36e-10
+q7,470 uF rms current, hover and burst (14 cases),A,6.14909495,6.14746595,0.00163
+q7,470 uF rms current, hover and burst (14 cases),A,5.01713546,5.01404257,0.00309
+q7,470 uF rms current, hover and burst (14 cases),A,5.65277256,5.64561558,0.00716
+q7,470 uF rms current, hover and burst (14 cases),A,2.47968027,2.47798394,0.0017
+q7,470 uF rms current, hover and burst (14 cases),A,1.23841781,1.23839738,2.04e-05
+q7,470 uF rms current, hover and burst (14 cases),A,1.71076321e-06,1.70972329e-06,1.04e-09
+q7,cell-lead rms current, hover (14 cases),A,25.3499096,25.3578723,-0.00796
+q7,cell-lead rms current, hover (14 cases),A,11.541459,11.547899,-0.00644
+q7,cell-lead rms current, hover (14 cases),A,9.7641373,9.75999456,0.00414
+q7,cell-lead rms current, hover (14 cases),A,16.4677131,16.4580525,0.00966
+q7,cell-lead rms current, hover (14 cases),A,9.76226669,9.75716315,0.0051
+q7,cell-lead rms current, hover (14 cases),A,15.4747611,15.4740687,0.000692
+q7,cell-lead rms current, hover (14 cases),A,12.360533,12.3619901,-0.00146
+q7,cell-lead rms current, hover (14 cases),A,15.1009024,15.1003198,0.000583
+q7,cell-lead rms current, hover (14 cases),A,12.4590896,12.4564636,0.00263
+q7,cell-lead rms current, hover (14 cases),A,10.2672613,10.2674098,-0.000149
+q7,cell-lead rms current, hover (14 cases),A,10.4041813,10.4183984,-0.0142
+q7,cell-lead rms current, hover (14 cases),A,9.87591847,9.87428126,0.00164
+q7,cell-lead rms current, hover (14 cases),A,9.78618118,9.786288,-0.000107
+q7,cell-lead rms current, hover (14 cases),A,14.6360372,14.6298205,0.00622
+q7,pads lowest through the step (14 cases),V,-1.77460445,-1.77844035,0.00384
+q7,pads lowest through the step (14 cases),V,1.87471076,1.87710826,-0.0024
+q7,pads lowest through the step (14 cases),V,2.72643688,2.82273142,-0.0963
+q7,pads lowest through the step (14 cases),V,0.355097755,0.354214621,0.000883
+q7,pads lowest through the step (14 cases),V,2.70102932,2.81238502,-0.111
+q7,pads lowest through the step (14 cases),V,-1.28907979,-1.28819036,-0.000889
+q7,pads lowest through the step (14 cases),V,1.56505544,1.56561317,-0.000558
+q7,pads lowest through the step (14 cases),V,0.386187058,0.386225032,-3.8e-05
+q7,pads lowest through the step (14 cases),V,1.70756339,1.70810333,-0.00054
+q7,pads lowest through the step (14 cases),V,1.94453702,1.94537105,-0.000834
+q7,pads lowest through the step (14 cases),V,2.39952939,2.40048521,-0.000956
+q7,pads lowest through the step (14 cases),V,2.10596578,2.49146416,-0.385
+q7,pads lowest through the step (14 cases),V,2.50524034,2.52866105,-0.0234
+q7,pads lowest through the step (14 cases),V,-1.34616929,-1.34210973,-0.00406
+q7,5 V pad lowest through the step (14 cases),V,4.92637763,4.92636493,1.27e-05
+q7,5 V pad lowest through the step (14 cases),V,4.94401562,4.94403429,-1.87e-05
+q7,5 V pad lowest through the step (14 cases),V,4.99908288,4.99905713,2.57e-05
+q7,5 V pad lowest through the step (14 cases),V,4.92881496,4.92877806,3.69e-05
+q7,5 V pad lowest through the step (14 cases),V,4.99909244,4.99904048,5.2e-05
+q7,5 V pad lowest through the step (14 cases),V,4.92138141,4.92151437,-0.000133
+q7,5 V pad lowest through the step (14 cases),V,4.94160913,4.94115545,0.000454
+q7,5 V pad lowest through the step (14 cases),V,4.90714315,4.90713962,3.53e-06
+q7,5 V pad lowest through the step (14 cases),V,4.93895163,4.93870772,0.000244
+q7,5 V pad lowest through the step (14 cases),V,4.94002766,4.93986893,0.000159
+q7,5 V pad lowest through the step (14 cases),V,4.94487115,4.94500608,-0.000135
+q7,5 V pad lowest through the step (14 cases),V,4.99413996,4.99389325,0.000247
+q7,5 V pad lowest through the step (14 cases),V,4.99508898,4.99507181,1.72e-05
+q7,5 V pad lowest through the step (14 cases),V,4.91767396,4.91773287,-5.89e-05
+q7,polymer bank rms current, hover and burst (7 cases),A,10.616758,10.6018899,0.0149
+q7,polymer bank rms current, hover and burst (7 cases),A,2.73618499,2.69344573,0.0427
+q7,polymer bank rms current, hover and burst (7 cases),A,5.31870899,5.31198589,0.00672
+q7,polymer bank rms current, hover and burst (7 cases),A,10.5582538,10.5422792,0.016
+q7,polymer bank rms current, hover and burst (7 cases),A,5.28875639,5.28227186,0.00648
+q7,polymer bank rms current, hover and burst (7 cases),A,10.9713507,10.9504272,0.0209
+q7,polymer bank rms current, hover and burst (7 cases),A,5.49749928,5.49006449,0.00743
+q7,polymer bank rms current, hover and burst (7 cases),A,16.9247042,16.9005121,0.0242
+q7,polymer bank rms current, hover and burst (7 cases),A,5.00215933,4.92221816,0.0799
+q7,polymer bank rms current, hover and burst (7 cases),A,8.49834379,8.48491859,0.0134
+q7,polymer bank rms current, hover and burst (7 cases),A,16.8659586,16.8393526,0.0266
+q7,polymer bank rms current, hover and burst (7 cases),A,8.46645178,8.4536753,0.0128
+q7,polymer bank rms current, hover and burst (7 cases),A,17.3008249,17.2717405,0.0291
+q7,polymer bank rms current, hover and burst (7 cases),A,8.67998546,8.66396401,0.016
+q7,polymer bank: pads lowest through the step (7 cases),V,1.80163918,2.28502459,-0.483
+q7,polymer bank: pads lowest through the step (7 cases),V,2.79873516,2.79929257,-0.000557
+q7,polymer bank: pads lowest through the step (7 cases),V,2.49689727,2.51349536,-0.0166
+q7,polymer bank: pads lowest through the step (7 cases),V,1.82718255,2.31920878,-0.492
+q7,polymer bank: pads lowest through the step (7 cases),V,2.50062231,2.52069424,-0.0201
+q7,polymer bank: pads lowest through the step (7 cases),V,1.83757517,2.31400343,-0.476
+q7,polymer bank: pads lowest through the step (7 cases),V,2.48232389,2.50842747,-0.0261
+q7,polymer bank: pads highest (7 cases),V,4.30822074,3.98061663,0.328
+q7,polymer bank: pads highest (7 cases),V,3.49665688,3.46268422,0.034
+q7,polymer bank: pads highest (7 cases),V,3.68778034,3.647632,0.0401
+q7,polymer bank: pads highest (7 cases),V,4.29541984,3.9767791,0.319
+q7,polymer bank: pads highest (7 cases),V,3.67674991,3.62907353,0.0477
+q7,polymer bank: pads highest (7 cases),V,4.33126533,3.99343767,0.338
+q7,polymer bank: pads highest (7 cases),V,3.72522222,3.66104218,0.0642
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.99670024,4.9964674,0.000233
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.99834219,4.99834885,-6.66e-06
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.9977643,4.99780815,-4.39e-05
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.99701374,4.99660642,0.000407
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.99785397,4.99785719,-3.22e-06
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.99623725,4.99603735,0.0002
+q7,polymer bank: 5 V pad lowest (7 cases),V,4.99637352,4.99777307,-0.0014
+q7,pads over 1 us: ripple and lowest (9 cases),V,1.647224,1.64715869,6.53e-05
+q7,pads over 1 us: ripple and lowest (9 cases),V,1.54892,1.5482929,0.000627
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.467080138,0.464949561,0.00213
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.149646782,0.14805437,0.00159
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.412293547,0.410282823,0.00201
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.441814659,0.439677397,0.00214
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.39520114,0.393451305,0.00175
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.470909554,0.469021153,0.00189
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.420984475,0.419379552,0.0016
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.71319955,2.71022878,0.00297
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.12897113,2.12874452,0.000227
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.758537282,0.754807035,0.00373
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.274769709,0.271741309,0.00303
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.571824033,0.568443525,0.00338
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.727438874,0.723745909,0.00369
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.554281748,0.551460835,0.00282
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.774118744,0.769919006,0.0042
+q7,pads over 1 us: ripple and lowest (9 cases),V,0.595640392,0.589934063,0.00571
+q7,pads over 1 us: ripple and lowest (9 cases),V,1.89048478,1.89283443,-0.00235
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.02705379,2.02788099,-0.000827
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.71694222,2.71855289,-0.00161
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.84784412,2.84880115,-0.000957
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.76928983,2.77050565,-0.00122
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.73183027,2.73339301,-0.00156
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.7806074,2.78056106,4.63e-05
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.7040564,2.70588218,-0.00183
+q7,pads over 1 us: ripple and lowest (9 cases),V,2.74969823,2.75109442,-0.0014
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999624,4.74999624,-1.65e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7499955,4.7499955,-2.34e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7499943,4.7499943,-1.37e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999626,4.74999626,1.19e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999552,4.74999552,3.79e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999432,4.74999432,2.23e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999627,4.74999627,5.43e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999554,4.74999554,-8.42e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999434,4.74999434,8.25e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999623,4.74999623,-2.04e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999549,4.74999549,-2.59e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999429,4.74999429,-2.67e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999624,4.74999624,-2.18e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7499955,4.7499955,-2.81e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7499943,4.7499943,-2.79e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999626,4.74999626,-2.85e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999552,4.74999552,-2.86e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74999432,4.74999432,-3.06e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999634,4.99999634,9.73e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999563,4.99999563,6.18e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999443,4.99999443,7.67e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999636,4.99999636,2.5e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999564,4.99999564,-5.15e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999445,4.99999445,1.62e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999637,4.99999637,-8.49e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999566,4.99999566,3.22e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999446,4.99999446,-1.06e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999633,4.99999633,-1.79e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999562,4.99999562,-2.39e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999442,4.99999442,-2.31e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999635,4.99999635,-1.95e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999563,4.99999563,-2.42e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999443,4.99999443,-2.4e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999636,4.99999636,-3.31e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999565,4.99999565,-2.68e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99999445,4.99999445,-2.66e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999643,5.24999643,-4.61e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999574,5.24999574,-2.48e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999454,5.24999454,1.14e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999645,5.24999645,3.17e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999576,5.24999576,2.92e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999456,5.24999456,1.73e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999646,5.24999646,1.82e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999577,5.24999577,-1.84e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999457,5.24999457,-1.19e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999643,5.24999643,-1.63e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999573,5.24999573,-2.1e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999453,5.24999453,-2.16e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999644,5.24999644,-1.81e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999574,5.24999574,-2.24e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999454,5.24999454,-2.26e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999645,5.24999645,-4.3e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999576,5.24999576,-2.47e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24999456,5.24999456,-2.39e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.34654317,4.3465436,-4.33e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.33043693,4.33043737,-4.44e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.33043571,4.33043615,-4.44e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.38096962,4.38097019,-5.66e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.36425324,4.36425372,-4.78e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.36425202,4.3642525,-4.78e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.4157947,4.4157952,-5e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.39846857,4.39846981,-1.24e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.39846735,4.39846859,-1.24e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.31876551,4.31876598,-4.72e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.30259993,4.30260041,-4.83e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.30259871,4.30259919,-4.83e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.35063563,4.35063614,-5.08e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.33385485,4.33385537,-5.22e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.33385363,4.33385415,-5.21e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.38290751,4.38290819,-6.73e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.36551193,4.36551249,-5.58e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.36551071,4.36551126,-5.58e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.60027726,4.60027769,-4.3e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.5846781,4.58467854,-4.41e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.58467688,4.58467732,-4.41e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.63482881,4.63482956,-7.49e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.61861386,4.61861433,-4.76e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.61861264,4.61861311,-4.75e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.6697767,4.66977719,-4.98e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.6529453,4.6529474,-2.09e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.65294409,4.65294618,-2.09e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.57253543,4.5725359,-4.69e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.55688364,4.55688412,-4.8e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.55688242,4.5568829,-4.8e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.60453462,4.60453513,-5.05e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.58826227,4.58826279,-5.17e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.58826105,4.58826157,-5.17e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.63693306,4.63693396,-8.98e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.62004087,4.62004143,-5.57e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.62003965,4.62004021,-5.57e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.85371028,4.85371071,-4.27e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.83856257,4.83856301,-4.38e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.83856135,4.83856179,-4.38e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.88838333,4.88838437,-1.05e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.87261525,4.87261573,-4.77e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.87261404,4.87261451,-4.71e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.92345082,4.92345132,-4.99e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.90706009,4.9070634,-3.31e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.90705887,4.90706218,-3.31e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.82599925,4.82599971,-4.66e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.81080452,4.810805,-4.77e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.81080331,4.81080378,-4.77e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.85812358,4.85812408,-5.02e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.84230382,4.84230434,-5.14e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.84230261,4.84230312,-5.14e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.89064468,4.89064594,-1.26e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.87420106,4.87420162,-5.59e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.87419984,4.8742004,-5.59e-07
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.93214742,3.93219402,-4.66e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.9037127,3.9037274,-1.47e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.80331118,3.80345006,-0.000139
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.99711323,3.9971889,-7.57e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.96737143,3.96739953,-2.81e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.86353398,3.86353863,-4.65e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.06288509,4.06288874,-3.66e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.03164592,4.03178067,-0.000135
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.92424863,3.92434326,-9.46e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.90479875,3.90484539,-4.66e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.87636395,3.87637869,-1.47e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.77596228,3.7761012,-0.000139
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.96733515,3.96733963,-4.47e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.93753342,3.93754962,-1.62e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.83368294,3.83368763,-4.69e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.03046342,4.03054925,-8.58e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.99942262,3.99943771,-1.51e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.89189984,3.89199428,-9.44e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.18214752,4.18219412,-4.66e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.15371283,4.15372753,-1.47e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.05331131,4.05345019,-0.000139
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.24711333,4.247189,-7.57e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.21737156,4.21739966,-2.81e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.11353411,4.11353875,-4.65e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.31288519,4.31288884,-3.66e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.28164604,4.2817808,-0.000135
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.17424876,4.17434338,-9.46e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.15479886,4.15484549,-4.66e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.12636408,4.12637882,-1.47e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.0259624,4.02610133,-0.000139
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.21733526,4.21733973,-4.47e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.18753355,4.18754975,-1.62e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.08368307,4.08368776,-4.69e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.28046352,4.28054935,-8.58e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.24942275,4.24943784,-1.51e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.14189997,4.14199441,-9.44e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.43214761,4.43219421,-4.66e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.40371295,4.40372765,-1.47e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.30331142,4.30345031,-0.000139
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.49711342,4.49718909,-7.57e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.46737167,4.46739977,-2.81e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.36353422,4.36353887,-4.65e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.56288527,4.56288893,-3.66e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.53164616,4.53178091,-0.000135
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.42424887,4.42434349,-9.46e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.40479895,4.40484558,-4.66e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.37636419,4.37637893,-1.47e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.27596252,4.27610144,-0.000139
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.46733535,4.46733982,-4.47e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.43753366,4.43754986,-1.62e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.33368318,4.33368787,-4.69e-06
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.53046361,4.53054944,-8.58e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.49942286,4.49943795,-1.51e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.39190008,4.39199452,-9.44e-05
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829224,4.74829224,-1.61e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7482915,4.7482915,-2.32e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7482903,4.7482903,-1.37e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829226,4.74829226,1.17e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829152,4.74829152,3.73e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829032,4.74829032,2.17e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829227,4.74829227,5.42e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829154,4.74829154,-8.59e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829034,4.74829034,8.61e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829223,4.74829223,-2.03e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829149,4.74829149,-2.59e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829029,4.74829029,-2.67e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829224,4.74829224,-2.18e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7482915,4.7482915,-2.81e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.7482903,4.7482903,-2.79e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829226,4.74829226,-2.85e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829152,4.74829152,-2.86e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.74829032,4.74829032,-3.06e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829234,4.99829234,9.31e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829163,4.99829163,6.2e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829043,4.99829043,7.53e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829236,4.99829236,2.5e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829164,4.99829164,-5.58e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829045,4.99829045,1.52e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829237,4.99829237,-8.58e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829166,4.99829166,2.65e-12
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829046,4.99829046,-1.03e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829233,4.99829233,-1.78e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829162,4.99829162,-2.39e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829042,4.99829042,-2.3e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829235,4.99829235,-1.95e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829163,4.99829163,-2.41e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829043,4.99829043,-2.39e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829236,4.99829236,-3.31e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829165,4.99829165,-2.68e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,4.99829045,4.99829045,-2.66e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829243,5.24829243,-4.5e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829174,5.24829174,-2.42e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829054,5.24829054,1.08e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829245,5.24829245,3.05e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829176,5.24829176,2.85e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829056,5.24829056,1.74e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829246,5.24829246,1.78e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829177,5.24829177,-1.91e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829057,5.24829057,-1.17e-11
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829243,5.24829243,-1.63e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829173,5.24829173,-2.1e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829053,5.24829053,-2.16e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829244,5.24829244,-1.81e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829174,5.24829174,-2.23e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829054,5.24829054,-2.26e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829245,5.24829245,-4.3e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829176,5.24829176,-2.46e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,5.24829056,5.24829056,-2.38e-13
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,corners: 5 V, MaixCAM, XIAO VIN, flow, VL53L5CX (54),V,3.295953,3.295953,-4.44e-16
+q8,sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.99999636,4.99999636,-1.73e-13
+q8,sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.99999578,4.99999578,-2.01e-13
+q8,sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.63761095,4.63761141,-4.65e-07
+q8,sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.63761036,4.63761083,-4.65e-07
+q8,sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.25241923,4.2524202,-9.75e-07
+q8,sweep k1 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.25241865,4.25241963,-9.75e-07
+q8,sweep k1 at 3.30, 2.85 V: regulator input current,A,1.25689513,1.25689219,2.94e-06
+q8,sweep k1 at 3.30, 2.85 V: regulator input current,A,1.45535218,1.45534763,4.54e-06
+q8,sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.74999625,4.74999625,-2.18e-13
+q8,sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.74999565,4.74999565,-2.53e-13
+q8,sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.35320309,4.3532036,-5.11e-07
+q8,sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,4.35320248,4.353203,-5.11e-07
+q8,sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,3.97237001,3.97237102,-1.02e-06
+q8,sweep k2 at 3.30, 2.85 V: 5 V, MaixCAM, XIAO VIN,V,3.97236941,3.97237043,-1.02e-06
+q8,sweep k2 at 3.30, 2.85 V: regulator input current,A,1.23091876,1.23091587,2.89e-06
+q8,sweep k2 at 3.30, 2.85 V: regulator input current,A,1.42527427,1.42526981,4.46e-06
+q8,step case 1: lowest 5 V, MaixCAM, XIAO VIN,V,4.66044532,4.66045707,-1.18e-05
+q8,step case 1: lowest 5 V, MaixCAM, XIAO VIN,V,4.22978727,4.22978713,1.32e-07
+q8,step case 1: lowest 5 V, MaixCAM, XIAO VIN,V,3.68697108,3.68698057,-9.49e-06
+q8,step case 2: lowest 5 V, MaixCAM, XIAO VIN,V,4.70475034,4.70473665,1.37e-05
+q8,step case 2: lowest 5 V, MaixCAM, XIAO VIN,V,4.26591386,4.26592094,-7.08e-06
+q8,step case 2: lowest 5 V, MaixCAM, XIAO VIN,V,3.73176586,3.73175128,1.46e-05
+q8,step case 3: lowest 5 V, MaixCAM, XIAO VIN,V,4.72844853,4.72850298,-5.44e-05
+q8,step case 3: lowest 5 V, MaixCAM, XIAO VIN,V,4.28513068,4.28514723,-1.66e-05
+q8,step case 3: lowest 5 V, MaixCAM, XIAO VIN,V,3.756796,3.75676266,3.33e-05
+q8,step case 4: lowest 5 V, MaixCAM, XIAO VIN,V,4.91030189,4.91031269,-1.08e-05
+q8,step case 4: lowest 5 V, MaixCAM, XIAO VIN,V,4.48828175,4.48828608,-4.33e-06
+q8,step case 4: lowest 5 V, MaixCAM, XIAO VIN,V,3.93682744,3.93683786,-1.04e-05
+q8,step case 5: lowest 5 V, MaixCAM, XIAO VIN,V,4.95472691,4.95471495,1.2e-05
+q8,step case 5: lowest 5 V, MaixCAM, XIAO VIN,V,4.52235416,4.52236896,-1.48e-05
+q8,step case 5: lowest 5 V, MaixCAM, XIAO VIN,V,3.98174229,3.98172932,1.3e-05
+q8,step case 6: lowest 5 V, MaixCAM, XIAO VIN,V,4.97844618,4.97850478,-5.86e-05
+q8,step case 6: lowest 5 V, MaixCAM, XIAO VIN,V,4.5404864,4.54051948,-3.31e-05
+q8,step case 6: lowest 5 V, MaixCAM, XIAO VIN,V,4.00680381,4.00676756,3.62e-05
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,1.34642238e-07,1.346e-07,4.22e-11
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,6.36504126e-08,6.38e-08,-1.5e-10
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,3.01444127e-08,3.02e-08,-5.56e-11
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,5.83e-07,5.832e-07,-2e-10
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,2.4198808e-08,2.44e-08,-2.01e-10
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,1.29232884e-07,1.294e-07,-1.67e-10
+q9,SCL rise 30 to 70 % (7 pull-up cases),s,3.91148806e-08,3.9e-08,1.15e-10
+q9,SCL lowest after the fall (7 cases),V,-0.893281307,-0.892476603,-0.000805
+q9,SCL lowest after the fall (7 cases),V,-0.858641244,-0.857914362,-0.000727
+q9,SCL lowest after the fall (7 cases),V,-0.785604035,-0.785058064,-0.000546
+q9,SCL lowest after the fall (7 cases),V,-0.78339288,-0.785107584,0.00171
+q9,SCL lowest after the fall (7 cases),V,-0.825108064,-0.823185964,-0.00192
+q9,SCL lowest after the fall (7 cases),V,-0.290923808,-0.291406988,0.000483
+q9,SCL lowest after the fall (7 cases),V,-0.234842883,-0.235687855,0.000845
+q9,revision C: SCL rise (16 cases),s,2.7e-08,2.7e-08,0
+q9,revision C: SCL rise (16 cases),s,2.27e-08,2.27e-08,0
+q9,revision C: SCL rise (16 cases),s,1.91e-08,1.9e-08,1e-10
+q9,revision C: SCL rise (16 cases),s,1.42e-08,1.42e-08,0
+q9,revision C: SCL rise (16 cases),s,2.98e-08,2.97e-08,1e-10
+q9,revision C: SCL rise (16 cases),s,2.44e-08,2.44e-08,0
+q9,revision C: SCL rise (16 cases),s,2.02e-08,2.01e-08,1e-10
+q9,revision C: SCL rise (16 cases),s,1.46e-08,1.45e-08,1e-10
+q9,revision C: SCL rise (16 cases),s,2.7e-08,2.71e-08,-1e-10
+q9,revision C: SCL rise (16 cases),s,2.22e-08,2.21e-08,1e-10
+q9,revision C: SCL rise (16 cases),s,1.91e-08,1.91e-08,0
+q9,revision C: SCL rise (16 cases),s,1.36e-08,1.36e-08,0
+q9,revision C: SCL rise (16 cases),s,3e-08,3e-08,0
+q9,revision C: SCL rise (16 cases),s,2.43e-08,2.43e-08,0
+q9,revision C: SCL rise (16 cases),s,2.04e-08,2.03e-08,1e-10
+q9,revision C: SCL rise (16 cases),s,1.48e-08,1.48e-08,0
+q9,revision C: SCL lowest at the module (16 cases),V,0.202327492,0.202302141,2.54e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.240534877,0.240516688,1.82e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.282939997,0.282916381,2.36e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.371798562,0.37175818,4.04e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.184759491,0.184736215,2.33e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.223243882,0.223227311,1.66e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.265941843,0.265920045,2.18e-05
+q9,revision C: SCL lowest at the module (16 cases),V,0.355295453,0.355265112,3.03e-05
+q9,revision C: SCL lowest at the module (16 cases),V,-0.0684422387,-0.0687572041,0.000315
+q9,revision C: SCL lowest at the module (16 cases),V,-0.0380304955,-0.0384414925,0.000411
+q9,revision C: SCL lowest at the module (16 cases),V,-0.00434288253,-0.00479577271,0.000453
+q9,revision C: SCL lowest at the module (16 cases),V,0.0659977754,0.0655140495,0.000484
+q9,revision C: SCL lowest at the module (16 cases),V,-0.0790064327,-0.0792912095,0.000285
+q9,revision C: SCL lowest at the module (16 cases),V,-0.0484872088,-0.048880194,0.000393
+q9,revision C: SCL lowest at the module (16 cases),V,-0.0146983203,-0.0151300567,0.000432
+q9,revision C: SCL lowest at the module (16 cases),V,0.0559606184,0.0553926478,0.000568
+q9,SCL lowest at the module, drive cases 0 to 4,V,0.184824623,0.184812148,1.25e-05
+q9,SCL lowest at the module, drive cases 0 to 4,V,-0.0468901678,-0.0474680324,0.000578
+q9,SCL lowest at the module, drive cases 0 to 4,V,-0.778988061,-0.782091869,0.0031
+q9,SCL lowest at the module, drive cases 0 to 4,V,-1.48115069,-1.4833916,0.00224
+q9,SCL lowest at the module, drive cases 0 to 4,V,-0.389468365,-0.391366382,0.0019
